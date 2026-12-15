@@ -742,7 +742,7 @@ html.dark .stack-grid [data-f="i"] img, html.dark .stack-grid [data-f="d"] .mono
 @keyframes hw-fade { 0% { opacity: 0; } to { opacity: 1; } }
 .foot-bottom { display: flex; width: 100%; flex-direction: column; align-items: center; gap: 36px; }
 .foot-row { display: flex; width: 100%; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 40px; padding: 24px 0; }
-.foot-logo { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--foreground); color: var(--background); }
+.foot-logo { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--foreground); color: var(--background); }
 .foot-cols { display: flex; gap: 48px; }
 .foot-cols nav { display: flex; flex-direction: column; gap: 24px; }
 .foot-cols p { font-size: 16px; font-weight: 500; line-height: 22.8px; color: var(--muted-foreground); }
@@ -1138,3 +1138,5 @@ html.lock-scroll { overflow: hidden; }
   .cta:hover .cta-orb .dots { opacity: 1; }
   .menu { display: none; }
 }
+
+.foot-logo svg { width: 30px; height: 30px; }

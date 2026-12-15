@@ -21,7 +21,7 @@
   $('#logosLabel').textContent = S.logosLabel;
   $('#resumeCta').href = S.resume.href; $('#resumeLabel').textContent = S.resume.label;
   $('#fMail').href = 'mailto:' + S.email; $('#fIn').href = S.linkedin;
-  $('#creditName').textContent = S.firstName; $('#giant').textContent = S.brand;
+  $('#creditName').textContent = S.fullName; $('#giant').textContent = S.brand;
   $('#aboutKick').textContent = S.about.kick; $('#aboutH').textContent = S.about.h;
   $('#aboutP').innerHTML = S.about.p.map(p => `<p>${esc(p)}</p>`).join('');
 

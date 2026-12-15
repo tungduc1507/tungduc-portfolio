@@ -9,6 +9,7 @@
   const DATA = {
     name: L("Trần Tùng Đức", "Tran Tung Duc"),
     firstName: L("Đức", "Duc"),
+    fullName: L("Tùng Đức", "Tung Duc"),
     brand: "tungduc",                       // chữ khổng lồ ở chân trang
     email: "trantungduc2000@gmail.com",
     linkedin: "https://www.linkedin.com/in/tungduc/",

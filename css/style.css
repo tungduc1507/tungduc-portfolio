@@ -1068,3 +1068,30 @@ html.lock-scroll { overflow: hidden; }
 .dark .metal-fx .round-btn.solid::after { background: #202020; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .55); }
 .photo > img { position: absolute; left: 0; top: 0; max-width: none; user-select: none; display: block; }
 #aboutP { display: flex; flex-direction: column; gap: 14px; } #aboutP > * { margin: 0; }
+
+/* ---------- Mobile polish ---------- */
+@media (max-width: 639px) {
+  /* work section + wall: use the screen width instead of nested gutters */
+  #work.sec, #work .sec { padding-inline: 10px; }
+  .wall-wrap { padding: 16px 0; }
+  .wall-panel { padding: 8px; border-radius: 20px; }
+  .project-body { padding: 24px 10px; }
+  .project-head { padding: 72px 20px 24px; }
+  /* project card: less empty space */
+  .p-grid { gap: 12px; }
+  .p-media { gap: 16px; padding-bottom: 20px; border-radius: 20px; }
+  .p-screen { margin-left: 12px; }
+  .p-screen .inner { padding: 12px 14px; }
+  .p-prompt { margin-right: 12px; padding: 20px 12px 12px; }
+  .p-text { gap: 24px; padding: 20px 14px; border-radius: 20px; }
+  .p-text .lead { padding: 24px 18px; border-radius: 24px; }
+  .feat { gap: 10px; }
+  /* footer: shorter gaps, room for floating buttons */
+  .footer-in { gap: 56px; padding-top: 72px; }
+  .footer { padding-bottom: 76px; }
+  .foot-row { gap: 28px; }
+  .foot-cols { gap: 32px; }
+  /* floating language + chat buttons a bit smaller */
+  .lang-toggle { bottom: 14px; right: 76px; }
+  .chat-fab { right: 14px; bottom: 14px; }
+}

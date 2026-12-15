@@ -58,6 +58,7 @@
     'html.theme-reveal::view-transition-new(root){mix-blend-mode:normal;-webkit-mask-image:radial-gradient(circle at var(--theme-reveal-x,50%) var(--theme-reveal-y,0%),#000 calc(var(--theme-reveal)*.65),transparent var(--theme-reveal));mask-image:radial-gradient(circle at var(--theme-reveal-x,50%) var(--theme-reveal-y,0%),#000 calc(var(--theme-reveal)*.65),transparent var(--theme-reveal));animation:.8s cubic-bezier(.16,1,.3,1) both theme-reveal}' +
     '::view-transition-group(root){animation-duration:0s}@keyframes theme-reveal{0%{--theme-reveal:0px}to{--theme-reveal:var(--theme-reveal-end,150vmax)}}' +
     '@media(max-width:700px){.bar{gap:8px;padding:0 8px}.pnav.open .pl{max-width:0;opacity:0;margin-left:0}.pnav{height:48px;padding:4px;gap:2px}.pnav a{height:40px;padding:0 10px}.lang{height:48px;padding:4px}.lang .th{top:4px;left:4px;width:40px;height:40px}.lang[data-l=vi] .th{transform:translateX(40px)}.lang button{width:40px;height:40px;font-size:12px}.pround{width:48px;height:48px}.pcta{display:none}}' +
+    '@media(max-width:380px){.bar{gap:4px;padding:0 4px}.pnav a{padding:0 7px}.pnav{padding:3px}.pround{width:44px;height:44px}.lang button{width:34px}.lang .th{width:34px}.lang[data-l=vi] .th{transform:translateX(34px)}}' +
     '@media(prefers-reduced-motion:reduce){.pnav .pl,.pcta .orb{transition:none}}';
 
   /* làm mờ dần ở mép trên và dưới màn hình khi cuộn, giống trang chính: nhiều lớp backdrop-filter xếp chồng, mỗi lớp phủ một dải */

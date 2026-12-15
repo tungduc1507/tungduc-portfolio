@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" fill="none">
+  <defs>
+    <pattern id="wf-grid-2-vi" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.7" fill="#D4D4D8"/>
+    </pattern>
+  </defs>
+  <style>
+    .wf-t { font-family: "TikTok Sans", ui-sans-serif, system-ui, sans-serif; }
+    .wf-m { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+  </style>
+
+  <!-- Monochrome Blueprint Canvas -->
+  <rect width="1200" height="720" fill="#F4F4F5"/>
+  <rect width="1200" height="720" fill="url(#wf-grid-2-vi)"/>
+
+  <!-- Top Blueprint Spec Header -->
+  <text x="28" y="18" class="wf-m" font-size="9.5" fill="#71717A">DS WIREFRAME · 1440×900 · PHÂN HỆ 02 / CHỈ ĐỊNH DỊCH VỤ &amp; BANNER SINH HIỆU</text>
+  <text x="1172" y="18" text-anchor="end" class="wf-m" font-size="9.5" fill="#71717A">BẢN ĐƠN SẮC · ẨN DỮ LIỆU NDA</text>
+
+  <!-- Main App Frame -->
+  <rect x="28" y="28" width="1144" height="668" rx="12" fill="#FFFFFF" stroke="#18181B" stroke-width="1.4"/>
+
+  <!-- Left Sidebar (Exact Sub-nav Tree from Real Figma) -->
+  <path d="M 28 40 Q 28 28 40 28 L 204 28 L 204 696 L 40 696 Q 28 696 28 684 Z" fill="#18181B"/>
+  <rect x="46" y="46" width="114" height="30" rx="6" fill="#27272A" stroke="#52525B" stroke-dasharray="3 2"/>
+  <line x1="46" y1="46" x2="160" y2="76" stroke="#3F3F46" stroke-width="0.8"/>
+  <line x1="160" y1="46" x2="46" y2="76" stroke="#3F3F46" stroke-width="0.8"/>
+  <text x="103" y="65" text-anchor="middle" class="wf-m" font-size="9.5" font-weight="600" fill="#E4E4E7">EMR LOGO</text>
+
+  <text x="52" y="114" class="wf-t" font-size="11.5" fill="#A1A1AA">Danh sách bệnh nhân</text>
+  <text x="52" y="148" class="wf-t" font-size="12" font-weight="700" fill="#FFFFFF">Chỉ định dịch vụ ⌃</text>
+  <line x1="52" y1="162" x2="52" y2="352" stroke="#52525B" stroke-width="1.2"/>
+  <rect x="60" y="164" width="132" height="28" rx="6" fill="#FFFFFF"/>
+  <text x="70" y="182" class="wf-t" font-size="11" font-weight="700" fill="#09090B">Chỉ định dịch vụ</text>
+  <text x="70" y="212" class="wf-t" font-size="11" fill="#D4D4D8">Tạo gói cá nhân</text>
+  <text x="70" y="238" class="wf-t" font-size="11" fill="#A1A1AA">Lịch sử chỉ định</text>
+  <text x="70" y="264" class="wf-t" font-size="11" fill="#A1A1AA">Trả kết quả CĐHA</text>
+  <text x="70" y="290" class="wf-t" font-size="11" fill="#A1A1AA">Trả kết quả TDCN</text>
+  <text x="70" y="316" class="wf-t" font-size="11" fill="#A1A1AA">Vi sinh - Giải phẫu bệnh</text>
+  <text x="70" y="342" class="wf-t" font-size="11" fill="#A1A1AA">PMS</text>
+
+  <text x="52" y="384" class="wf-t" font-size="11.5" fill="#A1A1AA">Kê đơn thuốc</text>
+  <text x="52" y="418" class="wf-t" font-size="11.5" fill="#A1A1AA">Kho hồ sơ bệnh án</text>
+
+  <line x1="42" y1="622" x2="190" y2="622" stroke="#27272A"/>
+  <text x="52" y="646" class="wf-t" font-size="11" fill="#71717A">? Hướng dẫn sử dụng</text>
+  <text x="52" y="670" class="wf-t" font-size="11" fill="#71717A">→ Đăng xuất</text>
+
+  <!-- Top Bar -->
+  <line x1="204" y1="74" x2="1172" y2="74" stroke="#E4E4E7"/>
+  <text x="228" y="56" class="wf-t" font-size="15" font-weight="700" fill="#09090B">Chỉ định dịch vụ</text>
+  <rect x="890" y="40" width="218" height="24" rx="12" fill="#F4F4F5" stroke="#D4D4D8"/>
+  <circle cx="904" cy="52" r="7" fill="#A1A1AA"/>
+  <text x="918" y="56" class="wf-m" font-size="10" fill="#3F3F46">Bác sĩ · TT Chấn thương chỉnh hình</text>
+
+  <!-- Collapsible Patient & Vitals Banner (Exact Mirror of Real Screen) -->
+  <rect x="228" y="88" width="920" height="146" rx="10" fill="#FFFFFF" stroke="#18181B" stroke-width="1.3"/>
+  <text x="1132" y="106" text-anchor="end" class="wf-m" font-size="9" fill="#71717A">DS / PATIENT-BANNER  ⌃</text>
+
+  <!-- Avatar Wireframe Box -->
+  <rect x="246" y="104" width="84" height="84" rx="8" fill="#F4F4F5" stroke="#A1A1AA"/>
+  <line x1="246" y1="104" x2="330" y2="188" stroke="#D4D4D8"/>
+  <line x1="330" y1="104" x2="246" y2="188" stroke="#D4D4D8"/>
+  <text x="288" y="206" text-anchor="middle" class="wf-m" font-size="9.5" fill="#52525B">DD/MM/YYYY · 27t</text>
+
+  <!-- Identity + 3 Clinical Warning Badges (Monochrome Hierarchy) -->
+  <text x="348" y="122" class="wf-t" font-size="14.5" font-weight="700" fill="#09090B">Họ tên bệnh nhân  ♀ ◇  —  PID: 81300XXXX</text>
+
+  <circle cx="356" cy="144" r="8" fill="#F4F4F5" stroke="#71717A"/>
+  <rect x="372" y="133" width="76" height="22" rx="5" fill="#09090B"/>
+  <text x="410" y="148" text-anchor="middle" class="wf-t" font-size="10.5" font-weight="700" fill="#FFFFFF">Dị ứng !</text>
+
+  <rect x="456" y="133" width="160" height="22" rx="5" fill="#F4F4F5" stroke="#18181B" stroke-width="1.1"/>
+  <text x="536" y="148" text-anchor="middle" class="wf-t" font-size="10.5" font-weight="600" fill="#18181B">Ca bệnh ngoại trú phức tạp</text>
+
+  <rect x="624" y="133" width="84" height="22" rx="5" fill="#FFFFFF" stroke="#52525B" stroke-dasharray="3 2"/>
+  <text x="666" y="148" text-anchor="middle" class="wf-t" font-size="10.5" fill="#3F3F46">Nguy cơ ngã</text>
+
+  <!-- Inner Visit Context & Vitals Strip -->
+  <rect x="348" y="164" width="784" height="58" rx="8" fill="#F4F4F5" stroke="#E4E4E7"/>
+  <text x="364" y="182" class="wf-m" font-size="10" fill="#52525B">65271  ·  mã_nv  ·  Cơ sở (OPD — TT chấn thương chỉnh hình &amp; Y học thể thao)</text>
+  <line x1="364" y1="190" x2="1116" y2="190" stroke="#E4E4E7"/>
+  <text x="364" y="210" class="wf-m" font-size="10.5" fill="#18181B">165 cm</text>
+  <text x="442" y="210" class="wf-m" font-size="10.5" fill="#18181B">48 kg</text>
+  <rect x="506" y="195" width="126" height="22" rx="4" fill="#FFFFFF" stroke="#09090B" stroke-width="1.1"/>
+  <text x="569" y="210" text-anchor="middle" class="wf-m" font-size="10.5" font-weight="700" fill="#09090B">120 | 80 mmHg</text>
+  <text x="656" y="210" class="wf-m" font-size="10.5" fill="#18181B">120 nhịp/p</text>
+  <text x="754" y="210" class="wf-m" font-size="10.5" fill="#18181B">SpO2 96%</text>
+  <text x="852" y="210" class="wf-m" font-size="10.5" fill="#18181B">36 lần/p</text>
+  <text x="938" y="210" class="wf-m" font-size="10.5" fill="#18181B">37°C</text>
+
+  <!-- Normal Range Tooltip on Blood Pressure -->
+  <rect x="484" y="220" width="170" height="22" rx="5" fill="#09090B"/>
+  <text x="569" y="235" text-anchor="middle" class="wf-m" font-size="9.5" fill="#FFFFFF">Huyết áp (90–140 | 60–90)</text>
+
+  <!-- Required Diagnosis Input -->
+  <text x="228" y="264" class="wf-t" font-size="11.5" font-weight="700" fill="#09090B">Chẩn đoán / Lịch sử lâm sàng *</text>
+  <rect x="228" y="272" width="920" height="40" rx="6" fill="#FFFFFF" stroke="#A1A1AA"/>
+  <text x="244" y="296" class="wf-t" font-size="11.5" fill="#A1A1AA">Nhập chẩn đoán lâm sàng...</text>
+  <text x="1146" y="326" text-anchor="end" class="wf-m" font-size="9.5" fill="#71717A">0/150</text>
+
+  <!-- Service Picker Card (Tabs + Search + 3-Col Checkbox Grid) -->
+  <rect x="228" y="336" width="920" height="252" rx="10" fill="#FFFFFF" stroke="#D4D4D8"/>
+  <line x1="228" y1="372" x2="1148" y2="372" stroke="#E4E4E7"/>
+  <text x="248" y="358" class="wf-t" font-size="11.5" fill="#71717A">Tất cả</text>
+  <text x="300" y="358" class="wf-t" font-size="11.5" font-weight="700" fill="#09090B">Thường dùng</text>
+  <rect x="300" y="369" width="76" height="3" fill="#09090B"/>
+  <text x="396" y="358" class="wf-t" font-size="11.5" fill="#71717A">Gói chỉ định</text>
+  <text x="480" y="358" class="wf-t" font-size="11.5" fill="#71717A">Xét nghiệm</text>
+  <text x="562" y="358" class="wf-t" font-size="11.5" fill="#71717A">Chẩn đoán hình ảnh</text>
+  <text x="692" y="358" class="wf-t" font-size="11.5" fill="#71717A">Thăm dò chức năng</text>
+  <text x="818" y="358" class="wf-t" font-size="11.5" fill="#71717A">Dịch vụ chung</text>
+
+  <!-- Search Services -->
+  <rect x="248" y="384" width="306" height="30" rx="6" fill="#FAFAFA" stroke="#A1A1AA"/>
+  <text x="262" y="403" class="wf-t" font-size="11" fill="#71717A">Nhập mã hoặc tên dịch vụ...</text>
+
+  <!-- 3-Column Checkbox Grid (Exact Match to Real Screen) -->
+  <!-- Row 1 -->
+  <rect x="248" y="426" width="284" height="34" rx="6" fill="#FFFFFF" stroke="#D4D4D8"/>
+  <rect x="260" y="436" width="14" height="14" rx="3" fill="#09090B"/>
+  <text x="282" y="447" class="wf-t" font-size="10.5" font-weight="600" fill="#09090B">22.121 · Tổng phân tích tế bào máu</text>
+
+  <rect x="546" y="426" width="284" height="34" rx="6" fill="#FFFFFF" stroke="#D4D4D8"/>
+  <rect x="558" y="436" width="14" height="14" rx="3" fill="#FFFFFF" stroke="#71717A"/>
+  <text x="580" y="447" class="wf-t" font-size="10.5" fill="#3F3F46">23.166 · Định lượng Ure</text>
+
+  <rect x="844" y="426" width="284" height="34" rx="6" fill="#FFFFFF" stroke="#D4D4D8"/>
+  <rect x="856" y="436" width="14" height="14" rx="3" fill="#FFFFFF" stroke="#71717A"/>
+  <text x="878" y="447" class="wf-t" font-size="10.5" fill="#3F3F46">23.19 · Đo hoạt độ ALT (GPT)</text>
+
+  <!-- Row 2 (GPB & VS Monochrome Tags) -->
+  <rect x="248" y="468" width="284" height="34" rx="6" fill="#FAFAFA" stroke="#18181B" stroke-width="1.1"/>
+  <rect x="260" y="478" width="14" height="14" rx="3" fill="#09090B"/>
+  <text x="282" y="489" class="wf-t" font-size="10.5" font-weight="600" fill="#09090B">25.1 · Chọc hút kim nhỏ tuyến vú</text>
+  <rect x="490" y="476" width="32" height="18" rx="4" fill="#09090B"/>
+  <text x="506" y="489" text-anchor="middle" class="wf-m" font-size="9" font-weight="700" fill="#FFFFFF">GPB</text>
+
+  <rect x="546" y="468" width="284" height="34" rx="6" fill="#FAFAFA" stroke="#18181B" stroke-width="1.1"/>
+  <rect x="558" y="478" width="14" height="14" rx="3" fill="#09090B"/>
+  <text x="580" y="489" class="wf-t" font-size="10.5" font-weight="600" fill="#09090B">25.5078 · Real-time PCR</text>
+  <rect x="794" y="476" width="26" height="18" rx="4" fill="#FFFFFF" stroke="#09090B" stroke-width="1.2"/>
+  <text x="807" y="489" text-anchor="middle" class="wf-m" font-size="9" font-weight="700" fill="#09090B">VS</text>
+
+  <rect x="844" y="468" width="284" height="34" rx="6" fill="#FAFAFA" stroke="#71717A"/>
+  <rect x="856" y="478" width="14" height="14" rx="3" fill="#FFFFFF" stroke="#71717A"/>
+  <text x="878" y="489" class="wf-t" font-size="10.5" fill="#3F3F46">25.22 · Tế bào học nước tiểu</text>
+  <rect x="1086" y="476" width="32" height="18" rx="4" fill="#09090B"/>
+  <text x="1102" y="489" text-anchor="middle" class="wf-m" font-size="9" font-weight="700" fill="#FFFFFF">GPB</text>
+
+  <!-- Row 3 -->
+  <rect x="248" y="510" width="284" height="32" rx="6" fill="#FFFFFF" stroke="#E4E4E7"/>
+  <rect x="260" y="519" width="14" height="14" rx="3" stroke="#A1A1AA"/>
+  <rect x="282" y="522" width="154" height="7" rx="3.5" fill="#D4D4D8"/>
+
+  <rect x="546" y="510" width="284" height="32" rx="6" fill="#FFFFFF" stroke="#E4E4E7"/>
+  <rect x="558" y="519" width="14" height="14" rx="3" stroke="#A1A1AA"/>
+  <rect x="580" y="522" width="166" height="7" rx="3.5" fill="#D4D4D8"/>
+
+  <rect x="844" y="510" width="284" height="32" rx="6" fill="#FFFFFF" stroke="#E4E4E7"/>
+  <rect x="856" y="519" width="14" height="14" rx="3" stroke="#A1A1AA"/>
+  <rect x="878" y="522" width="140" height="7" rx="3.5" fill="#D4D4D8"/>
+
+  <!-- Pagination inside card -->
+  <text x="248" y="572" class="wf-m" font-size="9.5" fill="#71717A">Hiển thị: Từ 1 đến 30 trên tổng 150</text>
+  <rect x="1038" y="558" width="20" height="20" rx="4" fill="#18181B"/><text x="1048" y="572" text-anchor="middle" class="wf-m" font-size="9.5" fill="#FFFFFF">1</text>
+  <text x="1072" y="572" class="wf-m" font-size="9.5" fill="#52525B">2  ...  5  ›</text>
+
+  <!-- Bottom Conditional Requisition Routing Strip -->
+  <rect x="228" y="602" width="920" height="60" rx="8" fill="#FAFAFA" stroke="#18181B" stroke-dasharray="5 3"/>
+  <text x="246" y="622" class="wf-m" font-size="9.5" font-weight="600" fill="#3F3F46">DS / ĐỊNH TUYẾN PHIẾU CHUYÊN SÂU &amp; THAO TÁC NHÁP</text>
+  <rect x="246" y="631" width="176" height="20" rx="4" fill="#09090B"/>
+  <text x="334" y="644" text-anchor="middle" class="wf-m" font-size="9" fill="#FFFFFF">GPB → Phiếu Giải phẫu bệnh</text>
+  <rect x="434" y="631" width="154" height="20" rx="4" fill="#FFFFFF" stroke="#09090B" stroke-width="1.1"/>
+  <text x="511" y="644" text-anchor="middle" class="wf-m" font-size="9" font-weight="600" fill="#09090B">VS → Phiếu Vi sinh</text>
+  <rect x="600" y="631" width="152" height="20" rx="4" fill="#FFFFFF" stroke="#A1A1AA"/>
+  <text x="676" y="644" text-anchor="middle" class="wf-m" font-size="9" fill="#3F3F46">Radiology Plan</text>
+  <rect x="764" y="631" width="136" height="20" rx="4" fill="#F4F4F5" stroke="#18181B"/>
+  <text x="832" y="644" text-anchor="middle" class="wf-m" font-size="9" font-weight="600" fill="#09090B">Lưu nháp chỉ định</text>
+  <rect x="912" y="631" width="218" height="20" rx="4" fill="#F4F4F5" stroke="#71717A"/>
+  <text x="1021" y="644" text-anchor="middle" class="wf-m" font-size="9" fill="#18181B">Gói cá nhân / Gói được chia sẻ</text>
+</svg>

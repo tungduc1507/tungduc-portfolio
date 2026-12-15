@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" fill="none">
+  <defs>
+    <pattern id="wf-grid-3" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.7" fill="#D4D4D8"/>
+    </pattern>
+  </defs>
+  <style>
+    .wf-t { font-family: "TikTok Sans", ui-sans-serif, system-ui, sans-serif; }
+    .wf-m { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+  </style>
+
+  <!-- Monochrome Blueprint Canvas -->
+  <rect width="1200" height="720" fill="#F4F4F5"/>
+  <rect width="1200" height="720" fill="url(#wf-grid-3)"/>
+
+  <!-- Top Blueprint Spec Header -->
+  <text x="28" y="18" class="wf-m" font-size="9.5" fill="#71717A">DS WIREFRAME · 1440×900 · MODULE 03 / PATIENT PROFILE &amp; OH GROUPING</text>
+  <text x="1172" y="18" text-anchor="end" class="wf-m" font-size="9.5" fill="#71717A">MONOCHROME SPEC · NDA REDACTED</text>
+
+  <!-- Main App Frame -->
+  <rect x="28" y="28" width="1144" height="668" rx="12" fill="#FFFFFF" stroke="#18181B" stroke-width="1.4"/>
+
+  <!-- Left Sidebar -->
+  <path d="M 28 40 Q 28 28 40 28 L 204 28 L 204 696 L 40 696 Q 28 696 28 684 Z" fill="#18181B"/>
+  <rect x="46" y="46" width="114" height="30" rx="6" fill="#27272A" stroke="#52525B" stroke-dasharray="3 2"/>
+  <line x1="46" y1="46" x2="160" y2="76" stroke="#3F3F46" stroke-width="0.8"/>
+  <line x1="160" y1="46" x2="46" y2="76" stroke="#3F3F46" stroke-width="0.8"/>
+  <text x="103" y="65" text-anchor="middle" class="wf-m" font-size="9.5" font-weight="600" fill="#E4E4E7">EMR LOGO</text>
+
+  <text x="52" y="114" class="wf-t" font-size="11.5" fill="#A1A1AA">Patient List</text>
+  <text x="52" y="148" class="wf-t" font-size="11.5" fill="#A1A1AA">Service Orders</text>
+  <text x="52" y="182" class="wf-t" font-size="11.5" fill="#A1A1AA">Prescriptions</text>
+  <text x="52" y="216" class="wf-t" font-size="11.5" fill="#A1A1AA">Medical Archive</text>
+  <rect x="40" y="238" width="152" height="34" rx="7" fill="#FFFFFF"/>
+  <text x="56" y="259" class="wf-t" font-size="12" font-weight="700" fill="#09090B">Patient Profile</text>
+
+  <line x1="42" y1="622" x2="190" y2="622" stroke="#27272A"/>
+  <text x="52" y="646" class="wf-t" font-size="11" fill="#71717A">? User Guide</text>
+  <text x="52" y="670" class="wf-t" font-size="11" fill="#71717A">→ Sign Out</text>
+
+  <!-- Top Bar -->
+  <line x1="204" y1="74" x2="1172" y2="74" stroke="#E4E4E7"/>
+  <text x="228" y="56" class="wf-t" font-size="15" font-weight="700" fill="#09090B">Patient Information</text>
+  <rect x="898" y="40" width="210" height="24" rx="12" fill="#F4F4F5" stroke="#D4D4D8"/>
+  <circle cx="912" cy="52" r="7" fill="#A1A1AA"/>
+  <text x="926" y="56" class="wf-m" font-size="10" fill="#3F3F46">Doctor · OPD Orthopedics</text>
+
+  <!-- Shared Patient & Vitals Banner (Reused Component) -->
+  <rect x="228" y="88" width="920" height="106" rx="10" fill="#FAFAFA" stroke="#D4D4D8" stroke-width="1.2"/>
+  <rect x="246" y="102" width="68" height="68" rx="8" fill="#F4F4F5" stroke="#A1A1AA"/>
+  <line x1="246" y1="102" x2="314" y2="170" stroke="#D4D4D8"/>
+  <line x1="314" y1="102" x2="246" y2="170" stroke="#D4D4D8"/>
+  <text x="280" y="185" text-anchor="middle" class="wf-m" font-size="9" fill="#71717A">27 yrs · ♀</text>
+
+  <text x="332" y="118" class="wf-t" font-size="14" font-weight="700" fill="#09090B">Patient Name  ♀ ◇  —  PID: 81300XXXX</text>
+  <text x="1132" y="114" text-anchor="end" class="wf-m" font-size="9" fill="#71717A">REUSED: DS / PATIENT-BANNER ⌃</text>
+
+  <rect x="332" y="128" width="70" height="20" rx="5" fill="#09090B"/><text x="367" y="142" text-anchor="middle" class="wf-t" font-size="10" font-weight="700" fill="#FFFFFF">Allergy !</text>
+  <rect x="410" y="128" width="132" height="20" rx="5" fill="#FFFFFF" stroke="#18181B"/><text x="476" y="142" text-anchor="middle" class="wf-t" font-size="10" fill="#18181B">Complex Outpatient</text>
+  <rect x="550" y="128" width="70" height="20" rx="5" fill="#FFFFFF" stroke="#71717A" stroke-dasharray="3 2"/><text x="585" y="142" text-anchor="middle" class="wf-t" font-size="10" fill="#52525B">Fall Risk</text>
+  <text x="332" y="172" class="wf-m" font-size="10" fill="#52525B">165 cm  ·  48 kg  ·  120 | 80 mmHg  ·  120 bpm  ·  SpO2 96%  ·  36 /min  ·  37°C</text>
+
+  <!-- 3 Profile Tabs -->
+  <line x1="228" y1="236" x2="1148" y2="236" stroke="#E4E4E7"/>
+  <text x="236" y="224" class="wf-t" font-size="12" font-weight="700" fill="#09090B">Patient Info</text>
+  <rect x="236" y="233" width="74" height="3" fill="#09090B"/>
+  <text x="338" y="224" class="wf-t" font-size="12" fill="#71717A">Relatives</text>
+  <text x="424" y="224" class="wf-t" font-size="12" fill="#71717A">Financial</text>
+
+  <!-- Section 1: Identification Details -->
+  <text x="228" y="264" class="wf-t" font-size="12" font-weight="700" fill="#09090B">Identification Details</text>
+  <rect x="228" y="274" width="294" height="32" rx="5" fill="#FAFAFA" stroke="#D4D4D8"/>
+  <text x="240" y="294" class="wf-m" font-size="10.5" fill="#3F3F46">National ID: 16682XXXX</text>
+  <rect x="540" y="274" width="294" height="32" rx="5" fill="#FAFAFA" stroke="#D4D4D8"/>
+  <text x="552" y="294" class="wf-m" font-size="10.5" fill="#3F3F46">Citizen ID: 123456XXXX</text>
+  <rect x="852" y="274" width="296" height="32" rx="5" fill="#FAFAFA" stroke="#D4D4D8"/>
+  <text x="864" y="294" class="wf-m" font-size="10.5" fill="#3F3F46">Passport: A8345XXX</text>
+
+  <!-- Inline Edit Mode: Health Insurance (BHYT) -->
+  <rect x="228" y="318" width="920" height="58" rx="8" fill="#FAFAFA" stroke="#09090B" stroke-width="1.3"/>
+  <text x="242" y="336" class="wf-m" font-size="9.5" font-weight="600" fill="#18181B">DS / INLINE-EDIT — HEALTH INSURANCE (BHYT)</text>
+  <rect x="242" y="343" width="276" height="24" rx="4" fill="#FFFFFF" stroke="#09090B"/>
+  <text x="252" y="359" class="wf-m" font-size="10.5" fill="#09090B">DN424345XXXX</text>
+  <rect x="530" y="343" width="214" height="24" rx="4" fill="#FFFFFF" stroke="#71717A"/>
+  <text x="540" y="359" class="wf-m" font-size="10.5" fill="#3F3F46">Valid until: 04/06/2024</text>
+  <rect x="758" y="343" width="64" height="24" rx="4" fill="#09090B"/>
+  <text x="790" y="359" text-anchor="middle" class="wf-t" font-size="10.5" font-weight="700" fill="#FFFFFF">Save</text>
+  <rect x="830" y="343" width="64" height="24" rx="4" fill="#FFFFFF" stroke="#71717A"/>
+  <text x="862" y="359" text-anchor="middle" class="wf-t" font-size="10.5" fill="#3F3F46">Cancel</text>
+
+  <!-- OH Classification Tags (Exact Tags from Real Figma) -->
+  <text x="228" y="400" class="wf-m" font-size="9.5" fill="#71717A">OH PATIENT CLASSIFICATION TAGS</text>
+  <rect x="228" y="409" width="110" height="22" rx="11" fill="#F4F4F5" stroke="#D4D4D8"/><text x="283" y="424" text-anchor="middle" class="wf-t" font-size="10" fill="#3F3F46">Address Updated</text>
+  <rect x="346" y="409" width="92" height="22" rx="11" fill="#F4F4F5" stroke="#D4D4D8"/><text x="392" y="424" text-anchor="middle" class="wf-t" font-size="10" fill="#3F3F46">CareManager</text>
+  <rect x="446" y="409" width="132" height="22" rx="11" fill="#F4F4F5" stroke="#D4D4D8"/><text x="512" y="424" text-anchor="middle" class="wf-t" font-size="10" fill="#3F3F46">Outpatient Diabetes</text>
+  <rect x="586" y="409" width="124" height="22" rx="11" fill="#F4F4F5" stroke="#D4D4D8"/><text x="648" y="424" text-anchor="middle" class="wf-t" font-size="10" fill="#3F3F46">Cardiology Member</text>
+  <rect x="718" y="409" width="102" height="22" rx="11" fill="#F4F4F5" stroke="#D4D4D8"/><text x="769" y="424" text-anchor="middle" class="wf-t" font-size="10" fill="#3F3F46">Delivery Pack</text>
+  <rect x="828" y="409" width="124" height="22" rx="11" fill="#F4F4F5" stroke="#18181B"/><text x="890" y="424" text-anchor="middle" class="wf-t" font-size="10" font-weight="600" fill="#09090B">NNN (Foreign)</text>
+
+  <!-- Section 2: Contact Details + Floating Monochrome Popover -->
+  <text x="228" y="464" class="wf-t" font-size="12" font-weight="700" fill="#09090B">Contact Details</text>
+  <rect x="228" y="474" width="294" height="32" rx="5" fill="#FFFFFF" stroke="#09090B" stroke-width="1.2"/>
+  <text x="240" y="494" class="wf-m" font-size="10.5" fill="#09090B">Phone: 091005XXXX</text>
+  <rect x="540" y="474" width="294" height="32" rx="5" fill="#FAFAFA" stroke="#D4D4D8"/>
+  <text x="552" y="494" class="wf-m" font-size="10.5" fill="#3F3F46">Email: patient@email.com</text>
+  <rect x="852" y="474" width="296" height="32" rx="5" fill="#FAFAFA" stroke="#D4D4D8"/>
+  <text x="864" y="494" class="wf-m" font-size="10.5" fill="#3F3F46">Ward / District / City</text>
+
+  <!-- Hover Popover (Progressive Disclosure) -->
+  <rect x="246" y="514" width="332" height="72" rx="8" fill="#18181B"/>
+  <text x="264" y="535" class="wf-m" font-size="9.5" font-weight="600" fill="#A1A1AA">DS / POPOVER — PERSONAL VS. WORK</text>
+  <text x="264" y="555" class="wf-m" font-size="10.5" fill="#FFFFFF">Personal: 098100XXXX  ·  Home address</text>
+  <text x="264" y="573" class="wf-m" font-size="10.5" fill="#D4D4D8">Work: 025276XXXX      ·  Office address</text>
+
+  <!-- Section 3: Personal Details (4-Col Grid from Real Figma) -->
+  <text x="608" y="538" class="wf-t" font-size="12" font-weight="700" fill="#09090B">Personal Details</text>
+  <rect x="608" y="550" width="126" height="32" rx="5" fill="#FAFAFA" stroke="#E4E4E7"/>
+  <text x="620" y="570" class="wf-t" font-size="10.5" fill="#52525B">Nationality</text>
+  <rect x="744" y="550" width="126" height="32" rx="5" fill="#FAFAFA" stroke="#E4E4E7"/>
+  <text x="756" y="570" class="wf-t" font-size="10.5" fill="#52525B">Ethnicity</text>
+  <rect x="880" y="550" width="126" height="32" rx="5" fill="#FAFAFA" stroke="#E4E4E7"/>
+  <text x="892" y="570" class="wf-t" font-size="10.5" fill="#52525B">Foreign Nat.</text>
+  <rect x="1016" y="550" width="132" height="32" rx="5" fill="#FAFAFA" stroke="#E4E4E7"/>
+  <text x="1028" y="570" class="wf-t" font-size="10.5" fill="#52525B">Occupation</text>
+
+  <!-- Bottom Spec Strip -->
+  <line x1="228" y1="654" x2="1148" y2="654" stroke="#E4E4E7"/>
+  <text x="228" y="676" class="wf-m" font-size="9.5" fill="#71717A">COMPONENTS: DS/PatientBanner · DS/Tabs · DS/InlineEdit · DS/OH-Tags · DS/Popover</text>
+</svg>

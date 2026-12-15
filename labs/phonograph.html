@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lưu Thanh Cơ · Máy hát đĩa thời Dân quốc</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Noto+Serif+SC:wght@500;700&family=TikTok+Sans:opsz,wght@12..36,300..900&display=swap" rel="stylesheet">
+<style>
+:root{--ox:#7d1d17;--gold:#d9a94e;--gold2:#f3d58a;--cream:#f0e2c2;--ink:#120a07}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;background:#0a0504;color:var(--cream);font-family:"TikTok Sans",ui-sans-serif,system-ui,sans-serif;display:grid;grid-template-rows:auto 1fr}
+a{color:inherit}
+.top{display:flex;justify-content:space-between;align-items:center;padding:20px 28px}
+.back{display:inline-flex;gap:8px;align-items:center;text-decoration:none;font-size:14px;color:var(--gold);border:1px solid rgba(217,169,78,.35);padding:8px 16px;border-radius:999px}
+.back:hover{background:rgba(217,169,78,.12)}
+.top small{font-size:12px;color:rgba(240,226,194,.55)}
+main{display:grid;gap:28px;padding:0 28px 40px;max-width:1180px;width:100%;margin:0 auto;grid-template-columns:1fr}
+@media(min-width:900px){main{grid-template-columns:minmax(0,1.25fr) minmax(300px,.75fr);align-items:start}}
+h1{font-family:"Playfair Display","Noto Serif SC",serif;font-weight:700;font-size:clamp(30px,4.6vw,52px);line-height:1.05;letter-spacing:-.01em}
+h1 span{font-family:"Noto Serif SC",serif;color:var(--gold);font-weight:500;font-size:.62em;margin-left:.4em;letter-spacing:.2em}
+.sub{margin-top:10px;font-style:italic;font-family:"Playfair Display",serif;color:rgba(240,226,194,.7)}
+.deck{border-radius:22px;overflow:hidden;background:#150a07;box-shadow:0 30px 80px -30px #000,0 0 0 1px rgba(217,169,78,.25)}
+canvas{display:block;width:100%;aspect-ratio:1.18/1;height:auto}
+.ctl{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:16px 20px;border-top:1px solid rgba(217,169,78,.2);background:linear-gradient(#1a0d09,#120806)}
+.bt{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid rgba(217,169,78,.5);background:transparent;color:var(--gold2);cursor:pointer;transition:background .2s,transform .15s}
+.bt:hover{background:rgba(217,169,78,.15)}.bt:active{transform:scale(.94)}
+.bt.main{width:60px;height:60px;background:radial-gradient(circle at 35% 30%,#f3d58a,#b8832a 70%);color:#2a1a0a;border:0;box-shadow:0 6px 18px -6px #000,inset 0 1px 0 rgba(255,255,255,.5)}
+.bt svg{width:20px;height:20px;fill:currentColor}.bt.main svg{width:24px;height:24px}
+.now{flex:1;min-width:140px}.now b{display:block;font-family:"Playfair Display",serif;font-size:18px;font-weight:500}.now span{font-size:12px;color:rgba(240,226,194,.6)}
+.vol{display:flex;align-items:center;gap:8px;font-size:12px;color:rgba(240,226,194,.6)}
+input[type=range]{accent-color:var(--gold);width:96px}
+.tg{display:flex;align-items:center;gap:8px;font-size:12px;color:rgba(240,226,194,.7);cursor:pointer;user-select:none}
+.tg input{accent-color:var(--gold)}
+.list{display:grid;gap:10px;margin-top:20px}
+h2{font-family:"Playfair Display",serif;font-weight:500;font-size:20px;display:flex;align-items:center;gap:10px}
+h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(217,169,78,.5),transparent)}
+.tr{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;padding:14px 16px;border-radius:14px;background:rgba(240,226,194,.04);border:1px solid rgba(217,169,78,.18);cursor:pointer;text-align:left;color:inherit;font:inherit;transition:background .2s,border-color .2s}
+.tr:hover{background:rgba(217,169,78,.1)}
+.tr.on{background:linear-gradient(90deg,rgba(125,29,23,.55),rgba(125,29,23,.2));border-color:var(--gold)}
+.tr i{font-style:normal;font-family:"Noto Serif SC",serif;font-size:22px;color:var(--gold);text-align:center;border:1px solid rgba(217,169,78,.4);border-radius:10px;height:44px;display:grid;place-items:center}
+.tr b{display:block;font-family:"Playfair Display",serif;font-weight:500;font-size:17px}.tr span{font-size:12px;color:rgba(240,226,194,.55)}
+.tr em{font-style:normal;font-size:12px;color:rgba(240,226,194,.55);font-variant-numeric:tabular-nums}
+.note{margin-top:18px;font-size:13px;line-height:1.6;color:rgba(240,226,194,.55)}
+.note code{color:var(--gold2)}
+</style>
+</head>
+<body>
+<header class="top"><a class="back" href="../index.html#experiments">← Về portfolio</a><small>Dự án cá nhân · Trần Tùng Đức</small></header>
+<main>
+  <section>
+    <h1>Lưu Thanh Cơ<span>留聲機</span></h1>
+    <p class="sub">Máy hát đĩa thời Dân quốc. Đặt kim xuống và nghe.</p>
+    <div class="deck" style="margin-top:22px">
+      <canvas id="deck" width="1180" height="1000" aria-label="Máy hát đĩa đang quay"></canvas>
+      <div class="ctl">
+        <button class="bt" id="prev" aria-label="Đĩa trước"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+        <button class="bt main" id="play" aria-label="Phát"><svg id="ico" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></button>
+        <button class="bt" id="next" aria-label="Đĩa sau"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+        <div class="now"><b id="nt">Chọn một đĩa</b><span id="na">—</span></div>
+        <label class="tg"><input type="checkbox" id="crk" checked>Tiếng lạo xạo</label>
+        <label class="vol">Âm lượng<input type="range" id="vol" min="0" max="1" step="0.01" value="0.7"></label>
+      </div>
+    </div>
+  </section>
+  <aside>
+    <h2>Danh mục đĩa</h2>
+    <div class="list" id="list"></div>
+    <p class="note">Ba khúc nhạc đầu là nhạc mình tự soạn bằng trình tạo âm thanh của trình duyệt (thang âm ngũ cung), chạy ngay không cần tệp. Muốn thêm nhạc của bạn: bỏ tệp mp3 vào <code>assets/music/</code> rồi khai báo trong mảng <code>USER_TRACKS</code> ở cuối trang này.</p>
+  </aside>
+</main>
+<script src="phono-draw.js"></script>
+<script>
+/* ---- thêm nhạc của bạn ở đây: { title, artist, src: '../assets/music/ten-file.mp3' } ---- */
+const USER_TRACKS = [];
+
+/* ---- ba khúc tự soạn (ngũ cung). Mỗi nốt: [phách, nửa cung so với nốt gốc, độ dài (phách), giọng] ---- */
+const P = [0, 2, 4, 7, 9];                                   // C D E G A
+const deg = (d, oct = 0) => P[((d % 5) + 5) % 5] + 12 * (Math.floor(d / 5) + oct);
+function seqA() { const n = [], mel = [4, 5, 7, 6, 4, 2, 3, 4, 5, 4, 2, 0, 2, 3, 4, 2]; mel.forEach((d, i) => n.push([i * 2, deg(d, 0), 1.9, 'pluck'])); for (let b = 0; b < 8; b++) n.push([b * 4, deg(b % 2 ? 2 : 0, -1), 3.6, 'bass']); for (let b = 0; b < 16; b++) n.push([b * 2 + 1, deg([0, 2, 4, 2][b % 4] + 5, 0), .9, 'pluck2']); return { tempo: 72, beats: 32, root: 57, notes: n }; }
+function seqB() { const n = [], mel = [[0, 4], [1, 5], [1.5, 7], [2.5, 5], [3, 4], [4, 2], [5, 4], [5.5, 5], [6.5, 4], [7, 2], [8, 0], [9, 2], [9.5, 4], [10.5, 7], [11, 9], [12, 7], [13, 5], [13.5, 4], [14.5, 2], [15, 4]]; [0, 1].forEach(r => mel.forEach(([b, d]) => n.push([b + r * 16, deg(r ? d + (b > 7 ? 2 : 0) : d, 0), .9, 'pluck']))); for (let b = 0; b < 32; b++) n.push([b, deg([0, 4, 2, 4][b % 4], -1), .9, 'bass']); for (let b = 0; b < 32; b += 2) n.push([b + .5, deg([7, 9, 8, 9][(b / 2) % 4], 0), .5, 'pluck2']); return { tempo: 104, beats: 32, root: 60, notes: n }; }
+function seqC() { const n = [], mel = [[0, 7, 6], [6, 6, 2], [8, 4, 6], [14, 2, 2], [16, 5, 6], [22, 4, 2], [24, 2, 6], [30, 0, 2]]; mel.forEach(([b, d, l]) => n.push([b, deg(d, 0), l, 'erhu'])); for (let b = 0; b < 8; b++) n.push([b * 4, deg([0, 2, 4, 2, 0, 3, 2, 0][b], -1), 3.8, 'bass']); for (let b = 0; b < 32; b += 4) n.push([b + 2, deg(9 - (b / 4 % 3) * 2, 0), 1.2, 'pluck2']); return { tempo: 62, beats: 32, root: 55, notes: n }; }
+const LIB = [
+  { title: 'Dạ lai hương', artist: 'Khúc ngũ cung · nhạc tự soạn', han: '夜', gen: seqA() },
+  { title: 'Phố đèn lồng', artist: 'Điệu foxtrot cũ · nhạc tự soạn', han: '燈', gen: seqB() },
+  { title: 'Mưa bến Hoàng Phố', artist: 'Nhị hồ và đàn tranh · nhạc tự soạn', han: '雨', gen: seqC() },
+  ...USER_TRACKS.map(t => ({ ...t, han: '樂' }))
+];
+LIB.forEach(t => { t.len = t.gen ? t.gen.beats * 60 / t.gen.tempo : 0; });
+
+/* ---- âm thanh ---- */
+let AC, master, tone, crackleGain, mediaEl, mediaSrc, timer, nextT = 0, loopStart = 0, cur = -1, playing = false, engage = 0, lift = 1, prog = 0, rot = 0, lastT = 0, notePtr = 0, loopNo = 0;
+function initAudio() {
+  if (AC) return; AC = new (window.AudioContext || window.webkitAudioContext)();
+  master = AC.createGain(); master.gain.value = +vol.value;
+  const hp = AC.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 170;
+  const lp = AC.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 4200; lp.Q.value = .7;
+  const sat = AC.createWaveShaper(); const cv = new Float32Array(256); for (let i = 0; i < 256; i++) { const x = i / 128 - 1; cv[i] = Math.tanh(1.6 * x); } sat.curve = cv;
+  tone = AC.createGain(); tone.connect(sat); sat.connect(hp); hp.connect(lp); lp.connect(master); master.connect(AC.destination);
+  // vinyl crackle: sparse impulses + hiss
+  const len = AC.sampleRate * 4, buf = AC.createBuffer(1, len, AC.sampleRate), d = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) { d[i] = (Math.random() * 2 - 1) * .015; if (Math.random() < .0009) d[i] += (Math.random() * 2 - 1) * (.4 + Math.random() * .5); }
+  const src = AC.createBufferSource(); src.buffer = buf; src.loop = true; crackleGain = AC.createGain(); crackleGain.gain.value = crk.checked ? .55 : 0; src.connect(crackleGain); crackleGain.connect(hp); src.start();
+}
+const hz = m => 440 * Math.pow(2, (m - 69) / 12);
+function voice(kind, f, t, dur) {
+  const g = AC.createGain(); g.connect(tone);
+  if (kind === 'erhu') { const o = AC.createOscillator(); o.type = 'sawtooth'; o.frequency.value = f; const lf = AC.createOscillator(); lf.frequency.value = 5.2; const lg = AC.createGain(); lg.gain.value = f * .012; lf.connect(lg); lg.connect(o.frequency); const flt = AC.createBiquadFilter(); flt.type = 'lowpass'; flt.frequency.value = 1500; flt.Q.value = 3; o.connect(flt); flt.connect(g); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.16, t + .18); g.gain.setValueAtTime(.16, t + dur - .25); g.gain.linearRampToValueAtTime(0, t + dur); o.start(t); lf.start(t); o.stop(t + dur + .05); lf.stop(t + dur + .05); return; }
+  const o = AC.createOscillator(), o2 = AC.createOscillator(); o.type = kind === 'bass' ? 'sine' : 'triangle'; o2.type = 'sine'; o.frequency.value = f; o2.frequency.value = f * 2.003;
+  const peak = kind === 'bass' ? .34 : kind === 'pluck2' ? .1 : .22, rel = kind === 'bass' ? Math.min(dur, 1.6) : kind === 'pluck2' ? .7 : 1.3;
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(peak, t + .006); g.gain.exponentialRampToValueAtTime(.0006, t + rel);
+  const g2 = AC.createGain(); g2.gain.value = kind === 'bass' ? 0 : .35; o2.connect(g2); g2.connect(g); o.connect(g); o.start(t); o2.start(t); o.stop(t + rel + .05); o2.stop(t + rel + .05);
+}
+function pump() {
+  const tr = LIB[cur]; if (!tr || !tr.gen) return; const G = tr.gen, spb = 60 / G.tempo;
+  while (nextT < AC.currentTime + .6) {
+    const n = G.notes[notePtr]; const when = loopStart + n[0] * spb; if (when > nextT + 1e-6 && when > AC.currentTime + .6) break;
+    if (when >= AC.currentTime - .02) voice(n[3], hz(G.root + n[1]), Math.max(when, AC.currentTime), n[2] * spb);
+    notePtr++; if (notePtr >= G.notes.length) { notePtr = 0; loopStart += G.beats * spb; loopNo++; }
+    nextT = Math.max(nextT, when);
+  }
+}
+function startTrack(i) {
+  initAudio(); stopSound(); cur = i; const tr = LIB[i]; engage = 0; prog = 0;
+  document.querySelectorAll('.tr').forEach((b, k) => b.classList.toggle('on', k === i)); nt.textContent = tr.title; na.textContent = tr.artist;
+  if (tr.gen) { G_sort(tr.gen); notePtr = 0; loopNo = 0; loopStart = AC.currentTime + .9; nextT = loopStart - .01; timer = setInterval(pump, 100); pump(); }
+  else { mediaEl = new Audio(tr.src); mediaEl.crossOrigin = 'anonymous'; mediaEl.loop = true; mediaSrc = AC.createMediaElementSource(mediaEl); mediaSrc.connect(tone); setTimeout(() => mediaEl && mediaEl.play(), 900); }
+  AC.resume(); setPlaying(true);
+}
+const G_sort = g => { if (!g._s) { g.notes.sort((a, b) => a[0] - b[0]); g._s = 1; } };
+function stopSound() { clearInterval(timer); timer = 0; if (mediaEl) { mediaEl.pause(); mediaSrc && mediaSrc.disconnect(); mediaEl = mediaSrc = null; } }
+function setPlaying(v) { playing = v; ico.innerHTML = v ? '<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>' : '<path d="M7 4v16l13-8z"/>'; play.setAttribute('aria-label', v ? 'Tạm dừng' : 'Phát'); }
+function toggle() { if (cur < 0) return startTrack(0); initAudio(); if (playing) { AC.suspend(); mediaEl && mediaEl.pause(); setPlaying(false); } else { AC.resume(); mediaEl && mediaEl.play(); setPlaying(true); } }
+
+/* ---- giao diện ---- */
+const $ = id => document.getElementById(id), deckC = $('deck'), cx = deckC.getContext('2d'), play = $('play'), ico = $('ico'), vol = $('vol'), crk = $('crk'), nt = $('nt'), na = $('na');
+$('list').innerHTML = LIB.map((t, i) => `<button class="tr" data-i="${i}"><i>${t.han}</i><div><b>${t.title}</b><span>${t.artist}</span></div><em>${t.len ? Math.floor(t.len / 60) + ':' + String(Math.round(t.len % 60)).padStart(2, '0') : ''}</em></button>`).join('');
+$('list').addEventListener('click', e => { const b = e.target.closest('.tr'); if (b) startTrack(+b.dataset.i); });
+play.onclick = toggle; $('next').onclick = () => startTrack((cur + 1 + LIB.length) % LIB.length); $('prev').onclick = () => startTrack((cur - 1 + LIB.length * 2) % LIB.length);
+vol.oninput = () => { master && (master.gain.value = +vol.value); }; crk.onchange = () => { crackleGain && (crackleGain.gain.value = crk.checked ? .55 : 0); };
+addEventListener('keydown', e => { if (e.code === 'Space' && e.target === document.body) { e.preventDefault(); toggle(); } });
+function frame(ts) {
+  const t = ts / 1000, dt = Math.min(.05, t - lastT); lastT = t;
+  if (playing) rot += dt * 3.4; engage += ((playing ? 1 : engage) - engage) * Math.min(1, dt * (playing ? 1.6 : 0)); lift += ((playing ? 0 : 1) - lift) * Math.min(1, dt * 6);
+  if (cur >= 0 && playing) { const tr = LIB[cur]; if (tr.gen && AC) prog = Math.max(0, ((AC.currentTime - loopStart + loopNo * tr.len + 1e-3) % tr.len) / tr.len); else if (mediaEl && mediaEl.duration) prog = mediaEl.currentTime / mediaEl.duration; }
+  if (cur < 0) { engage = 0; }
+  drawPhono(cx, deckC.width, deckC.height, { rot, engage, p: prog, lift: cur < 0 ? 1 : lift, t, playing, title: cur >= 0 ? LIB[cur].title : '' });
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

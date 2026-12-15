@@ -1,0 +1,207 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" fill="none">
+  <defs>
+    <pattern id="wf-grid-1" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.7" fill="#D4D4D8"/>
+    </pattern>
+  </defs>
+  <style>
+    .wf-t { font-family: "TikTok Sans", ui-sans-serif, system-ui, sans-serif; }
+    .wf-m { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+  </style>
+
+  <!-- Monochrome Blueprint Canvas -->
+  <rect width="1200" height="720" fill="#F4F4F5"/>
+  <rect width="1200" height="720" fill="url(#wf-grid-1)"/>
+
+  <!-- Top Blueprint Spec Header -->
+  <text x="28" y="18" class="wf-m" font-size="9.5" fill="#71717A">DS WIREFRAME · 1440×900 · MODULE 01 / PATIENT LIST (CARD &amp; TABLE VIEW)</text>
+  <text x="1172" y="18" text-anchor="end" class="wf-m" font-size="9.5" fill="#71717A">MONOCHROME SPEC · NDA REDACTED</text>
+
+  <!-- Main App Frame -->
+  <rect x="28" y="28" width="1144" height="668" rx="12" fill="#FFFFFF" stroke="#18181B" stroke-width="1.4"/>
+
+  <!-- Left Sidebar (Monochrome Dark Wireframe) -->
+  <path d="M 28 40 Q 28 28 40 28 L 204 28 L 204 696 L 40 696 Q 28 696 28 684 Z" fill="#18181B"/>
+  <!-- Redacted Logo Wireframe Box -->
+  <rect x="46" y="46" width="114" height="30" rx="6" fill="#27272A" stroke="#52525B" stroke-dasharray="3 2"/>
+  <line x1="46" y1="46" x2="160" y2="76" stroke="#3F3F46" stroke-width="0.8"/>
+  <line x1="160" y1="46" x2="46" y2="76" stroke="#3F3F46" stroke-width="0.8"/>
+  <text x="103" y="65" text-anchor="middle" class="wf-m" font-size="9.5" font-weight="600" fill="#E4E4E7">EMR LOGO</text>
+  <!-- Collapse Button -->
+  <rect x="170" y="49" width="22" height="24" rx="5" fill="#27272A" stroke="#52525B"/>
+  <text x="181" y="65" text-anchor="middle" class="wf-m" font-size="11" fill="#D4D4D8">«</text>
+
+  <!-- Nav Items -->
+  <rect x="40" y="100" width="152" height="34" rx="7" fill="#FFFFFF"/>
+  <rect x="52" y="111" width="12" height="12" rx="2.5" fill="#18181B"/>
+  <text x="72" y="121" class="wf-t" font-size="12" font-weight="700" fill="#09090B">Patient List</text>
+
+  <rect x="52" y="150" width="12" height="12" rx="2.5" stroke="#71717A" stroke-width="1.2"/>
+  <text x="72" y="160" class="wf-t" font-size="11.5" fill="#A1A1AA">Service Orders</text>
+
+  <rect x="52" y="184" width="12" height="12" rx="2.5" stroke="#71717A" stroke-width="1.2"/>
+  <text x="72" y="194" class="wf-t" font-size="11.5" fill="#A1A1AA">Prescriptions</text>
+
+  <rect x="52" y="218" width="12" height="12" rx="2.5" stroke="#71717A" stroke-width="1.2"/>
+  <text x="72" y="228" class="wf-t" font-size="11.5" fill="#A1A1AA">Medical Archive</text>
+
+  <rect x="52" y="252" width="12" height="12" rx="2.5" stroke="#71717A" stroke-width="1.2"/>
+  <text x="72" y="262" class="wf-t" font-size="11.5" fill="#A1A1AA">Patient Profile</text>
+
+  <line x1="42" y1="622" x2="190" y2="622" stroke="#27272A"/>
+  <text x="52" y="646" class="wf-t" font-size="11" fill="#71717A">? User Guide</text>
+  <text x="52" y="670" class="wf-t" font-size="11" fill="#71717A">→ Sign Out</text>
+
+  <!-- Top Header Bar -->
+  <line x1="204" y1="74" x2="1172" y2="74" stroke="#E4E4E7"/>
+  <text x="228" y="56" class="wf-t" font-size="15" font-weight="700" fill="#09090B">Patient List</text>
+  <rect x="898" y="40" width="210" height="24" rx="12" fill="#F4F4F5" stroke="#D4D4D8"/>
+  <circle cx="912" cy="52" r="7" fill="#A1A1AA"/>
+  <text x="926" y="56" class="wf-m" font-size="10" fill="#3F3F46">Doctor · OPD Dept (Multi-site)</text>
+  <circle cx="1126" cy="52" r="9" fill="#F4F4F5" stroke="#D4D4D8"/>
+  <rect x="1142" y="45" width="16" height="14" rx="2" fill="#E4E4E7" stroke="#A1A1AA"/>
+
+  <!-- Section 1: Overview Donut (8 Statuses) + General Rules -->
+  <rect x="228" y="88" width="920" height="132" rx="10" fill="#FAFAFA" stroke="#D4D4D8"/>
+  <line x1="816" y1="102" x2="816" y2="206" stroke="#E4E4E7"/>
+  <text x="244" y="106" class="wf-m" font-size="9" fill="#71717A">DS / SHIFT-OVERVIEW-DONUT</text>
+  <text x="832" y="106" class="wf-m" font-size="9" fill="#71717A">DS / GENERAL-RULES</text>
+
+  <!-- Grayscale Donut Chart -->
+  <circle cx="300" cy="158" r="40" stroke="#E4E4E7" stroke-width="11" fill="none"/>
+  <circle cx="300" cy="158" r="40" stroke="#09090B" stroke-width="11" stroke-dasharray="76 176" stroke-dashoffset="0" fill="none"/>
+  <circle cx="300" cy="158" r="40" stroke="#52525B" stroke-width="11" stroke-dasharray="60 192" stroke-dashoffset="-76" fill="none"/>
+  <circle cx="300" cy="158" r="40" stroke="#71717A" stroke-width="11" stroke-dasharray="44 208" stroke-dashoffset="-136" fill="none"/>
+  <circle cx="300" cy="158" r="40" stroke="#A1A1AA" stroke-width="11" stroke-dasharray="38 214" stroke-dashoffset="-180" fill="none"/>
+  <circle cx="300" cy="158" r="40" stroke="#D4D4D8" stroke-width="11" stroke-dasharray="34 218" stroke-dashoffset="-218" fill="none"/>
+  <text x="300" y="156" text-anchor="middle" class="wf-t" font-size="17" font-weight="700" fill="#09090B">200</text>
+  <text x="300" y="170" text-anchor="middle" class="wf-m" font-size="9" fill="#71717A">VISITS</text>
+
+  <!-- 8 Statuses Legend (2 cols x 4 rows) -->
+  <circle cx="372" cy="128" r="4" fill="#09090B"/><text x="384" y="132" class="wf-t" font-size="11" fill="#18181B">In Progress</text><text x="546" y="132" text-anchor="end" class="wf-m" font-size="10.5" fill="#52525B">72 (36%)</text>
+  <circle cx="372" cy="150" r="4" fill="#52525B"/><text x="384" y="154" class="wf-t" font-size="11" fill="#18181B">Waiting</text><text x="546" y="154" text-anchor="end" class="wf-m" font-size="10.5" fill="#52525B">28 (14%)</text>
+  <circle cx="372" cy="172" r="4" fill="#71717A"/><text x="384" y="176" class="wf-t" font-size="11" fill="#18181B">Completed</text><text x="546" y="176" text-anchor="end" class="wf-m" font-size="10.5" fill="#52525B">54 (27%)</text>
+  <circle cx="372" cy="194" r="4" fill="#A1A1AA"/><text x="384" y="198" class="wf-t" font-size="11" fill="#18181B">Inpatient Admit</text><text x="546" y="198" text-anchor="end" class="wf-m" font-size="10.5" fill="#52525B">14 (7%)</text>
+
+  <circle cx="586" cy="128" r="4" stroke="#18181B" stroke-width="1.5" fill="#FFFFFF"/><text x="598" y="132" class="wf-t" font-size="11" fill="#18181B">Transferred</text><text x="796" y="132" text-anchor="end" class="wf-m" font-size="10.5" fill="#52525B">8 (4%)</text>
+  <circle cx="586" cy="150" r="4" fill="#27272A"/><text x="598" y="154" class="wf-t" font-size="11" font-weight="600" fill="#09090B">Emergency</text><text x="796" y="154" text-anchor="end" class="wf-m" font-size="10.5" fill="#52525B">6 (3%)</text>
+  <circle cx="586" cy="172" r="4" stroke="#71717A" stroke-width="1.5" fill="#E4E4E7"/><text x="598" y="176" class="wf-t" font-size="11" fill="#18181B">Dept Transfer</text><text x="796" y="176" text-anchor="end" class="wf-m" font-size="10.5" fill="#52525B">10 (5%)</text>
+  <circle cx="586" cy="194" r="4" fill="#D4D4D8"/><text x="598" y="198" class="wf-t" font-size="11" fill="#52525B">No-show</text><text x="796" y="198" text-anchor="end" class="wf-m" font-size="10.5" fill="#52525B">8 (4%)</text>
+
+  <!-- General Rules Skeleton -->
+  <text x="832" y="128" class="wf-t" font-size="11.5" font-weight="600" fill="#18181B">General Rules</text>
+  <circle cx="836" cy="146" r="2" fill="#71717A"/><rect x="846" y="142" width="272" height="7" rx="3.5" fill="#D4D4D8"/>
+  <circle cx="836" cy="164" r="2" fill="#71717A"/><rect x="846" y="160" width="236" height="7" rx="3.5" fill="#E4E4E7"/>
+  <circle cx="836" cy="182" r="2" fill="#71717A"/><rect x="846" y="178" width="258" height="7" rx="3.5" fill="#D4D4D8"/>
+  <circle cx="836" cy="200" r="2" fill="#71717A"/><rect x="846" y="196" width="194" height="7" rx="3.5" fill="#E4E4E7"/>
+
+  <!-- Section 2: Search Input + Search Button + Add Patient Primary CTA -->
+  <rect x="228" y="232" width="676" height="34" rx="6" fill="#FFFFFF" stroke="#71717A" stroke-width="1.1"/>
+  <text x="244" y="253" class="wf-t" font-size="11.5" fill="#71717A">Enter PID or patient name to search...</text>
+  <rect x="912" y="232" width="84" height="34" rx="6" fill="#F4F4F5" stroke="#18181B" stroke-width="1.1"/>
+  <text x="954" y="253" text-anchor="middle" class="wf-t" font-size="11.5" font-weight="600" fill="#09090B">Search</text>
+  <rect x="1006" y="232" width="142" height="34" rx="6" fill="#09090B"/>
+  <text x="1077" y="253" text-anchor="middle" class="wf-t" font-size="11.5" font-weight="700" fill="#FFFFFF">+ ADD PATIENT</text>
+
+  <!-- Section 3: Filter Dropdowns + View Switcher (Cards / Table) -->
+  <rect x="228" y="276" width="124" height="28" rx="5" fill="#FFFFFF" stroke="#D4D4D8"/>
+  <text x="240" y="294" class="wf-t" font-size="11" fill="#3F3F46">Status ▾</text>
+  <rect x="360" y="276" width="124" height="28" rx="5" fill="#FFFFFF" stroke="#D4D4D8"/>
+  <text x="372" y="294" class="wf-t" font-size="11" fill="#3F3F46">From Date ▾</text>
+  <rect x="492" y="276" width="124" height="28" rx="5" fill="#FFFFFF" stroke="#D4D4D8"/>
+  <text x="504" y="294" class="wf-t" font-size="11" fill="#3F3F46">To Date ▾</text>
+  <rect x="624" y="276" width="124" height="28" rx="5" fill="#FFFFFF" stroke="#D4D4D8"/>
+  <text x="636" y="294" class="wf-t" font-size="11" fill="#3F3F46">Department ▾</text>
+  <rect x="756" y="276" width="114" height="28" rx="5" fill="#FFFFFF" stroke="#D4D4D8"/>
+  <text x="768" y="294" class="wf-t" font-size="11" fill="#3F3F46">Doctor ▾</text>
+  <rect x="878" y="276" width="54" height="28" rx="5" fill="#18181B"/>
+  <text x="905" y="294" text-anchor="middle" class="wf-t" font-size="10.5" font-weight="600" fill="#FFFFFF">Filter</text>
+  <rect x="938" y="276" width="58" height="28" rx="5" fill="#FFFFFF" stroke="#D4D4D8"/>
+  <text x="967" y="294" text-anchor="middle" class="wf-t" font-size="10.5" fill="#52525B">Reset</text>
+
+  <!-- View Switcher: Card View / Table View -->
+  <rect x="1028" y="276" width="120" height="28" rx="6" fill="#F4F4F5" stroke="#D4D4D8"/>
+  <rect x="1031" y="279" width="56" height="22" rx="4" fill="#FFFFFF" stroke="#18181B"/>
+  <text x="1059" y="294" text-anchor="middle" class="wf-t" font-size="10.5" font-weight="600" fill="#09090B">Cards</text>
+  <text x="1117" y="294" text-anchor="middle" class="wf-t" font-size="10.5" fill="#71717A">Table</text>
+
+  <!-- Active Filter Tag Group -->
+  <rect x="228" y="313" width="118" height="22" rx="11" fill="#F4F4F5" stroke="#18181B" stroke-width="0.9"/>
+  <text x="240" y="328" class="wf-m" font-size="9.5" fill="#18181B">In Progress  ×</text>
+  <rect x="354" y="313" width="114" height="22" rx="11" fill="#F4F4F5" stroke="#18181B" stroke-width="0.9"/>
+  <text x="366" y="328" class="wf-m" font-size="9.5" fill="#18181B">OPD Clinic  ×</text>
+  <text x="480" y="328" class="wf-m" font-size="9.5" fill="#71717A">DS / FilterTagGroup</text>
+
+  <!-- Section 4: Patient Cards Grid (3 cols) -->
+  <!-- Card 1 -->
+  <rect x="228" y="346" width="298" height="128" rx="8" fill="#FFFFFF" stroke="#18181B" stroke-width="1.1"/>
+  <text x="244" y="368" class="wf-m" font-size="10.5" font-weight="600" fill="#09090B">PID: 81300XXXX (65271)</text>
+  <rect x="442" y="354" width="70" height="19" rx="9.5" fill="#18181B"/>
+  <text x="477" y="367" text-anchor="middle" class="wf-m" font-size="9" font-weight="600" fill="#FFFFFF">EMERGENCY</text>
+  <text x="244" y="390" class="wf-t" font-size="12.5" font-weight="700" fill="#09090B">Patient Name · ♀ · ◇ VIP</text>
+  <rect x="244" y="404" width="146" height="7" rx="3.5" fill="#D4D4D8"/>
+  <rect x="244" y="420" width="206" height="7" rx="3.5" fill="#E4E4E7"/>
+  <line x1="244" y1="444" x2="510" y2="444" stroke="#F4F4F5"/>
+  <text x="244" y="462" class="wf-m" font-size="9.5" fill="#71717A">Nurse · Doctor · 15:07 19/07/2023</text>
+
+  <!-- Card 2 -->
+  <rect x="539" y="346" width="298" height="128" rx="8" fill="#FFFFFF" stroke="#D4D4D8" stroke-width="1.1"/>
+  <text x="555" y="368" class="wf-m" font-size="10.5" font-weight="600" fill="#18181B">PID: 81300XXXX (65272)</text>
+  <rect x="753" y="354" width="70" height="19" rx="9.5" fill="#F4F4F5" stroke="#18181B"/>
+  <text x="788" y="367" text-anchor="middle" class="wf-m" font-size="9" font-weight="600" fill="#18181B">IN PROGRESS</text>
+  <text x="555" y="390" class="wf-t" font-size="12.5" font-weight="600" fill="#18181B">Patient Name · ♂</text>
+  <rect x="555" y="404" width="160" height="7" rx="3.5" fill="#D4D4D8"/>
+  <rect x="555" y="420" width="192" height="7" rx="3.5" fill="#E4E4E7"/>
+  <line x1="555" y1="444" x2="821" y2="444" stroke="#F4F4F5"/>
+  <text x="555" y="462" class="wf-m" font-size="9.5" fill="#71717A">Nurse · Doctor · 15:12 19/07/2023</text>
+
+  <!-- Card 3 -->
+  <rect x="850" y="346" width="298" height="128" rx="8" fill="#FFFFFF" stroke="#D4D4D8" stroke-width="1.1"/>
+  <text x="866" y="368" class="wf-m" font-size="10.5" font-weight="600" fill="#18181B">PID: 81300XXXX (65273)</text>
+  <rect x="1064" y="354" width="70" height="19" rx="9.5" fill="#FAFAFA" stroke="#A1A1AA"/>
+  <text x="1099" y="367" text-anchor="middle" class="wf-m" font-size="9" fill="#52525B">COMPLETED</text>
+  <text x="866" y="390" class="wf-t" font-size="12.5" font-weight="600" fill="#18181B">Patient Name · ♀</text>
+  <rect x="866" y="404" width="136" height="7" rx="3.5" fill="#D4D4D8"/>
+  <rect x="866" y="420" width="212" height="7" rx="3.5" fill="#E4E4E7"/>
+  <line x1="866" y1="444" x2="1132" y2="444" stroke="#F4F4F5"/>
+  <text x="866" y="462" class="wf-m" font-size="9.5" fill="#71717A">Nurse · Doctor · 15:19 19/07/2023</text>
+
+  <!-- Row 5: Skeleton Card + Inset Modal (Add Patient by PID) -->
+  <rect x="228" y="488" width="298" height="148" rx="8" fill="#FAFAFA" stroke="#D4D4D8" stroke-dasharray="4 3"/>
+  <rect x="244" y="508" width="132" height="9" rx="4.5" fill="#D4D4D8"/>
+  <rect x="244" y="528" width="194" height="9" rx="4.5" fill="#E4E4E7"/>
+  <rect x="244" y="548" width="158" height="7" rx="3.5" fill="#E4E4E7"/>
+  <rect x="244" y="596" width="224" height="7" rx="3.5" fill="#E4E4E7"/>
+  <text x="244" y="622" class="wf-m" font-size="9" fill="#A1A1AA">DS / PatientCard (Repeat Grid)</text>
+
+  <!-- Add Patient Modal Spec Inset -->
+  <rect x="539" y="488" width="609" height="148" rx="10" fill="#FFFFFF" stroke="#09090B" stroke-width="1.5"/>
+  <rect x="539" y="488" width="609" height="28" rx="10" fill="#18181B"/>
+  <rect x="539" y="504" width="609" height="12" fill="#18181B"/>
+  <text x="555" y="506" class="wf-m" font-size="9.5" font-weight="600" fill="#FFFFFF">DS / DIALOG — ADD PATIENT BY PID (ERROR &amp; MATCHED STATES)</text>
+
+  <text x="555" y="536" class="wf-m" font-size="9.5" font-weight="600" fill="#3F3F46">PID *</text>
+  <rect x="555" y="544" width="246" height="30" rx="5" fill="#FAFAFA" stroke="#09090B" stroke-width="1.4" stroke-dasharray="4 2"/>
+  <text x="567" y="563" class="wf-m" font-size="11" fill="#09090B">81300249X</text>
+  <text x="555" y="592" class="wf-t" font-size="10.5" font-weight="600" fill="#09090B">[!] Invalid PID — please verify patient code</text>
+  <text x="555" y="616" class="wf-m" font-size="9" fill="#71717A">Flow: Default → Typing → Matched → Error</text>
+
+  <line x1="822" y1="528" x2="822" y2="622" stroke="#E4E4E7"/>
+  <text x="840" y="538" class="wf-m" font-size="9.5" font-weight="600" fill="#3F3F46">MATCHED PATIENT PREVIEW</text>
+  <rect x="840" y="548" width="44" height="44" rx="6" fill="#F4F4F5" stroke="#A1A1AA"/>
+  <line x1="840" y1="548" x2="884" y2="592" stroke="#D4D4D8"/>
+  <line x1="884" y1="548" x2="840" y2="592" stroke="#D4D4D8"/>
+  <rect x="896" y="552" width="144" height="9" rx="4.5" fill="#D4D4D8"/>
+  <rect x="896" y="568" width="110" height="7" rx="3.5" fill="#E4E4E7"/>
+  <rect x="896" y="582" width="212" height="7" rx="3.5" fill="#E4E4E7"/>
+  <rect x="840" y="604" width="286" height="20" rx="4" fill="#F4F4F5" stroke="#E4E4E7"/>
+  <text x="850" y="617" class="wf-m" font-size="9" fill="#52525B">Recent visit history verified before confirming</text>
+
+  <!-- Pagination Footer -->
+  <line x1="228" y1="656" x2="1148" y2="656" stroke="#E4E4E7"/>
+  <text x="228" y="678" class="wf-m" font-size="10" fill="#71717A">Showing 1 to 30 of 150</text>
+  <rect x="1044" y="664" width="22" height="22" rx="4" fill="#18181B"/><text x="1055" y="679" text-anchor="middle" class="wf-m" font-size="10" fill="#FFFFFF">1</text>
+  <rect x="1072" y="664" width="22" height="22" rx="4" fill="#FFFFFF" stroke="#D4D4D8"/><text x="1083" y="679" text-anchor="middle" class="wf-m" font-size="10" fill="#52525B">2</text>
+  <rect x="1100" y="664" width="22" height="22" rx="4" fill="#FFFFFF" stroke="#D4D4D8"/><text x="1111" y="679" text-anchor="middle" class="wf-m" font-size="10" fill="#52525B">3</text>
+  <text x="1136" y="679" class="wf-m" font-size="10" fill="#71717A">›</text>
+</svg>

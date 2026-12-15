@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bài đánh giá tuyển dụng thử · Phong cách làm việc và phán đoán tình huống</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=TikTok+Sans:opsz,wght@12..36,300..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#17171a;--mut:#6d6f78;--bd:#e3e0d8;--acc:#1f5f4f;--acc2:#b4572d;--bad:#b4402d;color-scheme:light}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{min-height:100vh;color:var(--ink);font-family:"TikTok Sans",ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased;background:radial-gradient(60% 40% at 8% 0%,#d7ebe2 0,transparent 70%),radial-gradient(50% 40% at 100% 30%,#f5d9c7 0,transparent 70%),var(--bg);background-attachment:fixed}
+a{color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 22px 96px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.back{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--bd);background:#fff9;text-decoration:none;font-size:14px}.back:hover{background:#fff}
+.top small{font-size:12px;color:var(--mut)}
+.head{position:sticky;top:0;z-index:5;background:linear-gradient(var(--bg) 70%,transparent);padding:14px 0 10px}
+.head-row{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;justify-content:space-between}
+.head h1{font:500 26px/1 "Newsreader",serif;letter-spacing:-.01em}.head h1 span{font:400 12px "TikTok Sans",sans-serif;color:var(--mut);margin-left:10px;letter-spacing:0}
+.meta{font:500 12px "IBM Plex Mono",monospace;color:var(--mut)}
+.pg{height:2px;background:var(--bd);margin-top:12px;border-radius:2px;overflow:hidden}.pg i{display:block;height:100%;width:0;background:var(--ink);transition:width .45s cubic-bezier(.3,.8,.3,1)}
+h2.sec{font:500 34px/1.1 "Newsreader",serif;letter-spacing:-.015em;margin-top:34px}
+.lead{margin-top:10px;color:var(--mut);line-height:1.6;max-width:560px;font-size:15px}
+.warn{margin-top:18px;display:inline-flex;gap:8px;align-items:center;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.04em;text-transform:uppercase;color:var(--acc2);border:1px solid #e9c3ad;background:#fff4ec;border-radius:10px;padding:8px 12px}
+.q{margin-top:14px;background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:20px 20px 18px;box-shadow:0 1px 0 #0000000a}
+.q p{font-size:15.5px;line-height:1.5;font-weight:500}
+.q small{display:block;margin-top:4px;color:var(--mut);font-size:12px}
+.sc{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:14px}
+.sc label{position:relative}
+.sc input{position:absolute;opacity:0;inset:0;cursor:pointer;margin:0}
+.sc span{display:grid;place-items:center;height:44px;border:1px solid var(--bd);border-radius:10px;font-size:12.5px;text-align:center;padding:0 4px;line-height:1.15;color:var(--mut);transition:background .18s,border-color .18s,color .18s,transform .12s}
+.sc label:hover span{border-color:#b9b5a9;color:var(--ink)}
+.sc input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+.sc input:focus-visible+span{outline:2px solid var(--acc);outline-offset:2px}
+.sc input:active+span{transform:scale(.97)}
+@media(max-width:560px){.sc{grid-template-columns:1fr}}
+.opt{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:14px 0;border-top:1px solid var(--bd)}.opt:first-of-type{border-top:0}
+.opt p{font-size:15px;line-height:1.45;font-weight:400}
+.pk{height:34px;padding:0 14px;border-radius:99px;border:1px solid var(--bd);background:#fff;font:500 11.5px "IBM Plex Mono",monospace;letter-spacing:.04em;color:var(--mut);cursor:pointer;transition:all .18s}
+.pk:hover{border-color:#b9b5a9;color:var(--ink)}
+.pk.on.m{background:var(--acc);border-color:var(--acc);color:#fff}.pk.on.l{background:var(--acc2);border-color:var(--acc2);color:#fff}
+.pk:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.note{margin-top:18px;font-size:13px;color:var(--bad);min-height:20px}
+.go{margin-top:6px;display:inline-flex;align-items:center;height:48px;padding:0 28px;border-radius:99px;border:0;background:var(--ink);color:#fff;font:500 15px "TikTok Sans",sans-serif;cursor:pointer;transition:transform .15s,opacity .2s}
+.go:hover{transform:translateY(-1px)}.go:active{transform:scale(.97)}
+.go.ghost{background:transparent;color:var(--ink);border:1px solid var(--bd);margin-left:8px}
+.intro{margin-top:40px}.intro h2{font:500 clamp(40px,7vw,64px)/1 "Newsreader",serif;letter-spacing:-.025em}
+.intro .tag{margin-top:14px;font:italic 400 21px "Newsreader",serif;color:var(--mut)}
+.steps{display:grid;gap:10px;margin:26px 0 28px;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start;font-size:15px;line-height:1.5}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1px solid var(--bd);background:#fff;font:500 12px "IBM Plex Mono",monospace}
+/* kết quả */
+.big{font:500 64px/1 "Newsreader",serif;letter-spacing:-.03em}.big small{font:400 16px "TikTok Sans",sans-serif;color:var(--mut);margin-left:6px;letter-spacing:0}
+.row3{display:grid;gap:12px;grid-template-columns:repeat(3,1fr);margin-top:20px}@media(max-width:600px){.row3{grid-template-columns:1fr}}
+.stat{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px 18px}.stat span{font-size:12px;color:var(--mut)}.stat b{display:block;font:500 28px "Newsreader",serif;margin-top:4px}
+.tr{display:grid;grid-template-columns:150px 1fr 36px;gap:12px;align-items:center;margin-top:12px;font-size:14px}.tr .b{height:8px;border-radius:99px;background:#e8e5dc;overflow:hidden}.tr .b i{display:block;height:100%;border-radius:99px;background:var(--acc);width:0;transition:width .8s cubic-bezier(.3,.8,.3,1)}.tr em{font:500 12px "IBM Plex Mono",monospace;font-style:normal;color:var(--mut);text-align:right}
+.ct{margin-top:12px;padding:16px 18px;border:1px solid #ecc9b8;background:#fff6f0;border-radius:16px;font-size:14.5px;line-height:1.55}.ct b{font-weight:500}.ct small{display:block;margin-top:6px;color:var(--mut);font-size:12.5px}
+.ok{margin-top:12px;padding:16px 18px;border:1px solid #bfe0d3;background:#f1faf6;border-radius:16px;font-size:14.5px;line-height:1.55}
+.sj{margin-top:12px;padding:16px 18px;border:1px solid var(--bd);background:#fff;border-radius:16px;font-size:14px;line-height:1.55}.sj b{font-weight:500}.sj .g{color:var(--acc)}.sj .r{color:var(--bad)}
+.foot{margin-top:34px;font-size:12px;color:var(--mut);line-height:1.6;max-width:600px}
+.fade{animation:in .45s cubic-bezier(.3,.8,.3,1)}@keyframes in{from{opacity:0;transform:translateY(10px)}}
+@media(prefers-reduced-motion:reduce){.fade{animation:none}.pg i,.tr .b i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="back" href="../index.html#experiments">← Về portfolio</a><small>Dự án cá nhân · Trần Tùng Đức</small></div>
+  <div id="app"></div>
+  <p class="foot">Đây là một bài mô phỏng để trình bày thiết kế và cách chấm điểm, không phải công cụ tuyển người thật. Mọi câu hỏi do mình tự viết; câu trả lời của bạn chỉ nằm trong trình duyệt và không được gửi đi đâu.</p>
+</div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const TRAITS = ['Tuân thủ quy trình', 'Nhận trách nhiệm', 'Dựa vào số liệu', 'Phối hợp', 'Linh hoạt', 'Quyết đoán'];
+/* mỗi đặc điểm có 2 cặp câu: một câu thuận, một câu đảo; trả lời nhất quán thì điểm hai câu cộng lại gần 6 */
+const PAIRS = [
+  [0, 'Tôi làm theo quy trình duyệt đã ghi lại, kể cả khi nó làm chậm một đợt ra mắt tôi phụ trách.', 'Khi một quy định cản trở kết quả tốt, tôi thấy hợp lý khi làm lách nó.'],
+  [0, 'Tôi ghi lại ngoại lệ thay vì lặng lẽ bỏ qua một bước kiểm tra.', 'Vi phạm nhỏ thì tốt nhất là giải quyết âm thầm giữa những người liên quan.'],
+  [1, 'Khi việc trong phạm vi của mình hỏng, tôi nói trước khi ai đó hỏi.', 'Nếu lỗi chủ yếu do nhóm khác, tôi không cần giải thích.'],
+  [1, 'Tôi nhận phần của mình trong một kết quả xấu, kể cả khi người khác cũng có lỗi.', 'Khi dự án trễ, việc đầu tiên của tôi là tìm xem lỗi nằm ở đâu ngoài nhóm mình.'],
+  [2, 'Tôi muốn thấy số liệu trước khi bảo vệ một hướng đi.', 'Tôi tin trực giác sản phẩm của mình hơn một bảng số liệu.'],
+  [2, 'Tôi xác định cách đo một tính năng trước khi nó được làm.', 'Tôi thích bắt tay làm rồi để cấu trúc tự hình thành.'],
+  [3, 'Tôi viết lý lẽ ra để người khác theo dõi và phản biện.', 'Hỏi ý kiến rộng thường làm chậm quyết định hơn là cải thiện nó.'],
+  [3, 'Tôi muốn đồng nghiệp phản biện kế hoạch của tôi sớm còn hơn đồng ý cho phải phép.', 'Tôi thấy khó nghe góp ý khi đã chốt phương án.'],
+  [4, 'Tôi vẫn làm việc hiệu quả khi ưu tiên đổi giữa quý.', 'Tôi khó buông một kế hoạch khi đã cam kết.'],
+  [4, 'Một vấn đề chưa có tiền lệ khiến tôi hứng thú.', 'Tôi bực khi yêu cầu thay đổi sau khi công việc đã bắt đầu.'],
+  [5, 'Tôi có thể chốt quyết định khi chưa đủ thông tin.', 'Tôi hay hoãn quyết định đến khi chắc chắn có đủ mọi thứ.'],
+  [5, 'Tôi thích một quyết định nhanh có thể đảo lại hơn một quyết định hoàn hảo nhưng chậm.', 'Gặp trở ngại, phản xạ đầu tiên của tôi là đẩy lên cấp trên.']
+];
+const ITEMS = []; PAIRS.forEach(([t, f, r], i) => { ITEMS.push({ t, text: f, rev: false, pair: i }); ITEMS.push({ t, text: r, rev: true, pair: i }); });
+const ORDER = Array.from({ length: 24 }, (_, i) => (i * 5) % 24);          // 5 nguyên tố cùng 24: hai câu của một cặp luôn nằm xa nhau
+const LP = [0, 1, 2, 3].map(p => ORDER.slice(p * 6, p * 6 + 6));
+const SCALE = ['Rất không đồng ý', 'Không đồng ý', 'Trung lập', 'Đồng ý', 'Rất đồng ý'];
+/* phần 2: chọn một câu GIỐNG MÌNH NHẤT và một câu ÍT GIỐNG NHẤT trong ba */
+const W = [['Tôi giữ đúng quy trình dù đang gấp.', 'Tôi không bỏ bước kiểm tra chỉ vì sắp tới hạn.'], ['Tôi nhận lỗi trước khi bị hỏi.', 'Tôi đứng ra giải thích khi việc của mình hỏng.'], ['Tôi đòi số liệu trước khi chọn hướng.', 'Tôi tự đặt cách đo trước khi làm.'], ['Tôi kéo đồng nghiệp vào phản biện từ sớm.', 'Tôi viết rõ lý lẽ để người khác thách thức.'], ['Tôi đổi hướng nhanh khi bối cảnh đổi.', 'Tôi thấy thoải mái khi ưu tiên liên tục dịch chuyển.'], ['Tôi chốt nhanh dù thiếu thông tin.', 'Tôi chọn phương án đảo lại được rồi đi tiếp.']];
+const BLOCKS = [[0, 1, 2], [3, 4, 5], [0, 3, 4], [1, 2, 5], [0, 2, 4], [1, 3, 5], [0, 1, 5], [2, 3, 4]].map((b, i) => b.map(t => ({ t, text: W[t][i % 2] })));
+/* phần 3: phán đoán tình huống: chọn cách làm tốt nhất và tệ nhất */
+const SJT = [
+  { s: 'Còn hai ngày là ra mắt. Bạn phát hiện một lỗi có thể làm lộ email của vài người dùng, nhưng chưa chắc nó xảy ra.', o: ['Báo ngay nhóm bảo mật và đề nghị hoãn nếu họ thấy cần.', 'Tự sửa lặng lẽ rồi ra mắt đúng hạn.', 'Chờ thêm dữ liệu cho chắc rồi mới nói.', 'Hỏi quản lý xem có nên nói không.'], best: 0, worst: 1, why: 'Rủi ro về dữ liệu người dùng cần đến đúng đội sớm nhất; im lặng hay chờ cho chắc đều đẩy rủi ro sang người khác.' },
+  { s: 'Hai kỹ sư bất đồng về hướng kỹ thuật và quyết định nằm ở bạn.', o: ['Họp 30 phút với dữ kiện và tiêu chí đo, chốt, rồi ghi lại lý do.', 'Để họ tự thoả thuận với nhau.', 'Chọn phe của người có thâm niên hơn.', 'Hoãn đến khi có thêm nghiên cứu.'], best: 0, worst: 2, why: 'Một quyết định có dữ kiện, có tiêu chí và có ghi lại thì người thua vẫn theo dõi được; chọn theo thâm niên thì không.' },
+  { s: 'Giữa quý, lãnh đạo đổi ưu tiên và dừng một dự án bạn đã làm sáu tuần.', o: ['Ghi lại điều đã học, bàn giao rõ ràng và chuyển sang ưu tiên mới.', 'Phản đối cho tới khi họ xem lại.', 'Chuyển sang việc mới nhưng không bàn giao.', 'Vẫn lặng lẽ làm tiếp phần quan trọng nhất.'], best: 0, worst: 3, why: 'Làm âm thầm phần việc đã bị dừng đánh lừa cả nhóm về nguồn lực; bàn giao rõ giữ lại giá trị của sáu tuần đó.' },
+  { s: 'Một đồng nghiệp thân gửi bản thiết kế có lỗi nghiêm trọng về trợ năng ngay trước buổi duyệt.', o: ['Nói riêng với họ ngay và đề nghị cùng sửa trước buổi duyệt.', 'Im lặng, để buổi duyệt tự phát hiện.', 'Nêu thẳng trong buổi duyệt trước cả nhóm.', 'Tự sửa file của họ mà không nói gì.'], best: 0, worst: 1, why: 'Nói sớm và riêng vừa bảo vệ người dùng vừa giữ được quan hệ; im lặng để người khác “bắt” thì cả hai đều thua.' }
+];
+const PAGES = [...LP.map((ids, i) => ({ k: 'lk', i, sec: 1 })), ...BLOCKS.map((b, i) => ({ k: 'fc', i, sec: 2 })), ...SJT.map((s, i) => ({ k: 'sj', i, sec: 3 }))];
+const A = { lk: {}, fc: {}, sj: {} };           // câu trả lời
+let page = -1, t0 = 0, timer = 0;
+
+const app = $('#app');
+const fmt = s => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+function head() {
+  const p = PAGES[page], sec = ['Phong cách làm việc', 'Phong cách làm việc: chọn bắt buộc', 'Phán đoán tình huống'][p.sec - 1];
+  return `<div class="head"><div class="head-row"><h1>Bài đánh giá thử<span>${esc(sec)}</span></h1><div class="meta" id="meta"></div></div><div class="pg" role="progressbar" aria-label="Tiến độ" aria-valuemin="0" aria-valuemax="${PAGES.length}" aria-valuenow="${page}"><i style="width:${page / PAGES.length * 100}%"></i></div></div>`;
+}
+const tick = () => { const m = $('#meta'); if (m) m.textContent = `${fmt(Math.round((Date.now() - t0) / 1000))} · Phần ${PAGES[page].sec}/3`; };
+function intro() {
+  app.innerHTML = `<section class="intro fade"><h2>Bài đánh giá tuyển dụng thử</h2><p class="tag">Tìm ra mâu thuẫn của mình trước khi người khác tìm ra.</p>
+  <ol class="steps"><li>Ba phần: 24 câu đồng ý / không đồng ý, 8 khối chọn câu giống bạn nhất và ít giống nhất, 4 tình huống.</li><li>Trả lời như chính bạn ở chỗ làm, và giữ cùng một con người từ đầu đến cuối.</li><li>Có hai trang đảo chiều thang đo. Đọc kỹ nhãn trước khi bấm.</li><li>Có đồng hồ bấm giờ. Cuối cùng bạn sẽ thấy những chỗ câu trả lời tự mâu thuẫn nhau.</li></ol>
+  <button class="go" id="start">Bắt đầu</button></section>`;
+  $('#start').onclick = () => { t0 = Date.now(); clearInterval(timer); timer = setInterval(tick, 1000); show(0); };
+}
+function show(n) {
+  page = n; const p = PAGES[n]; let body = '';
+  if (p.k === 'lk') {
+    const flip = p.i % 2 === 1, ids = LP[p.i], opts = flip ? [4, 3, 2, 1, 0] : [0, 1, 2, 3, 4];
+    body = `<h2 class="sec">Phong cách làm việc</h2><p class="lead">Chọn mức độ mỗi câu đúng với bạn. Trả lời như chính bạn ở chỗ làm, và giữ cùng một con người qua mọi câu.</p>${flip ? '<div class="warn">⚠ Chú ý chiều thang đo ở trang này</div>' : ''}
+      ${ids.map((id, k) => `<div class="q" data-id="${id}"><p>${p.i * 6 + k + 1}. ${esc(ITEMS[id].text)}</p>${flip ? '<small>(Ở trang này thang đo chạy từ Rất đồng ý đến Rất không đồng ý)</small>' : ''}<div class="sc" role="radiogroup" aria-label="${esc(ITEMS[id].text)}">${opts.map(v => `<label><input type="radio" name="q${id}" value="${v + 1}" ${A.lk[id] === v + 1 ? 'checked' : ''}><span>${SCALE[v]}</span></label>`).join('')}</div></div>`).join('')}`;
+  } else if (p.k === 'fc') {
+    const b = BLOCKS[p.i], a = A.fc[p.i] || {};
+    body = `<h2 class="sec">Chọn bắt buộc</h2><p class="lead">Khối ${p.i + 1} trên ${BLOCKS.length}. Cả ba câu nghe đều tích cực. Chọn câu giống bạn nhất và câu ít giống bạn nhất.</p>
+      <div class="q" data-b="${p.i}">${b.map((o, k) => `<div class="opt"><p>${esc(o.text)}</p><button type="button" class="pk m ${a.m === k ? 'on' : ''}" data-k="${k}" data-r="m" aria-pressed="${a.m === k}">Giống nhất</button><button type="button" class="pk l ${a.l === k ? 'on' : ''}" data-k="${k}" data-r="l" aria-pressed="${a.l === k}">Ít giống nhất</button></div>`).join('')}</div>`;
+  } else {
+    const s = SJT[p.i], a = A.sj[p.i] || {};
+    body = `<h2 class="sec">Phán đoán tình huống</h2><p class="lead">Tình huống ${p.i + 1} trên ${SJT.length}. Chọn cách làm hiệu quả nhất và cách làm kém hiệu quả nhất.</p>
+      <div class="q" data-b="${p.i}"><p>${esc(s.s)}</p><div style="margin-top:8px">${s.o.map((o, k) => `<div class="opt"><p>${esc(o)}</p><button type="button" class="pk m ${a.m === k ? 'on' : ''}" data-k="${k}" data-r="m" aria-pressed="${a.m === k}">Tốt nhất</button><button type="button" class="pk l ${a.l === k ? 'on' : ''}" data-k="${k}" data-r="l" aria-pressed="${a.l === k}">Kém nhất</button></div>`).join('')}</div></div>`;
+  }
+  app.innerHTML = head() + `<div class="fade">${body}<p class="note" id="note" role="alert"></p><button class="go" id="next">${n === PAGES.length - 1 ? 'Xem kết quả' : 'Tiếp tục'}</button>${n > 0 ? '<button class="go ghost" id="prev">Quay lại</button>' : ''}</div>`;
+  tick(); scrollTo({ top: 0 });
+  $$('.sc input').forEach(i => i.onchange = () => { A.lk[+i.name.slice(1)] = +i.value; $('#note').textContent = ''; });
+  $$('.pk').forEach(b => b.onclick = () => {
+    const box = b.closest('[data-b]'), idx = +box.dataset.b, store = p.k === 'fc' ? A.fc : A.sj, a = store[idx] || (store[idx] = {}), k = +b.dataset.k, r = b.dataset.r;
+    if (a[r] === k) delete a[r]; else { a[r] = k; const o = r === 'm' ? 'l' : 'm'; if (a[o] === k) delete a[o]; }
+    $$('.pk', box).forEach(x => { const on = a[x.dataset.r] === +x.dataset.k; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); }); $('#note').textContent = '';
+  });
+  $('#next').onclick = () => {
+    let ok = true, msg = '';
+    if (p.k === 'lk') { ok = LP[p.i].every(id => A.lk[id]); msg = 'Hãy trả lời mọi câu trên trang này để tiếp tục.'; }
+    else { const a = (p.k === 'fc' ? A.fc : A.sj)[p.i] || {}; ok = a.m !== undefined && a.l !== undefined && a.m !== a.l; msg = 'Chọn một câu “nhất” và một câu “ít/kém nhất”, hai câu phải khác nhau.'; }
+    if (!ok) { $('#note').textContent = msg; return; }
+    n === PAGES.length - 1 ? result() : show(n + 1);
+  };
+  const pv = $('#prev'); pv && (pv.onclick = () => show(n - 1));
+}
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+function result() {
+  clearInterval(timer); const secs = Math.round((Date.now() - t0) / 1000);
+  // điểm từng đặc điểm: câu đảo được đảo ngược; thêm cộng trừ từ phần chọn bắt buộc
+  const sc = TRAITS.map(() => ({ s: 0, n: 0, most: 0, least: 0 }));
+  ITEMS.forEach((it, id) => { const v = A.lk[id]; sc[it.t].s += it.rev ? 6 - v : v; sc[it.t].n++; });
+  BLOCKS.forEach((b, i) => { const a = A.fc[i]; sc[b[a.m].t].most++; sc[b[a.l].t].least++; });
+  const trait = sc.map(x => x.s / x.n);
+  // mâu thuẫn: hai câu của một cặp trả lời ngược chiều nhau
+  const contra = PAIRS.map(([t, f, r], i) => { const vf = A.lk[i * 2], vr = A.lk[i * 2 + 1], gap = Math.abs(vf + vr - 6); return { t, f, r, vf, vr, gap }; }).filter(c => c.gap >= 3);
+  // mâu thuẫn thứ hai: nói mình có đặc điểm nào đó nhưng khi phải chọn lại xếp nó cuối cùng
+  const say = sc.map((x, t) => ({ t, v: trait[t], least: x.least, most: x.most })).filter(x => x.v >= 4 && x.least >= 3);
+  const consist = Math.round((1 - (contra.length + say.length) / (PAIRS.length + TRAITS.length)) * 100);
+  const sjOK = SJT.map((s, i) => ({ s, bestOK: A.sj[i].m === s.best, worstOK: A.sj[i].l === s.worst, a: A.sj[i] }));
+  const sjScore = sjOK.reduce((n, x) => n + x.bestOK + x.worstOK, 0);
+  app.innerHTML = `<div class="fade"><h2 class="sec" style="margin-top:44px">Kết quả của bạn</h2><p class="lead">Không có điểm đậu hay rớt. Chỗ đáng xem nhất là những nơi câu trả lời của bạn tự cãi nhau.</p>
+    <div class="row3"><div class="stat"><span>Thời gian</span><b>${fmt(secs)}</b></div><div class="stat"><span>Độ nhất quán</span><b>${consist}%</b></div><div class="stat"><span>Tình huống đúng</span><b>${sjScore}/${SJT.length * 2}</b></div></div>
+    <h2 class="sec" style="font-size:24px;margin-top:34px">Hồ sơ phong cách làm việc</h2>
+    ${TRAITS.map((n, t) => `<div class="tr"><span>${n}</span><div class="b"><i data-w="${(trait[t] - 1) / 4 * 100}"></i></div><em>${trait[t].toFixed(1)}</em></div>`).join('')}
+    <p class="lead" style="margin-top:10px;font-size:13px">Thang 1 đến 5, tính từ 24 câu (câu đảo đã được đảo lại).</p>
+    <h2 class="sec" style="font-size:24px;margin-top:34px">Mâu thuẫn tìm thấy (${contra.length + say.length})</h2>
+    ${contra.length + say.length === 0 ? '<div class="ok">Không có mâu thuẫn nào. Các câu trả lời của bạn nhất quán từ đầu đến cuối.</div>' : ''}
+    ${contra.map(c => `<div class="ct"><b>${TRAITS[c.t]}.</b> Bạn ${c.vf >= 4 && c.vr >= 4 ? 'đồng ý với cả hai' : c.vf <= 2 && c.vr <= 2 ? 'không đồng ý với cả hai' : 'trả lời ngược chiều giữa hai'} câu nói về cùng một điều:<small>“${esc(c.f)}” (${SCALE[c.vf - 1]})<br>“${esc(c.r)}” (${SCALE[c.vr - 1]})</small></div>`).join('')}
+    ${say.map(x => `<div class="ct"><b>${TRAITS[x.t]}.</b> Ở phần 1 bạn nói mình mạnh về điều này (${x.v.toFixed(1)}/5), nhưng khi phải chọn trong phần 2 bạn đặt nó là “ít giống nhất” ${x.least} lần.<small>Thường nghĩa là bạn quý điều đó hơn là thật sự làm điều đó khi phải đánh đổi.</small></div>`).join('')}
+    <h2 class="sec" style="font-size:24px;margin-top:34px">Phán đoán tình huống</h2>
+    ${sjOK.map((x, i) => `<div class="sj"><b>${i + 1}. ${esc(x.s.s)}</b><br>Tốt nhất bạn chọn: <span class="${x.bestOK ? 'g' : 'r'}">${esc(x.s.o[x.a.m])}</span> ${x.bestOK ? '✓' : '✕'}<br>Kém nhất bạn chọn: <span class="${x.worstOK ? 'g' : 'r'}">${esc(x.s.o[x.a.l])}</span> ${x.worstOK ? '✓' : '✕'}<br><span style="color:var(--mut)">${esc(x.s.why)}</span></div>`).join('')}
+    <p style="margin-top:26px"><button class="go" id="again">Làm lại</button><a class="go ghost" href="../index.html#experiments" style="text-decoration:none">Về portfolio</a></p></div>`;
+  requestAnimationFrame(() => requestAnimationFrame(() => $$('.tr .b i').forEach(i => i.style.width = i.dataset.w + '%')));
+  $('#again').onclick = () => { for (const k in A) A[k] = {}; page = -1; intro(); scrollTo({ top: 0 }); };
+  scrollTo({ top: 0 });
+}
+intro();
+</script>
+</body>
+</html>

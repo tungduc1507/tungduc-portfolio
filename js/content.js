@@ -1,0 +1,206 @@
+/* ==========================================================================
+   NỘI DUNG SITE / SITE CONTENT — mọi chữ nằm ở file này, hai ngôn ngữ cạnh nhau.
+   L("tiếng Việt", "English") = một câu có hai bản. Số liệu lấy từ CV của bạn.
+   Chỗ nào ghi [điền vào] / [fill in] là chưa có thông tin: không bịa, điền sau.
+   ========================================================================== */
+(function () {
+  const L = (vi, en) => ({ __l: 1, vi, en });
+
+  const DATA = {
+    name: L("Trần Tùng Đức", "Tran Tung Duc"),
+    firstName: L("Đức", "Duc"),
+    brand: "tungduc",                       // chữ khổng lồ ở chân trang
+    email: "trantungduc2000@gmail.com",
+    linkedin: "https://www.linkedin.com/in/tungduc/",
+    // nút CTA trên thanh menu: mở file CV (PDF) theo ngôn ngữ đang chọn. Thay file trong assets/cv/ là xong.
+    resume: { label: L("CV của tôi", "My Resume"), href: L("assets/cv/TranTungDuc-CV-VI.pdf", "assets/cv/TranTungDuc-CV-EN.pdf") },
+
+    titles: [
+      [L("Senior Product", "Senior Product"), L("Designer", "Designer")],
+      [L("Thiết kế fintech,", "Fintech, healthcare"), L("y tế và AI", "and AI design")],
+      [L("Hơn 6 năm thiết kế", "6+ years of"), L("end-to-end", "end-to-end design")],
+      [L("Từ ý tưởng", "From brief"), L("đến bàn giao dev", "to dev handoff")],
+    ],
+
+    intro: [
+      { q: L("Xin chào, tôi là Đức", "Hi, I’m Duc"), a: L("Senior Product Designer với hơn 6 năm thiết kế sản phẩm end-to-end trong fintech/chứng khoán, y tế và AI.", "Senior Product Designer with 6+ years of end-to-end product design across fintech/trading, healthcare and AI.") },
+      { q: L("Tôi thiết kế sản phẩm có số đo", "I design products with measurable results"), a: L("Retention +35%, CSAT 4.8/5, NPS +15%, adoption +36% trên ATX Trading và Finpath AI.", "Retention +35%, CSAT 4.8/5, NPS +15%, adoption +36% on ATX Trading and Finpath AI.") },
+      { q: L("Làm việc cùng PM, Ops, Data, Marketing", "Working with PM, Ops, Data and Marketing"), a: L("Từ ý tưởng đến bàn giao dev, và hướng dẫn 12 intern/fresher.", "From brief to dev handoff, and mentoring 12 interns and freshers.") },
+    ],
+
+    logosLabel: L("Từng làm việc cùng", "Worked on products at"),
+    // đối tác đã làm việc cùng: [tên, file trong assets/partners, độ rộng logo trong đĩa (%), chế độ màu: w = đơn sắc (trắng trên nền tối, đen trên nền sáng)]
+    logos: [["Finpath", "finpath.svg", 62, "w"], ["ATX Trading", "atx.svg", 62, "w"], ["VCBS", "vcbs.svg", 56, "w"], ["Vinmec", "vinmec.svg", 42, "w"], ["Capi Agency", "capi.svg", 64, "w"], ["D-Invest", "dinvest.svg", 66, "w"], ["IFIS", "ifis.svg", 50, "w"], ["Nobi", "nobi.png", 56, "w"], ["FWD", "fwd.svg", 62, "w"], ["247Express", "x247.svg", 60, "w"], ["Medlatec", "medlatec.svg", 64, "w"], ["HBH Architects", "hbh.svg", 54, "w"]],
+    showcaseLine: L("Thiết kế sản phẩm số từ ý tưởng đến bàn giao dev, dựa trên dữ liệu hành vi, phản hồi người dùng và những con số đo được.", "Designing digital products from brief to dev handoff, grounded in behavioural data, user feedback and measurable results."),
+
+    categories: [
+      { id: "all", label: L("Tất cả", "All"), icon: "asterisk" },
+      { id: "fintech", label: L("Fintech", "Fintech"), icon: "layout-dashboard" },
+      { id: "ai", label: L("AI", "AI"), icon: "sparkles" },
+      { id: "health", label: L("Y tế", "Healthcare"), icon: "activity" },
+      { id: "ds", label: L("Design System", "Design System"), icon: "component" },
+    ],
+
+    projects: [
+      {
+        slug: "atx-trading", cover: "atx-web-trade", video: "atx", shots: [["atx-web-trade", "web", L("Giao dịch Futures trên web — gom biểu đồ, sổ lệnh và đặt lệnh trong một khung nhìn", "Futures trading on web — chart, order book and order form in one workspace")], ["atx-web-home", "web", L("Trang chủ ATX — ưu tiên lối vào nhanh cho giao dịch, thị trường và nạp rút", "ATX home page — fast entry points to trading, markets and deposits")], ["atx-app-home", "app", L("Trang chủ app — tóm tắt tài sản và lối tắt tác vụ chính cho hơn 2 triệu người dùng", "App home — portfolio snapshot and primary actions for 2M+ users")], ["atx-app-market", "app", L("Thị trường và cộng đồng — kết nối biến động giá với thảo luận của nhà giao dịch", "Markets and community — pairing live market moves with trader discussions")], ["atx-app-futures", "app", L("Đặt lệnh Futures — rút gọn bước nhập khối lượng, đòn bẩy và TP/SL để hạn chế nhầm lẫn", "Futures order — streamlined size, leverage and TP/SL inputs to reduce mis-orders")], ["atx-app-chart", "app", L("Biểu đồ và vị thế Futures — theo dõi PnL trực tiếp ngay dưới biểu đồ giá", "Futures chart and positions — live PnL tracking directly beneath the price chart")], ["atx-app-rank", "app", L("Bảng xếp hạng — minh bạch hiệu suất để tăng gắn kết và động lực giao dịch", "Leaderboard — transparent trader performance to drive engagement")], ["atx-app-assets", "app", L("Quản lý tài sản — phân tách rõ số dư khả dụng, ký quỹ và lịch sử nạp rút", "Assets overview — clear split between available balance, margin and funding history")]], cats: ["fintech", "ds"], tags: ["#Fintech", "#DesignSystem"],
+        title: [L("ATX Trading. App và web giao dịch", "ATX Trading. A trading app and web"), L("cho hơn 2 triệu người dùng.", "for 2M+ users.")],
+        short: "ATX Trading", sub: L("ATX Trading App & Web", "ATX Trading App & Web"), kind: L("Fintech / Trading", "Fintech / Trading"), year: "2024–26",
+        prompt: L("Mua, bán và nạp rút trong vài bước.", "Buy, sell, deposit and withdraw in a few steps."),
+        lead: L("Thiết kế UI/UX app và web ATX Trading (hơn 2 triệu người dùng): từ Journey Map và Service Blueprint đến Design System và bàn giao cho dev.", "Designed the UI/UX of the ATX Trading app and web (2M+ users): from Journey Maps and Service Blueprints to the Design System and dev handoff."),
+        role: L("Product Designer (ATX Trading · Finpath AI)", "Product Designer (ATX Trading · Finpath AI)"),
+        extra: L("Retention +35%, CSAT 4.8/5. Design System và microcopy giảm 30% thời gian dev; tổng hợp phản hồi người dùng cải thiện NPS 15%.", "Retention +35%, CSAT 4.8/5. The Design System and microcopy cut dev time by 30%; synthesising user feedback lifted NPS by 15%."),
+        feats: [
+          ["workflow", L("Journey Map và Service Blueprint.", "Journey Maps and Service Blueprints."), L("Lập hành trình người dùng và quy trình phía sau làm nền cho thiết kế app và web.", "Mapped the user journey and the process behind it as the base for the app and web design.")],
+          ["shapes", L("Design System và microcopy.", "Design System and microcopy."), L("Một bộ component và cách viết chung, giảm 30% thời gian dev.", "One set of components and one voice for the copy, cutting dev time by 30%.")],
+          ["activity", L("Dữ liệu hành vi cùng PM.", "Behavioural data with PM."), L("Phân tích dữ liệu hành vi cùng PM, giảm 20% thời gian xử lý SLA chăm sóc khách hàng.", "Analysed behavioural data with the PM, cutting customer-service SLA processing time by 20%.")],
+          ["check", L("UAT bằng checklist.", "UAT with checklists."), L("Kiểm thử chấp nhận bằng checklist nhất quán, dễ dùng.", "User acceptance testing with consistent, usable checklists.")],
+        ],
+        bd: "linear-gradient(160deg,#5b47d6 0%,#32298a 36%,#17133a 70%,#0a0a12 100%)", mock: { t: L("Giao dịch trong vài bước", "Trade in a few steps"), cls: "dk", acc: "#e5e5e5" },
+      },
+      {
+        slug: "finpath-ai", cover: "fp-web-chart", video: "finpath", shots: [["fp-web-chart", "web", L("Biểu đồ và danh sách theo dõi — tối ưu mật độ dữ liệu để quét mã nhanh trên web", "Chart and watchlist — high-density layout tuned for fast ticker scanning on web")], ["fp-web-ai", "web", L("Finpath AI Insight cạnh biểu đồ — đọc tín hiệu AI và ra quyết định không cần chuyển tab", "Finpath AI Insight beside the chart — act on AI signals without leaving the chart")], ["fp-app-dark", "app", L("Tổng quan thị trường — gom nhóm chỉ số, dòng tiền và xu hướng trong một màn hình", "Market overview — indices, cash flow and market trend in one scannable view")], ["fp-app-long", "app", L("Chỉ số cơ bản cổ phiếu — trực quan hóa báo cáo tài chính để nhà đầu tư dễ so sánh", "Stock fundamentals — visualised financial metrics for quick side-by-side review")]], cats: ["ai", "fintech", "ds"], tags: ["#AI", "#Fintech", "#DesignSystem"],
+        title: [L("Finpath AI. App và web đầu tư chứng khoán", "Finpath AI. A stock-investing app and web"), L("với AI và chuyên gia, ~200 nghìn người dùng.", "with AI and experts, ~200K users.")],
+        short: "Finpath AI", sub: L("Finpath AI App & Web", "Finpath AI App & Web"), kind: L("Fintech / Stocks", "Fintech / Stocks"), year: "2024–26",
+        prompt: L("Hỏi về thị trường bằng ngôn ngữ tự nhiên...", "Ask about the market in plain language..."),
+        lead: L("Thiết kế app và web Finpath, nền tảng đầu tư chứng khoán có AI: Tình báo chứng khoán 247, tín hiệu AI Bot, Cộng đồng chuyên gia (Room VIP), cùng Design System và microcopy dùng chung cho app và web.", "Designed the Finpath app and web, an AI-powered stock-investing platform: 247 stock intelligence, AI Bot signals, an expert Community (VIP rooms), plus a Design System and microcopy shared by app and web."),
+        role: L("Product Designer", "Product Designer"),
+        extra: L("Tăng 36% adoption của tính năng mới nhờ Design System và microcopy. Ngoài ra thiết kế công cụ vận hành nội bộ cho Ops: giảm 25% thời gian onboarding nhân viên mới, giảm 30% tác vụ thủ công.", "Lifted new-feature adoption by 36% through the Design System and microcopy. Also designed an internal operations tool for Ops: new-employee onboarding time down 25% and manual tasks down 30%."),
+        feats: [
+          ["cpu", L("Tình báo chứng khoán bằng AI.", "AI stock intelligence."), L("Trải nghiệm AI quét mạng xã hội và tin tức, trả về insight và tín hiệu mua/bán dễ hành động.", "An AI experience that scans social media and news and returns insights and buy/sell signals that are easy to act on.")],
+          ["message", L("Cộng đồng chuyên gia.", "Expert Community."), L("Room VIP, nhóm tín hiệu và hồ sơ chuyên gia với hiệu suất minh bạch, trên app và web.", "VIP rooms, signal groups and expert profiles with transparent performance, on app and web.")],
+          ["shapes", L("Design System và microcopy.", "Design System and microcopy."), L("Cho app và web (~200 nghìn người dùng), tăng 36% adoption tính năng mới.", "For app and web (~200K users), lifting new-feature adoption by 36%.")],
+          ["workflow", L("Công cụ vận hành nội bộ.", "Internal operations tool."), L("UX flow và Customer Journey xử lý khiếu nại cùng Ops: giảm 25% onboarding, giảm 30% tác vụ thủ công.", "UX flow and the complaint-handling Customer Journey with Ops: onboarding down 25%, manual tasks down 30%.")],
+        ],
+        bd: "linear-gradient(160deg,#2f6bff 0%,#1a3fa6 36%,#0c1a4c 70%,#07080f 100%)", mock: { t: L("Hỏi Finpath AI", "Ask Finpath AI"), cls: "dk", acc: "#e5e5e5" },
+      },
+      {
+        slug: "vcbs-trading-web", cover: "vcbs-order", video: "vcbs", shots: [["vcbs-order", "web", L("Bảng giá nâng cao — tích hợp 3 bước giá và đặt lệnh trực tiếp giúp tăng 29% tỷ lệ khớp lệnh", "Advanced board — 3 price levels with inline ordering, lifting order success by 29%")], ["vcbs-basic", "web", L("Bảng giá chế độ cơ bản — phân cấp màu sắc và độ tương phản giúp quét giá nhanh hơn", "Basic price board — clearer colour hierarchy and contrast for faster scanning")], ["vcbs-heat", "web", L("Bản đồ nhiệt và hướng dẫn nhanh — giúp nhà đầu tư nắm dòng tiền toàn thị trường và làm quen công cụ", "Heat map and quick-tools tour — market-wide sector view with guided onboarding")]], cats: ["fintech"], tags: ["#Fintech", "#Web"],
+        title: [L("VCBS Trading Web. Thiết kế lại", "VCBS Trading Web. Redesigning"), L("bảng giá và luồng đặt lệnh.", "the price board and order flow.")],
+        short: "VCBS Trading Web", sub: L("Vietcombank Securities, web giao dịch", "Vietcombank Securities trading web"), kind: L("Stocks / Trading Web", "Stocks / Trading Web"), year: "2023–24",
+        prompt: L("Đặt lệnh mua 100 cổ phiếu.", "Place a buy order for 100 shares."),
+        lead: L("Designer chính của dự án redesign toàn bộ web giao dịch chứng khoán: Design System, layout và file thiết kế final, làm onsite.", "Primary designer for the full trading web redesign: Design System, layouts and final design files, working onsite."),
+        role: L("UX/UI Designer (onsite)", "UX/UI Designer (onsite)"),
+        extra: L("Tăng 29% tỷ lệ giao dịch thành công và 42% lượt dùng bảng giá, giao dịch trên web.", "Successful-order rate +29%; price-board and trading usage on web +42%."),
+        feats: [
+          ["search", L("Bảng giá dễ quan sát.", "A price board that scans easily."), L("Thiết kế lại bảng giá để nhìn nhanh hơn.", "Redesigned the price board for faster scanning.")],
+          ["workflow", L("Luồng đặt lệnh gọn hơn.", "A shorter order flow."), L("Tối ưu các bước đặt lệnh, tăng 29% tỷ lệ giao dịch thành công.", "Streamlined order placement, lifting the successful-order rate by 29%.")],
+          ["shapes", L("Design System.", "Design System."), L("Xây Design System cho toàn bộ web giao dịch.", "Built the Design System for the whole trading web.")],
+          ["check", L("Làm việc onsite.", "Working onsite."), L("Bàn giao file thiết kế final cho dev ngay tại đội dự án.", "Handed final design files to dev from within the project team.")],
+        ],
+        bd: "linear-gradient(160deg,#25a862 0%,#12663a 36%,#0a2c1b 70%,#070a08 100%)", mock: { t: L("Bảng giá chứng khoán", "Securities price board"), cls: "", acc: "#111" },
+      },
+      {
+        slug: "emr-vinmec", locked: true, cats: ["health"], tags: ["#Healthcare", "#Enterprise"],
+        title: [L("EMR Vinmec. Bệnh án điện tử", "EMR Vinmec. An electronic medical record"), L("thay hồ sơ giấy cho bác sĩ.", "replacing paper records for doctors.")],
+        short: "EMR Vinmec", sub: L("Hệ thống Bệnh án điện tử", "Electronic Medical Record system"), kind: L("Healthcare / Internal system", "Healthcare / Internal system"), year: "2023",
+        prompt: L("Kê đơn cho bệnh nhân.", "Write a prescription."),
+        lead: L("Designer duy nhất của hệ thống Bệnh án điện tử số hoá hồ sơ giấy cho bác sĩ: chuyển yêu cầu từ BA thành thiết kế, bàn giao dev và phối hợp tester kiểm tra bug.", "Sole designer of the EMR system that digitises paper records for doctors: turned BA requirements into designs, handed off to dev and worked with testers to verify bugs."),
+        role: L("UX/UI Designer (onsite)", "UX/UI Designer (onsite)"),
+        extra: L("Số hóa 100% luồng quản lý bệnh án cốt lõi, thay quy trình lưu trữ và tra cứu hồ sơ giấy cho đội ngũ bác sĩ và điều dưỡng Vinmec.", "Digitised 100% of the core medical-record flow, replacing paper storage and lookup for Vinmec doctors and nurses."),
+        feats: [
+          ["layers", L("Số hóa 100% luồng cốt lõi.", "100% of the core flow digitised."), L("Chuyển hồ sơ giấy sang nền tảng bệnh án điện tử tập trung cho bác sĩ và điều dưỡng.", "Moved paper records to a central electronic record platform for doctors and nurses.")],
+          ["user", L("Toàn trình UX/UI.", "End-to-end ownership."), L("Designer duy nhất, làm cùng BA từ phân tích nghiệp vụ, theo brand guideline của Marketing đến thiết kế mọi màn hình chính và luồng ngoại lệ.", "Sole designer, working with the BA from business analysis and Marketing's brand guideline to every main screen and exception flow.")],
+          ["shapes", L("Design System quy mô lớn.", "A large-scale Design System."), L("Design Tokens, Inputs, Cards, Dialog, Toast… thống nhất trải nghiệm và rút ngắn thời gian bàn giao cho dev.", "Design Tokens, Inputs, Cards, Dialog, Toast… for a consistent experience and faster handoff to developers.")],
+          ["check", L("UI QA sau bàn giao.", "UI QA after handoff."), L("Thiết lập quy trình kiểm thử giao diện để kiểm soát luồng thao tác và giao diện trước khi vận hành nội bộ.", "Set up a UI QA process to verify flows and interface before internal rollout.")],
+        ],
+        bd: "linear-gradient(160deg,#6f7683 0%,#3b404c 36%,#1c1f26 70%,#0a0b0d 100%)", mock: { t: L("Bệnh án điện tử", "Electronic medical record"), cls: "", acc: "#111" },
+      },
+      {
+        slug: "medlatec-web", cats: ["health"], tags: ["#Healthcare", "#Web"], cover: "med-hero", video: "medlatec",
+        shots: [["med-hero", "web", L("Trang chủ và menu dịch vụ — cấu trúc lại điều hướng và CTA đặt lịch/tư vấn xuyên suốt", "Home page and services menu — restructured navigation with persistent booking and consultation CTAs")], ["med-booking", "web", L("Đặt lịch thăm khám — rút gọn biểu mẫu và luồng chọn dịch vụ, chi nhánh theo tỉnh thành", "Appointment booking — streamlined form with province-based clinic selection")], ["med-home", "web", L("Toàn bộ trang chủ — chuẩn hóa lưới hiển thị và Design System đồng bộ từ 1280px đến 1920px", "Full home page — standardised grid and Design System consistent from 1280px to 1920px")]],
+        title: [L("Medlatec. Web hệ thống y tế,", "Medlatec. A healthcare system website,"), L("từ đặt lịch đến tra cứu.", "from booking to lookup.")],
+        short: "Medlatec", sub: L("Medlatec, website hệ thống y tế", "Medlatec healthcare system website"), kind: L("Healthcare / Web", "Healthcare / Web"), year: "2022",
+        prompt: L("Đặt lịch khám trong vài bước.", "Book a visit in a few steps."),
+        lead: L("Thiết kế website cho hệ thống y tế Medlatec: trang chủ, đặt lịch khám, tra cứu kết quả, dịch vụ y tế, đội ngũ chuyên gia, tin tức và hướng dẫn khách hàng.", "Designed the website for the Medlatec healthcare system: home page, appointment booking, result lookup, medical services, expert team, news and customer guides."),
+        role: L("UX/UI Designer", "UX/UI Designer"),
+        extra: L("Thiết kế lại toàn bộ website trên PC và Mobile (1280–1920px), vượt qua kiểm thử chất lượng UI ở giai đoạn ghép code.", "Redesigned the whole website for PC and Mobile (1280–1920px) and passed UI quality testing at the code-integration stage."),
+        feats: [
+          ["layers", L("Chuẩn hóa đa nền tảng.", "Cross-platform consistency."), L("Thiết kế lại website Tập đoàn trên PC và Mobile, hiển thị nhất quán từ 1280px đến 1920px.", "Redesigned the group website for PC and Mobile, consistent from 1280px to 1920px.")],
+          ["check", L("Tối ưu luồng dịch vụ cốt lõi.", "Core service flows."), L("Tái cấu trúc Tra cứu kết quả, Đặt lịch lấy mẫu tận nơi và Trang cá nhân (hồ sơ PID/SID, lịch sử khám, chỉ số BMI).", "Restructured result lookup, home sample-collection booking and the personal page (PID/SID profile, visit history, BMI tracking).")],
+          ["search", L("Dựa trên nghiên cứu và kiểm thử.", "Research and testing."), L("Phỏng vấn người dùng và stakeholder, Persona, Empathy Map, khảo sát UI và Usability Testing trước khi bàn giao.", "User and stakeholder interviews, Persona, Empathy Map, UI survey and usability testing before handoff.")],
+          ["shapes", L("Xây dựng Design System.", "Building the Design System."), L("Thư viện chuẩn: Design Tokens, Button, Card, Field, Dialog, Toast… giúp phối hợp nhanh với đội phát triển.", "A standard library: Design Tokens, Button, Card, Field, Dialog, Toast… for faster work with developers.")],
+        ],
+        bd: "linear-gradient(160deg,#2f95e6 0%,#186ba8 36%,#0c3558 70%,#07101a 100%)", mock: { t: L("Đặt lịch khám", "Book a visit"), cls: "", acc: "#111" },
+      },
+    ],
+
+    experiments: [
+      { t: L("Tung Duc's Lab.", "Tung Duc's Lab."), d: L("Chiếc máy nghe đĩa than gỗ nâu kiểu cũ dựng bằng Blender: bấm công tắc Play, kéo cần kim để tua, vặn pitch, rồi di chuyển và xoay nó trong 3D. Nghe trọn Sonata Ánh trăng.", "A vintage brown-wood record player modelled in Blender: press Play, drag the tonearm to seek, turn the pitch knob, then move and rotate it in 3D. Plays the full Moonlight Sonata."), href: "labs/turntable.html", kind: "orb", video: "phono" },
+      { t: L("Component Library", "Component Library"), d: L("Thư viện thành phần cho giao diện AI: hộp nhập có viền phát sáng chạy quanh, tin nhắn, kế hoạch, nền chuyển động, kèm giao diện sáng tối.", "A component library for AI interfaces: a prompt input with a glowing border that rides around it, messages, plans, animated backgrounds, in light and dark."), href: "labs/components.html", kind: "orb", video: "comps" },
+      { t: L("Săn ảnh trời", "Sky photo planner"), d: L("Ứng dụng nhỏ cho người chụp phong cảnh và thiên văn: tính giờ vàng, giờ xanh, trăng và điểm săn sao theo nơi và ngày.", "A small app for landscape and astro photographers: golden hour, blue hour, the moon and a stargazing score for any place and date."), href: "labs/sky.html", kind: "orb", video: "sky" },
+    ],
+
+    about: {
+      kick: L("Giới thiệu", "About me"),
+      h: L("Sản phẩm phức tạp, thiết kế cho rõ ràng. Chứng minh bằng con số.", "Complex products, made clear. Proven by the numbers."),
+      p: [
+        L("Tôi là Trần Tùng Đức, Senior Product Designer tại Hà Nội, với hơn 6 năm thiết kế end-to-end, từ nghiên cứu người dùng đến design system và bàn giao dev. Tôi từng làm tại Capi Agency, Vietcombank Securities, Vinmec và Finpath AI, nơi tôi phụ trách ATX Trading với hơn 2 triệu người dùng.",
+          "I’m Tran Tung Duc, a Senior Product Designer in Hanoi with 6+ years of end-to-end experience, from user research to design systems and dev handoff. I’ve worked at Capi Agency, Vietcombank Securities, Vinmec and Finpath AI, where I own ATX Trading, used by 2M+ people."),
+        L("Tôi vẽ hành trình người dùng trước, xây design system để đội ngũ triển khai nhanh, rồi đo kết quả: retention +35%, CSAT 4.8/5 và NPS +15% trên ATX Trading; adoption +36% trên Finpath AI. Tôi dùng AI để rút bản demo đầu từ vài ngày xuống nửa ngày, và chụp ảnh ngoài giờ làm. Tôi đang mở cơ hội cho vị trí Product Designer và UX/UI Designer tại Hà Nội (onsite, hybrid hoặc remote).",
+          "I map the user journey first, build design systems teams can ship from, then measure the outcome: retention +35%, CSAT 4.8/5 and NPS +15% on ATX Trading; adoption +36% on Finpath AI. I use AI to cut the first demo from days to half a day, and I take photographs outside work. I’m open to Product Designer and UX/UI Designer roles in Hanoi (on-site, hybrid or remote)."),
+      ],
+    },
+
+    journey: [
+      [L("Product Designer", "Product Designer"), "Finpath AI", L("Việt Nam", "Vietnam"), L("06/2024–10/2026", "Jun 2024–Oct 2026")],
+      [L("UX/UI Designer (onsite)", "UX/UI Designer (onsite)"), "Vietcombank Securities", L("Việt Nam", "Vietnam"), L("12/2023–06/2024", "Dec 2023–Jun 2024")],
+      [L("UX/UI Designer (onsite)", "UX/UI Designer (onsite)"), "Vinmec", L("Việt Nam", "Vietnam"), L("06/2023–12/2023", "Jun 2023–Dec 2023")],
+      [L("UX/UI Designer, dẫn dắt 12 intern/fresher", "UX/UI Designer, mentoring 12 interns and freshers"), "Capi Agency", L("Việt Nam", "Vietnam"), L("06/2020–06/2023", "Jun 2020–Jun 2023")],
+      [L("Thương mại điện tử", "E-Commerce"), L("Đại học Thương mại (từ xa)", "Thuong Mai University (remote)"), L("Việt Nam", "Vietnam"), L("2026–nay", "2026–now")],
+      [L("Thương mại điện tử", "E-Commerce"), L("Cao đẳng FPT Polytechnic Hà Nội", "FPT Polytechnic College Hanoi"), L("Việt Nam", "Vietnam"), "2020–2023"],
+    ],
+
+    stackGroups: [
+      [L("Thiết kế sản phẩm", "Product Design"), ["UX Flow", "IA", "Wireframe", "Prototype", "UI Kit / Design System", "Microcopy", "Figma", "AI & Interaction Design", "Prompt Engineering UX", "Generative UI"]],
+      [L("Nghiên cứu và chiến lược", "Research & Strategy"), ["Customer Journey", "Service Blueprint", "Insight Synthesis", "UAT", "CSAT / NPS / SLA", "Usability Testing for AI Accuracy", "Product Strategy & Growth"]],
+      [L("Công cụ", "Tools"), ["Figma", "Framer", "Pencil", "Spline", "Adobe PS/AI", "HTML/CSS", "Claude", "AI Motion", "Photography"]],
+      [L("AI", "AI"), ["Claude", "Cursor", "Perplexity", "NotebookLM", "Prototype", "AI & Interaction Design", "AI Motion", "Usability Testing for AI Accuracy", "Prompt Engineering UX", "Generative UI"]],
+      [L("Lãnh đạo và phối hợp", "Leadership & Collaboration"), ["Mentoring", "Design review", "PM", "BA", "Dev", "Data", "Marketing", "Product Strategy & Growth"]],
+    ],
+    // lưới công cụ (tên, ký hiệu, màu khi rê chuột)
+    tools: [["Figma", "Fi", "#f24e1e"], ["Framer", "Fr", "#0099ff"], ["Pencil", "Pe", "#ffd02f"], ["Spline", "Sp", "#ff5ea8"], ["Photoshop", "Ps", "#31a8ff"], ["Illustrator", "Ai", "#ff9a00"], ["Claude", "Cl", "#d97757"], ["Cursor", "Cu", "#ffffff"], ["Perplexity", "Px", "#20b8cd"], ["NotebookLM", "Nb", "#4285f4"], ["HTML/CSS", "Ht", "#e44d26"]],
+
+    quote: { text: "Design is not just what it looks like and feels like. Design is how it works.", by: "Steve Jobs" },
+
+    chat: {
+      greeting: L("Chào bạn, tôi trả lời dựa trên nội dung có trên site này. Bạn có thể hỏi về dự án, công cụ hoặc quá trình làm việc.", "Hi, I answer from what is on this site. Ask about the work, the tools or how I work."),
+      chips: [L("Bạn làm gì?", "What do you do?"), L("Cho tôi xem dự án", "Show me your work"), L("Bạn dùng công cụ gì?", "Which tools do you use?"), L("Liên hệ thế nào?", "How can I reach you?")],
+      alertTitle: L("Ngoài phạm vi", "Out of scope"),
+      steps: [L("Đọc câu hỏi", "Reading the question"), L("Tìm trong nội dung site", "Searching this site"), L("Soạn câu trả lời", "Writing the answer")],
+      working: L("Đang xử lý", "Working"), done: L("Đã xử lý trong", "Done in"), stop: L("Dừng", "Stop"), jump: L("Tin mới nhất", "Latest reply"),
+      error: L("Không trả lời được lúc này. Bạn thử lại nhé.", "Couldn't answer right now. Please try again."), tooLong: L("Câu hỏi tối đa 500 ký tự.", "Questions are limited to 500 characters."),
+    },
+  };
+
+  /* Chuỗi dùng trong JS (câu trả lời chat, tiêu đề Markdown...) */
+  const STR = {
+    vi: {
+      work: "Dự án nổi bật: ", workTail: ". Hỏi tên dự án để biết thêm.", role: "Vai trò: ", contact: (e) => `Bạn có thể gửi email tới ${e}, nhắn qua LinkedIn, hoặc bấm nút CV của tôi ở đầu trang để mở CV.`,
+      fallback: "Tôi chỉ trả lời dựa trên nội dung có trên site này. Bạn thử hỏi về dự án, công cụ, quá trình làm việc hoặc cách liên hệ nhé.", at: "tại",
+      mm: { work: "CÁC DỰ ÁN", cases: "dự án", all: "Xem tất cả", exp: "DỰ ÁN CÁ NHÂN", expFoot: "Làm với sự hỗ trợ của AI", expMore: "Xem tại đây", soon: "Sắp có link", live: "Dự án cá nhân" },
+      h: { work: "Dự án", exp: "Dự án cá nhân", about: "Giới thiệu", journey: "Hành trình", stack: "Công cụ", contact: "Liên hệ" },
+      re: { work: /dự án|du an|project|làm gì|xem/, stack: /công cụ|cong cu|kỹ năng|stack|figma|dùng/, contact: /liên hệ|lien he|email|gọi|đặt lịch|thuê|contact/, journey: /hành trình|kinh nghiệm|quá trình|đi làm|capi|finpath|học/, who: /bạn là ai|giới thiệu|ai/ },
+    },
+    en: {
+      work: "Selected work: ", workTail: ". Ask about any of them for details.", role: "Role: ", contact: (e) => `You can email ${e}, find me on LinkedIn, or open My Resume at the top of the page.`,
+      fallback: "I can only answer from what is on this site. Try asking about the work, the tools, how I work or how to get in touch.", at: "at",
+      mm: { work: "CASE STUDIES", cases: "case studies", all: "Browse all works", exp: "PERSONAL PROJECTS", expFoot: "Built with AI assistance", expMore: "See them here", soon: "Link coming soon", live: "Personal project" },
+      h: { work: "Work", exp: "Personal projects", about: "About me", journey: "Journey", stack: "Tools", contact: "Contact" },
+      re: { work: /work|project|case|portfolio|what do you do|show/, stack: /tool|skill|stack|figma|use/, contact: /contact|reach|email|call|book|hire|talk/, journey: /journey|career|experience|background|study|education|capi|finpath/, who: /who|about|you/ },
+    },
+  };
+
+  /* chọn ngôn ngữ: đã lưu > tiếng Anh (mặc định) */
+  let lang = "en";
+  try { const s = localStorage.getItem("lang"); if (s === "en" || s === "vi") lang = s; } catch (e) { }
+  const pick = v => {
+    if (Array.isArray(v)) return v.map(pick);
+    if (v && typeof v === "object") { if (v.__l) return v[lang]; const o = {}; for (const k in v) o[k] = pick(v[k]); return o; }
+    return v;
+  };
+  window.LANG = lang;
+  window.STR = STR[lang];
+  window.SITE = pick(DATA);
+  document.documentElement.lang = lang;
+})();

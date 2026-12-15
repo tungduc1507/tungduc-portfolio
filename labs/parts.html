@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="vi" class="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>parts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Caveat:wght@400..700&family=TikTok+Sans:opsz,wght@12..36,300..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+/* Khung xem trước các thành phần của site: dùng đúng CSS của site, chỉ đặt lại chỗ đứng để chúng nằm gọn trong một khung. */
+html,body{height:100%;margin:0;overflow:hidden;background:var(--background)}
+.stage{position:absolute;inset:0;display:grid;place-items:center;overflow:auto;padding:24px}
+.stage>*{max-width:100%}
+.stage.top{place-items:start center}
+.cap-hint{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-size:13px;color:var(--muted-foreground);pointer-events:none;padding:0 20px}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center}
+.stage .theme-toggle{position:static}
+.stage .cookie{position:absolute;left:auto;right:16px;bottom:16px}
+.stage .side-nav{display:flex;position:absolute;left:12px;top:50%}
+.hdr{display:flex;align-items:center;gap:8px;position:relative;top:-40px}
+.hdr .nav-wrap{pointer-events:auto}
+.rail-pane{position:absolute;inset:0;overflow:auto;scroll-behavior:smooth}
+.rail-pane section{height:100vh;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:500;letter-spacing:-.02em;border-bottom:1px solid var(--fg-5)}
+.rail-pane section small{display:block;font-size:13px;color:var(--muted-foreground);font-weight:400;letter-spacing:0;margin-top:8px;text-align:center}
+.mini-btn{height:34px;padding:0 14px;border-radius:99px;border:1px solid var(--border);font-size:13px}
+.count{font-size:13px;color:var(--muted-foreground)}
+.ft{zoom:.62;width:1200px;max-width:none;align-self:start}
+.sc{zoom:.5;width:1200px;max-width:none;align-self:start}
+.media-box{position:relative;width:min(560px,100%);aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#0a0a0a}.media-box video{width:100%;height:100%;object-fit:cover;display:block}
+.acc-box{width:min(24rem,100%)}.acc-box .hero-list{max-width:none;padding:0;justify-self:stretch}
+.fr{width:min(520px,calc(100% - 80px));padding:48px 32px;text-align:center;font-size:14px;color:var(--muted-foreground)}
+.avt{width:min(360px,100%)}
+.photos-box{width:min(620px,100%)}.photos-box .photos{height:300px;padding:0;gap:12px}
+</style>
+</head>
+<body>
+<div class="stage" id="stage"></div>
+<script src="../js/content.js"></script>
+<script src="../js/fx.js"></script>
+<script src="../js/tiles.js"></script>
+<script src="../js/wall-figma.js"></script>
+<script>
+const q = new URLSearchParams(location.search), C = q.get('c') || 'nav';
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), sleep = ms => new Promise(r => setTimeout(r, ms)), rand = (a, b) => a + Math.random() * (b - a);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const S = window.SITE, STR = window.STR, st = $('#stage'), EN = (() => { try { return localStorage.getItem('lang') !== 'vi'; } catch (e) { return false; } })();
+const T = (vi, en) => EN ? en : vi;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const ic = (n, c = '') => `<svg class="i ${c}"><use href="#i-${n}"/></svg>`;
+if (q.get('dark') === '0') document.documentElement.classList.remove('dark');
+addEventListener('message', e => { if (e.data && e.data.theme) document.documentElement.classList.toggle('dark', e.data.theme === 'dark'); });
+const hint = t => { const p = document.createElement('p'); p.className = 'cap-hint'; p.textContent = t; document.body.append(p); };
+
+(async () => {
+  const html = await (await fetch('../index.html')).text(), doc = new DOMParser().parseFromString(html, 'text/html');
+  document.body.prepend(document.importNode(doc.querySelector('svg'), true));
+  const tpl = s => document.importNode(doc.querySelector(s), true);
+  const P = {};
+
+  /* ---------- Floating Nav ---------- */
+  P.nav = () => {
+    const h = document.createElement('div'); h.className = 'hdr'; h.append(tpl('.nav-wrap'), tpl('#resumeCta'));
+    st.append(h); const navEl = $('#nav'), list = $('#navList'), pill = $('#navPill'), items = $$('.nav-item', list), wrap = $('.nav-wrap');
+    let active = 'home';
+    const place = () => { const it = items.find(i => i.dataset.sec === active) || items[0]; pill.style.width = it.offsetWidth + 'px'; pill.style.transform = `translateX(${it.offsetLeft}px)`; pill.style.height = it.offsetHeight + 'px'; };
+    new ResizeObserver(place).observe(list); list.addEventListener('transitionend', place);
+    items[0].classList.add('active'); place(); document.fonts && document.fonts.ready.then(place);
+    const setActive = id => { active = id; items.forEach(i => i.classList.toggle('active', i.dataset.sec === id)); place(); };
+    items.forEach(i => i.addEventListener('click', e => { e.preventDefault(); setActive(i.dataset.sec); }));
+    const menus = { menuWork: $('#menuWork'), menuExp: $('#menuExp') }, filled = {};
+    const data = {
+      menuWork: () => ({ label: T('Dự án', 'Projects'), foot: `${S.projects.length} ${T('dự án', 'case studies')}`, more: T('Xem tất cả', 'View all'), items: S.projects.map(p => ({ icon: p.feats[0][0], t: p.short, d: `${p.sub} · ${p.year}`, year: p.year, thumb: `<div class="mm-bd" style="background:${p.bd}"></div>` })) }),
+      menuExp: () => ({ label: T('Thử nghiệm', 'Experiments'), foot: T('Dự án cá nhân', 'Personal projects'), more: T('Xem tất cả', 'View all'), items: S.experiments.map((e, i) => ({ icon: ['cpu', 'sparkles'][i % 2], t: e.t, d: e.href === '#' ? T('Sắp ra mắt', 'Coming soon') : 'labs', year: T('Chạy thật', 'Live'), text: e.d, thumb: `<div class="mm-bd" style="background:radial-gradient(70% 90% at 60% 40%,#2c2c2c,#0a0a0a)"><div class="mm-orb">${ic(i % 2 ? 'sparkles' : 'cpu', 's24')}</div></div>` })) }),
+    };
+    const fill = id => {
+      if (filled[id]) return; filled[id] = 1; const d = data[id](), m = menus[id];
+      const prev = i => `<div class="mm-thumb">${i.thumb}</div><div class="mm-pt"><b>${esc(i.t)}</b>${i.text ? `<p>${esc(i.text)}</p>` : ''}<span><i>${esc(i.d.split(' · ')[0])}</i><i>${esc(i.year)}</i></span></div>`;
+      m.innerHTML = `<div class="mm-body"><div class="mm-prev">${prev(d.items[0])}</div><div class="mm-list"><p class="mm-label">${esc(d.label)}</p><ul>${d.items.map((i, k) => `<li><a href="#" role="menuitem" data-k="${k}"><span class="mm-ic">${ic(i.icon)}</span><span class="mm-tx"><b>${esc(i.t)}</b><small>${esc(i.d)}</small></span></a></li>`).join('')}</ul></div></div><div class="mm-foot"><span>${esc(d.foot)}</span><a href="#">${esc(d.more)} →</a></div>`;
+      const pv = $('.mm-prev', m);
+      $$('.mm-list a', m).forEach(a => { a.addEventListener('mouseenter', () => { pv.innerHTML = prev(d.items[+a.dataset.k]); $$('.mm-list a', m).forEach(x => x.classList.toggle('on', x === a)); }); a.addEventListener('click', e => e.preventDefault()); });
+    };
+    const closeAll = () => { Object.values(menus).forEach(m => m.classList.remove('open')); $$('[data-menu]').forEach(b => { b.setAttribute('aria-expanded', 'false'); b.classList.remove('menu-open'); }); };
+    let colT = 0, menuT = 0, intentT = 0;
+    const trackPill = (ms = 560) => { const t0 = performance.now(); (function f() { place(); if (performance.now() - t0 < ms) requestAnimationFrame(f); })(); };
+    const expand = on => { if (navEl.classList.contains('expanded') === on) return; navEl.classList.toggle('expanded', on); trackPill(); };
+    const openMenu = b => { const id = b.dataset.menu, m = menus[id]; if (m.classList.contains('open')) return; closeAll(); fill(id); const w = Math.min(720, innerWidth - 16), wr = wrap.getBoundingClientRect(), want = b.getBoundingClientRect().left - wr.left - 10; m.style.left = Math.max(8 - wr.left, Math.min(want, innerWidth - 8 - w - wr.left)) + 'px'; m.classList.add('open'); b.setAttribute('aria-expanded', 'true'); b.classList.add('menu-open'); };
+    wrap.addEventListener('pointerenter', e => { if (e.pointerType !== 'mouse') return; clearTimeout(colT); clearTimeout(menuT); expand(true); });
+    wrap.addEventListener('pointerleave', e => { if (e.pointerType !== 'mouse') return; clearTimeout(intentT); colT = setTimeout(() => expand(false), 240); menuT = setTimeout(closeAll, 200); });
+    wrap.addEventListener('focusin', () => { clearTimeout(colT); expand(true); });
+    wrap.addEventListener('focusout', e => { if (!wrap.contains(e.relatedTarget)) colT = setTimeout(() => expand(false), 240); });
+    items.forEach(it => it.addEventListener('pointerenter', e => { if (e.pointerType !== 'mouse') return; clearTimeout(intentT); intentT = setTimeout(() => it.dataset.menu ? openMenu(it) : closeAll(), 70); }));
+    $$('[data-menu]').forEach(b => b.addEventListener('click', e => { e.stopImmediatePropagation(); e.preventDefault(); const m = menus[b.dataset.menu]; if (m.classList.contains('open')) closeAll(); else openMenu(b); }, true));
+    document.addEventListener('keydown', e => e.key === 'Escape' && closeAll());
+    $('#resumeCta').href = '#'; $('#resumeCta').removeAttribute('target');
+    hint(T('Chỉ vào thanh để mở nhãn; Dự án và Thử nghiệm mở menu có xem trước.', 'Point at the bar to open its labels; Projects and Experiments open menus with a preview.'));
+  };
+
+  /* ---------- Expandable Action Bar ---------- */
+  P.bar = () => {
+    const defs = [['copy', T('Sao chép', 'Copy')], ['sparkles', T('Gợi ý', 'Suggest')], ['replay', T('Làm lại', 'Redo')], ['plus', T('Thêm', 'Add')], ['x', T('Đóng', 'Close')]];
+    st.innerHTML = `<div class="nav-wrap"><nav class="nav glass" id="nav" style="border-radius:9999px"><ul id="navList"><span class="nav-pill" id="navPill"></span>${defs.map(([i, l], k) => `<li><button class="nav-item${k ? '' : ' active'}" type="button" data-sec="${i}">${ic(i)}<span class="nav-label"><span>${l}</span></span></button></li>`).join('')}</ul></nav></div>`;
+    const navEl = $('#nav'), list = $('#navList'), pill = $('#navPill'), items = $$('.nav-item', list), wrap = $('.nav-wrap'); let active = 'copy', colT = 0;
+    const place = () => { const it = items.find(i => i.dataset.sec === active) || items[0]; pill.style.width = it.offsetWidth + 'px'; pill.style.transform = `translateX(${it.offsetLeft}px)`; pill.style.height = it.offsetHeight + 'px'; };
+    new ResizeObserver(place).observe(list); list.addEventListener('transitionend', place); place(); document.fonts && document.fonts.ready.then(place);
+    const track = (ms = 560) => { const t0 = performance.now(); (function f() { place(); if (performance.now() - t0 < ms) requestAnimationFrame(f); })(); };
+    const expand = on => { if (navEl.classList.contains('expanded') === on) return; navEl.classList.toggle('expanded', on); track(); };
+    wrap.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { clearTimeout(colT); expand(true); } });
+    wrap.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') colT = setTimeout(() => expand(false), 240); });
+    wrap.addEventListener('focusin', () => { clearTimeout(colT); expand(true); }); wrap.addEventListener('focusout', e => { if (!wrap.contains(e.relatedTarget)) colT = setTimeout(() => expand(false), 240); });
+    items.forEach(i => i.addEventListener('click', () => { active = i.dataset.sec; items.forEach(x => x.classList.toggle('active', x === i)); place(); }));
+    hint(T('Chỉ vào hoặc Tab vào thanh: các biểu tượng mở thành nhãn.', 'Point at it or tab into it: the icons open into labels.'));
+  };
+
+  /* ---------- Section Rail ---------- */
+  P.rail = () => {
+    const secs = [[T('Giới thiệu', 'Introduction')], [T('Quy trình', 'Process')], [T('Kết quả', 'Results')], [T('Tiếp theo', 'What’s next')]];
+    st.style.padding = 0; st.style.display = 'block';
+    st.innerHTML = `<div class="rail-pane" id="pane">${secs.map((s, i) => `<section id="s${i}"><div>${s[0]}<small>${T('Cuộn khung: vạch của phần đang xem sáng lên. Chỉ vào vạch để thấy tên phần.', 'Scroll the frame: the tick for the section on screen lights up. Point at a tick to name it.')}</small></div></section>`).join('')}</div>
+      <div class="side-nav" id="sideNav"><nav aria-label="Sections" style="grid-template-rows:repeat(${secs.length},24px)">${secs.map((s, i) => `<a href="#s${i}" aria-label="${s[0]}"><span></span></a>`).join('')}</nav><div class="side-labels" aria-hidden="true">${secs.map(s => `<div>${s[0]}</div>`).join('')}</div></div>`;
+    const pane = $('#pane'), links = $$('#sideNav a'), labs = $$('#sideNav .side-labels div'); let cur = -1;
+    const set = k => { if (k === cur) return; cur = k; links.forEach((a, j) => { const sc = [1, .68, .44, .25][Math.min(3, Math.abs(j - k))]; a.classList.toggle('active', j === k); a.firstElementChild.style.transform = `scaleX(${sc})`; }); labs.forEach((l, j) => l.classList.toggle('active', j === k)); };
+    const onScroll = () => { const line = pane.scrollTop + pane.clientHeight * .42; let k = 0; $$('section', pane).forEach((s, i) => { if (s.offsetTop <= line) k = i; }); set(k); };
+    pane.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    links.forEach((a, i) => a.addEventListener('click', e => { e.preventDefault(); $('#s' + i).scrollIntoView({ behavior: 'smooth' }); }));
+  };
+
+  /* ---------- Handwritten Quote (+ dùng lại ở Footer) ---------- */
+  const buildQuote = q => {
+    const words = ('“' + S.quote.text + '”').split(' '); let t = 0; const html = [];
+    words.forEach((w, wi) => { const dur = Math.max(34, w.length * 34), br = /[.!?]”?$/.test(w) && wi < words.length - 1; html.push(`<span class="w"><span class="ink" style="--dur:${dur}ms;--del:${t}ms">${esc(w)}</span><span class="tip" style="--dur:${dur}ms;--del:${t}ms"></span></span>`); t += dur + 60 + (br ? 250 : 0); });
+    const se = words.findIndex(w => /[.!?]$/.test(w)); const parts = html.map((h, i) => h + (i === se ? '<br>' : ' ')).join('');
+    q.classList.remove('go'); q.innerHTML = `<blockquote><p class="sr-only">“${esc(S.quote.text)}”</p><p aria-hidden="true">${parts}</p></blockquote><figcaption class="cap"><span class="rule2"></span><span class="who">${esc(S.quote.by)}</span></figcaption>`;
+    requestAnimationFrame(() => requestAnimationFrame(() => q.classList.add('go')));
+  };
+  P.quote = () => { st.innerHTML = `<figure class="quote" id="quote"></figure><button class="mini-btn" id="again" style="position:absolute;bottom:18px">${T('Viết lại', 'Write it again')}</button>`; buildQuote($('#quote')); $('#again').onclick = () => buildQuote($('#quote')); };
+
+  /* ---------- Footer ---------- */
+  P.footer = () => {
+    const f = tpl('.footer'); f.classList.add('ft'); st.classList.add('top'); st.style.padding = '12px 0'; st.append(f);
+    f.querySelector('#cookiesBtn') && f.querySelector('#cookiesBtn').remove();
+    buildQuote($('#quote', f));
+    const link = (id, href) => { const a = $('#' + id, f); if (a) a.href = href; }; link('fMail', 'mailto:'); link('fIn', '#'); link('fGh', '#');
+    $('#creditName', f).textContent = S.firstName || S.name;
+    $('#giant', f).textContent = S.brand || 'tungduc';
+    $$('.foot-cols a', f).forEach(a => { a.addEventListener('click', e => e.preventDefault()); FX.scrambleLink(a); });
+    const gi = $('#giant', f); const fitG = () => { gi.style.fontSize = ''; gi.style.display = 'inline-block'; const base = parseFloat(getComputedStyle(gi).fontSize), w = gi.scrollWidth; gi.style.display = ''; gi.style.fontSize = Math.min(base * 1200 * 1.07 / w, 800) + 'px'; }; fitG(); document.fonts && document.fonts.ready.then(fitG);
+    const dlg = $('#agentDialog', f), pre = $('#agentPre', f); const md = () => `# ${S.name}\n\n> ${S.intro[0].a}\n\n## ${T('Dự án', 'Projects')}\n${S.projects.map(p => `- **${p.short}** (${p.year}) — ${p.sub}`).join('\n')}`;
+    $('#agentBtn', f).onclick = () => { pre.textContent = md(); dlg.showModal(); }; $('#agentClose', f).onclick = () => dlg.close(); $('#agentCopy', f).onclick = () => navigator.clipboard && navigator.clipboard.writeText(md()); dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  };
+
+  /* ---------- Agent View ---------- */
+  P.agent = () => {
+    const f = tpl('.footer'), credit = $('.credit', f); credit.querySelector('#cookiesBtn') && credit.querySelector('#cookiesBtn').remove(); st.append(credit);
+    $('#creditName', credit).textContent = S.firstName || S.name;
+    const dlg = $('#agentDialog', credit), pre = $('#agentPre', credit); const md = () => `# ${S.name} — Portfolio\n\n> ${S.intro[0].a}\n\n## ${T('Dự án', 'Projects')}\n${S.projects.map(p => `- **${p.short}** (${p.year}) — ${p.sub}. ${p.lead}`).join('\n')}\n\n## ${T('Thử nghiệm', 'Experiments')}\n${S.experiments.map(e => `- **${e.t}** — ${e.d}`).join('\n')}`;
+    $('#agentBtn', credit).onclick = () => { pre.textContent = md(); dlg.showModal(); }; $('#agentClose', credit).onclick = () => dlg.close();
+    const cp = $('#agentCopy', credit); cp.onclick = () => { navigator.clipboard && navigator.clipboard.writeText(md()); };
+    dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+    hint(T('Mở để xem trang này dưới dạng Markdown, cách một AI agent đọc nó.', 'Open it to see this page as plain Markdown, the way an AI agent reads it.'));
+  };
+
+  /* ---------- Hold Action Button ---------- */
+  P.hold = () => {
+    st.innerHTML = '<div style="display:grid;gap:18px;justify-items:center"><div id="hb"></div><p class="count" id="cnt"></p></div>';
+    const btn = tpl('#holdBtn'); $('#hb').append(btn); const liq = $('#holdLiquid', btn), cnt = $('#cnt'); let n = 0; cnt.textContent = T('Nhấn giữ. Đã hoàn thành 0 lần.', 'Press and hold. Completed 0 times.');
+    const labels = $$('.labels span', btn); labels[0].textContent = T('Giữ để xác nhận', 'Hold to confirm'); labels[1].textContent = T('Giữ tiếp', 'Keep holding'); labels[2].textContent = T('Xong', 'Done'); btn.style.width = '170px';
+    let prog = 0, holding = false, t0 = 0, raf = 0, done = false; const DUR = 1500;
+    const paint = p => { liq.style.transform = `translateY(${115 - p * 115}%)`; };
+    const tick = n2 => { if (!holding) return; prog = clamp((n2 - t0) / DUR, 0, 1); paint(prog); if (prog >= 1) return complete(); raf = requestAnimationFrame(tick); };
+    const down = e => { if (e && e.button) return; holding = true; done = false; btn.classList.add('holding'); t0 = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); };
+    const up = () => { if (!holding) return; holding = false; cancelAnimationFrame(raf); if (done) return; btn.classList.remove('holding'); prog = 0; liq.style.transform = 'translateY(115%)'; };
+    const complete = () => { done = true; holding = false; n++; cnt.textContent = T(`Nhấn giữ. Đã hoàn thành ${n} lần.`, `Press and hold. Completed ${n} times.`); labels[1].style.opacity = 0; labels[2].style.opacity = 1; setTimeout(() => { btn.classList.remove('holding'); labels[1].style.opacity = labels[2].style.opacity = ''; prog = 0; liq.style.transform = 'translateY(115%)'; }, 900); };
+    btn.addEventListener('pointerdown', down); ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => btn.addEventListener(ev, up));
+    btn.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); down(); } }); btn.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') up(); });
+  };
+
+  /* ---------- Expanding Arrow Button / Metallic Link / Theme Toggle ---------- */
+  P.cta = () => { st.innerHTML = '<div class="row" id="r"></div>'; ['CV của tôi|My CV', 'Xem case study|Read the case study'].forEach(s => { const a = tpl('#resumeCta'); const [vi, en] = s.split('|'); a.href = '#'; a.removeAttribute('target'); a.removeAttribute('id'); a.querySelector('.cta-label').textContent = T(vi, en); a.querySelector('.sr-only').remove(); a.addEventListener('click', e => e.preventDefault()); $('#r').append(a); }); hint(T('Chỉ vào hoặc focus một nút: chip mũi tên mở rộng ra khắp nút.', 'Point at or focus one: the arrow chip opens across it.')); };
+  P.metal = () => { st.innerHTML = '<div class="row" id="r"></div>'; const a = $('.metal-btn', doc) ? document.importNode($('.metal-btn', doc), true) : null; if (!a) return; a.href = '#'; a.querySelector('.m-t').firstChild.textContent = T('Xem dự án ', 'See my work '); a.addEventListener('click', e => e.preventDefault()); $('#r').append(a); const b = a.cloneNode(true); b.querySelector('.m-t').firstChild.textContent = T('Liên hệ ', 'Get in touch '); b.addEventListener('click', e => e.preventDefault()); $('#r').append(b); hint(T('Ánh phản chiếu chạy quanh viền chrome; rê chuột để có vệt sáng.', 'A reflection travels around the chrome rim; hover for a sheen.')); };
+  P.theme = () => {
+    st.innerHTML = '<div style="display:grid;gap:16px;justify-items:center"><div id="tb"></div><p class="count">' + T('Giao diện mới lan ra từ nút như một vòng tròn.', 'The new theme spreads from the button as a circle.') + '</p></div>';
+    const w = tpl('.theme-toggle'), btn = $('#themeBtn', w); $('#tb').append(w); const root = document.documentElement, isDark = () => root.classList.contains('dark');
+    const apply = d => { root.classList.toggle('dark', d); parent.postMessage({ dsTheme: d ? 'dark' : 'light' }, '*'); };
+    btn.addEventListener('click', () => { const next = !isDark(); if (!document.startViewTransition || reduce) return apply(next); const r = btn.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2; root.style.setProperty('--theme-reveal-x', x + 'px'); root.style.setProperty('--theme-reveal-y', y + 'px'); root.style.setProperty('--theme-reveal-end', Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) * 1.15 + 'px'); root.classList.add('theme-reveal'); const vt = document.startViewTransition(() => apply(next)); vt.finished.finally(() => root.classList.remove('theme-reveal')); });
+  };
+
+  /* ---------- Morph-in Text ---------- */
+  P.morph = () => {
+    st.innerHTML = `<h2 class="big-line morph-in" id="h" style="max-width:640px;text-align:center"></h2><button class="mini-btn" id="again" style="position:absolute;bottom:18px">${T('Chạy lại', 'Replay')}</button>`;
+    const h = $('#h'); const run = () => { h.classList.remove('shown'); h.innerHTML = `<span aria-hidden="true">` + S.showcaseLine.split(' ').map((w, i) => `<span class="w" style="--i:${i}">${esc(w)}</span> `).join('') + '</span>'; void h.offsetWidth; requestAnimationFrame(() => requestAnimationFrame(() => h.classList.add('shown'))); };
+    run(); $('#again').onclick = run;
+  };
+
+  /* ---------- Cylinder Carousel ---------- */
+  P.carousel = () => {
+    st.style.padding = 0; st.innerHTML = '<div class="logos-panel" style="width:100%"><div class="carousel" id="carousel" role="application" tabindex="0"></div></div>';
+    const items = S.logos, n = items.length, car = $('#carousel');
+    car.innerHTML = items.map(([name, file, w, mode]) => `<div class="logo"><div class="logo-disc" data-m="${mode}"><img src="../assets/partners/${file}" alt="${esc(name)}" draggable="false" style="--w:${w}"></div></div>`).join('');
+    const els = $$('.logo', car), XS = [0, 73, 146, 232, 330, 445, 620, 826, 1000];
+    const cr = (t, a) => { const i = Math.min(a.length - 2, Math.max(0, Math.floor(t))), f = t - i, p0 = a[Math.max(0, i - 1)], p1 = a[i], p2 = a[i + 1], p3 = a[Math.min(a.length - 1, i + 2)]; return p1 + .5 * f * (p2 - p0 + f * (2 * p0 - 5 * p1 + 4 * p2 - p3 + f * (3 * (p1 - p2) + p3 - p0))); };
+    let p = 0, v = 0, drag = false, lx = 0, u = 1;
+    const render = () => { u = car.clientWidth / 1198; const size = 209 * u; car.style.height = Math.round(310 * u) + 'px'; els.forEach((el, i) => { let d = ((i - p) % n + n) % n; if (d > n / 2) d -= n; const a = Math.abs(d), s = .55 + .15 * Math.min(a, 4.2), x = Math.sign(d) * cr(Math.min(8, a * 2), XS) * u, y = (36.5 - 1.37 * Math.pow(a, 3.7)) * u; el.style.width = el.style.height = size.toFixed(2) + 'px'; el.style.margin = `${(-size / 2).toFixed(2)}px 0 0 ${(-size / 2).toFixed(2)}px`; el.style.transform = `translateX(${x.toFixed(2)}px) translateY(${y.toFixed(2)}px) scale(${s.toFixed(4)})`; el.style.zIndex = Math.round(s * 100); el.style.visibility = a > 3.35 ? 'hidden' : 'visible'; }); };
+    let last = performance.now(), hov = false; car.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hov = true; }); car.addEventListener('pointerleave', () => hov = false);
+    (function tick(t) { const dt = Math.min(.05, (t - last) / 1000); last = t; if (hov && !drag) v = 0; else if (!drag) { p += v * dt; v += ((reduce ? 0 : .35) - v) * Math.min(1, dt * 1.8); } render(); requestAnimationFrame(tick); })(last);
+    car.addEventListener('pointerdown', e => { drag = true; lx = e.clientX; v = 0; car.setPointerCapture(e.pointerId); }); car.addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - lx; lx = e.clientX; const k = 130 * u; p -= dx / k; v = -dx / k * 60; }); ['pointerup', 'pointercancel'].forEach(ev => car.addEventListener(ev, () => drag = false));
+    car.addEventListener('keydown', e => { if (e.key === 'ArrowRight') v = 3; if (e.key === 'ArrowLeft') v = -3; });
+    hint(T('Kéo, vuốt hoặc dùng phím mũi tên để lăn.', 'Drag, swipe or use the arrow keys to roll it.'));
+  };
+
+  /* ---------- Infinite Masonry ---------- */
+  P.wall = () => { st.classList.add('top'); st.style.padding = '12px'; st.innerHTML = '<div class="wall-wrap" style="width:100%;padding:0"><div class="wall-in" style="padding:0"><section class="wall-panel" style="max-height:calc(100vh - 24px)"><div class="wall" id="wall"></div></section></div></div>'; window.buildWall($('#wall')); };
+
+  /* ---------- Inline Video ---------- */
+  P.video = () => {
+    st.innerHTML = `<div class="media-box"><video class="inline-video" muted loop playsinline preload="none" poster="../assets/exp/phono.jpg" data-src="../assets/exp/phono.mp4" aria-label="${T('Máy nghe đĩa 3D', '3D turntable')}"></video></div>`;
+    const v = $('video'); const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !reduce) { if (!v.src) { v.src = v.dataset.src; v.load(); } const pr = v.play(); pr && pr.catch(() => { }); } else v.pause(); }), { threshold: .3 }); io.observe(v);
+    if (reduce) v.controls = true;
+    hint(T('Chỉ tải khi gần màn hình và chỉ chạy khi đang trong tầm nhìn.', 'It loads near the screen and plays only while in view.'));
+  };
+
+  /* ---------- Project Showcase ---------- */
+  P.showcase = () => {
+    const IMG = '../assets/projects/', p = S.projects.find(x => x.video && !x.locked) || S.projects[0];
+    const rule = '<div class="rule"><div class="rule-line"></div><span class="rule-dot l"></span><span class="rule-dot r"></span></div>';
+    const ch = '<svg viewBox="0 0 20 28" fill="currentColor" aria-hidden="true"><circle cx="5" cy="5" r="2"/><circle cx="10.5" cy="9.5" r="2"/><circle cx="16" cy="14" r="2"/><circle cx="10.5" cy="18.5" r="2"/><circle cx="5" cy="23" r="2"/></svg>';
+    const cta = l => `<span class="cta-orb"><span class="dots">${ch}</span><span class="arrows" aria-hidden="true">${('<span>' + ch + '</span>').repeat(5)}</span></span><span class="cta-label">${l}</span>`;
+    const media = p.video ? `<video class="inline-video" muted loop playsinline preload="none" poster="${IMG}video/${p.video}.jpg" data-src="${IMG}video/${p.video}.mp4" aria-hidden="true" tabindex="-1"></video>` : `<div class="mock shotimg"><img src="${IMG}${p.cover}.jpg" alt=""></div>`;
+    st.classList.add('top'); st.style.padding = 0;
+    st.innerHTML = `<article class="sc"><div class="frame">${rule}<header class="project-head"><h3>${esc(p.title[0])}<br class="br"> ${esc(p.title[1])}</h3><ul class="tags">${p.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul></header></div>
+      <div class="frame project-body"><div class="p-stack"><div class="p-grid"><div class="p-media"><div class="backdrop" style="--bd:${p.bd}"></div><div class="p-screen"><div class="inner"><div class="p-video">${media}</div></div><div class="p-prompt"><p><span>${esc(p.prompt)}</span></p><span class="send">${ic('spinner')}</span></div></div><div class="p-meta"><p class="n">${esc(p.sub)}</p><p class="r"><span>${esc(p.kind)}</span><span>${T('Năm', 'Year')}: ${esc(p.year)}</span></p></div></div>
+      <div class="p-text"><p class="lead">${esc(p.lead)}</p><div class="foot"><p class="m">${T('Vai trò', 'Role')}: ${esc(p.role)}</p><p>${esc(p.extra)}</p><a class="cta" href="#" onclick="return false">${cta(T('Xem thêm', 'Learn more'))}</a></div></div></div>
+      <ul class="feat">${p.feats.map(f => `<li>${ic(f[0])}<div><h4>${esc(f[1])}</h4><p>${esc(f[2])}</p></div></li>`).join('')}</ul></div></div></article>`;
+    const v = $('video'); if (v) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !reduce) { if (!v.src) { v.src = v.dataset.src; v.load(); } const pr = v.play(); pr && pr.catch(() => { }); } else v.pause(); }), { threshold: .3 }); io.observe(v); }
+  };
+
+  /* ---------- Hover Accordion ---------- */
+  P.accordion = () => {
+    st.innerHTML = '<div class="acc-box"><ul class="hero-list" id="heroList"></ul></div>'; const ul = $('#heroList');
+    ul.innerHTML = S.intro.map((it, i) => `<li class="${i === 1 ? 'open' : ''}"><button type="button" aria-expanded="${i === 1}">${esc(it.q)}</button><div class="acc"><p><span>${esc(it.a)}</span></p></div></li>`).join('');
+    const open = li => { $$('li', ul).forEach(x => { x.classList.remove('open'); x.firstElementChild.setAttribute('aria-expanded', 'false'); }); if (li) { li.classList.add('open'); li.firstElementChild.setAttribute('aria-expanded', 'true'); } };
+    $$('li', ul).forEach(li => { const b = li.firstElementChild; b.addEventListener('click', () => open(li.classList.contains('open') ? null : li)); b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') open(li); }); b.addEventListener('focus', () => open(li)); });
+    hint(T('Chỉ vào, focus hoặc chạm một hàng để mở; các hàng còn lại đóng.', 'Point at, focus or tap a row to open it; the others close.'));
+  };
+
+  /* ---------- Frame Rule ---------- */
+  P.frame = () => { st.style.padding = '0 24px'; st.innerHTML = `<div class="frame" style="width:100%;max-width:560px"><div class="rule"><div class="rule-line"></div><span class="rule-dot l"></span><span class="rule-dot r"></span></div><div class="fr">${T('Một phần có khung: hai bên là đường kẻ mảnh, vạch ngang chạy quá hai bên với một chấm ở mỗi chỗ giao.', 'A framed section: hairline sides, and a rule that runs past them with a dot at each crossing.')}</div><div class="rule"><div class="rule-line"></div><span class="rule-dot l"></span><span class="rule-dot r"></span></div></div>`; };
+
+  /* ---------- Following Avatar ---------- */
+  P.avatar = () => {
+    st.innerHTML = '<div class="avt illust-wrap" id="avatar"></div>'; const wrap = $('#avatar'); hint(T('Di con trỏ qua lại: các lớp trượt với độ sâu khác nhau.', 'Move the pointer side to side: each layer slides a different distance for depth.'));
+    fetch('../assets/illust.svg').then(r => r.text()).then(t => {
+      const d2 = new DOMParser().parseFromString(t, 'image/svg+xml'), svg = document.importNode(d2.documentElement, true); wrap.replaceChildren(svg);
+      const part = n => svg.querySelector(`[data-part="${n}"]`);
+      const defs = [['man', { y: 1.6, r: .9, f: .9, p: 0, d: 2 }], ['head', { r: 2.4, y: .8, f: .8, p: .6, d: 3 }], ['ui', { y: .8, r: .8, f: 1.1, p: 1, d: 3 }], ['cursor', { x: 9, y: 5, f: 1.3, p: .2, d: 4 }], ['camera', { r: -3.2, y: 1.8, f: 1.1, p: 1.9, d: 5 }], ['cat', { s: .035, y: .8, r: 1.2, f: 1.9, p: 0, d: 2 }], ['window', { r: 2.2, y: 5, f: 1.15, p: 2.4, d: 10 }], ['chat', { r: -3, y: 6, f: .95, p: .6, d: 8 }], ['orbit', { r: 3.2, y: 2.5, x: 3, f: .7, p: 2.9, d: 10 }], ['plane', { r: 5, x: 9, y: -7, f: .75, p: 3.1, d: 24 }]].map(([n, o]) => ({ el: part(n), x: 0, y: 0, r: 0, s: 0, f: 1, p: 0, d: 0, ...o })).filter(o => o.el);
+      const AMP = 1.4, PAR = 1.3; let hot = false, k = 0, tt = 0, mx = 0, my = 0, tx = 0, ty = 0, last = performance.now(), raf = 0;
+      const set = v => { if (v === hot) return; hot = v; if (v && !raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+      wrap.addEventListener('pointerenter', () => set(true)); wrap.addEventListener('pointerleave', () => set(false)); wrap.addEventListener('pointermove', e => { const r = wrap.getBoundingClientRect(); tx = ((e.clientX - r.left) / r.width - .5) * 2; ty = ((e.clientY - r.top) / r.height - .5) * 2; });
+      function tick(now) { const dt = Math.min(.05, (now - last) / 1000); last = now; k += ((hot ? 1 : 0) - k) * (1 - Math.exp(-(hot ? 5 : 3.2) * dt)); mx += (tx - mx) * (1 - Math.exp(-6 * dt)); my += (ty - my) * (1 - Math.exp(-6 * dt)); if (k > .002) tt += dt;
+        for (const o of defs) { const w = Math.sin((tt * o.f + o.p) * 2.4), w2 = Math.sin((tt * o.f * .73 + o.p * 1.7) * 2.4); const x = (o.x * w2 * AMP + mx * o.d * PAR) * k, y = (o.y * w * AMP + my * o.d * PAR * .7) * k, r = o.r * w2 * AMP * k, s = 1 + o.s * AMP * (.5 + .5 * w) * k; o.el.style.transform = `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px) rotate(${r.toFixed(2)}deg) scale(${s.toFixed(4)})`; }
+        if (hot || k > .002) raf = requestAnimationFrame(tick); else { raf = 0; defs.forEach(o => o.el.style.transform = ''); } }
+    });
+  };
+
+  /* ---------- Reveal Image (nhóm ảnh: chỉ vào một ảnh, các ảnh khác mờ đi) ---------- */
+  P.photos = () => {
+    const gr = ['linear-gradient(160deg,#f2c6a0,#c9788f 55%,#4b3a78)', 'linear-gradient(200deg,#8fd3c8,#3f7f9e 55%,#1b2b4b)', 'linear-gradient(150deg,#f6e3a1,#e48b4e 55%,#7a2f3a)'];
+    const photo = i => `<div class="photo" data-photo><div class="ph-in" style="--g:${gr[i]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3.5"/></svg></div><span class="mono" style="position:absolute;left:16px;bottom:14px;font-size:11px;color:#fff;opacity:.8">${T('ảnh', 'photo')} ${i + 1}</span></div>`;
+    st.innerHTML = `<div class="photos-box"><div class="photos" id="photos"><div class="col">${photo(0)}<div class="sq"></div></div>${photo(1)}<div class="col"><div class="sq"></div>${photo(2)}</div></div></div>`;
+    hint(T('Chỉ vào một ảnh: ảnh đó rõ lên, các ảnh khác mềm đi.', 'Point at a photo: it comes into focus while the others soften.'));
+  };
+
+  /* ---------- Consent Card ---------- */
+  P.cookie = () => {
+    st.innerHTML = `<div style="display:grid;gap:14px;justify-items:center"><p class="count" id="ans">${T('Chưa trả lời', 'Not answered yet')}</p><button class="mini-btn" id="again">${T('Cài đặt cookie', 'Cookie settings')}</button></div>`;
+    const el = tpl('#cookie'); el.removeAttribute('id'); document.body.append(el); const ans = $('#ans'); el.style.cssText = 'position:absolute;left:auto;right:16px;bottom:16px';
+    const set = c => { el.classList.remove('show'); ans.textContent = c === 'yes' ? T('Đã đồng ý', 'Accepted') : T('Đã từ chối', 'Declined'); };
+    $('#ckNo', el).onclick = () => set('no'); $('#ckYes', el).onclick = () => set('yes'); $('#again').onclick = () => el.classList.add('show'); setTimeout(() => el.classList.add('show'), 400);
+  };
+
+  (P[C] || P.nav)();
+})();
+</script>
+</body>
+</html>

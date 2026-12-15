@@ -22,7 +22,7 @@
   try { var t = localStorage.getItem('theme'); if (t === 'light') document.documentElement.classList.remove('dark'); } catch (e) {}
 </script>
 <link rel="preload" as="image" href="assets/camera/line.webp">
-<link rel="stylesheet" href="css/style.css?v=1797344954">
+<link rel="stylesheet" href="css/style.css?v=1797345101">
 </head>
 <body>
 
@@ -81,7 +81,8 @@
 <div class="edge-blur bottom" id="edgeBottom" aria-hidden="true"></div>
 
 <header class="site-header" id="siteHeader">
-  <div class="nav-wrap">
+  <div class="nav-wrap" id="navWrap">
+    <button class="nav-burger icon-fab glass" id="navBurger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav" style="border-radius:9999px"><svg class="i b-open" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg><svg class="i b-close"><use href="#i-x"/></svg></button>
     <nav class="nav glass" id="nav" aria-label="Primary" style="border-radius:9999px">
       <ul id="navList">
         <span class="nav-pill" id="navPill"></span>
@@ -281,6 +282,6 @@
 <script src="js/metal-ring.js?v=1797324522"></script>
 <script src="js/wall-figma.js?v=1797323821"></script>
 <script src="js/stack.js?v=1797269980"></script>
-<script src="js/main.js?v=1797325581"></script>
+<script src="js/main.js?v=1797345130"></script>
 </body>
 </html>

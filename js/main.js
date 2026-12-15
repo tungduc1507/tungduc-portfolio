@@ -165,6 +165,14 @@
       });
       $('.mm-foot a', m).addEventListener('click', () => closeAll());
     };
+    // mobile: burger opens a dropdown; Work / Experiments just scroll to their section
+    let navY = 0; const navWrap = $('#navWrap'), burger = $('#navBurger'), isMob = () => matchMedia('(max-width:639px)').matches;
+    const setNav = on => { if (on) navY = scrollY; navWrap.classList.toggle('open', on); burger.setAttribute('aria-expanded', String(on)); };
+    burger.addEventListener('click', e => { e.stopPropagation(); setNav(!navWrap.classList.contains('open')); });
+    document.addEventListener('click', e => { if (isMob() && !e.target.closest('#navWrap')) setNav(false); });
+    list.addEventListener('click', e => { if (isMob() && e.target.closest('.nav-item')) setNav(false); });
+    $$('[data-menu]').forEach(b => b.addEventListener('click', e => { if (!isMob()) return; e.stopImmediatePropagation(); const t = document.getElementById(b.dataset.sec); t && t.scrollIntoView({ behavior: 'smooth' }); setNav(false); }, true));
+    addEventListener('scroll', () => { if (isMob() && navWrap.classList.contains('open') && Math.abs(scrollY - navY) > 60) setNav(false); }, { passive: true });
     const closeAll = () => { Object.values(menus).forEach(m => m.classList.remove('open')); $$('[data-menu]').forEach(b => { b.setAttribute('aria-expanded', 'false'); b.classList.remove('menu-open'); }); };
     $$('[data-menu]').forEach(b => b.addEventListener('click', e => {
       e.stopPropagation(); const m = menus[b.dataset.menu], was = m.classList.contains('open'); closeAll();

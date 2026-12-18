@@ -18,7 +18,7 @@
   };
   const cursor = (root, T, el, ms, click) => { let c = $(root, '.wx-cur'); if (!c) { c = document.createElement('i'); c.className = 'wx-cur'; c.innerHTML = '<svg viewBox="0 0 20 20" width="22" height="22"><path d="M4 2l11 8.5-5 .8 3 5.7-2.2 1-3-5.7L4 16z" fill="#111" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/></svg>'; c.style.transform = 'translate(-30px,260px)'; root.append(c); } T.at(() => { const a = root.getBoundingClientRect(), b = el.getBoundingClientRect(); c.style.transform = `translate(${b.left - a.left + b.width * .6}px,${b.top - a.top + b.height * .55}px)`; }, ms); if (click) T.at(() => { c.classList.remove('tap'); void c.offsetWidth; c.classList.add('tap'); click(); }, ms + 750); };
   const dk = () => document.documentElement.classList.contains('dark');
-  const th = (d, l, alt) => `<img data-dk="${d}" data-lt="${l}" src="${dk() ? d : l}" alt="${alt}" draggable="false">`;
+  const th = (d, l, alt) => `<img loading="lazy" decoding="async" data-dk="${d}" data-lt="${l}" src="${dk() ? d : l}" alt="${alt}" draggable="false">`;
   const img = n => `assets/projects/${n}.jpg`;
 
   const CARDS = [

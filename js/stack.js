@@ -39,7 +39,7 @@
   ];
   function stackList(ul) {
     ul.classList.add('tiles');
-    ul.innerHTML = LOGOS.map(([n, f, h, w, fl]) => `<li class="group" title="${n}"><span class="lg" style="width:${w}px;height:${h}px"${fl ? ` data-f="${fl}"` : ''}><img class="mono" src="assets/logos/${f}.svg" alt="${n}" draggable="false"><img class="col" src="assets/logos/${f}.svg" alt="" aria-hidden="true" draggable="false"></span></li>`).join('');
+    ul.innerHTML = LOGOS.map(([n, f, h, w, fl]) => `<li class="group" title="${n}"><span class="lg" style="width:${w}px;height:${h}px"${fl ? ` data-f="${fl}"` : ''}><img loading="lazy" decoding="async" class="mono" src="assets/logos/${f}.svg" alt="${n}" draggable="false"><img loading="lazy" decoding="async" class="col" src="assets/logos/${f}.svg" alt="" aria-hidden="true" draggable="false"></span></li>`).join('');
     // phones can't hover: light one logo at a time, like the reference
     const items = [...ul.children], mq = matchMedia('(max-width: 767px)'); let i = -1, vis = false;
     new IntersectionObserver(e => vis = e[0].isIntersecting).observe(ul);

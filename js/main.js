@@ -186,7 +186,10 @@
     const wrap = navEl.closest('.nav-wrap');
     let colT = 0, menuT = 0, intentT = 0;
     const trackPill = (ms = 560) => { const t0 = performance.now(); (function f() { place(); if (performance.now() - t0 < ms) requestAnimationFrame(f); })(); };
-    const expand = on => { if (navEl.classList.contains('expanded') === on) return; navEl.classList.toggle('expanded', on); trackPill(); };
+    let past = false;
+    const expand = on => { on = on || past; if (navEl.classList.contains('expanded') === on) return; navEl.classList.toggle('expanded', on); trackPill(); };
+    const onScrollNav = () => { const p = scrollY > innerHeight * .8 && innerWidth >= 900; if (p === past) return; past = p; expand(p); };
+    addEventListener('scroll', onScrollNav, { passive: true }); addEventListener('resize', onScrollNav); onScrollNav();
     const openMenu = b => {
       const id = b.dataset.menu, m = menus[id]; if (m.classList.contains('open')) return; closeAll(); fill(id);
       const w = Math.min(720, innerWidth - 16), wr = wrap.getBoundingClientRect(), want = b.getBoundingClientRect().left - wr.left - 10;
@@ -288,8 +291,8 @@
     });
     // scenes: snow > rain > clouds > sun, one every 3s (2s on phones) while the hero is on screen;
     // a click on the empty hero advances immediately and stops the auto-cycle for good
-    const scenes = ['aurora', 'rain', 'snow', 'clouds', 'sun'], bg = $('#heroBg'), HOLD = 10000;    // Weather Sky: sceneDuration 10000 ms, fadeDuration 2500 ms (see css .wx)
-    let cur = 'aurora', held = 0, hovering = false, heroOn = true;
+    const scenes = ['rain', 'snow', 'clouds', 'sun', 'aurora'], bg = $('#heroBg'), HOLD = 7000;    // Weather Sky: sceneDuration 10000 ms, fadeDuration 2500 ms (see css .wx)
+    let cur = 'rain', held = 0, hovering = false, heroOn = true;
     bg.dataset.w = cur;
     const advance = () => { held = 0; cur = scenes[(scenes.indexOf(cur) + 1) % scenes.length]; bg.dataset.w = cur; bg.dispatchEvent(new CustomEvent('scenechange', { detail: cur })); };
     const inHero = e => { const r = bg.getBoundingClientRect(); return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom; };
@@ -318,7 +321,7 @@
      items grow and climb as they leave the centre, and the ones past |d| = 3.3 are hidden. Everything scales with the panel width. */
   (function logos() {
     const items = S.logos, n = items.length, car = $('#carousel');
-    car.innerHTML = items.map(([name, file, w, mode]) => `<div class="logo"><div class="logo-disc" data-m="${mode}"><img src="assets/partners/${file}" alt="${esc(name)}" draggable="false" style="--w:${w}"></div></div>`).join('');
+    car.innerHTML = items.map(([name, file, w, mode]) => `<div class="logo"><div class="logo-disc" data-m="${mode}"><img loading="lazy" decoding="async" src="assets/partners/${file}" alt="${esc(name)}" draggable="false" style="--w:${w}"></div></div>`).join('');
     const els = $$('.logo', car);
     // reference curve measured on the original (design pixels at a 1198px panel), d = distance from the centre in items:
     // x grows faster than d (sampled every half item), scale is linear in |d|, y bows downwards like a smile turned upside down
@@ -374,7 +377,8 @@
   function renderShowcase(list) {
     return list.map(p => {
       const i = S.projects.indexOf(p);
-      return `<article id="work-${p.slug}" class="reveal" style="scroll-margin-top:90px">
+      const hx = (String(p.bd).match(/#[0-9a-f]{6}/gi) || ['#555', '#333']);
+      return `<article id="work-${p.slug}" class="reveal has-amb" style="scroll-margin-top:90px;--a1:${hx[0]};--a2:${hx[1] || hx[0]}"><div class="amb" aria-hidden="true"></div>
         <div class="frame">${rule}<header class="project-head"><h3>${esc(p.title[0])}<br class="br"> ${esc(p.title[1])}</h3><ul class="tags">${p.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul></header></div>
         <div class="frame project-body"><div class="p-stack">
           <div class="p-grid">

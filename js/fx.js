@@ -13,8 +13,8 @@
     const state = { ctx, w: 0, h: 0, dpr: 1 };
     const resize = first => {
       const r = canvas.getBoundingClientRect();
-      state.dpr = Math.min(window.devicePixelRatio || 1, 2);
       state.w = Math.max(1, r.width); state.h = Math.max(1, r.height);
+      state.dpr = Math.min(window.devicePixelRatio || 1, 2, Math.max(1, Math.sqrt(2.0e6 / (state.w * state.h))));   // pixel budget: huge canvases drop toward 1x
       canvas.width = Math.round(state.w * state.dpr); canvas.height = Math.round(state.h * state.dpr);
       ctx.setTransform(state.dpr, 0, 0, state.dpr, 0, 0);
       // the first sync pass only sizes the canvas; the ResizeObserver's first callback (async) runs onResize
@@ -50,14 +50,14 @@
   const lerp = (a, b, k) => a + (b - a) * k;
 
   /** Runs `draw` while `kinds` is the live scene (and ~1.4s after, while the layer fades out). */
-  function scene(canvas, kinds, S, reset, draw) {
+  function scene(canvas, kinds, S, reset, draw, fps = 60) {
     let wasOn = false, offAt = 0;
     loop(canvas, (dt, t) => {
       const on = kinds.includes(mode()), now = performance.now();
       if (on && !wasOn) { reset && reset(); wasOn = true; offAt = 0; }
       if (!on) { if (wasOn) { wasOn = false; offAt = now + 2600; } if (now > offAt) { if (S.dirty) { S.ctx.clearRect(0, 0, S.w, S.h); S.dirty = false; } return; } }
       S.dirty = true; draw(dt, t, on);
-    }, 60);
+    }, fps);
   }
   /** pointer position + velocity relative to a canvas (smoothed) */
   function track(canvas) {
@@ -239,7 +239,7 @@ void main(){
       const st = cfg.aurora.stops;
       G.draw({ uTime: clock, uAmp: 1, uBlend: .5, uHeight: cfg.aurora.height, uGlow: .6, uBright: .8, uAlpha: .65, uLight: dark ? 0 : 1, uReveal: ease3(reveal),
         uS0: st ? st[0] : dark ? '#2b2b2b' : '#ffffff', uS1: st ? st[1] : dark ? '#4a4e58' : '#9aa0ad', uS2: st ? st[2] : dark ? '#2b2b2b' : '#ffffff' }, true);
-    });
+    }, 30);
     return true;
   }
 
@@ -275,7 +275,7 @@ void main(){
       } else fStr += (0 - fStr) * (1 - Math.exp(-6 * dt));
       vel += ((target - val) * 18 - vel * 2 * Math.sqrt(18)) * dt; val += vel * dt;
       G.draw({ ...P, uTime: clock, uReveal: ease3(intro), uAim: val, uFade: 1, uFocus: [fAng, Math.max(.06, .25 * P.uSpread), 1.4 * fStr] });
-    });
+    }, 30);
     return true;
   }
 

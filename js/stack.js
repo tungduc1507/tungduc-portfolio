@@ -84,7 +84,7 @@
     let W = 0, H = 0, yaw = .6, pitch = -.25, hover = -1, drag = null, inside = false, dirty = true, raf = 0, last = 0, vis = false, shown = true;
     const proj = nodes.map(() => ({ x: 0, y: 0, d: 0 }));
     let theme = readTheme(); function readTheme() { const s = getComputedStyle(canvas); const g = (k, d) => s.getPropertyValue(k).trim() || d; return { page: g('--background', '#fff'), ink: g('--foreground', '#171717'), muted: g('--muted-foreground', '#737373'), font: s.fontFamily || 'sans-serif' }; }
-    const resize = () => { const r = canvas.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); W = r.width; H = r.height; canvas.width = Math.round(W * d); canvas.height = Math.round(H * d); ctx.setTransform(d, 0, 0, d, 0, 0); dirty = true; };
+    const resize = () => { const r = canvas.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2, Math.max(1, Math.sqrt(2.2e6 / Math.max(1, r.width * r.height)))); W = r.width; H = r.height; canvas.width = Math.round(W * d); canvas.height = Math.round(H * d); ctx.setTransform(d, 0, 0, d, 0, 0); dirty = true; };
     const front = d => (1 - d) / 2, lit = i => hover < 0 || i === hover || nb[hover].has(i);
     function paint() {
       ctx.clearRect(0, 0, W, H);
@@ -143,7 +143,7 @@
   function dust(host) {
     const cv = host.querySelector('canvas'), ctx = cv.getContext('2d'); let w = 0, h = 0, ps = [], dpr = Math.min(devicePixelRatio || 1, 2), mx = 0, my = 0, tx = 0, ty = 0, raf = 0, vis = false, dark = document.documentElement.classList.contains('dark');
     const mk = () => ({ x: Math.random() * w, y: Math.random() * h, tx: 0, ty: 0, r: Math.random() < .12 ? 1.5 + Math.random() * .6 : Math.random() < .5 ? 1 : .55, a: 0, ta: +(Math.random() * .65 + .15).toFixed(2), tw: Math.random() * 6.28, ts: .0006 + Math.random() * .0016, dx: (Math.random() - .5) * .1, dy: (Math.random() - .5) * .1, mag: .1 + Math.random() * 4 });
-    const size = () => { w = host.offsetWidth; h = host.offsetHeight; cv.width = w * dpr; cv.height = h * dpr; cv.style.width = w + 'px'; cv.style.height = h + 'px'; ps = Array.from({ length: Math.round(Math.min(520, Math.max(120, w * h / 2200))) }, mk); };
+    const size = () => { w = host.offsetWidth; h = host.offsetHeight; dpr = Math.min(devicePixelRatio || 1, 2, Math.max(1, Math.sqrt(2.2e6 / Math.max(1, w * h)))); cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); cv.style.width = w + 'px'; cv.style.height = h + 'px'; ps = Array.from({ length: Math.round(Math.min(520, Math.max(120, w * h / 2200))) }, mk); };
     const tick = () => {
       raf = 0; const now = performance.now(); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h); const col = dark ? '255,255,255' : '0,0,0';
       for (const p of ps) {

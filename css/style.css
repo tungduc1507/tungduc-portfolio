@@ -1143,11 +1143,11 @@ html.lock-scroll { overflow: hidden; }
 
 /* Per-project ambient background (colour bleeds from the project's own palette; fades in while it is on screen) */
 article.has-amb { position: relative; }
-.amb { position: absolute; inset: -4% -6%; z-index: -1; pointer-events: none; opacity: 0; filter: blur(80px); transition: opacity 1.4s var(--ease-in-out);
-  background: radial-gradient(42% 55% at 12% 45%, var(--a1), transparent 72%), radial-gradient(40% 50% at 92% 88%, var(--a2), transparent 72%); }
+.amb { position: absolute; inset: -4% -6%; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 1.4s var(--ease-in-out);
+  background: radial-gradient(48% 62% at 12% 45%, var(--a1), transparent 78%), radial-gradient(46% 56% at 92% 88%, var(--a2), transparent 78%); }
 article.has-amb.in .amb { opacity: .42; }
 html:not(.dark) article.has-amb.in .amb { opacity: .28; }
-@media (max-width: 639px) { .amb { filter: blur(50px); inset: -2% -2%; } article.has-amb.in .amb { opacity: .32; } }
+@media (max-width: 639px) { .amb { inset: -2% -2%; } article.has-amb.in .amb { opacity: .32; } }
 @media (prefers-reduced-motion: reduce) { .amb { transition: none; } }
 
 /* Header at tablet / small laptop widths: the language + theme controls sit on the right, so centre the nav in the space left of them;

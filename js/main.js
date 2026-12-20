@@ -27,7 +27,7 @@
 
   /* ------------------------------------------------------------------ progressive blur edges */
   (function edges() {
-    const blurs = [.5, 1, 2, 4, 7, 11];
+    const blurs = [.8, 2.5, 6, 11];
     [['#edgeTop', 'to bottom'], ['#edgeBottom', 'to top']].forEach(([sel, dir]) => {
       const host = $(sel);
       host.innerHTML = blurs.map((b, i) => {

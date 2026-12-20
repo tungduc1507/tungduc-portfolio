@@ -83,7 +83,7 @@
     '#side~.pedge{left:256px}@media(max-width:900px){#side~.pedge{left:0}}';
   function mountEdges() {
     if (document.querySelector('.pedge')) return;
-    var blurs = [.5, 1, 2, 4, 7, 11];
+    var blurs = [.8, 2.5, 6, 11];
     ['top', 'bottom'].forEach(function (k) {
       var e = document.createElement('div'); e.className = 'pedge ' + k; e.setAttribute('aria-hidden', 'true');
       var dir = k === 'top' ? 'to bottom' : 'to top';

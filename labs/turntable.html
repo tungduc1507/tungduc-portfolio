@@ -4,9 +4,9 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tung Duc's Lab · Máy nghe đĩa 3D</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Caveat:wght@400..700&family=TikTok+Sans:opsz,wght@12..36,300..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Caveat:wght@400..700&family=Reenie+Beanie&family=TikTok+Sans:opsz,wght@12..36,300..900&display=swap" rel="stylesheet">
 <script src="lab-i18n.js"></script>
-<script src="lab-nav.js"></script>
+<script src="lab-nav.js?v=1797599246"></script>
 <script>LabI18n.add({"Tung Duc's Lab · Máy nghe đĩa 3D": "Tung Duc's Lab · 3D turntable", "Các chương của bản sonata": "Movements of the sonata", "← Về portfolio": "← Back to portfolio", "Bấm công tắc Play bên phải, kéo cần kim qua đĩa để tua, vặn núm pitch. Rồi nhấc cả chiếc máy lên: di chuyển và xoay nó trong 3D.": "Press the Play switch on the right, drag the tonearm across the record to seek, turn the pitch knob. Then lift the whole machine: move and rotate it in 3D.", "Máy nghe đĩa tương tác": "Interactive turntable", "Máy nghe đĩa 3D": "3D turntable", "Đang tải mô hình…": "Loading the model…", "Di chuyển và xoay trong 3D": "Move and rotate in 3D", "Di chuyển theo trục X, Y và Z": "Move along the X, Y and Z axes", "Di chuyển (M)": "Move (M)", "Xoay quanh các trục X, Y và Z": "Rotate around the X, Y and Z axes", "Xoay (R)": "Rotate (R)", "Đưa máy về vị trí ban đầu": "Return the machine to its starting position", "Về chỗ cũ (0)": "Reset (0)", "Tải nhạc hoặc ảnh bìa lên": "Upload music or a cover image", "Tải nhạc hoặc ảnh bìa": "Upload music or a cover image", "Bản thu Sonata Ánh trăng: Bernd Krueger, piano-midi.de, giấy phép CC BY-SA 2.0 DE. Tác phẩm của Ludwig van Beethoven thuộc phạm vi công cộng.": "Moonlight Sonata recording: Bernd Krueger, piano-midi.de, licensed CC BY-SA 2.0 DE. The work of Ludwig van Beethoven is in the public domain.", "Phím cách để phát hoặc tạm dừng. M bật tắt chế độ di chuyển, R bật tắt chế độ xoay. Ở cả hai chế độ, phím mũi tên cùng Page Up và Page Down di chuyển hoặc xoay máy, giữ Shift để bước lớn hơn. 0 đưa về chỗ cũ. Phím trừ và bằng đổi pitch.": "Space plays or pauses. M toggles move mode, R toggles rotate mode. In both modes the arrow keys with Page Up and Page Down move or rotate the machine; hold Shift for bigger steps. 0 resets. The minus and equals keys change the pitch.", "Làm được gì": "What you can do", "Di chuyển và xoay": "Move and rotate", "Bật Move để trượt chiếc máy theo trục X, Y, Z, hoặc Rotate để xoay quanh chúng. Phím mũi tên cũng dùng được, và Reset đưa nó về chỗ cũ.": "Turn on Move to slide the machine along the X, Y and Z axes, or Rotate to turn it around them. The arrow keys work too, and Reset puts it back.", "Bản sonata đầy đủ": "The full sonata", "Ba chương Sonata Ánh trăng nằm ở thanh trên cùng, hết chương này tự sang chương sau. Kéo cần kim để tua tới đoạn bạn muốn.": "The three movements of the Moonlight Sonata sit in the top bar, and each one leads into the next. Drag the tonearm to seek to the part you want.", "Nhạc của bạn": "Your own music", "Tải tệp nhạc hoặc ảnh bìa lên: tệp được kiểm tra loại và kích thước, ảnh bìa dán lên nhãn đĩa. Mọi thứ nằm trong trình duyệt của bạn.": "Upload a music file or a cover image: files are checked for type and size, and the cover is placed on the record label. Everything stays in your browser.", "Dùng cho trang của bạn": "Use it on your own page", "Chiếc máy được dựng trong Blender, xuất ra một tệp .glb và hiển thị bằng three.js. Chỉ cần một mô-đun JavaScript, không có CSS để nhập và không cần cấu hình thêm.": "The machine is modelled in Blender, exported as a .glb file and shown with three.js. It takes one JavaScript module, no CSS to import and no extra configuration.", "Trang chủ": "Home", "Dự án": "Projects", "Giới thiệu": "About", "Công cụ": "Tools", "Liên hệ": "Contact", "Thiết kế và code bởi Trần Tùng Đức": "Designed and built by Trần Tùng Đức", "Tệp lớn hơn 60 MB, bạn chọn tệp nhỏ hơn nhé.": "The file is larger than 60 MB. Please choose a smaller one.", "Đã đặt ảnh bìa lên nhãn đĩa": "Cover image placed on the record label", "Không đọc được ảnh này.": "Could not read this image.", "Chỉ nhận tệp nhạc hoặc ảnh.": "Only music or image files are accepted.", "Không giải mã được tệp nhạc này.": "Could not decode this music file.", "Không tải được mô hình 3D (cần kết nối mạng để nạp three.js).": "Could not load the 3D model (a network connection is needed to load three.js)."});</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"}}</script>
 <style>
@@ -33,6 +33,11 @@ h1{margin-top:16px;font-size:60px;line-height:60px;font-weight:600;letter-spacin
 .note{width:min(100%,768px);margin:16px auto 0;font-size:12px;line-height:18px;color:var(--mut)}
 .stage{position:relative;width:min(100%,768px);margin:0 auto;aspect-ratio:4/3;user-select:none}
 canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;outline:0}
+.apple{width:min(100%,660px);margin:16px auto 0}.apple[hidden]{display:none}.apple iframe{display:block;width:100%;height:175px;border:0;border-radius:12px;background:transparent;overflow:hidden}
+.devrow[hidden]{display:none}.devrow{display:flex;justify-content:center;margin:0 auto 20px}
+.swap{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 20px;border:0;border-radius:999px;background:var(--fg);color:var(--bg);font:500 14px/20px "TikTok Sans",ui-sans-serif,system-ui,sans-serif;cursor:pointer;transition:transform .2s,opacity .2s;box-shadow:0 10px 30px -12px rgb(0 0 0/.5)}
+.swap:hover{transform:translateY(-1px)}.swap:active{transform:scale(.97)}.swap svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .5s cubic-bezier(.32,.72,0,1)}.swap:hover svg{transform:rotate(180deg)}
+canvas{transition:opacity .35s}canvas[hidden]{display:block!important;opacity:0;pointer-events:none}
 .row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;width:min(100%,768px);margin:0 auto 16px}
 .tool{display:flex;align-items:center;gap:4px;padding:5px;border-radius:999px;background:var(--pill);backdrop-filter:blur(12px);box-shadow:0 0 0 1px var(--bd)}
 .tool .sep{width:1px;height:24px;margin:0 6px;background:var(--bd)}
@@ -48,11 +53,11 @@ h2{font-size:30px;line-height:36px;font-weight:600;letter-spacing:-1.2px}
 .sec .intro{margin-top:16px;max-width:672px;font-size:16px;line-height:24px;color:var(--mut)}
 pre{margin-top:24px;padding:24px;border-radius:18px;background:var(--code);font:400 14px/20px "IBM Plex Mono",monospace;color:var(--fg);overflow:auto}
 /* ---- footer giống trang chính ---- */
-.footer{overflow:clip;padding-inline:40px;margin-top:96px;--foreground:var(--fg);--background:var(--bg);--muted-foreground:var(--mut);--fg-15:rgb(var(--ln)/.15)}
+.footer{position:relative;z-index:1;background:var(--bg);overflow:clip;padding-inline:40px;padding-top:96px;margin-top:0;--foreground:var(--fg);--background:var(--bg);--muted-foreground:var(--mut);--fg-15:rgb(var(--ln)/.15)}
 .footer svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .footer ul{list-style:none;padding:0}.footer a{color:inherit;text-decoration:none}
 .footer-in{margin-inline:auto;display:flex;width:100%;max-width:1200px;flex-direction:column;align-items:center;gap:120px;padding-top:120px}
-.quote{display:flex;width:100%;max-width:347px;flex-direction:column;align-items:center;gap:12px;text-align:center;font-family:Caveat,"Reenie Beanie",cursive;font-size:32px;line-height:32px;color:var(--foreground);letter-spacing:-.04em;margin:0}
+.quote{display:flex;width:100%;max-width:347px;flex-direction:column;align-items:center;gap:12px;text-align:center;font-family:"Reenie Beanie",Caveat,cursive;font-size:32px;line-height:32px;color:var(--foreground);letter-spacing:-.04em;margin:0}
 .quote blockquote{margin:0}.quote p{margin:0}
 .quote .w{position:relative;display:inline-block}
 .quote .ink{display:inline-block;clip-path:inset(-.3em 100% -.3em 0)}
@@ -69,7 +74,7 @@ pre{margin-top:24px;padding:24px;border-radius:18px;background:var(--code);font:
 @keyframes hw-fade{0%{opacity:0}to{opacity:1}}
 .foot-bottom{display:flex;width:100%;flex-direction:column;align-items:center;gap:36px}
 .foot-row{display:flex;width:100%;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:40px;padding:24px 0}
-.foot-logo{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--foreground);color:var(--background)}
+.foot-logo{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--foreground);color:var(--background)}.foot-logo svg{width:100%;height:100%;display:block}
 .foot-cols{display:flex;gap:48px}.foot-cols nav{display:flex;flex-direction:column;gap:24px}
 .foot-cols p{font-size:16px;font-weight:500;line-height:22.8px;color:var(--muted-foreground)}
 .foot-cols ul{display:flex;flex-direction:column;gap:12px}
@@ -94,6 +99,7 @@ pre{margin-top:24px;padding:24px;border-radius:18px;background:var(--code);font:
     <p class="lead">Bấm công tắc Play bên phải, kéo cần kim qua đĩa để tua, vặn núm pitch. Rồi nhấc cả chiếc máy lên: di chuyển và xoay nó trong 3D.</p>
   </header>
   <section class="reg" aria-label="Máy nghe đĩa tương tác">
+    <div class="devrow" hidden><button class="swap" id="swap" type="button" aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg><span id="swapLbl">Đổi sang loa Devialet Mania</span></button></div>
     <div class="row">
       <div class="seg" id="tracks" role="group" aria-label="Các chương của bản sonata"></div>
       <div class="tool" role="group" aria-label="Di chuyển và xoay trong 3D">
@@ -103,11 +109,12 @@ pre{margin-top:24px;padding:24px;border-radius:18px;background:var(--code);font:
       <span class="sep" aria-hidden="true"></span><button class="ib" id="bUp" aria-label="Tải nhạc hoặc ảnh bìa lên" title="Tải nhạc hoặc ảnh bìa"><svg viewBox="0 0 24 24"><path d="M12 15V4M7 9l5-5 5 5M5 15v4a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-4"/></svg></button></div>
     </div>
     <div class="stage" id="stage">
-      <canvas id="cv" role="application" aria-label="Máy nghe đĩa 3D"></canvas><div class="load" id="load">Đang tải mô hình…</div>
+      <canvas id="cv" role="application" aria-label="Máy nghe đĩa 3D"></canvas><canvas id="cv2" role="application" aria-label="Loa Devialet Mania 3D" hidden></canvas><div class="load" id="load">Đang tải mô hình…</div>
       
       
     </div>
     <div class="hud"><span id="ttl">Moonlight Sonata</span><span id="pit">pitch 0.0%</span></div>
+    <div class="apple" id="apple" hidden><iframe id="appleFrame" title="Apple Music: Blinding Lights, The Weeknd" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" data-src="https://embed.music.apple.com/vn/album/blinding-lights/1499378108?i=1499378607"></iframe></div>
     <p class="note" id="credit">Bản thu Sonata Ánh trăng: Bernd Krueger, piano-midi.de, giấy phép CC BY-SA 2.0 DE. Tác phẩm của Ludwig van Beethoven thuộc phạm vi công cộng.</p>
     <p class="sr">Phím cách để phát hoặc tạm dừng. M bật tắt chế độ di chuyển, R bật tắt chế độ xoay. Ở cả hai chế độ, phím mũi tên cùng Page Up và Page Down di chuyển hoặc xoay máy, giữ Shift để bước lớn hơn. 0 đưa về chỗ cũ. Phím trừ và bằng đổi pitch.</p>
   </section>
@@ -135,7 +142,7 @@ deck.render();</pre>
     <figure class="quote" id="quote"></figure>
     <div class="foot-bottom">
       <div class="foot-row">
-        <span class="foot-logo" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" style="stroke-width:2.6"><path d="M7 7h10M12 7v11"/></svg></span>
+        <span class="foot-logo" aria-hidden="true"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="40" fill="var(--foreground)"/><path fill="var(--background)" d="M21.2739 57.972C21.2179 58 21.1619 58 21.1059 58C20.8539 58 20.6579 57.776 20.6579 57.244V57.132C20.7139 55.648 22.5899 48.34 24.5219 41.144C23.2899 32.1 15.5339 28.516 15.5339 26.836C15.5339 25.24 17.0179 25.1 19.2299 25.1H21.0499C23.6259 25.1 26.2579 25.24 28.9179 25.352C29.0019 25.24 29.1139 25.184 29.2259 25.184C29.3379 25.184 29.4499 25.24 29.5059 25.352C32.3059 25.436 35.1339 25.604 37.9899 25.604C39.8659 25.604 41.7419 25.548 43.6179 25.408H43.7579C44.2619 25.408 44.5139 25.66 44.5139 25.912C44.5139 26.192 44.2339 26.472 43.6179 26.472C42.3019 26.5 41.0139 26.5 39.7819 26.5C35.8339 26.5 32.3899 26.388 29.4499 26.192C28.8059 27.564 26.8459 34.536 25.0259 41.592C25.1099 42.264 25.1379 42.992 25.1379 43.748C25.1379 47.416 24.2139 51.868 21.8059 57.244C21.7499 57.468 21.6659 57.692 21.4979 57.832L21.4699 57.888C21.4419 57.972 21.3859 58 21.3299 58C21.3019 58 21.2739 58 21.2739 57.972ZM24.8019 39.996C26.4819 33.696 28.1619 27.704 28.5539 26.136C24.2139 25.828 21.1059 25.548 19.0339 25.548C17.2139 25.548 16.2619 25.8 16.2619 26.64C16.2619 28.068 23.1779 31.372 24.8019 39.996ZM22.1979 54.136C23.9899 49.992 24.6619 46.464 24.6619 43.44V43.076C23.6259 47.22 22.7299 51.252 22.1979 54.136ZM45.3972 30.98C45.6212 30.98 45.7892 31.204 45.7892 31.568C45.7892 31.708 45.7612 31.876 45.7052 32.072C44.8092 33.724 43.5772 38.512 42.6812 43.16C47.3292 41.48 53.1532 40.36 59.7052 40.192C60.1532 38.428 60.4052 36.552 60.4052 34.564V34.34C60.2932 27.62 55.5612 24.764 50.2972 24.764C44.8932 24.764 38.2852 28.068 38.2852 34.34C38.2852 37.448 40.0772 37.98 40.8052 37.98C41.1412 37.98 41.3372 38.092 41.3372 38.204C41.3372 38.316 41.1412 38.428 40.7492 38.428C38.9852 38.428 36.8572 36.44 36.8572 33.724C36.8572 29.58 42.1492 24.064 50.1852 24.064C59.2572 24.064 61.9452 29.776 61.9452 34.62C61.9452 36.44 61.5812 38.316 61.0492 40.164C61.9452 40.164 62.8692 40.164 63.8212 40.192C64.5492 40.22 65.1092 40.472 65.1092 40.668C65.1092 40.808 64.8012 40.948 63.9892 40.948H63.7652C63.2892 40.92 62.7852 40.892 62.2812 40.892C61.7772 40.892 61.2732 40.92 60.7972 40.948C57.4932 50.272 47.6092 58.616 37.9492 58.616C33.6092 58.616 31.2292 56.656 31.2292 53.94C31.2292 49.936 35.2332 46.072 41.7852 43.524C42.8772 38.876 44.2492 33.584 44.8092 31.708C44.9492 31.176 45.2012 30.98 45.3972 30.98ZM32.0132 53.772C32.0132 56.656 34.0852 57.692 38.0052 57.692C46.0412 57.692 56.3452 51.252 59.4532 40.948C52.9012 41.144 47.1332 42.124 42.5692 43.748C42.0932 46.464 41.7012 49.152 41.5892 51.056C41.5332 51.504 41.1972 51.896 40.9172 51.896C40.6652 51.896 40.4132 51.644 40.4132 51.056V50.916C40.4132 49.824 40.9732 47.164 41.7012 44.112C35.6252 46.38 32.0132 49.824 32.0132 53.772Z"/></svg></span>
         <div class="foot-cols">
           <nav aria-label="Menu"><p>Menu</p><ul>
             <li><a href="../index.html#home">Trang chủ</a></li><li><a href="../index.html#work">Dự án</a></li><li><a href="../index.html#about">Giới thiệu</a></li><li><a href="../index.html#stack">Công cụ</a></li></ul></nav>
@@ -152,31 +159,37 @@ deck.render();</pre>
 <div class="toast" id="toast"></div>
 <script type="module">
 import { createGram } from './gram3d.js';
-const $ = id => document.getElementById(id), cv = $('cv');
-const TRACKS = [
+const $ = id => document.getElementById(id), cvTT = $('cv'), cv2 = $('cv2'); let cv = cvTT;
+const TRACKS_TT = [
   { name: 'I. Adagio sostenuto', src: '../assets/music/moonlight-1-adagio-sostenuto.ogg' },
   { name: 'II. Allegretto', src: '../assets/music/moonlight-2-allegretto.ogg' },
   { name: 'III. Presto agitato', src: '../assets/music/moonlight-3-presto-agitato.ogg' }
 ];
+/* Loa Devialet Mania: nhạc The Weeknd phát qua trình phát Apple Music chính thức (iframe). Trình phát này khác nguồn nên không đọc được âm thanh; mâm loa đập theo nhịp bài (171 BPM) khi bấm vào loa. */
+const TRACKS_SP = [{ name: 'The Weeknd · Blinding Lights' }];   // phát bằng trình phát Apple Music nhúng (không lưu tệp nhạc có bản quyền)
+let beat = false;
+let TRACKS = TRACKS_TT, LABEL = 'Moonlight Sonata · ', dev = 'tt', S = null, GT = null;
+const HOME_SP = { pos: [0, 0, 0], rot: [.12, .55, 0] };
 const HOME = { pos: [0, 0, 0], rot: [.62, -.5, 0] };
 let G, mode = null, au = null, cur = -1, started = false, playing = false, pitch = 0, p = null, drag = null, spin = 0, last = performance.now(), toastT, lift = 1, engage = 0;
 const toast = t => { $('toast').textContent = t; $('toast').classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => $('toast').classList.remove('on'), 3200); };
 $('tracks').innerHTML = TRACKS.map((t, i) => `<button data-i="${i}">${t.name}</button>`).join('');
-$('tracks').onclick = e => { const b = e.target.closest('button'); if (b) pick(+b.dataset.i, true); };
+$('tracks').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (dev === 'sp') return toggle(); pick(+b.dataset.i, true); };
 try { G = await createGram(cv, { url: '../assets/lab/turntable.glb' }); $('load').remove(); } catch (e) { $('load').textContent = 'Không tải được mô hình 3D (cần kết nối mạng để nạp three.js).'; console.error(e); throw e; }
-window.__G = G;
+window.__G = G; GT = G;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const size = () => { const r = cv.getBoundingClientRect(); G.resize(Math.round(r.width), Math.round(r.height)); }; addEventListener('resize', size); size();
 const setView = v => { G.view.pos = [...v.pos]; G.view.rot = [...v.rot]; }; setView(HOME);
+const homeNow = () => (dev === 'sp' ? HOME_SP : HOME);
 
 /* ---- phát nhạc ---- */
-function setAudio(a, name) { if (au) { au.pause(); au.onended = null; } au = a; a.preservesPitch = false; a.playbackRate = 1 + pitch / 100; $('ttl').textContent = name; }
+function setAudio(a, name) { if (au) { au.pause(); au.onended = null; } au = a; if (dev === 'sp') tap(a); a.preservesPitch = false; a.playbackRate = 1 + pitch / 100; $('ttl').textContent = name; }
 function pick(i, play) {
   cur = i; document.querySelectorAll('#tracks button').forEach((b, k) => b.classList.toggle('on', k === i));
   const a = new Audio(TRACKS[i].src); a.preload = 'auto'; a.onerror = () => toast(T('Chưa có tệp nhạc ', 'Missing music file ') + TRACKS[i].src.split('/').pop() + T(' trong assets/music/.', ' in assets/music/.')); a.onended = () => { if (cur < TRACKS.length - 1) pick(cur + 1, true); else { p = null; } };
-  setAudio(a, 'Moonlight Sonata · ' + TRACKS[i].name); started = true; if (play) a.play().catch(() => { });
+  setAudio(a, LABEL + TRACKS[i].name); started = true; if (play) a.play().catch(() => { });
 }
-function toggle() { if (!au) return pick(0, true); au.paused ? au.play().catch(() => { }) : au.pause(); }
+function toggle() { if (dev === 'sp') { beat = !beat; toast(beat ? T('Loa đập theo nhịp. Bấm Play ở trình phát Apple Music bên dưới.', 'The speaker is pulsing to the beat. Press Play in the Apple Music player below.') : T('Đã tắt hiệu ứng đập.', 'Beat effect off.')); return; } if (!au) return pick(0, true); au.paused ? au.play().catch(() => { }) : au.pause(); }
 function seek(f) { if (au && au.duration) au.currentTime = f * au.duration; }
 $('bUp').onclick = () => $('file').click();
 $('file').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; if (f.size > 60 * 1024 * 1024) return toast('Tệp lớn hơn 60 MB, bạn chọn tệp nhỏ hơn nhé.'); const url = URL.createObjectURL(f);
@@ -185,16 +198,17 @@ $('file').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if
 
 /* ---- chế độ 3D, chuột, phím ---- */
 function setMode(m) { mode = mode === m ? null : m; $('bMove').setAttribute('aria-pressed', mode === 'move'); $('bRot').setAttribute('aria-pressed', mode === 'rot'); cv.style.cursor = mode ? 'grab' : 'default'; }
-$('bMove').onclick = () => setMode('move'); $('bRot').onclick = () => setMode('rot'); $('bHome').onclick = () => setView(HOME);
+$('bMove').onclick = () => setMode('move'); $('bRot').onclick = () => setMode('rot'); $('bHome').onclick = () => setView(homeNow());
+const on2 = (t, f, o) => { cvTT.addEventListener(t, f, o); cv2.addEventListener(t, f, o); };
 const lim = () => { const v = G.view; v.rot[0] = clamp(v.rot[0], -.2, 1.45); v.pos[0] = clamp(v.pos[0], -.3, .3); v.pos[1] = clamp(v.pos[1], -.2, .2); v.pos[2] = clamp(v.pos[2], -.6, .35); };
 const ndc = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height * 2 - 1)]; };
-cv.addEventListener('pointerdown', e => {
+on2('pointerdown', e => {
   cv.setPointerCapture(e.pointerId); const [x, y] = ndc(e);
   if (mode) { drag = { t: 'view', cx: e.clientX, cy: e.clientY }; cv.style.cursor = 'grabbing'; return; }
   const h = G.pick(x, y);
   if (h === 'KnobPlay' || h === 'Record') { toggle(); drag = null; } else if (h === 'KnobPitch') drag = { t: 'pitch', cy: e.clientY, p0: pitch }; else if (h === 'Arm' && au) drag = { t: 'arm' }; else drag = null;
 });
-cv.addEventListener('pointermove', e => {
+on2('pointermove', e => {
   const [x, y] = ndc(e);
   if (!drag) { if (!mode) { const h = G.pick(x, y); cv.style.cursor = h ? 'pointer' : 'default'; } return; }
   if (drag.t === 'view') { const dx = e.clientX - drag.cx, dy = e.clientY - drag.cy; drag.cx = e.clientX; drag.cy = e.clientY; const v = G.view; if (mode === 'move') { if (e.shiftKey) v.pos[2] += dy * .0015; else { v.pos[0] += dx * .0006; v.pos[1] -= dy * .0006; } } else { v.rot[1] += dx * .008; v.rot[0] += dy * .006; } lim(); }
@@ -202,11 +216,11 @@ cv.addEventListener('pointermove', e => {
   else if (drag.t === 'arm') { const rr = G.armPoint(x, y); if (rr != null) { drag.f = clamp((G.K.R0 - rr) / (G.K.R0 - G.K.R1), 0, 1); p = drag.f; } }
 });
 const up = () => { if (drag && drag.t === 'arm' && drag.f != null) seek(drag.f); drag = null; cv.style.cursor = mode ? 'grab' : 'default'; };
-cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
-cv.addEventListener('wheel', e => { if (mode) { e.preventDefault(); G.view.pos[2] += e.deltaY * .0004; lim(); } }, { passive: false });
+on2('pointerup', up); on2('pointercancel', up);
+on2('wheel', e => { if (mode) { e.preventDefault(); G.view.pos[2] += e.deltaY * .0004; lim(); } }, { passive: false });
 addEventListener('keydown', e => {
   if (e.target.tagName === 'INPUT') return; const k = e.key, big = e.shiftKey ? 4 : 1, v = G.view;
-  if (e.code === 'Space') { e.preventDefault(); toggle(); } else if (k === 'm' || k === 'M') setMode('move'); else if (k === 'r' || k === 'R') setMode('rot'); else if (k === '0') setView(HOME);
+  if (e.code === 'Space') { e.preventDefault(); toggle(); } else if (k === 'm' || k === 'M') setMode('move'); else if (k === 'r' || k === 'R') setMode('rot'); else if (k === '0') setView(homeNow());
   else if (k === '-' || k === '_' || k === '=' || k === '+') { pitch = clamp(Math.round((pitch + (k === '-' || k === '_' ? -.5 : .5) * big) * 10) / 10, -8, 8); if (au) au.playbackRate = 1 + pitch / 100; }
   else if (mode && /Arrow|Page/.test(k)) { e.preventDefault(); const d = { ArrowLeft: ['x', -1], ArrowRight: ['x', 1], ArrowUp: ['y', -1], ArrowDown: ['y', 1], PageUp: ['z', -1], PageDown: ['z', 1] }[k]; if (!d) return; if (mode === 'move') v.pos[{ x: 0, y: 1, z: 2 }[d[0]]] += (d[0] === 'y' ? -d[1] : d[1]) * .01 * big; else v.rot[{ x: 1, y: 0, z: 2 }[d[0]]] += d[1] * .08 * big; lim(); }
 });
@@ -214,7 +228,7 @@ addEventListener('keydown', e => {
 
 /* ---- footer: câu trích viết tay + chữ lớn ---- */
 (function () {
-  const q = $('quote'), text = 'Design is not just what it looks like and feels like. Design is how it works.', words = ('“' + text + '”').split(' '); let t = 0; const html = [];
+  const q = $('quote'), text = 'Design is not just what it looks like and feels like. Design is how it works', words = ('“' + text + '”').split(' '); let t = 0; const html = [];
   const esc = x => x.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
   words.forEach((w, wi) => { const dur = Math.max(34, w.length * 34), br = /[.!?]”?$/.test(w) && wi < words.length - 1; html.push(`<span class="w"><span class="ink" style="--dur:${dur}ms;--del:${t}ms">${esc(w)}</span><span class="tip" style="--dur:${dur}ms;--del:${t}ms"></span></span>`); t += dur + 60 + (br ? 250 : 0); });
   const se = words.findIndex(w => /[.!?]$/.test(w)); const parts = html.map((h, i) => h + (i === se ? '<br>' : ' ')).join('');
@@ -224,9 +238,37 @@ addEventListener('keydown', e => {
   fit(); document.fonts && document.fonts.ready.then(fit); addEventListener('resize', fit);
 })();
 
+/* ---- đổi thiết bị nghe: máy đĩa ↔ loa Devialet Mania ---- */
+let actx = null, an = null, bins = null; const tapped = new WeakSet(), CREDIT0 = $('credit').textContent;
+function tap(a) {
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    if (!an) { an = actx.createAnalyser(); an.fftSize = 256; an.smoothingTimeConstant = .6; bins = new Uint8Array(an.frequencyBinCount); }
+    if (!tapped.has(a)) { tapped.add(a); const src = actx.createMediaElementSource(a); src.connect(an); an.connect(actx.destination); }
+    if (actx.state === 'suspended') actx.resume();
+  } catch (e) { }
+}
+let swapping = false;
+$('swap').onclick = async () => {
+  if (swapping) return; swapping = true; const toSp = dev === 'tt';
+  if (toSp && !S) { try { toast(T('Đang tải loa…', 'Loading the speaker…')); const { createMania } = await import('./mania3d.js?v=2'); S = await createMania(cv2, { url: '../assets/lab/mania.glb?v=2' }); } catch (e) { console.error(e); toast(T('Không tải được mô hình loa.', 'Could not load the speaker model.')); swapping = false; return; } }
+  if (au) { au.pause(); au.onended = null; } au = null; started = false; p = null; cur = -1; pitch = 0; drag = null; if (mode) setMode(mode);
+  dev = toSp ? 'sp' : 'tt'; G = toSp ? S : GT; cv = toSp ? cv2 : cvTT; TRACKS = toSp ? TRACKS_SP : TRACKS_TT; LABEL = toSp ? '' : 'Moonlight Sonata · ';
+  cvTT.hidden = toSp; cv2.hidden = !toSp; cvTT.setAttribute('aria-hidden', String(toSp)); cv2.setAttribute('aria-hidden', String(!toSp));
+  size(); setView(homeNow());
+  $('tracks').innerHTML = TRACKS.map((t, i) => `<button data-i="${i}">${t.name}</button>`).join('');
+  $('tracks').setAttribute('aria-label', toSp ? T('Bài hát', 'Song') : T('Các chương của bản sonata', 'Movements of the sonata'));
+  $('swapLbl').textContent = toSp ? T('Đổi về máy đĩa than', 'Switch back to the turntable') : T('Đổi sang loa Devialet Mania', 'Switch to the Devialet Mania');
+  $('credit').textContent = toSp ? T('Blinding Lights thuộc quyền của The Weeknd và hãng đĩa, phát qua trình phát Apple Music chính thức. Đăng nhập Apple Music để nghe bản đầy đủ.', 'Blinding Lights belongs to The Weeknd and the label and plays through the official Apple Music player. Sign in to Apple Music to hear the full song.') : CREDIT0;
+  $('ttl').textContent = toSp ? 'The Weeknd · Blinding Lights' : 'Moonlight Sonata'; $('pit').textContent = toSp ? 'Devialet Mania' : 'pitch 0.0%';
+  const apple = $('apple'), af = $('appleFrame'); apple.hidden = !toSp; if (toSp) { beat = false; if (!af.src) af.src = af.dataset.src; started = false; toast(T('Bấm Play ở trình phát Apple Music (cần đăng nhập để nghe bản đầy đủ), rồi bấm vào loa để loa đập theo nhịp.', 'Press Play in the Apple Music player (sign in for the full song), then tap the speaker to pulse to the beat.')); } else pick(0, true);
+  swapping = false;
+};
+
 /* ---- vòng lặp ---- */
 (function frame(now) {
   const dt = Math.min(.05, (now - last) / 1000); last = now; playing = !!au && !au.paused;
+  if (dev === 'sp') { let lv = 0; if (beat) { const ph = (now / 1000 * 171 / 60) % 1; lv = Math.exp(-ph * 5.5) * .9 + .06; } S.setLevel(lv); S.render(); requestAnimationFrame(frame); return; }
   if (playing) spin += dt * 3.49 * (1 + pitch / 100);
   if (!drag || drag.t !== 'arm') p = au && au.duration ? clamp(au.currentTime / au.duration, 0, 1) : (started ? p : null);
   engage += ((started && au ? 1 : 0) - engage) * Math.min(1, dt * 2.5); lift += ((playing && !(drag && drag.t === 'arm') ? 0 : started ? .5 : 1) - lift) * Math.min(1, dt * 6);

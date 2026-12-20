@@ -147,21 +147,20 @@
     const filled = {};
     const T = {
       menuWork: () => ({ label: STR.mm.work, foot: `${S.projects.length} ${STR.mm.cases}`, more: STR.mm.all, href: '#work',
-        items: S.projects.map(p => ({ icon: p.feats[0][0], t: p.short, d: `${p.sub} · ${p.year}`, go: p.slug, year: p.year,
-          thumb: `<div class="mm-bd" style="background:${p.bd}"><div class="mm-in">${mock(p)}</div></div>` })) }),
+        items: S.projects.map(p => ({ icon: p.feats[0][0], t: p.short, d: `${p.sub} · ${p.year}`, href: `work/project.html?p=${p.slug}`, year: p.year, text: `${p.title[0]} ${p.title[1]}`, left: p.sub,
+          img: p.locked ? '' : `assets/projects/${p.cover}.jpg`, lockBd: p.locked ? p.bd : '', vid: p.video ? `assets/projects/video/${p.video}.mp4` : '' })) }),
       menuExp: () => ({ label: STR.mm.exp, foot: STR.mm.expFoot, more: STR.mm.expMore, href: '#experiments',
-        items: S.experiments.map((e, i) => ({ icon: ['cpu', 'sparkles'][i % 2], t: e.t, d: e.href === '#' ? STR.mm.soon : e.href.replace(/^https?:\/\//, ''), year: STR.mm.live, text: e.d,
-          thumb: `<div class="mm-bd" style="background:radial-gradient(70% 90% at 60% 40%,#2c2c2c,#0a0a0a)"><div class="mm-orb">${ic(i % 2 ? 'sparkles' : 'cpu', 's24')}</div></div>` })) }),
+        items: S.experiments.map((e, i) => ({ icon: ['cpu', 'sparkles'][i % 2], t: e.t, d: e.href === '#' ? STR.mm.soon : e.href.replace(/^https?:\/\//, ''), year: STR.mm.live, href: e.href === '#' ? '#experiments' : e.href, text: e.d, left: e.href === '#' ? STR.mm.soon : e.href.replace(/^https?:\/\//, ''),
+          img: `assets/exp/${e.video}.jpg`, vid: e.video ? `assets/exp/${e.video}.mp4` : '' })) }),
     };
     const fill = id => {
       if (filled[id]) return; filled[id] = 1; const d = T[id](), m = menus[id];
-      const prev = i => `<div class="mm-thumb">${i.thumb}</div><div class="mm-pt"><b>${esc(i.t)}</b>${i.text ? `<p>${esc(i.text)}</p>` : ''}<span><i>${esc(i.d.split(' · ')[0])}</i><i>${esc(i.year)}</i></span></div>`;
-      m.innerHTML = `<div class="mm-body"><div class="mm-prev">${prev(d.items[0])}</div><div class="mm-list"><p class="mm-label">${esc(d.label)}</p><ul>${d.items.map((i, k) => `<li><a href="${d.href}" role="menuitem" data-k="${k}" ${i.go ? `data-go="work-${i.go}"` : ''}><span class="mm-ic">${ic(i.icon)}</span><span class="mm-tx"><b>${esc(i.t)}</b><small>${esc(i.d)}</small></span></a></li>`).join('')}</ul></div></div>
+      const prev = i => `<div class="mm-thumb">${i.lockBd ? `<div class="mock locked" style="background:${i.lockBd}"><div class="lk-bars"><i></i><i></i><i></i><i></i></div><div class="lk-badge">${ic('lock', 's20')}<span>Thiết kế được bảo mật</span></div></div>` : i.vid ? `<img src="${i.img}" alt="" draggable="false"><video src="${i.vid}" poster="${i.img}" muted loop playsinline autoplay preload="auto" aria-hidden="true" tabindex="-1"></video>` : `<img src="${i.img}" alt="" decoding="async" draggable="false">`}</div><p class="mm-desc">${esc(i.text)}</p><p class="mm-meta"><span>${esc(i.left)}</span><span>${esc(i.year)}</span></p>`;
+      m.innerHTML = `<div class="mm-body"><div class="mm-prev">${prev(d.items[0])}</div><div class="mm-list"><p class="mm-label">${esc(d.label)}</p><ul>${d.items.map((i, k) => `<li><a href="${esc(i.href || d.href)}" role="menuitem" data-k="${k}"><span class="mm-ic">${ic(i.icon)}</span><span class="mm-tx"><b>${esc(i.t)}</b><small>${esc(i.d)}</small></span></a></li>`).join('')}</ul></div></div>
         <div class="mm-foot"><span>${esc(d.foot)}</span><a href="${d.href}">${esc(d.more)} →</a></div>`;
       const pv = $('.mm-prev', m);
       $$('.mm-list a', m).forEach(a => {
         a.addEventListener('mouseenter', () => { pv.innerHTML = prev(d.items[+a.dataset.k]); $$('.mm-list a', m).forEach(x => x.classList.toggle('on', x === a)); });
-        a.addEventListener('click', e => { const g = a.dataset.go; if (g) { e.preventDefault(); goProject(g.replace('work-', '')); } });
       });
       $('.mm-foot a', m).addEventListener('click', () => closeAll());
     };
@@ -173,7 +172,7 @@
     list.addEventListener('click', e => { if (isMob() && e.target.closest('.nav-item')) setNav(false); });
     $$('[data-menu]').forEach(b => b.addEventListener('click', e => { if (!isMob()) return; e.stopImmediatePropagation(); const t = document.getElementById(b.dataset.sec); t && t.scrollIntoView({ behavior: 'smooth' }); setNav(false); }, true));
     addEventListener('scroll', () => { if (isMob() && navWrap.classList.contains('open') && Math.abs(scrollY - navY) > 60) setNav(false); }, { passive: true });
-    const closeAll = () => { Object.values(menus).forEach(m => m.classList.remove('open')); $$('[data-menu]').forEach(b => { b.setAttribute('aria-expanded', 'false'); b.classList.remove('menu-open'); }); };
+    const closeAll = () => { Object.values(menus).forEach(m => { m.classList.remove('open'); $$('video', m).forEach(v => v.pause()); }); $$('[data-menu]').forEach(b => { b.setAttribute('aria-expanded', 'false'); b.classList.remove('menu-open'); }); };
     $$('[data-menu]').forEach(b => b.addEventListener('click', e => {
       e.stopPropagation(); const m = menus[b.dataset.menu], was = m.classList.contains('open'); closeAll();
       if (!was) { fill(b.dataset.menu); const w = Math.min(720, innerWidth - 16), wrap = b.closest('.nav-wrap').getBoundingClientRect(); const want = b.getBoundingClientRect().left - wrap.left - 10; m.style.left = Math.max(8 - wrap.left, Math.min(want, innerWidth - 8 - w - wrap.left)) + 'px'; m.classList.add('open'); b.setAttribute('aria-expanded', 'true'); b.classList.add('menu-open'); }
@@ -193,7 +192,7 @@
     const openMenu = b => {
       const id = b.dataset.menu, m = menus[id]; if (m.classList.contains('open')) return; closeAll(); fill(id);
       const w = Math.min(720, innerWidth - 16), wr = wrap.getBoundingClientRect(), want = b.getBoundingClientRect().left - wr.left - 10;
-      m.style.left = Math.max(8 - wr.left, Math.min(want, innerWidth - 8 - w - wr.left)) + 'px'; m.classList.add('open'); b.setAttribute('aria-expanded', 'true'); b.classList.add('menu-open');
+      m.style.left = Math.max(8 - wr.left, Math.min(want, innerWidth - 8 - w - wr.left)) + 'px'; m.classList.add('open'); b.setAttribute('aria-expanded', 'true'); b.classList.add('menu-open'); $$('.mm-thumb video', m).forEach(v => v.play().catch(() => {}));
     };
     wrap.addEventListener('pointerenter', e => { if (e.pointerType !== 'mouse') return; clearTimeout(colT); clearTimeout(menuT); expand(true); });
     wrap.addEventListener('pointerleave', e => { if (e.pointerType !== 'mouse') return; clearTimeout(intentT); colT = setTimeout(() => expand(false), 240); menuT = setTimeout(closeAll, 200); });
@@ -366,7 +365,7 @@
   const projects = () => S.projects.filter(p => state.cat === 'all' || p.cats.includes(state.cat));
   const IMG = 'assets/projects/';
   const mock = (p, big) => {
-    if (p.locked) return `<div class="mock locked"><div class="lk-bars"><i></i><i></i><i></i><i></i></div><div class="lk-badge">${ic('lock', 's20')}<span>Thiết kế được giữ kín</span></div></div>`;
+    if (p.locked) return `<div class="mock locked"><div class="lk-bars"><i></i><i></i><i></i><i></i></div><div class="lk-badge">${ic('lock', 's20')}<span>Thiết kế được bảo mật</span></div></div>`;
     if (p.cover) return `<div class="mock shotimg"><img src="${IMG}${p.cover}.jpg" alt="" loading="lazy" decoding="async" draggable="false"></div>`;
     const m = p.mock; const acc = m.acc ? `--m-acc:${m.acc};` : '';
     if (m.cls.includes('phone')) return `<div class="mock ${m.cls}" style="${acc}"><div class="ph"><i class="a"></i><i></i><i></i><i></i><i></i></div></div>`;
@@ -569,9 +568,9 @@
   (function about() {
     /* 3 ảnh thật. [tệp, mô tả, điểm cần giữ ở giữa khung (tỉ lệ x, y trong ảnh)]. Chủ thể luôn được căn vào giữa ô. */
     const PH = [
-      ['me-1', 'Tran Tung Duc on a mountain ridge with a telephoto camera', .49, .53, 1, 1],       // không phóng: thấy trọn người và máy ảnh ống tele
+      ['me-1', 'Tran Tung Duc on a mountain ridge with a telephoto camera', .49, .62, 1, 1],       // không phóng: thấy trọn người và máy ảnh ống tele
       ['me-3', 'Tran Tung Duc photographing a sunrise above the clouds', .5, .5, 1, 1],            // giữ nguyên khung: trời, mặt trời, máy trên chân máy
-      ['me-2', 'Tran Tung Duc framing a shot with a vintage rangefinder camera', .5, .44, 1, 1]    // không phóng: thấy trọn máy ảnh
+      ['me-2', 'Tran Tung Duc framing a shot with a vintage rangefinder camera', .5, .5, 1, 1]    // không phóng: thấy trọn máy ảnh
     ];
     const photo = i => `<div class="photo" data-photo><img src="assets/photos/${PH[i][0]}.jpg" alt="${PH[i][1]}" loading="lazy" decoding="async" draggable="false"></div>`;
     // căn chủ thể vào giữa ô: phóng thêm vừa đủ để ảnh vẫn phủ kín ô, không lòi viền
@@ -596,7 +595,7 @@
   /* ------------------------------------------------------------------ footer */
   (function footer() {
     // handwritten quote with ink wipe
-    const q = $('#quote'); const words = ('“' + S.quote.text + '”').split(' ');
+    const q = $('#quote'); const qt = S.quote.text.replace(/\.$/, ''), words = ('“' + qt + '”').split(' ');
     let t = 0; const html = [];
     words.forEach((w, wi) => {
       const dur = Math.max(34, w.length * 34), br = /[.!?]”?$/.test(w) && wi < words.length - 1;
@@ -606,7 +605,7 @@
     // after first sentence go to a new line
     const sentenceEnd = words.findIndex(w => /[.!?]$/.test(w));
     const parts = html.map((h, i) => h + (i === sentenceEnd ? '<br>' : ' ')).join('');
-    q.innerHTML = `<blockquote><p class="sr-only">“${esc(S.quote.text)}”</p><p aria-hidden="true">${parts}</p></blockquote><figcaption class="cap"><span class="rule2"></span><span class="who">${esc(S.quote.by)}</span></figcaption>`;
+    q.innerHTML = `<blockquote><p class="sr-only">“${esc(qt)}”</p><p aria-hidden="true">${parts}</p></blockquote><figcaption class="cap"><span class="rule2"></span><span class="who">${esc(S.quote.by)}</span></figcaption>`;
     new IntersectionObserver((es, ob) => { if (es[0].isIntersecting) { q.classList.add('go'); ob.disconnect(); } }, { threshold: .6 }).observe(q);
 
     // Scramble Link: footer labels scramble into place when pointed at or focused

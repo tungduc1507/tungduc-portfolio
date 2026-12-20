@@ -6,7 +6,7 @@
 <script>window.LAB_ACTIVE = 'work';</script>
 <script src="../js/content.js"></script>
 <script src="../js/cases.js"></script>
-<script src="../labs/lab-nav.js"></script>
+<script src="../labs/lab-nav.js?v=1797599246"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=TikTok+Sans:opsz,wght@12..36,300..900&display=swap" rel="stylesheet">
 <style>
@@ -103,6 +103,20 @@ figure figcaption{margin-top:10px;font-size:13px;line-height:19px;color:var(--mu
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
 @media(max-width:860px){main{padding:120px 20px 60px}.sumrow{grid-template-columns:1fr}.grid.c4,.grid.c3{grid-template-columns:repeat(2,1fr)}.shot.web,.shots{grid-template-columns:1fr}.shot.web{grid-column:auto}.sec{margin-top:80px}.hero{border-radius:20px}}
 @media(max-width:520px){.grid.c4,.grid.c3,.grid.c2{grid-template-columns:1fr}.meta{grid-template-columns:1fr 1fr}}
+
+/* nút kim loại (giống nút "Xem dự án" ở trang chủ) */
+.metal-btn{--sec:#262626;position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;overflow:hidden;height:44px;min-width:143px;padding:0 20px;border-radius:9999px;white-space:nowrap;font-size:14px;font-weight:500;line-height:20px;color:var(--fg);text-decoration:none;user-select:none;letter-spacing:-.04em;clip-path:inset(0 round 9999px);box-shadow:0 8px 22px rgb(0 0 0/.16)}
+html:not(.dark) .metal-btn{--sec:#f5f5f5}
+.metal-btn .m-grad{pointer-events:none;position:absolute;inset:0 auto 0 -18%;z-index:0;width:136%;border-radius:inherit;background:linear-gradient(105deg,#111 0%,#737373 14%,#fafafa 26%,#525252 38%,#0a0a0a 50%,#a3a3a3 64%,#fff 75%,#404040 87%,#111 100%);animation:metal-slide 7s ease-in-out infinite alternate}
+.metal-btn .m-glare{pointer-events:none;position:absolute;inset:0 auto 0 -58%;z-index:1;width:52%;transform:skewX(-12deg);background:linear-gradient(90deg,transparent,rgb(255 255 255/.5) 48%,transparent);opacity:.5;filter:blur(3px);mix-blend-mode:screen}
+.metal-btn .m-in{pointer-events:none;position:absolute;inset:2px;z-index:2;border-radius:inherit;background:var(--bg);transition:background-color .2s}
+.metal-btn:hover .m-in,.metal-btn:focus-visible .m-in{background:color-mix(in srgb,var(--sec) 40%,transparent)}
+.metal-btn .m-hi{pointer-events:none;position:absolute;inset:2px;z-index:3;border-radius:inherit;box-shadow:inset 0 1px 0 rgb(255 255 255/.28),inset 0 -1px 0 rgb(0 0 0/.16)}
+.metal-btn .m-t{position:relative;z-index:10;display:inline-flex;align-items:center;gap:8px}
+.metal-btn .m-t svg{width:16px;height:16px}
+@keyframes metal-slide{from{transform:translateX(0)}to{transform:translateX(13%)}}
+.all-wrap{display:flex;justify-content:center;margin-top:48px}
+@media(prefers-reduced-motion:reduce){.metal-btn .m-grad{animation:none}}
 </style>
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <link rel="icon" type="image/png" sizes="180x180" href="../assets/favicon-180.png">
@@ -136,10 +150,10 @@ figure figcaption{margin-top:10px;font-size:13px;line-height:19px;color:var(--mu
   const grid = (n, html, cls = '') => `<div class="grid c${n} ${cls}">${html}</div>`;
   const cols = (len, max) => Math.min(max, len >= 4 ? 4 : len);
 
-  const NAV = { problem: T('Bài toán', 'Problem'), insights: T('Phát hiện', 'Insights'), decisions: T('Quyết định', 'Decisions'), system: T('Hệ thống', 'System'), impact: T('Tác động', 'Impact'), approach: T('Hướng tiếp cận', 'Approach'), procedure: T('Quy trình', 'Procedure'), screens: T('Màn hình', 'Screens'), results: T('Kết quả', 'Results'), ai: T('Quy trình AI', 'AI workflow') };
+  const NAV = { problem: T('Bài toán', 'Problem'), research: T('Nghiên cứu & Tính năng', 'Research & Scope'), insights: T('Phát hiện', 'Insights'), decisions: T('User Flow & Quyết định', 'Flow & Decisions'), system: T('Hệ thống', 'System'), impact: T('Tác động', 'Impact'), approach: T('Hướng tiếp cận', 'Approach'), procedure: T('Quy trình', 'Procedure'), screens: T('Màn hình', 'Screens'), results: T('Kết quả', 'Results'), ai: T('Quy trình AI', 'AI workflow') };
   const ul = (arr, cls = 'tl') => `<ul class="${cls}">${arr.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
   const JPG = /^(atx-fut-web-(calc|margin|share|tpsl)|vcbs-.*|med-.*)$/;
-  const SVG = /^emr-wf-/;
+  const SVG = /^(emr-wf-|atx-flow)/;
   const fig = (src, pins, cap, extra = '') => {
     const mediaEl = SVG.test(src) ? `<div class="svg-slot" data-svg="${IMG}${src}.svg" role="img" aria-label="${esc(cap)}"></div>` : `<img src="${IMG}${src}.${JPG.test(src) ? 'jpg' : 'png'}" alt="${esc(cap)}" loading="lazy">`;
     return `<figure class="${extra}"><div class="imgw ${extra === 'tall' ? 'tall' : ''}">${mediaEl}${(pins || []).map(q => `<i class="pin" style="left:${q[0]}%;top:${q[1]}%">${q[2]}</i>`).join('')}</div><figcaption>${esc(cap)}</figcaption></figure>`;
@@ -163,8 +177,9 @@ figure figcaption{margin-top:10px;font-size:13px;line-height:19px;color:var(--mu
     if (s.p) h += `<div class="bd">${s.p.map(x => `<p>${esc(x)}</p>`).join('')}</div>`;
     if (s.split) h += `<div class="split">${s.split.map(x => `<div class="card"><h4>${esc(x[0])}</h4>${ul(x[1])}</div>`).join('')}</div>`;
     if (s.insights) h += `<div class="insights">${s.insights.map(x => `<div class="card ins"><span class="ik">Insight</span><p class="it">${esc(x[0])}</p><p class="ia"><b>${T('Hành động', 'Action')}:</b> ${esc(x[1])}</p></div>`).join('')}</div>`;
-    if (s.cards) h += (s.split ? `<h4 class="sub">${T('Ràng buộc thực tế', 'Real constraints')}</h4>` : '') + grid(cols(s.cards.length, 4), s.cards.map(x => `<div class="card"><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p></div>`).join(''));
+    if (s.cards) h += (s.cardsTitle ? `<h4 class="sub">${esc(s.cardsTitle)}</h4>` : s.split ? `<h4 class="sub">${T('Ràng buộc thực tế', 'Real constraints')}</h4>` : '') + grid(cols(s.cards.length, 4), s.cards.map(x => `<div class="card"><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p></div>`).join(''));
     if (s.steps) h += grid(3, s.steps.map(x => `<div class="card"><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p></div>`).join(''));
+    if (s.diagram) h += `<div class="webs" style="margin-top:32px"><div class="web">${fig(s.diagram.src, s.diagram.pins, s.diagram.cap)}</div></div>`;
     if (s.flows) h += s.flows.map(flow).join('');
     if (s.stats) h += grid(Math.min(3, s.stats.length), s.stats.map(x => `<div class="card stat"><div class="n">${esc(x[0])}</div><div class="l">${esc(x[1])}</div></div>`).join(''), 'st-row');
     if (s.shots && p.shots) h += `<div class="shots">${p.shots.map(x => `<figure class="shot ${x[1]}" style="--bgd:${p.bd}"><img src="${IMG}${x[0]}.jpg" alt="${esc(x[2])}" loading="lazy"><figcaption>${esc(x[2])}</figcaption></figure>`).join('')}</div>`;
@@ -186,7 +201,7 @@ figure figcaption{margin-top:10px;font-size:13px;line-height:19px;color:var(--mu
     <div class="keys">${c.keys.map(k => `<div class="card"><div class="n">${esc(k[0])}</div><div class="l">${esc(k[1])}</div></div>`).join('')}<a class="go" href="#impact">${T('Xem tất cả kết quả ↓', 'See all results ↓')}</a></div>
     ${sections.map(sec).join('')}
     <a class="next" href="project.html?p=${next.slug}"><div><div class="k">${T('Dự án tiếp theo', 'Next project')}</div><b>${esc(next.short)}</b></div><span class="ar">→</span></a>
-    <a class="all" href="../index.html#work">${T('Tất cả dự án', 'All projects')}</a>`;
+    <div class="all-wrap"><a class="metal-btn" href="../index.html#work"><span class="m-grad"></span><span class="m-glare"></span><span class="m-in"></span><span class="m-hi"></span><span class="m-t">${T('Tất cả dự án', 'All projects')}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></a></div>`;
 
   document.querySelectorAll('[data-svg]').forEach(el => { fetch(el.dataset.svg).then(r => r.text()).then(svg => { el.innerHTML = svg; }).catch(() => {}); });
   document.addEventListener('click', e => { const b = e.target.closest('.seg2 button'); if (!b) return; const f = b.closest('.flow'); f.querySelectorAll('.seg2 button').forEach(x => x.classList.toggle('on', x === b)); f.querySelectorAll('.pane').forEach(x => x.classList.toggle('on', x.dataset.pane === b.dataset.pane)); });
@@ -199,5 +214,7 @@ figure figcaption{margin-top:10px;font-size:13px;line-height:19px;color:var(--mu
   document.querySelectorAll('.sec').forEach(el => spy.observe(el));
 })();
 </script>
+<script src="../js/metal-btn.js"></script>
+<script src="../js/site-footer.js?v=1797597989"></script>
 </body>
 </html>

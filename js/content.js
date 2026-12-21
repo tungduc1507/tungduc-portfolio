@@ -164,8 +164,11 @@
 
     quote: { text: "Design is not just what it looks like and feels like. Design is how it works.", by: "Steve Jobs" },
 
+    // URL of the chat Worker (chat-worker/). Leave empty to use the built-in keyword answers only.
+    chatApi: "https://tungduc-chat.trantungduc2000.workers.dev",
+
     chat: {
-      greeting: L("Chào bạn, tôi trả lời dựa trên nội dung có trên site này. Bạn có thể hỏi về dự án, công cụ hoặc quá trình làm việc.", "Hi, I answer from what is on this site. Ask about the work, the tools or how I work."),
+      greeting: L("Chào bạn, mình là trợ lý của Đức. Bạn có thể hỏi về dự án và kinh nghiệm của anh ấy, hoặc hỏi nhanh bất cứ điều gì.", "Hi, I’m Duc’s assistant. Ask about his work and experience, or just ask me something quick."),
       chips: [L("Bạn làm gì?", "What do you do?"), L("Cho tôi xem dự án", "Show me your work"), L("Bạn dùng công cụ gì?", "Which tools do you use?"), L("Liên hệ thế nào?", "How can I reach you?")],
       alertTitle: L("Ngoài phạm vi", "Out of scope"),
       steps: [L("Đọc câu hỏi", "Reading the question"), L("Tìm trong nội dung site", "Searching this site"), L("Soạn câu trả lời", "Writing the answer")],

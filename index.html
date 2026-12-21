@@ -29,7 +29,7 @@
   try { var t = localStorage.getItem('theme'); if (t === 'light') document.documentElement.classList.remove('dark'); } catch (e) {}
 </script>
 <link rel="preload" as="image" href="assets/camera/line.webp">
-<link rel="stylesheet" href="css/style.css?v=1797869842">
+<link rel="stylesheet" href="css/style.css?v=1797870518">
 </head>
 <body>
 
@@ -216,7 +216,7 @@
             <button type="submit" class="round-btn solid" id="askSend" aria-label="Gửi"><svg class="i s14"><use href="#i-arrow-up"/></svg></button>
           </div>
         </form>
-        <p class="chat-note">Câu trả lời do AI viết dựa trên nội dung có trên site này.</p>
+        <p class="chat-note">Câu trả lời do AI viết. Câu hỏi được gửi tới dịch vụ AI để xử lý.</p>
       </div></div>
 
       <div class="about-text">
@@ -267,12 +267,20 @@
   </div>
 </footer>
 
-<button class="icon-fab glass chat-fab" id="chatFab" type="button" aria-expanded="false" style="border-radius:9999px"><svg class="i"><use href="#i-message"/></svg><span class="sr-only">Hỏi về tôi</span></button>
-<section class="chat-panel glass-ish" id="chatPanel" aria-label="Chat">
-  <header><div>Hỏi tôi bất cứ điều gì<small>Trả lời từ nội dung có trên site</small></div><button class="round-btn" id="chatClose" type="button" aria-label="Đóng"><svg class="i s14"><use href="#i-x"/></svg></button></header>
+<button class="icon-fab glass chat-fab" id="chatFab" type="button" aria-expanded="false" style="border-radius:9999px"><svg class="i"><use href="#i-message"/></svg><span class="sr-only">Trò chuyện với trợ lý của Tùng Đức</span></button>
+<section class="chat-panel" id="chatPanel" aria-label="Chat">
+  <header><div><h2>Trợ lý của Tùng Đức</h2><p>Hỏi về dự án, kinh nghiệm hoặc bất cứ điều gì</p></div><button class="chat-x" id="chatClose" type="button" aria-label="Đóng"><svg class="i s14"><use href="#i-x"/></svg></button></header>
   <div class="chat-log" id="chatLog" aria-live="polite"></div>
-  <div class="chips" id="chatChips"></div>
-  <form class="chat-form" id="chatForm" autocomplete="off"><input id="chatInput" placeholder="Nhập câu hỏi…" aria-label="Nhập câu hỏi"><button class="round-btn solid ready" type="submit" aria-label="Send"><svg class="i s14"><use href="#i-arrow-up"/></svg></button></form>
+  <div class="chat-dock">
+    <form class="winter-fx" id="chatForm" autocomplete="off">
+      <textarea id="chatInput" rows="1" placeholder="Hỏi trợ lý bất cứ điều gì..." aria-label="Hỏi trợ lý của Tùng Đức"></textarea>
+      <div class="chat-tools">
+        <button type="button" class="round-btn" id="chatPlus" aria-label="Thêm"><svg class="i s14"><use href="#i-plus"/></svg></button>
+        <button type="submit" class="round-btn solid" id="chatSend" aria-label="Gửi"><svg class="i s14"><use href="#i-arrow-up"/></svg></button>
+      </div>
+    </form>
+    <p class="chat-note">Câu trả lời do AI viết. Câu hỏi được gửi tới dịch vụ AI để xử lý.</p>
+  </div>
 </section>
 
 
@@ -282,14 +290,15 @@
   <div class="acts"><button class="no" id="ckNo" type="button">Từ chối</button><button class="ok" id="ckYes" type="button">Đồng ý</button></div>
 </div>
 
-<script defer src="js/content.js?v=1797869008"></script>
-<script defer src="js/i18n.js?v=1797758374"></script>
+<script defer src="js/content.js?v=1797871412"></script>
+<script defer src="js/i18n.js?v=1797871606"></script>
 <script defer src="js/fx.js?v=1797869405"></script>
 <script defer src="js/tiles.js?v=1797758374"></script>
-<script defer src="js/winter-prompt.js?v=1797900004"></script>
+<script defer src="js/winter-prompt.js?v=1797870676"></script>
+<script defer src="js/orb.js?v=1797870513"></script>
 <script defer src="js/wall-figma.js?v=1797758374"></script>
 <script defer src="js/metal-btn.js?v=1797758374"></script>
 <script defer src="js/stack.js?v=1797900010"></script>
-<script defer src="js/main.js?v=1797900009"></script>
+<script defer src="js/main.js?v=1797871412"></script>
 </body>
 </html>

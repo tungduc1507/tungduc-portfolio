@@ -7,8 +7,7 @@
    ========================================================================== */
 (function () {
   'use strict';
-  const form = document.getElementById('askForm');
-  if (!form || !form.classList.contains('winter-fx')) return;
+  const init = form => {
 
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const isDark = () => document.documentElement.classList.contains('dark');
@@ -287,7 +286,7 @@
   window.addEventListener('pointermove', onPointer, { passive: true });
 
   function resize() {
-    const r = form.getBoundingClientRect();
+    const r = { width: form.offsetWidth, height: form.offsetHeight };   // layout size: unaffected by the chat panel's open/close scale transform
     if (!r.width || !r.height) return;
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     fw = Math.round(r.width);
@@ -468,14 +467,15 @@
     const dt = last ? Math.min((now - last) * 0.001, 0.05) : 0.016;
     last = now;
     renderFrame(dt);
-    if (vis && !reduce && document.visibilityState === 'visible') {
+    if (vis && !reduce && !idle() && document.visibilityState === 'visible') {
       raf = requestAnimationFrame(tick);
     } else {
       last = 0;
     }
   }
+  const idle = () => !!form.closest('.chat-panel:not(.open)');   // the chat panel keeps its snow asleep while it is closed
   function wake() {
-    if (!raf && vis && !reduce && document.visibilityState === 'visible') {
+    if (!raf && vis && !reduce && !idle() && document.visibilityState === 'visible') {
       last = 0;
       raf = requestAnimationFrame(tick);
     } else {
@@ -491,5 +491,9 @@
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') wake(); });
   new MutationObserver(() => { drawFrost(); renderFrame(0); }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
 
+  const pnl = form.closest('.chat-panel'); if (pnl) new MutationObserver(() => { if (!idle()) { resize(); wake(); } }).observe(pnl, { attributes: true, attributeFilter: ['class'] });
+
   resize();
+  };
+  document.querySelectorAll('form.winter-fx').forEach(init);
 })();

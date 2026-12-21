@@ -1285,3 +1285,35 @@ html:not(.dark) article.has-amb.in .amb { opacity: .28; }
 .mm-thumb .mock.locked { position: absolute; inset: 0; border-radius: inherit; }
 
 .mm-thumb video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; background: #0a0a0a; }
+
+/* ---------- Chat panel, laid out like the reference (header · ghost messages with orb · pill suggestions · prompt dock) ---------- */
+.chat-panel { right: 16px; bottom: 80px; width: min(26rem, calc(100vw - 2rem)); height: min(38rem, calc(100svh - 11rem)); border-radius: 22px; background: rgb(255 255 255 / .75); border: 1px solid rgb(255 255 255 / .6); box-shadow: 0 24px 60px -20px rgb(0 0 0 / .3), inset 0 1px 0 rgb(255 255 255 / .8); -webkit-backdrop-filter: blur(40px) saturate(2); backdrop-filter: blur(40px) saturate(2); }
+.dark .chat-panel { background: rgb(23 23 23 / .75); border-color: rgb(255 255 255 / .15); box-shadow: 0 24px 60px -20px rgb(0 0 0 / .8), inset 0 1px 0 rgb(255 255 255 / .15); }
+.chat-panel header { padding: 8px 8px 8px 20px; border-bottom: 1px solid var(--fg-10); gap: 12px; }
+.chat-panel header h2 { font-size: 16px; line-height: 24px; font-weight: 500; letter-spacing: -.02em; }
+.chat-panel header p { font-size: 12px; line-height: 16px; font-weight: 400; color: var(--muted-foreground); }
+.chat-x { display: inline-grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; color: color-mix(in srgb, var(--foreground) 70%, transparent); transition: color .2s; } .chat-x:hover { color: var(--foreground); }
+.chat-log { padding: 20px 16px; gap: 16px; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 20px, #000 calc(100% - 20px), transparent); mask-image: linear-gradient(to bottom, transparent, #000 20px, #000 calc(100% - 20px), transparent); }
+.chat-log .row { gap: 12px; }
+.chat-log .row .orb { width: 32px; height: 32px; margin-top: 0; }
+.chat-log .row.bot .msg { max-width: none; flex: 1; min-width: 0; padding: 4px 0 0; background: transparent; border-radius: 0; font-size: 14px; line-height: 24px; letter-spacing: -.02em; }
+.chat-log .row.bot { align-self: stretch; }
+.chat-log .alert { flex: 1; max-width: none; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 0 0 44px; margin: 0; list-style: none; }
+.chips li { display: block; }
+.chips button { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 9999px; border: 1px solid var(--fg-10); background: transparent; color: var(--foreground); font-size: 14px; line-height: 20px; letter-spacing: -.02em; text-align: left; transition: background-color .2s; }
+.chips button:hover { background: var(--fg-6); color: var(--foreground); }
+.chat-dock { padding: 0 12px 12px; margin-top: 14px; }
+.chat-dock .winter-fx { padding: 14px 16px 12px; }
+.chat-dock .winter-fx textarea { height: 40px; font-size: 15px; }
+.chat-dock .chat-note { margin-top: 8px; }
+.chat-panel .jump { bottom: 150px; }
+.chat-fab .i { transition: transform .3s var(--ease-out); }
+.chat-fab[aria-expanded="true"] { width: 52px; height: 52px; }
+
+/* ---------- Chat orb: glass sphere with a ribbon of light, drawn by js/orb.js ---------- */
+.orb { position: relative; overflow: hidden; isolation: isolate; opacity: 1; -webkit-mask: none; mask: none; animation: none; background: transparent; border-radius: 50%;
+  box-shadow: 0 0 12px -3px rgb(150 195 255 / .35), 0 2px 8px -2px rgb(0 0 0 / .5); }
+.orb::before, .orb::after { content: none; }
+.orb canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.orb.live { animation: none; box-shadow: 0 0 18px -2px rgb(160 205 255 / .6), 0 2px 8px -2px rgb(0 0 0 / .5); }

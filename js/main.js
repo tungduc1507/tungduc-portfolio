@@ -657,7 +657,7 @@
 
   /* ------------------------------------------------------------------ chat */
   (function chat() {
-    const panel = $('#chatPanel'), fab = $('#chatFab'), log = $('#chatLog'), form = $('#chatForm'), input = $('#chatInput'), chips = $('#chatChips');
+    const panel = $('#chatPanel'), fab = $('#chatFab'), log = $('#chatLog'), form = $('#chatForm'), input = $('#chatInput'), chips = document.createElement('ul'), plus = $('#chatPlus'), sendBtn = $('#chatSend'); chips.className = 'chips';
     const C = S.chat, MAX = 500; let busy = false, ctl = null, following = true;
     // Message: assistant turns lead with a dotted thought orb, user turns sit on the right. Chat Alert replaces an answer that did not come.
     const bubble = (who, text) => { const r = document.createElement('div'); r.className = 'row ' + who; r.innerHTML = (who === 'bot' ? '<span class="orb" aria-hidden="true"></span>' : '') + '<div class="msg ' + who + '"></div>'; r.lastChild.textContent = text || ''; log.append(r); follow(); return r; };
@@ -672,7 +672,7 @@
     // Agent Activity: the steps behind an answer, led by an orb that moves while the work is in flight
     const activity = () => { const r = document.createElement('div'); r.className = 'row bot'; r.innerHTML = '<span class="orb live" aria-hidden="true"></span><div class="activity" role="status"><p></p><ul></ul></div>'; $('p', r).textContent = C.working + '…'; log.append(r); follow(); const ul = $('ul', r), t0 = performance.now();
       return { step: t => { const li = document.createElement('li'); li.textContent = t; ul.append(li); follow(); }, end: () => { const sec = ((performance.now() - t0) / 1000).toFixed(1); $('.orb', r).classList.remove('live'); $('p', r).textContent = C.done + ' ' + sec + 's'; r.classList.add('done'); }, drop: () => r.remove() }; };
-    const setBusy = on => { busy = on; form.classList.toggle('busy', on); const b = $('.round-btn', form); b.setAttribute('aria-label', on ? C.stop : 'Send'); b.innerHTML = on ? '<svg class="i s14" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5" fill="currentColor" stroke="none"/></svg>' : '<svg class="i s14"><use href="#i-arrow-up"/></svg>'; };
+    const setBusy = on => { busy = on; form.classList.toggle('busy', on); const b = $('.round-btn.solid', form); b.setAttribute('aria-label', on ? C.stop : 'Send'); b.innerHTML = on ? '<svg class="i s14" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5" fill="currentColor" stroke="none"/></svg>' : '<svg class="i s14"><use href="#i-arrow-up"/></svg>'; };
     const answer = q => {
       q = q.toLowerCase(); const R = STR.re;
       const hit = S.projects.find(p => q.includes(p.short.toLowerCase().split(' ')[0]));
@@ -684,10 +684,39 @@
       if (R.who.test(q)) return `${S.intro[0].a} ${S.intro[1].a}`;
       return STR.fallback;
     };
+    // Live assistant (Cloudflare Worker, see chat-worker/). Streams the reply; any failure falls back to the built-in keyword answers below.
+    const hist = [];
+    const stream = async (text, me, onTok) => {
+      const ac = new AbortController(); me.abort = () => ac.abort();
+      const res = await fetch(S.chatApi, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: [...hist.slice(-5), { role: 'user', content: text }] }), signal: ac.signal });
+      if (!res.ok || !res.body) throw new Error('api ' + res.status);
+      const rd = res.body.getReader(), dec = new TextDecoder(); let buf = '', out = '';
+      for (;;) {
+        const { done, value } = await rd.read(); if (done) break; buf += dec.decode(value, { stream: true }); let i;
+        while ((i = buf.indexOf('\n')) >= 0) {
+          const line = buf.slice(0, i).trim(); buf = buf.slice(i + 1); if (!line.startsWith('data:')) continue;
+          const d = line.slice(5).trim(); if (d === '[DONE]') continue;
+          try { const o = JSON.parse(d), t = o.response ?? (o.choices && o.choices[0] && o.choices[0].delta && o.choices[0].delta.content) ?? ''; if (t) { out += t; onTok(out); } } catch (e) { }
+        }
+      }
+      if (!out.trim()) throw new Error('empty'); return out;
+    };
+    const viaApi = async (text, me, act) => {
+      let row = null, box = null, started = false;
+      try {
+        const out = await stream(text, me, o => { if (!started) { started = true; act.end(); row = bubble('bot', ''); box = row.lastChild; $('.orb', row).classList.add('live'); } box.textContent = o.trimStart(); follow(); });
+        box.textContent = box.textContent.trim(); $('.orb', row).classList.remove('live'); hist.push({ role: 'user', content: text }, { role: 'assistant', content: out }); while (hist.length > 8) hist.shift(); return 'ok';
+      } catch (e) {
+        if (me.stop || e.name === 'AbortError') { if (started) { $('.orb', row).classList.remove('live'); box.textContent += ' …'; } else act.drop(); return 'stopped'; }
+        if (started) { $('.orb', row).classList.remove('live'); return 'ok'; }
+        return 'fail';
+      }
+    };
     const ask = async text => {
       text = text.trim(); if (!text || busy) return; if (text.length > MAX) { open(true); alertRow(C.alertTitle, C.tooLong); return; }
       open(true); chips.hidden = true; following = true; say(text, 'me'); ctl = { stop: false }; const me = ctl; setBusy(true); const act = activity();
       try {
+        if (S.chatApi) { const r = await viaApi(text, me, act); if (r !== 'fail') return; }
         for (const st of C.steps) { await sleep(260 + Math.random() * 200); if (me.stop) break; act.step(st); }
         if (me.stop) { act.drop(); return; }
         await sleep(200); act.end(); const ans = answer(text);
@@ -698,11 +727,14 @@
       } catch (e) { act.drop(); alertRow(C.alertTitle, C.error); }
       finally { setBusy(false); if (panel.classList.contains('open')) input.focus({ preventScroll: true }); }
     };
-    const open = on => { panel.classList.toggle('open', on); fab.setAttribute('aria-expanded', on); if (on && !log.children.length) say(S.chat.greeting, 'bot'); if (on) setTimeout(() => input.focus(), 300); };
-    chips.innerHTML = S.chat.chips.map(c => `<button type="button">${esc(c)}</button>`).join('');
+    const open = on => { panel.classList.toggle('open', on); fab.setAttribute('aria-expanded', on); $('use', fab).setAttribute('href', on ? '#i-x' : '#i-message'); if (on && !log.children.length) { say(S.chat.greeting, 'bot'); log.append(chips); } if (on) setTimeout(() => input.focus({ preventScroll: true }), 300); };
+    chips.innerHTML = S.chat.chips.map(c => `<li><button type="button">${esc(c)}</button></li>`).join('');
     chips.addEventListener('click', e => { const b = e.target.closest('button'); b && ask(b.textContent); });
     fab.onclick = () => open(!panel.classList.contains('open')); $('#chatClose').onclick = () => open(false);
-    input.maxLength = MAX; form.onsubmit = e => { e.preventDefault(); if (busy) { ctl && (ctl.stop = true); return; } const v = input.value; input.value = ''; ask(v); };
+    input.maxLength = MAX; input.addEventListener('input', () => sendBtn.classList.toggle('ready', !!input.value.trim()));
+    input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); } });
+    plus.onclick = () => { chips.hidden = false; log.append(chips); following = true; follow(); };
+    form.onsubmit = e => { e.preventDefault(); if (busy) { if (ctl) { ctl.stop = true; ctl.abort && ctl.abort(); } return; } const v = input.value; input.value = ''; sendBtn.classList.remove('ready'); ask(v); };
     // About-section prompt box
     const af = $('#askForm'), ai = $('#askInput'), send = $('#askSend');
     ai.addEventListener('input', () => send.classList.toggle('ready', !!ai.value.trim()));

@@ -1,0 +1,9 @@
+name = "tungduc-chat"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[ai]
+binding = "AI"
+
+[vars]
+ALLOWED_ORIGINS = "https://tungduc.cv,https://www.tungduc.cv,http://localhost:8140"

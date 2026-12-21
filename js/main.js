@@ -671,7 +671,7 @@
     jump.onclick = () => { following = true; jump.classList.remove('show'); log.scrollTo({ top: log.scrollHeight, behavior: 'smooth' }); };
     // Agent Activity: the steps behind an answer, led by an orb that moves while the work is in flight
     const activity = () => { const r = document.createElement('div'); r.className = 'row bot'; r.innerHTML = '<span class="orb live" aria-hidden="true"></span><div class="activity" role="status"><p></p><ul></ul></div>'; $('p', r).textContent = C.working + '…'; log.append(r); follow(); const ul = $('ul', r), t0 = performance.now();
-      return { step: t => { const li = document.createElement('li'); li.textContent = t; ul.append(li); follow(); }, end: () => { const sec = ((performance.now() - t0) / 1000).toFixed(1); $('.orb', r).classList.remove('live'); $('p', r).textContent = C.done + ' ' + sec + 's'; r.classList.add('done'); }, drop: () => r.remove() }; };
+      return { step: t => { const li = document.createElement('li'); li.textContent = t; ul.append(li); follow(); }, end: () => r.remove(), drop: () => r.remove() }; };
     const setBusy = on => { busy = on; form.classList.toggle('busy', on); const b = $('.round-btn.solid', form); b.setAttribute('aria-label', on ? C.stop : 'Send'); b.innerHTML = on ? '<svg class="i s14" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5" fill="currentColor" stroke="none"/></svg>' : '<svg class="i s14"><use href="#i-arrow-up"/></svg>'; };
     const answer = q => {
       q = q.toLowerCase(); const R = STR.re;

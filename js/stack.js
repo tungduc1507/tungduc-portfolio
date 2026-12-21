@@ -39,7 +39,7 @@
   ];
   function stackList(ul) {
     ul.classList.add('tiles');
-    ul.innerHTML = LOGOS.map(([n, f, h, w, fl]) => `<li class="group" title="${n}"><span class="lg" style="width:${w}px;height:${h}px"${fl ? ` data-f="${fl}"` : ''}><img loading="lazy" decoding="async" class="mono" src="assets/logos/${f}.svg" alt="${n}" draggable="false"><img loading="lazy" decoding="async" class="col" src="assets/logos/${f}.svg" alt="" aria-hidden="true" draggable="false"></span></li>`).join('');
+    ul.innerHTML = LOGOS.map(([n, f, h, w, fl]) => `<li class="group" title="${n}" aria-label="${n}"><span class="lg" style="width:${w}px;height:${h}px"${fl ? ` data-f="${fl}"` : ''}><img loading="lazy" decoding="async" class="mono" src="assets/logos/${f}.svg" alt="${n}" draggable="false"><img loading="lazy" decoding="async" class="col" src="assets/logos/${f}.svg" alt="" aria-hidden="true" draggable="false"></span><span class="sr-only">${n}</span></li>`).join('');
     // phones can't hover: light one logo at a time, like the reference
     const items = [...ul.children], mq = matchMedia('(max-width: 767px)'); let i = -1, vis = false;
     new IntersectionObserver(e => vis = e[0].isIntersecting).observe(ul);
@@ -101,16 +101,24 @@
       for (const i of order) {
         const n = nodes[i], P = proj[i], fr = front(P.d), on = lit(i), al = on ? .25 + .75 * fr : .08, r = (n.hub ? 6 : 3.5) * (.75 + .5 * fr);
         ctx.globalAlpha = al; ctx.fillStyle = theme.ink; ctx.beginPath(); ctx.arc(P.x, P.y, i === hover ? r + 2 : r, 0, 6.2832); ctx.fill();
-        if (!(n.hub || (hover >= 0 ? on : P.d < (narrow ? -.1 : .05)))) continue;
-        if (narrow) { let a = on ? (n.hub ? .55 + .45 * fr : .35 + .65 * fr) : .06; if (hover >= 0 && on) a = 1; tags.push({ i, x: P.x, y: P.y + r + 4, a }); continue; }
-        ctx.fillStyle = n.hub ? theme.ink : theme.muted; ctx.font = `${n.hub ? 500 : 400} ${n.hub ? 13 : 11}px ${theme.font}`;
-        ctx.globalAlpha = on ? (n.hub ? .4 + .6 * fr : .15 + .85 * fr) : .06; if (hover >= 0 && on) ctx.globalAlpha = 1;
-        const hw = ctx.measureText(n.label).width / 2; ctx.fillText(n.label, Math.max(hw + 2, Math.min(W - hw - 2, P.x)), P.y + r + 4);
+        if (!(n.hub || (hover >= 0 ? on : P.d < (narrow ? -.15 : .05)))) continue;
+        let a = on ? (n.hub ? (narrow ? .55 + .45 * fr : .4 + .6 * fr) : (narrow ? .35 + .65 * fr : .15 + .85 * fr)) : .06;
+        if (hover >= 0 && on) a = 1;
+        tags.push({ i, x: P.x, y: P.y + r + 4, a });
       }
-      if (narrow) { // phones: labels with a page-coloured halo, skipping any that would overlap
-        const boxes = [], rank = i => (i === hover ? -4 : 0) + (nodes[i].hub ? -2 : 0) + proj[i].d; tags.sort((a, b) => rank(a.i) - rank(b.i));
-        for (const t of tags) { const n = nodes[t.i], fs = n.hub ? 13 : 11.5; ctx.font = `${n.hub ? 500 : 400} ${fs}px ${theme.font}`; const hw = ctx.measureText(n.label).width / 2, x = Math.max(hw + 2, Math.min(W - hw - 2, t.x)), b = { l: x - hw - 3, t: t.y - 2, r: x + hw + 3, b: t.y + fs + 2 };
-          if (boxes.some(o => b.l < o.r && b.r > o.l && b.t < o.b && b.b > o.t)) continue; boxes.push(b); ctx.globalAlpha = Math.min(1, t.a + .3); ctx.lineJoin = 'round'; ctx.lineWidth = 4; ctx.strokeStyle = theme.page; ctx.strokeText(n.label, x, t.y); ctx.fillStyle = n.hub ? theme.ink : theme.muted; ctx.globalAlpha = t.a; ctx.fillText(n.label, x, t.y); }
+      // collision-free label placement across all viewports (mobile, tablet, desktop)
+      const boxes = [], rank = i => (i === hover ? -4 : 0) + (nodes[i].hub ? -2 : 0) + proj[i].d;
+      tags.sort((a, b) => rank(a.i) - rank(b.i));
+      const padX = narrow ? 6 : 5, padY = narrow ? 4 : 3;
+      for (const t of tags) {
+        const n = nodes[t.i], fs = n.hub ? (narrow ? 12 : 13) : (narrow ? 10.5 : 11);
+        ctx.font = `${n.hub ? 500 : 400} ${fs}px ${theme.font}`;
+        const hw = ctx.measureText(n.label).width / 2, x = Math.max(hw + 4, Math.min(W - hw - 4, t.x));
+        const b = { l: x - hw - padX, t: t.y - padY, r: x + hw + padX, b: t.y + fs + padY };
+        if (boxes.some(o => b.l < o.r && b.r > o.l && b.t < o.b && b.b > o.t)) continue;
+        boxes.push(b);
+        if (narrow) { ctx.globalAlpha = Math.min(1, t.a + .3); ctx.lineJoin = 'round'; ctx.lineWidth = 4; ctx.strokeStyle = theme.page; ctx.strokeText(n.label, x, t.y); }
+        ctx.fillStyle = n.hub ? theme.ink : theme.muted; ctx.globalAlpha = t.a; ctx.fillText(n.label, x, t.y);
       }
       ctx.globalAlpha = 1;
     }

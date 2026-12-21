@@ -144,9 +144,9 @@
     },
 
     journey: [
-      [L("Product Designer", "Product Designer"), "Finpath AI", L("Việt Nam", "Vietnam"), L("06/2024–10/2026", "Jun 2024–Oct 2026")],
-      [L("UX/UI Designer (onsite)", "UX/UI Designer (onsite)"), "Vietcombank Securities", L("Việt Nam", "Vietnam"), L("12/2023–06/2024", "Dec 2023–Jun 2024")],
-      [L("UX/UI Designer (onsite)", "UX/UI Designer (onsite)"), "Vinmec", L("Việt Nam", "Vietnam"), L("06/2023–12/2023", "Jun 2023–Dec 2023")],
+      [L("Product Designer", "Product Designer"), "Finpath AI (Finpath & ATX Trading)", L("Việt Nam", "Vietnam"), L("06/2024–10/2026", "Jun 2024–Oct 2026")],
+      [L("UX/UI Designer (Onsite / Contract)", "UX/UI Designer (Onsite / Contract)"), "Vietcombank Securities", L("Việt Nam", "Vietnam"), L("12/2023–06/2024", "Dec 2023–Jun 2024")],
+      [L("UX/UI Designer (Onsite / Contract)", "UX/UI Designer (Onsite / Contract)"), "Vinmec", L("Việt Nam", "Vietnam"), L("06/2023–12/2023", "Jun 2023–Dec 2023")],
       [L("UX/UI Designer, dẫn dắt 12 intern/fresher", "UX/UI Designer, mentoring 12 interns and freshers"), "Capi Agency", L("Việt Nam", "Vietnam"), L("06/2020–06/2023", "Jun 2020–Jun 2023")],
       [L("Thương mại điện tử", "E-Commerce"), L("Đại học Thương mại (từ xa)", "Thuong Mai University (remote)"), L("Việt Nam", "Vietnam"), L("2026–nay", "2026–now")],
       [L("Thương mại điện tử", "E-Commerce"), L("Cao đẳng FPT Polytechnic Hà Nội", "FPT Polytechnic College Hanoi"), L("Việt Nam", "Vietnam"), "2020–2023"],
@@ -155,7 +155,7 @@
     stackGroups: [
       [L("Thiết kế sản phẩm", "Product Design"), ["UX Flow", "IA", "Wireframe", "Prototype", "UI Kit / Design System", "Microcopy", "Figma", "AI & Interaction Design", "Prompt Engineering UX", "Generative UI"]],
       [L("Nghiên cứu và chiến lược", "Research & Strategy"), ["Customer Journey", "Service Blueprint", "Insight Synthesis", "UAT", "CSAT / NPS / SLA", "Usability Testing for AI Accuracy", "Product Strategy & Growth"]],
-      [L("Công cụ", "Tools"), ["Figma", "Framer", "Pencil", "Spline", "Adobe PS/AI", "HTML/CSS", "Claude", "AI Motion", "Photography"]],
+      [L("Công cụ", "Tools"), ["Figma", "Framer", "Pencil", "Spline", "Adobe PS/AI", "HTML/CSS & Design Tokens", "Claude Code", "Figma MCP", "AI Motion", "Photography"]],
       [L("AI", "AI"), ["Claude", "Cursor", "Perplexity", "NotebookLM", "Prototype", "AI & Interaction Design", "AI Motion", "Usability Testing for AI Accuracy", "Prompt Engineering UX", "Generative UI"]],
       [L("Lãnh đạo và phối hợp", "Leadership & Collaboration"), ["Mentoring", "Design review", "PM", "BA", "Dev", "Data", "Marketing", "Product Strategy & Growth"]],
     ],

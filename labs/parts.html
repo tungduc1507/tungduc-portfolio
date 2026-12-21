@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>parts</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Caveat:wght@400..700&family=TikTok+Sans:opsz,wght@12..36,300..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Caveat:wght@400..700&family=Reenie+Beanie&family=TikTok+Sans:opsz,wght@12..36,300..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/style.css">
 <style>
 /* Khung xem trước các thành phần của site: dùng đúng CSS của site, chỉ đặt lại chỗ đứng để chúng nằm gọn trong một khung. */
@@ -130,10 +130,12 @@ const hint = t => { const p = document.createElement('p'); p.className = 'cap-hi
 
   /* ---------- Handwritten Quote (+ dùng lại ở Footer) ---------- */
   const buildQuote = q => {
-    const words = ('“' + S.quote.text + '”').split(' '); let t = 0; const html = [];
-    words.forEach((w, wi) => { const dur = Math.max(34, w.length * 34), br = /[.!?]”?$/.test(w) && wi < words.length - 1; html.push(`<span class="w"><span class="ink" style="--dur:${dur}ms;--del:${t}ms">${esc(w)}</span><span class="tip" style="--dur:${dur}ms;--del:${t}ms"></span></span>`); t += dur + 60 + (br ? 250 : 0); });
+    const qt = S.quote.text.trim();
+    const words = ('“\u2009' + qt + '”').split(' '); let t = 0; const html = [];
+    words.forEach((w, wi) => { const dur = Math.max(28, w.length * 24), br = /[.!?]”?$/.test(w) && wi < words.length - 1; html.push(`<span class="w"><span class="ink" style="--dur:${dur}ms;--del:${t}ms">${esc(w)}</span><span class="tip" style="--dur:${dur}ms;--del:${t}ms"></span></span>`); t += dur + 40 + (br ? 180 : 0); });
     const se = words.findIndex(w => /[.!?]$/.test(w)); const parts = html.map((h, i) => h + (i === se ? '<br>' : ' ')).join('');
-    q.classList.remove('go'); q.innerHTML = `<blockquote><p class="sr-only">“${esc(S.quote.text)}”</p><p aria-hidden="true">${parts}</p></blockquote><figcaption class="cap"><span class="rule2"></span><span class="who">${esc(S.quote.by)}</span></figcaption>`;
+    q.style.setProperty('--cap-del', (t + 80) + 'ms');
+    q.classList.remove('go'); q.innerHTML = `<blockquote><p class="sr-only">“${esc(qt)}”</p><p aria-hidden="true">${parts}</p></blockquote><figcaption class="cap"><span class="rule2"></span><span class="who">${esc(S.quote.by)}</span></figcaption>`;
     requestAnimationFrame(() => requestAnimationFrame(() => q.classList.add('go')));
   };
   P.quote = () => { st.innerHTML = `<figure class="quote" id="quote"></figure><button class="mini-btn" id="again" style="position:absolute;bottom:18px">${T('Viết lại', 'Write it again')}</button>`; buildQuote($('#quote')); $('#again').onclick = () => buildQuote($('#quote')); };

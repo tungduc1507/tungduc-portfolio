@@ -72,7 +72,19 @@
   }
 
   const loader = (function () {
-    const root = $('#loader'), kb = buildCamera($('#loaderKb')), fill = $('#loaderFill'), num = $('#loaderNum');
+    const root = $('#loader');
+    let skip = false;
+    try { skip = sessionStorage.getItem('langSwitch') === '1'; } catch (e) { }
+    if (skip) {
+      root && root.remove();
+      document.documentElement.style.overflow = '';
+      document.body.classList.add('loaded');
+      window.releaseLoader = () => { };
+      const fire = () => document.dispatchEvent(new Event('site:ready'));
+      document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fire, { once: true }) : setTimeout(fire, 0);
+      return;
+    }
+    const kb = buildCamera($('#loaderKb')), fill = $('#loaderFill'), num = $('#loaderNum');
     // ready = DOM parsed + the headline font loaded (capped at 1.4s so a slow network can't hold the page)
     const dcl = document.readyState === 'loading' ? new Promise(r => document.addEventListener('DOMContentLoaded', r, { once: true })) : Promise.resolve();
     const font = document.fonts ? Promise.race([document.fonts.load('600 42px "TikTok Sans"').catch(() => { }), new Promise(r => setTimeout(r, 1400))]) : Promise.resolve();
@@ -366,7 +378,7 @@
   const IMG = 'assets/projects/';
   const mock = (p, big) => {
     if (p.locked) return `<div class="mock locked"><div class="lk-bars"><i></i><i></i><i></i><i></i></div><div class="lk-badge">${ic('lock', 's20')}<span>Thiết kế được bảo mật</span></div></div>`;
-    if (p.cover) return `<div class="mock shotimg"><img src="${IMG}${p.cover}.jpg" alt="" loading="lazy" decoding="async" draggable="false"></div>`;
+    if (p.cover) return `<div class="mock shotimg"><img src="${IMG}${p.cover}.jpg" alt="${esc(p.short)}" decoding="async" draggable="false"></div>`;
     const m = p.mock; const acc = m.acc ? `--m-acc:${m.acc};` : '';
     if (m.cls.includes('phone')) return `<div class="mock ${m.cls}" style="${acc}"><div class="ph"><i class="a"></i><i></i><i></i><i></i><i></i></div></div>`;
     return `<div class="mock ${m.cls}" style="${acc}"><div class="bar"><i></i><i></i><i></i><u></u></div><div class="body"><div class="dots-bg"></div><h5>${esc(m.t)}</h5><div class="sub"></div><div class="sub s2"></div><div class="btns"><b></b><b></b></div><div class="cards">${Array.from({ length: 4 }, (_, k) => `<i style="--k:${k}"></i>`).join('')}</div></div></div>`;
@@ -396,18 +408,26 @@
   /* "video" of the chosen screens: slides cross-fade with a slow zoom, app screens swap inside two phones */
   function reel(p) {
     if (p.locked || !p.shots) return mock(p);
-    if (p.video) return `<video class="inline-video" muted loop playsinline preload="none" poster="${IMG}video/${p.video}.jpg" data-src="${IMG}video/${p.video}.mp4" aria-hidden="true" tabindex="-1"></video>`;
+    if (p.video) return `<img class="inline-poster" src="${IMG}video/${p.video}.jpg" alt="${esc(p.short)}" decoding="async" draggable="false"><video class="inline-video" muted loop playsinline preload="none" poster="${IMG}video/${p.video}.jpg" data-src="${IMG}video/${p.video}.mp4" aria-hidden="true" tabindex="-1"></video>`;
     return mock(p);
+  }
+  const reelIOs = new WeakMap();
+  function stopReels(root) {
+    const list = reelIOs.get(root);
+    if (list) { list.forEach(io => io.disconnect()); reelIOs.delete(root); }
+    $$('video', root).forEach(v => { try { v.pause(); v.removeAttribute('src'); v.load(); } catch (e) { } });
   }
   function initReels(root) {
     // like the reference: muted looping clip, loaded on demand, plays only while on screen
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const obs = [];
     $$('video[data-src]', root).forEach(v => {
       const io = new IntersectionObserver(es => es.forEach(e => {
         if (e.isIntersecting && !reduce) { if (!v.src) { v.src = v.dataset.src; v.load(); } const pr = v.play(); pr && pr.catch(() => { }); }
         else v.pause();
-      }), { threshold: .3 }); io.observe(v);
+      }), { threshold: .3 }); io.observe(v); obs.push(io);
     });
+    reelIOs.set(root, obs);
   }
 
   /* gallery: "Xem thêm" opens the chosen screens of a project (web first, then app) */
@@ -438,9 +458,9 @@
 
   function renderGrid(list) {
     return `<div class="frame"><div class="grid-view">${list.map(p => `<div class="g-card-wrap reveal"><div class="g-card" data-tilt>
-      <button class="g-open" type="button" data-open="${p.slug}" style="display:flex;flex-direction:column;gap:16px;border-radius:20px;text-align:left"><div class="g-thumb"><span class="idx">${String(S.projects.indexOf(p) + 1).padStart(2, '0')}</span><div class="backdrop" style="position:absolute;inset:0;background:${p.bd}"></div><div style="position:absolute;inset:12% 10% 0;overflow:hidden;border-radius:12px 12px 0 0;box-shadow:0 20px 40px -10px rgb(0 0 0/.5)">${mock(p)}</div></div>
-      <span class="g-text"><span class="row"><span>${esc(p.short)}</span><small>${esc(p.year)}</small></span><p>${esc(p.sub)}</p></span></button>
-      <div class="g-foot"><ul>${p.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul><a href="#work-${p.slug}" data-open="${p.slug}">Xem dự án ${ic('arrow-up-right')}</a></div></div></div>`).join('')}</div></div>`;
+      <a class="g-open" href="work/project.html?p=${p.slug}"><div class="g-thumb"><span class="idx">${String(S.projects.indexOf(p) + 1).padStart(2, '0')}</span><div class="backdrop" style="position:absolute;inset:0;background:${p.bd}"></div><div style="position:absolute;inset:12% 10% 0;overflow:hidden;border-radius:12px 12px 0 0;box-shadow:0 20px 40px -10px rgb(0 0 0/.5)">${mock(p)}</div></div>
+      <span class="g-text"><span class="row"><span>${esc(p.short)}</span><small>${esc(p.year)}</small></span><p>${esc(p.sub)}</p></span></a>
+      <div class="g-foot"><ul>${p.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul><a href="work/project.html?p=${p.slug}">Xem dự án ${ic('arrow-up-right')}</a></div></div></div>`).join('')}</div></div>`;
   }
 
   function renderDeck(list) {
@@ -449,7 +469,7 @@
       <div class="deck" id="deck" tabindex="0" role="region" aria-label="Bộ thẻ dự án. Phím mũi tên để chuyển, Enter để lật thẻ trên cùng.">
         ${list.map((p, i) => `<div class="slot" data-i="${i}"><div class="d-card"><div class="d-flip">
           <div class="d-face d-front"><div class="d-in"><div class="shot" style="--bd:${p.bd}">${mock(p)}</div><div class="cap"><span class="k">${String(i + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}</span><span class="t">${esc(p.short)}<small>${esc(p.year)}</small></span></div></div><div class="d-bar"><span>Mặt trước · chạm để lật</span><span class="d-flipbtn">${ic('flip', 's14')}Lật</span></div></div>
-          <div class="d-face d-back"><div class="d-in"><span class="eb">${esc(p.sub)} · ${esc(p.year)}</span><h4>${esc(p.short)}</h4><ul class="tg">${p.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul><p class="lead">${esc(p.lead)}</p><p class="qt">${esc(p.extra)}</p><ul class="fts">${p.feats.map(f => `<li>${ic(f[0])}<span>${esc(f[1].replace(/\.$/, ''))}</span></li>`).join('')}</ul><div class="ft"><span>${esc(p.role)}</span><a class="vp" href="#work-${p.slug}" data-open="${p.slug}">Xem dự án ${ic('arrow-up-right')}</a></div></div><div class="d-bar"><span>Mặt sau · chạm để lật</span><span class="d-flipbtn">${ic('flip', 's14')}Lật</span></div></div>
+          <div class="d-face d-back"><div class="d-in"><span class="eb">${esc(p.sub)} · ${esc(p.year)}</span><h4>${esc(p.short)}</h4><ul class="tg">${p.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul><p class="lead">${esc(p.lead)}</p><p class="qt">${esc(p.extra)}</p><ul class="fts">${p.feats.map(f => `<li>${ic(f[0])}<span>${esc(f[1].replace(/\.$/, ''))}</span></li>`).join('')}</ul><div class="ft"><span>${esc(p.role)}</span><a class="vp" href="work/project.html?p=${p.slug}">Xem dự án ${ic('arrow-up-right')}</a></div></div><div class="d-bar"><span>Mặt sau · chạm để lật</span><span class="d-flipbtn">${ic('flip', 's14')}Lật</span></div></div>
           </div><span class="d-shade"></span></div></div>`).join('')}
       </div>
       <div class="deck-ctrl"><button class="arrow" id="deckPrev" type="button" aria-label="Dự án trước">${ic('chevron-left', 's20')}</button><div class="deck-dots" id="deckDots">${list.map(() => '<span></span>').join('')}</div><button class="arrow" id="deckNext" type="button" aria-label="Dự án sau">${ic('chevron-right', 's20')}</button></div>
@@ -502,6 +522,7 @@
     const tok = ++renderToken; const list = projects();
     $('#workCount').textContent = `Hiển thị ${list.length} trong ${S.projects.length} dự án`;
     if (animate) { wrapper.style.opacity = 0; await sleep(220); if (tok !== renderToken) return; }
+    stopReels(wrapper);
     wrapper.innerHTML = state.layout === 'showcase' ? renderShowcase(list) : state.layout === 'grid' ? renderGrid(list) : renderDeck(list);
     if (state.layout === 'deck') initDeck(list.length);
     if (state.layout === 'grid') initTilt();
@@ -514,9 +535,17 @@
   }
 
   const filterSeg = $('#filterSeg'), layoutSeg = $('#layoutSeg');
-  const layouts = [['showcase', 'Showcase', 'rows'], ['grid', 'Grid', 'grid'], ['deck', 'Deck', 'layers']];
+  const layouts = [
+    ['showcase', LANG === 'en' ? 'Showcase' : 'Trình bày', 'rows'],
+    ['grid', LANG === 'en' ? 'Grid' : 'Lưới', 'grid'],
+    ['deck', LANG === 'en' ? 'Deck' : 'Bộ thẻ', 'layers'],
+  ];
   const count = id => id === 'all' ? S.projects.length : S.projects.filter(p => p.cats.includes(id)).length;
-  filterSeg.insertAdjacentHTML('beforeend', S.categories.map(c => `<button type="button" role="radio" data-cat="${c.id}" aria-label="${c.label}, ${count(c.id)} projects" aria-checked="false">${ic(c.icon)}<span class="lbl">${c.label}</span><span class="cnt">${count(c.id)}</span></button>`).join(''));
+  filterSeg.insertAdjacentHTML('beforeend', S.categories.map(c => {
+    const n = count(c.id);
+    const aria = LANG === 'en' ? `${c.label}, ${n} ${n === 1 ? 'project' : 'projects'}` : `${c.label}, ${n} dự án`;
+    return `<button type="button" role="radio" data-cat="${c.id}" aria-label="${aria}" aria-checked="false">${ic(c.icon)}<span class="lbl">${c.label}</span><span class="cnt">${n}</span></button>`;
+  }).join(''));
   layoutSeg.insertAdjacentHTML('beforeend', layouts.map(([id, l, icn]) => `<button type="button" role="radio" data-layout="${id}" aria-label="${l}">${ic(icn)}<span class="lbl">${l}</span></button>`).join(''));
   function placeThumbs() {
     [[filterSeg, '[data-cat]', state.cat, 'cat'], [layoutSeg, '[data-layout]', state.layout, 'layout']].forEach(([seg, sel, val, key]) => {
@@ -594,25 +623,27 @@
 
   /* ------------------------------------------------------------------ footer */
   (function footer() {
-    // handwritten quote with ink wipe
-    const q = $('#quote'); const qt = S.quote.text.replace(/\.$/, ''), words = ('“' + qt + '”').split(' ');
+    // handwritten quote with ink wipe (balanced 2-line wrap, crisp opening quote, reliable early reveal)
+    const q = $('#quote');
+    const qt = S.quote.text.trim();
+    const words = ('“\u2009' + qt + '”').split(' ');
     let t = 0; const html = [];
     words.forEach((w, wi) => {
-      const dur = Math.max(34, w.length * 34), br = /[.!?]”?$/.test(w) && wi < words.length - 1;
+      const dur = Math.max(28, w.length * 24), br = /[.!?]”?$/.test(w) && wi < words.length - 1;
       html.push(`<span class="w"><span class="ink" style="--dur:${dur}ms;--del:${t}ms">${esc(w)}</span><span class="tip" style="--dur:${dur}ms;--del:${t}ms"></span></span>`);
-      t += dur + 60 + (br ? 250 : 0);
+      t += dur + 40 + (br ? 180 : 0);
     });
-    // after first sentence go to a new line
     const sentenceEnd = words.findIndex(w => /[.!?]$/.test(w));
     const parts = html.map((h, i) => h + (i === sentenceEnd ? '<br>' : ' ')).join('');
+    q.style.setProperty('--cap-del', (t + 80) + 'ms');
     q.innerHTML = `<blockquote><p class="sr-only">“${esc(qt)}”</p><p aria-hidden="true">${parts}</p></blockquote><figcaption class="cap"><span class="rule2"></span><span class="who">${esc(S.quote.by)}</span></figcaption>`;
-    new IntersectionObserver((es, ob) => { if (es[0].isIntersecting) { q.classList.add('go'); ob.disconnect(); } }, { threshold: .6 }).observe(q);
+    new IntersectionObserver((es, ob) => { if (es[0].isIntersecting) { q.classList.add('go'); ob.disconnect(); } }, { threshold: .1 }).observe(q);
 
     // Scramble Link: footer labels scramble into place when pointed at or focused
     $$('.foot-cols a').forEach(FX.scrambleLink);
 
-    // giant brand word: fit to ~107% of the viewport width (cropped at both sides, like the reference)
-    const gi = $('#giant'); const fitG = () => { gi.style.fontSize = ''; gi.style.display = 'inline-block'; const base = parseFloat(getComputedStyle(gi).fontSize), w = gi.scrollWidth; gi.style.display = ''; gi.style.fontSize = Math.min(base * innerWidth * 1.07 / w, innerWidth * .72) + 'px'; };
+    // giant brand word: full-bleed horizontal span cropped cleanly at the bottom edge
+    const gi = $('#giant'); const fitG = () => { gi.style.fontSize = ''; gi.style.display = 'inline-block'; const base = parseFloat(getComputedStyle(gi).fontSize), w = gi.scrollWidth; gi.style.display = ''; if (w > 0) gi.style.fontSize = Math.min(base * innerWidth * .98 / w, innerWidth * .72) + 'px'; };
     fitG(); document.fonts && document.fonts.ready.then(fitG); addEventListener('resize', fitG);
 
     // agent view
@@ -679,6 +710,7 @@
     af.onsubmit = e => { e.preventDefault(); const v = ai.value; ai.value = ''; send.classList.remove('ready'); ask(v); };
     $('[data-chip]', af).onclick = () => open(true);
     document.addEventListener('keydown', e => e.key === 'Escape' && panel.classList.contains('open') && open(false));
+    document.addEventListener('click', e => { if (panel.classList.contains('open') && !panel.contains(e.target) && !fab.contains(e.target) && !e.target.closest('#askForm')) open(false); });
   })();
 
   /* ------------------------------------------------------------------ cookies */

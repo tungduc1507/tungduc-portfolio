@@ -175,7 +175,7 @@
             L('Niềm tin nằm ngay trong giao diện: đối tác được ATX xác thực & bảo lãnh, tỷ lệ hoàn tất, đồng hồ 15 phút và đường khiếu nại rõ ràng.', 'Trust lives in the interface: ATX-verified backed partners, completion rate, a 15-minute clock and a clear dispute path.'),
             L('Bảo vệ cả hai phía mua và bán: khóa ký quỹ (escrow), Smart OTP khi rút, cửa sổ xác nhận 2 giờ có thể đóng băng khiếu nại và thông báo AML minh bạch.', 'Protects both buyers and sellers: escrow locking, Smart OTP on withdrawal, a 2-hour confirmation window that freezes on dispute, and transparent AML notices.')
           ],
-          keys: [['4 bước', L('mua/bán VNDC, không quy đổi tỷ giá', 'to buy/sell VNDC, no rate conversion')], ['1 : 1', L('cố định VNDC so với VND', 'fixed VNDC to VND')], ['90+', L('màn hình & trạng thái (App + Web)', 'screens and states (App + Web)')]],
+          keys: [[L('4 bước', '4 steps'), L('mua/bán VNDC, không quy đổi tỷ giá', 'to buy/sell VNDC, no rate conversion')], ['1 : 1', L('cố định VNDC so với VND', 'fixed VNDC to VND')], ['90+', L('màn hình & trạng thái (App + Web)', 'screens and states (App + Web)')]],
           tldr: [
             [L('Vấn đề', 'Problem'), L('Nạp rút P2P trên sàn quốc tế nhiều bước, tỷ giá USDT biến động, chuyển tiền cho người lạ gây lo lắng và dễ phát sinh ticket CSKH khi chờ lâu hoặc chuyển nhầm.', 'P2P funding on global exchanges takes many steps, carries shifting USDT rates, makes newcomers anxious sending money to strangers, and creates support tickets on delays or mistakes.')],
             [L('Việc tôi làm', 'What I did'), L('Phân tích 3 sàn lớn, phỏng vấn 10–15 master, đọc ticket CSKH và dữ liệu Data, thiết kế trọn luồng Mua/Bán VNDC cho App & Web (90+ trạng thái) và QA thiết kế trên bản dev.', 'Analysed three major exchanges, interviewed 10–15 masters, reviewed support tickets and Data metrics, designed the full Buy/Sell VNDC flow for App & Web (90+ states) and ran design QA.')],
@@ -302,7 +302,7 @@
             { id: 'impact', label: L('Tác động', 'Impact'),
               h: L('Chuẩn hóa luồng nạp/rút VND cốt lõi trên App và Web, gỡ nút thắt đưa tiền vào sàn cho người mới và giảm tải câu hỏi trạng thái cho CSKH', 'Standardised the core VND funding flow across App and Web, unblocking newcomer deposits and easing routine status tickets for Support'),
               ev: L('Số liệu kinh doanh chi tiết (volume nạp/rút, tỷ lệ hủy và khiếu nại cụ thể) thuộc phạm vi bảo mật nội bộ (NDA); phần này phản ánh phạm vi bàn giao và tiêu chuẩn trải nghiệm đã đưa vào vận hành.', 'Detailed business metrics (exact deposit/withdraw volume, cancellation and dispute rates) remain internal under NDA; this section reflects the shipped scope and operational UX standards.'),
-              stats: [['1 : 1', L('VNDC so với VND, bỏ hoàn toàn bước quy đổi tỷ giá', 'VNDC to VND, eliminating rate conversion')], ['4 bước', L('từ chọn đối tác xác thực tới nhận VNDC (mục tiêu 1–3 phút)', 'from verified partner to VNDC received (1–3 min target)')], ['90+', L('màn hình & trạng thái (App + Web, timeout, khiếu nại, AML)', 'screens & states (App + Web, timeout, dispute, AML)')]],
+              stats: [['1 : 1', L('VNDC so với VND, bỏ hoàn toàn bước quy đổi tỷ giá', 'VNDC to VND, eliminating rate conversion')], [L('4 bước', '4 steps'), L('từ chọn đối tác xác thực tới nhận VNDC (mục tiêu 1–3 phút)', 'from verified partner to VNDC received (1–3 min target)')], ['90+', L('màn hình & trạng thái (App + Web, timeout, khiếu nại, AML)', 'screens & states (App + Web, timeout, dispute, AML)')]],
               p: [L('Luồng Nạp và Rút VNDC là cửa ngõ trực tiếp nuôi lưu lượng cho Futures Lite: thay vì để người mới bỏ cuộc ở bước mua USDT qua chợ P2P phức tạp, toàn bộ trải nghiệm đưa tiền vào sàn được rút về một thao tác chuyển khoản VND quen thuộc với đối tác được ATX bảo lãnh.', 'VNDC Deposit and Withdraw serves as the direct funding gateway into Futures Lite: instead of losing newcomers on complex USDT P2P marketplaces, funding the exchange becomes a familiar VND bank transfer with ATX-backed partners.'), L('Ở phía vận hành, việc thiết kế rõ ràng từng trạng thái ngoại lệ (đếm ngược 15 phút, mẹo liên hệ đối tác trước khi khiếu nại, giải thích khung xử lý AML 30 phút – 48 giờ) giúp người dùng tự xử lý được phần lớn tình huống chờ đợi, để đội CSKH tập trung vào các ca tranh chấp và đối soát thực sự.', 'Operationally, making every exception state explicit (15-minute countdown, contact-first dispute tips, 30-minute to 48-hour AML explanations) lets users self-navigate routine waiting states so Support focuses on genuine disputes and reconciliations.')] },
             { id: 'lessons', label: L('Bài học', 'Lessons'),
               h: L('Ba điều tôi mang theo', 'Three things I carry forward'),
@@ -381,7 +381,7 @@
           h: L('Component chat và thẻ khuyến nghị được thiết kế một lần, dùng cho app và web', 'Chat components and recommendation cards are designed once and used on app and web'),
           cards: [
             [L('Component chat', 'Chat components'), L('Bong bóng, phản hồi, reaction, bình chọn, tin ghim và ảnh đính kèm, dùng chung giữa nhóm tín hiệu và nhóm chat.', 'Bubbles, replies, reactions, polls, pinned messages and attachments, shared by signal groups and chat groups.')],
-            [L('Thẻ khuyến nghị', 'Recommendation card'), L('Một component với hai biến thể Mua/Bán và trạng thái khóa VIP.', 'One component with Buy/Sell variants and a VIP-locked state.')],
+            [L('Thẻ khuyến nghị & ma trận trạng thái', 'Recommendation card & state matrix'), L('Một component duy nhất có biến thể Mua/Bán cùng đủ trạng thái tải dữ liệu, rỗng, khóa VIP, lỗi mạng và đã chỉnh sửa để dev cài đặt nhất quán.', 'One component with Buy/Sell variants plus loading, empty, VIP-locked, network-error and edited states so engineers implement one predictable contract.')],
             [L('Bố cục theo thiết bị', 'Device layouts'), L('Web ba cột (danh sách, hội thoại, thông tin nhóm) và app một cột với bottom sheet.', 'A three-pane web (list, conversation, group info) and a one-column app with bottom sheets.')],
             [L('Microcopy chung', 'Shared microcopy'), L('Cùng một cách viết cho cảnh báo tài chính, lời mời nâng cấp và trạng thái trống.', 'One voice for financial notices, upgrade invitations and empty states.')]
           ],
@@ -389,6 +389,7 @@
         AI_SECTION,
         { id: 'impact', label: L('Tác động', 'Impact'),
           h: L('Tính năng mới được dùng nhiều hơn, và đội vận hành làm việc nhanh hơn', 'New features get used more, and the operations team works faster'),
+          ev: L('Số liệu tổng hợp cùng PM, Ops và Data sau khi đưa hệ thống mới vào vận hành (kết hợp giữa cải tiến UX/Design System và triển khai của đội Product & Engineering).', 'Tracked with PM, Ops and Data post-rollout across the platform, reflecting joint Product, Engineering and Design execution.'),
           stats: [['+36%', L('adoption tính năng mới (toàn Finpath)', 'new-feature adoption (all of Finpath)')], ['-25%', L('thời gian onboarding nhân viên mới (công cụ vận hành nội bộ)', 'new-employee onboarding time (internal operations tool)')], ['-30%', L('tác vụ thủ công (công cụ vận hành nội bộ)', 'manual tasks (internal operations tool)')], ['~200K', L('người dùng app và web', 'app and web users')]] }
       ]
     },
@@ -444,7 +445,7 @@
               tradeoffs: [L('Thêm một công tắc chế độ làm thêm một lựa chọn, đổi lại mỗi nhóm có một bảng đúng với nhu cầu.', 'A mode switch adds one more choice, in exchange for a board that fits each group.'), L('Chế độ Cơ bản thay cột giá mua bán bằng các chỉ số cơ bản (P/E, P/B, ROA, ROE) để người mới đánh giá được mã.', 'Basic mode swaps bid/ask columns for fundamentals (P/E, P/B, ROA, ROE) so newcomers can judge a ticker.')],
               why: L('Người mới không bị ngợp, người chuyên không mất công cụ, và cả hai dùng chung một hệ thống.', 'Newcomers are not overwhelmed, pros lose no tool, and both share one system.'),
               edge: [L('Chế độ được nhớ giữa các lần mở', 'The mode is remembered between sessions'), L('Cột ngành và sàn chỉ hiện ở chế độ Cơ bản', 'Sector and exchange columns appear only in Basic mode'), L('Vẫn giữ ĐẶT LỆNH và bộ lọc ở cả hai chế độ', 'ORDER and filters stay in both modes')],
-              media: { web: [{ src: 'vcbs-basic', cap: L('Bảng giá, chế độ Cơ bản', 'Price board, Basic mode'), pins: [[82.8, 32, 1], [80.7, 36.7, 2], [96.6, 32, 3]] }] },
+              media: { web: [{ src: 'vcbs-basic', cap: L('Bảng giá, chế độ Cơ bản', 'Price board, Basic mode'), pins: [[83.2, 29.5, 1], [78.8, 38.5, 2], [96.2, 32, 3]] }] },
               notes: [[1, L('Công tắc chế độ nằm cạnh các công cụ khác của bảng.', 'The mode switch sits beside the board’s other tools.')], [2, L('Chỉ số cơ bản thay cho cột giá mua bán.', 'Fundamentals replace bid/ask columns.')], [3, L('Đặt lệnh luôn sẵn sàng ở cả hai chế độ.', 'Ordering is always available in both modes.')]] },
             { id: 'heat', n: 3,
               title: L('Bản đồ nhiệt và hướng dẫn tại chỗ: nhìn toàn thị trường, học công cụ ngay trong lúc dùng', 'Heat map and in-place tour: see the whole market, learn tools while using them'),
@@ -466,6 +467,7 @@
           stats: [['1920', L('px, khung thiết kế chính của web giao dịch', 'px, the main design frame of the trading web')]] },
         { id: 'impact', label: L('Tác động', 'Impact'),
           h: L('Nhiều lệnh thành công hơn, và nhà đầu tư dùng web nhiều hơn', 'More successful orders, and investors using the web more'),
+          ev: L('Ghi nhận sau giai đoạn triển khai bản redesign toàn bộ web giao dịch cùng đội sản phẩm và kỹ thuật VCBS.', 'Recorded after rolling out the full trading web redesign alongside the VCBS product and engineering team.'),
           stats: [['+29%', L('tỷ lệ đặt lệnh thành công', 'successful-order rate')], ['+42%', L('lượt dùng bảng giá và giao dịch trên web', 'price-board and trading usage on web')]] }
       ]
     },

@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" fill="none">
+  <defs>
+    <pattern id="atx-grid-en" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.7" fill="#D4D4D8"/>
+    </pattern>
+    <marker id="arr-en" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#18181B"/>
+    </marker>
+    <marker id="arr-mut-en" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#71717A"/>
+    </marker>
+  </defs>
+  <style>
+    .wf-t { font-family: "TikTok Sans", ui-sans-serif, system-ui, sans-serif; }
+    .wf-m { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+  </style>
+
+  <!-- Canvas -->
+  <rect width="1200" height="540" fill="#F4F4F5"/>
+  <rect width="1200" height="540" fill="url(#atx-grid-en)"/>
+
+  <!-- Header -->
+  <text x="32" y="28" class="wf-m" font-size="10" fill="#71717A">END-TO-END USER FLOW · ATX TRADING / FUTURES PRO</text>
+  <text x="1168" y="28" text-anchor="end" class="wf-m" font-size="10" fill="#71717A">APP (375PX) &amp; WEB (1920PX)</text>
+
+  <!-- Main Flow Container -->
+  <rect x="28" y="42" width="1144" height="470" rx="14" fill="#FFFFFF" stroke="#18181B" stroke-width="1.3"/>
+
+  <!-- Swimlane Labels -->
+  <text x="52" y="74" class="wf-m" font-size="9.5" font-weight="600" fill="#71717A">01 · PRIMARY TRADING JOURNEY</text>
+
+  <!-- Step 1: Entry -->
+  <rect x="52" y="96" width="150" height="86" rx="10" fill="#18181B"/>
+  <text x="66" y="118" class="wf-m" font-size="9.5" fill="#A1A1AA">STEP 01</text>
+  <text x="66" y="140" class="wf-t" font-size="13" font-weight="700" fill="#FFFFFF">Open Futures Pro</text>
+  <text x="66" y="160" class="wf-t" font-size="10.5" fill="#D4D4D8">Pick trading pair</text>
+  <text x="66" y="174" class="wf-t" font-size="10.5" fill="#D4D4D8">&amp; view live chart</text>
+
+  <line x1="202" y1="139" x2="238" y2="139" stroke="#18181B" stroke-width="1.5" marker-end="url(#arr-en)"/>
+
+  <!-- Step 2: Margin & Leverage -->
+  <rect x="246" y="96" width="176" height="86" rx="10" fill="#FFFFFF" stroke="#18181B" stroke-width="1.4"/>
+  <text x="260" y="118" class="wf-m" font-size="9.5" fill="#71717A">STEP 02 · RISK SETUP</text>
+  <text x="260" y="140" class="wf-t" font-size="13" font-weight="700" fill="#09090B">Margin &amp; Leverage</text>
+  <text x="260" y="159" class="wf-t" font-size="10.5" fill="#52525B">Isolate / Cross explained</text>
+  <text x="260" y="173" class="wf-t" font-size="10.5" fill="#52525B">by liquidation consequence</text>
+
+  <line x1="422" y1="139" x2="458" y2="139" stroke="#18181B" stroke-width="1.5" marker-end="url(#arr-en)"/>
+
+  <!-- Step 3: Place Order -->
+  <rect x="466" y="96" width="184" height="86" rx="10" fill="#FFFFFF" stroke="#18181B" stroke-width="1.4"/>
+  <text x="480" y="118" class="wf-m" font-size="9.5" fill="#71717A">STEP 03 · EXECUTION</text>
+  <text x="480" y="140" class="wf-t" font-size="13" font-weight="700" fill="#09090B">Place Long / Short</text>
+  <text x="480" y="159" class="wf-t" font-size="10.5" fill="#52525B">Volume, order type &amp;</text>
+  <text x="480" y="173" class="wf-t" font-size="10.5" fill="#52525B">TP/SL by Price, PNL, ROE</text>
+
+  <line x1="650" y1="139" x2="686" y2="139" stroke="#18181B" stroke-width="1.5" marker-end="url(#arr-en)"/>
+
+  <!-- Step 4: Manage Positions -->
+  <rect x="694" y="96" width="194" height="86" rx="10" fill="#FFFFFF" stroke="#18181B" stroke-width="1.4"/>
+  <text x="708" y="118" class="wf-m" font-size="9.5" fill="#71717A">STEP 04 · MONITORING</text>
+  <text x="708" y="140" class="wf-t" font-size="13" font-weight="700" fill="#09090B">Manage Positions</text>
+  <text x="708" y="159" class="wf-t" font-size="10.5" fill="#52525B">Track Liquidation Price,</text>
+  <text x="708" y="173" class="wf-t" font-size="10.5" fill="#52525B">edit TP/SL, add/cut margin</text>
+
+  <line x1="888" y1="139" x2="924" y2="139" stroke="#18181B" stroke-width="1.5" marker-end="url(#arr-en)"/>
+
+  <!-- Step 5: Close & Share -->
+  <rect x="932" y="96" width="212" height="86" rx="10" fill="#18181B"/>
+  <text x="946" y="118" class="wf-m" font-size="9.5" fill="#A1A1AA">STEP 05 · OUTCOME</text>
+  <text x="946" y="140" class="wf-t" font-size="13" font-weight="700" fill="#FFFFFF">Close &amp; Share PnL</text>
+  <text x="946" y="159" class="wf-t" font-size="10.5" fill="#D4D4D8">Full / partial / market close</text>
+  <text x="946" y="173" class="wf-t" font-size="10.5" fill="#D4D4D8">+ Positive / Negative card</text>
+
+  <!-- Optional Branch: Pre-trade Calculator (Under Step 2 -> Step 3) -->
+  <path d="M 334 182 L 334 246 L 368 246" stroke="#71717A" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arr-mut-en)"/>
+  <rect x="376" y="210" width="274" height="72" rx="10" fill="#FAFAFA" stroke="#18181B" stroke-dasharray="5 3"/>
+  <text x="392" y="230" class="wf-m" font-size="9.5" font-weight="600" fill="#3F3F46">OPTIONAL · PRE-TRADE CALCULATOR</text>
+  <text x="392" y="250" class="wf-t" font-size="11.5" font-weight="700" fill="#09090B">4 Tabbed Calculators (Indicative)</text>
+  <text x="392" y="268" class="wf-m" font-size="10" fill="#52525B">PnL · Liquidation · Exit · Avg Price</text>
+  <path d="M 650 246 L 672 246 L 672 152 L 654 152" stroke="#71717A" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arr-mut-en)"/>
+
+  <!-- Data & Iteration Loop (Under Step 4 -> Step 2) -->
+  <rect x="708" y="210" width="436" height="72" rx="10" fill="#F4F4F5" stroke="#D4D4D8"/>
+  <text x="724" y="230" class="wf-m" font-size="9.5" font-weight="600" fill="#3F3F46">DATA &amp; ITERATION FEEDBACK LOOP (WITH DATA + OPS)</text>
+  <text x="724" y="250" class="wf-t" font-size="11.5" font-weight="600" fill="#09090B">Ship release → Review live Data &amp; CS tickets → Refine UI/UX</text>
+  <text x="724" y="268" class="wf-t" font-size="10.5" fill="#52525B">Track drop-offs, calculator usage &amp; margin questions across App/Web</text>
+
+  <!-- Divider -->
+  <line x1="52" y1="312" x2="1144" y2="312" stroke="#E4E4E7"/>
+
+  <!-- Swimlane 2: System Guardrails & Edge Cases -->
+  <text x="52" y="340" class="wf-m" font-size="9.5" font-weight="600" fill="#71717A">02 · SYSTEM GUARDRAILS &amp; EXCEPTION BRANCHES</text>
+
+  <rect x="52" y="356" width="256" height="76" rx="8" fill="#FAFAFA" stroke="#D4D4D8"/>
+  <text x="68" y="378" class="wf-m" font-size="9.5" font-weight="600" fill="#09090B">[!] LOW MARGIN BALANCE</text>
+  <text x="68" y="398" class="wf-t" font-size="11" fill="#3F3F46">Block invalid order size and</text>
+  <text x="68" y="414" class="wf-t" font-size="11" fill="#3F3F46">prompt margin top-up / transfer</text>
+
+  <rect x="326" y="356" width="260" height="76" rx="8" fill="#FAFAFA" stroke="#D4D4D8"/>
+  <text x="342" y="378" class="wf-m" font-size="9.5" font-weight="600" fill="#09090B">[!] HIGH VOLATILITY</text>
+  <text x="342" y="398" class="wf-t" font-size="11" fill="#3F3F46">Surface inline risk warning</text>
+  <text x="342" y="414" class="wf-t" font-size="11" fill="#3F3F46">before order confirmation</text>
+
+  <rect x="604" y="356" width="260" height="76" rx="8" fill="#FAFAFA" stroke="#D4D4D8"/>
+  <text x="620" y="378" class="wf-m" font-size="9.5" font-weight="600" fill="#09090B">[!] SYSTEM MAINTENANCE</text>
+  <text x="620" y="398" class="wf-t" font-size="11" fill="#3F3F46">Lock order buttons with clear</text>
+  <text x="620" y="414" class="wf-t" font-size="11" fill="#3F3F46">status notice &amp; expected time</text>
+
+  <rect x="882" y="356" width="262" height="76" rx="8" fill="#FAFAFA" stroke="#D4D4D8"/>
+  <text x="898" y="378" class="wf-m" font-size="9.5" font-weight="600" fill="#09090B">[∅] EMPTY POSITIONS</text>
+  <text x="898" y="398" class="wf-t" font-size="11" fill="#3F3F46">Guided empty state with quick</text>
+  <text x="898" y="414" class="wf-t" font-size="11" fill="#3F3F46">entry to calculator &amp; first order</text>
+
+  <!-- Platform Parity Footer -->
+  <rect x="52" y="452" width="1092" height="38" rx="8" fill="#F4F4F5"/>
+  <text x="70" y="475" class="wf-m" font-size="10" fill="#3F3F46">PLATFORM SPLIT:  APP 375PX (Step-by-step bottom sheets &amp; cards)  ·  WEB 1920PX (Simultaneous chart, order book, ticket &amp; positions table)</text>
+</svg>

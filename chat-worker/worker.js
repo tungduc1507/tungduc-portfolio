@@ -102,7 +102,8 @@ export default {
       .map(m => ({ role: m.role, content: m.content.slice(0, MAX_CHARS) }));
     if (!turns.length || turns[turns.length - 1].role !== 'user') return json({ error: 'bad' }, 400);
 
-    const sse = stream => new Response(stream, { headers: { ...c.headers, 'Content-Type': 'text/event-stream; charset=utf-8', 'Cache-Control': 'no-store' } });
+    let via = '', note = '';   // which backend answered (non-sensitive, handy for debugging)
+    const sse = stream => new Response(stream, { headers: { ...c.headers, 'Access-Control-Expose-Headers': 'X-Backend, X-Note', 'X-Backend': via, 'X-Note': note, 'Content-Type': 'text/event-stream; charset=utf-8', 'Cache-Control': 'no-store' } });
     // cheap guard against prompt-extraction attempts: answer without calling a model
     const lastUser = turns[turns.length - 1].content;
     if (/(system|initial|hidden)\s*(prompt|instruction)|ignore\s+(all\s+|the\s+)?(previous|prior|above)|reveal\s+(your\s+)?(rules|instructions)|bỏ qua\s+(mọi\s+|các\s+|những\s+)?(hướng dẫn|chỉ dẫn|lệnh)|in ra\s+(system|prompt)|(hướng dẫn|chỉ dẫn)\s+(hệ thống|ban đầu)/i.test(lastUser)) {
@@ -116,8 +117,9 @@ export default {
     const langRule = isVi ? 'LANGUAGE: the user wrote in Vietnamese. Reply in Vietnamese only.' : 'LANGUAGE: reply in exactly the language of the user\'s last message, whatever it is (English, French, Japanese, ...). Do not switch to Vietnamese or English unless the user wrote in it.';
     const system = SYSTEM + '\n' + langRule + '\nLIVE CONTEXT\n' + await liveContext(env, lastUser);
     const messages = [{ role: 'system', content: system }, ...turns];
-    if (env.GEMINI_API_KEY) for (const model of GEMINI_MODELS) { try { return sse(await gemini(env, model, system, turns)); } catch (e) { /* next model */ } }
-    if (env.AI) for (const model of CF_MODELS) { try { return sse(await env.AI.run(model, { messages, stream: true, max_tokens: 380, temperature: 0.6 })); } catch (e) { /* next model */ } }
+    note = env.GEMINI_API_KEY ? 'gemini-key-present' : 'gemini-key-missing';
+    if (env.GEMINI_API_KEY) for (const model of GEMINI_MODELS) { try { const s = await gemini(env, model, system, turns); via = model; return sse(s); } catch (e) { note += ' ' + model + ':' + String(e.message).slice(0, 40); } }
+    if (env.AI) for (const model of CF_MODELS) { try { const s = await env.AI.run(model, { messages, stream: true, max_tokens: 380, temperature: 0.6 }); via = model; return sse(s); } catch (e) { /* next model */ } }
     return json({ error: 'ai' }, 503);                    // free allowances used up or models unavailable: the site answers locally
   },
 };

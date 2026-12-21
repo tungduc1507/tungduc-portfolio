@@ -194,10 +194,12 @@
   const MAX_DRIFT = 8.5;
   const RADIUS = 22;
 
+  let taperU = 0.055;   // taper length as a share of the flat edge; set in px (resize) so narrow phones get the same soft ends
+  const base = new Float32Array(BINS + 1);
   function edgeMask(u) {
     // Taper smoothly to 0 right at both rounded corner tangent points
-    const tL = clamp(u / 0.055, 0, 1);
-    const tR = clamp((1 - u) / 0.055, 0, 1);
+    const tL = clamp(u / taperU, 0, 1);
+    const tR = clamp((1 - u) / taperU, 0, 1);
     const sL = tL * tL * (3 - 2 * tL);
     const sR = tR * tR * (3 - 2 * tR);
     return Math.min(sL, sR);
@@ -214,7 +216,8 @@
         0.75 * Math.sin(u * Math.PI * 13.0 + 1.9) +
         0.42 * Math.sin(u * Math.PI * 25.0 + 0.3) +
         0.25 * Math.cos(u * Math.PI * 41.0);
-      drift[i] = Math.max(0, wave * mask);
+      base[i] = Math.max(0, wave * mask);
+      drift[i] = base[i];
       driftTarget[i] = drift[i];
     }
   }
@@ -230,7 +233,7 @@
       const mask = edgeMask(i / BINS);
       if (mask <= 0) continue;
       const inc = amount * Math.exp(-d * d) * mask;
-      driftTarget[i] = Math.min(MAX_DRIFT * mask, driftTarget[i] + inc);
+      driftTarget[i] = Math.min(base[i] + 1.6, MAX_DRIFT * mask, driftTarget[i] + inc);   // a gentle, wavy cap so the pile never turns into a flat slab
     }
   }
 
@@ -291,6 +294,8 @@
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     fw = Math.round(r.width);
     fh = Math.round(r.height);
+    const tu = clamp(34 / Math.max(60, fw - 2 * RADIUS + 4), 0.055, 0.16);   // ~34px soft ends whatever the width
+    if (Math.abs(tu - taperU) > 0.003) { taperU = tu; initDrift(); }
     sw = fw + SKY_SIDE * 2;
     sh = fh + SKY_TOP + SKY_BOTTOM;
 
@@ -323,7 +328,9 @@
     // Ease drift heights smoothly toward accumulated targets
     if (dt > 0) {
       const k = 1 - Math.exp(-3.5 * dt);
+      const melt = 1 - Math.exp(-0.08 * dt);   // the pile slowly settles back toward its natural drift shape
       for (let i = 0; i <= BINS; i++) {
+        driftTarget[i] += (base[i] - driftTarget[i]) * melt;
         drift[i] += (driftTarget[i] - drift[i]) * k;
       }
       ptrVx *= Math.exp(-8 * dt);

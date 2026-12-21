@@ -14,7 +14,7 @@
     const resize = first => {
       const r = canvas.getBoundingClientRect();
       state.w = Math.max(1, r.width); state.h = Math.max(1, r.height);
-      state.dpr = Math.min(window.devicePixelRatio || 1, 2, Math.max(1, Math.sqrt(2.0e6 / (state.w * state.h))));   // pixel budget: huge canvases drop toward 1x
+      state.dpr = Math.min(window.devicePixelRatio || 1, window.matchMedia('(max-width: 767px)').matches ? 1.5 : 2, Math.max(1, Math.sqrt(2.0e6 / (state.w * state.h))));   // pixel budget: huge canvases drop toward 1x
       canvas.width = Math.round(state.w * state.dpr); canvas.height = Math.round(state.h * state.dpr);
       ctx.setTransform(state.dpr, 0, 0, state.dpr, 0, 0);
       // the first sync pass only sizes the canvas; the ResizeObserver's first callback (async) runs onResize
@@ -233,7 +233,7 @@ void main(){
     if (!G) return false;
     markGL('gla'); G.onLost(() => markGL('gla', false));
     let clock = 0, reveal = reduce ? 1 : 0;
-    scene(canvas, ['aurora', 'rain', 'snow'], G.S, null, dt => {
+    scene(canvas, { includes: m => m === 'aurora' || (!mobile.matches && (m === 'rain' || m === 'snow')) }, G.S, null, dt => {
       clock += dt * .8; reveal = Math.min(1, reveal + dt / 1.6);
       const dark = isDark();
       const st = cfg.aurora.stops;
@@ -288,7 +288,7 @@ void main(){
     const mk = (o, any) => { o.x = Math.random() * (W + 120) - 20; o.y = any ? Math.random() * H : -80 * Math.random(); o.l = 10 + 14 * Math.random(); o.v = 620 + 380 * Math.random(); o.a = .18 + .32 * Math.random(); };
     const col = x => clamp(Math.floor(x / COL), 0, cols - 1);
     const splash = (x, y, n, k) => { for (let i = 0; i < n && sp.length < 240; i++) sp.push({ x, y, vx: (Math.random() - .5) * 160 * k, vy: -(60 + 150 * Math.random()) * k, life: 1 }); };
-    function reset() { W = S.w; H = S.h; cols = Math.ceil(W / COL) + 1; d = new Float32Array(cols); v = new Float32Array(cols); lvl = 0; sp = []; drops = Array.from({ length: Math.round(170 * clamp(W / 1280, .6, 1.6)) }, () => { const o = {}; mk(o, true); return o; }); }
+    function reset() { W = S.w; H = S.h; cols = Math.ceil(W / COL) + 1; d = new Float32Array(cols); v = new Float32Array(cols); lvl = 0; sp = []; drops = Array.from({ length: mobile.matches ? 64 : Math.round(170 * clamp(W / 1280, .6, 1.6)) }, () => { const o = {}; mk(o, true); return o; }); }
     scene(canvas, ['rain'], S, reset, (dt, t, on) => {
       const { ctx } = S, p = pt(dt), pal = isDark() ? PAL.dark : PAL.light, sy = H - lvl;
       const sub = Math.max(1, Math.round(dt / .0085)), h = dt / sub;       // sub-steps keep the water wave stable
@@ -308,7 +308,8 @@ void main(){
       }
       sp = sp.filter(s => (s.vy += 900 * dt, s.x += s.vx * dt, s.y += s.vy * dt, s.life -= dt * 2.4, s.life > 0 && s.y < H));
       ctx.clearRect(0, 0, W, H); ctx.lineWidth = 1; ctx.lineCap = 'round';
-      for (const o of drops) { ctx.strokeStyle = `rgb(${pal.drop} / ${o.a})`; ctx.beginPath(); ctx.moveTo(o.x, o.y); ctx.lineTo(o.x + .12 * o.l, o.y - o.l); ctx.stroke(); }
+      if (mobile.matches) { ctx.strokeStyle = `rgb(${pal.drop} / .3)`; ctx.beginPath(); for (const o of drops) { ctx.moveTo(o.x, o.y); ctx.lineTo(o.x + .12 * o.l, o.y - o.l); } ctx.stroke(); }
+      else for (const o of drops) { ctx.strokeStyle = `rgb(${pal.drop} / ${o.a})`; ctx.beginPath(); ctx.moveTo(o.x, o.y); ctx.lineTo(o.x + .12 * o.l, o.y - o.l); ctx.stroke(); }
       if (lvl > .3) {
         const g = ctx.createLinearGradient(0, sy - 6, 0, H); g.addColorStop(0, pal.top); g.addColorStop(1, pal.bot);
         ctx.beginPath(); trace(ctx, cols, COL, i => sy + d[i]); ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath(); ctx.fillStyle = g; ctx.fill();
@@ -327,9 +328,9 @@ void main(){
     const halo = { light: sprite(40, [[0, 'rgba(170,185,210,.55)'], [1, 'rgba(170,185,210,0)']]), dark: sprite(40, [[0, 'rgba(255,255,255,.5)'], [1, 'rgba(255,255,255,0)']]) };
     let W = 1, H = 1, cols = 1, fl = [], sp = [], pile = new Float32Array(1);
     const S = fit(canvas, () => { W = S.w; H = S.h; cols = Math.ceil(W / COL) + 1; pile = new Float32Array(cols); if (!fl.length) reset(); });
-    const mk = (o, any) => { o.x = Math.random() * W; o.y = any ? Math.random() * H : -10 - 60 * Math.random(); o.r = 1.2 + 2.3 * Math.random(); o.v = 28 + 14 * o.r + 18 * Math.random(); o.ph = Math.random() * 6.28; o.sw = 10 + 22 * Math.random(); o.px = 0; o.py = 0; };
+    const mk = (o, any) => { o.x = Math.random() * W; o.y = any ? Math.random() * H : -10 - 60 * Math.random(); o.r = (1.2 + 2.3 * Math.random()) * (mobile.matches ? .7 : 1); o.v = 28 + 14 * o.r + 18 * Math.random(); o.ph = Math.random() * 6.28; o.sw = 10 + 22 * Math.random(); o.px = 0; o.py = 0; };
     const col = x => clamp(Math.floor(x / COL), 0, cols - 1);
-    function reset() { W = S.w; H = S.h; cols = Math.ceil(W / COL) + 1; pile = new Float32Array(cols); sp = []; fl = Array.from({ length: Math.round(220 * clamp(W / 1280, .6, 1.6)) }, () => { const o = {}; mk(o, true); return o; }); }
+    function reset() { W = S.w; H = S.h; cols = Math.ceil(W / COL) + 1; pile = new Float32Array(cols); sp = []; fl = Array.from({ length: mobile.matches ? 70 : Math.round(220 * clamp(W / 1280, .6, 1.6)) }, () => { const o = {}; mk(o, true); return o; }); }
     scene(canvas, ['snow'], S, reset, (dt, t, on) => {
       const { ctx } = S, p = pt(dt), dark = isDark(), pal = dark ? PAL.dark : PAL.light;
       if (on) {
@@ -350,7 +351,8 @@ void main(){
       sp = sp.filter(s => (s.vy += 240 * dt, s.x += s.vx * dt, s.y += s.vy * dt, s.life -= dt * 1.2, s.life > 0 && s.y < H));
       ctx.clearRect(0, 0, W, H);
       const hl = dark ? halo.dark : halo.light;
-      for (const o of fl) {
+      if (mobile.matches) { ctx.fillStyle = `rgb(${pal.flake} / .55)`; ctx.beginPath(); for (const o of fl) { ctx.moveTo(o.x + o.r, o.y); ctx.arc(o.x, o.y, o.r, 0, 6.283); } ctx.fill(); }
+      else for (const o of fl) {
         ctx.fillStyle = `rgb(${pal.flake} / ${.45 + .12 * o.r})`; ctx.beginPath(); ctx.arc(o.x, o.y, o.r, 0, 6.283); ctx.fill();
         if (o.r > 2.6) { ctx.globalAlpha = .55; ctx.drawImage(hl, o.x - o.r * 3, o.y - o.r * 3, o.r * 6, o.r * 6); ctx.globalAlpha = 1; }
       }

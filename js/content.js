@@ -24,9 +24,9 @@
     ],
 
     intro: [
-      { q: L("Xin chào, tôi là Đức", "Hi, I’m Duc"), a: L("Senior Product Designer với hơn 6 năm thiết kế sản phẩm end-to-end trong fintech/chứng khoán, y tế và AI.", "Senior Product Designer with 6+ years of end-to-end product design across fintech/trading, healthcare and AI.") },
-      { q: L("Tôi thiết kế sản phẩm có số đo", "I design products with measurable results"), a: L("Retention +35%, CSAT 4.8/5, NPS +15%, adoption +36% trên ATX Trading và Finpath AI.", "Retention +35%, CSAT 4.8/5, NPS +15%, adoption +36% on ATX Trading and Finpath AI.") },
-      { q: L("Làm việc cùng PM, Tech Lead, Ops, Data", "Working with PM, Tech Lead, Ops and Data"), a: L("Từ ý tưởng đến bàn giao dev, và hướng dẫn 12 intern/fresher.", "From brief to dev handoff, and mentoring 12 interns and freshers.") },
+      { q: L("Xin chào, tôi là Tùng Đức", "Hello, I’m Tung Duc"), a: L("Senior Product Designer với hơn 6 năm thiết kế sản phẩm end-to-end cho fintech, y tế và AI. Tôi thích biến những sản phẩm phức tạp thành trải nghiệm đơn giản, dễ dùng.", "A Senior Product Designer with 6+ years of end-to-end design across fintech, healthcare and AI. I turn complex products into experiences that feel simple and clear.") },
+      { q: L("Thiết kế để đo được kết quả", "Design that moves the numbers"), a: L("Retention +35%, CSAT 4.8/5, NPS +15% và adoption +36%, trên ATX Trading cùng Finpath AI.", "Retention +35%, CSAT 4.8/5, NPS +15% and adoption +36%, across ATX Trading and Finpath AI.") },
+      { q: L("Làm việc cùng PM, Tech Lead, Ops, Data", "Working with PM, Tech Lead, Ops and Data"), a: L("Đồng hành từ ý tưởng đến bàn giao cho dev, và đã hướng dẫn 12 intern, fresher trên đường trưởng thành.", "From first idea to dev handoff, and I have mentored 12 interns and freshers along the way.") },
     ],
 
     logosLabel: L("Từng làm việc cùng", "Worked on products at"),

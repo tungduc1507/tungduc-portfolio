@@ -358,7 +358,7 @@ main { position: relative; isolation: isolate; }
 .hero-list li.open > button, .hero-list button:hover { color: var(--foreground); }
 .hero-list .acc { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .3s ease-out, opacity .3s ease-out; }
 .hero-list li.open .acc { grid-template-rows: 1fr; opacity: 1; }
-.hero-list .acc p { overflow: hidden; font-size: 18px; line-height: 28px; color: var(--muted-foreground); }
+.hero-list .acc p { overflow: hidden; font-size: 18px; line-height: 28px; color: var(--muted-foreground); text-wrap: pretty; }
 .hero-list .acc span { display: block; padding-bottom: 12px; }
 
 /* ---------- Logos ---------- */
@@ -959,6 +959,7 @@ dialog.agent-dialog[open] { display: flex; } dialog.agent-dialog::backdrop { bac
 #heroBg[data-w="aurora"] .wx-aurora { opacity: 1; }
 #heroBg[data-w="rain"] .wx-aurora, #heroBg[data-w="snow"] .wx-aurora { opacity: .5; }
 #heroBg[data-w="rain"] #rainCanvas, #heroBg[data-w="snow"] #snowCanvas { opacity: 1; }
+@media (max-width: 767px) { #heroBg[data-w="rain"] .wx-aurora, #heroBg[data-w="snow"] .wx-aurora { opacity: 0; } }
 #heroBg[data-w="clouds"] .wx-clouds, #heroBg[data-w="sun"] .wx-clouds, #heroBg[data-w="sun"] .wx-rays { opacity: 1; }
 #heroBg[data-w="sun"] .wx-sun { opacity: .8; }
 .hero-clouds { transition: opacity 1.2s var(--ease-in-out); }

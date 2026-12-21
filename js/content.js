@@ -26,7 +26,7 @@
     intro: [
       { q: L("Xin chào, tôi là Đức", "Hi, I’m Duc"), a: L("Senior Product Designer với hơn 6 năm thiết kế sản phẩm end-to-end trong fintech/chứng khoán, y tế và AI.", "Senior Product Designer with 6+ years of end-to-end product design across fintech/trading, healthcare and AI.") },
       { q: L("Tôi thiết kế sản phẩm có số đo", "I design products with measurable results"), a: L("Retention +35%, CSAT 4.8/5, NPS +15%, adoption +36% trên ATX Trading và Finpath AI.", "Retention +35%, CSAT 4.8/5, NPS +15%, adoption +36% on ATX Trading and Finpath AI.") },
-      { q: L("Làm việc cùng PM, Ops, Data, Marketing", "Working with PM, Ops, Data and Marketing"), a: L("Từ ý tưởng đến bàn giao dev, và hướng dẫn 12 intern/fresher.", "From brief to dev handoff, and mentoring 12 interns and freshers.") },
+      { q: L("Làm việc cùng PM, Tech Lead, Ops, Data", "Working with PM, Tech Lead, Ops and Data"), a: L("Từ ý tưởng đến bàn giao dev, và hướng dẫn 12 intern/fresher.", "From brief to dev handoff, and mentoring 12 interns and freshers.") },
     ],
 
     logosLabel: L("Từng làm việc cùng", "Worked on products at"),
@@ -153,11 +153,11 @@
     ],
 
     stackGroups: [
-      [L("Thiết kế sản phẩm", "Product Design"), ["UX Flow", "IA", "Wireframe", "Prototype", "UI Kit / Design System", "Microcopy", "Figma", "AI & Interaction Design", "Prompt Engineering UX", "Generative UI"]],
-      [L("Nghiên cứu và chiến lược", "Research & Strategy"), ["Customer Journey", "Service Blueprint", "Insight Synthesis", "UAT", "CSAT / NPS / SLA", "Usability Testing for AI Accuracy", "Product Strategy & Growth"]],
-      [L("Công cụ", "Tools"), ["Figma", "Framer", "Pencil", "Spline", "Adobe PS/AI", "HTML/CSS & Design Tokens", "Claude Code", "Figma MCP", "AI Motion", "Photography"]],
+      [L("Thiết kế sản phẩm", "Product Design"), ["UX Flow", "IA", "Wireframe", "Prototype", "UI Kit / Design System", "Design Tokens", "State Matrices", "Microcopy", "Figma", "AI & Interaction Design", "Prompt Engineering UX", "Generative UI"]],
+      [L("Nghiên cứu và chiến lược", "Research & Strategy"), ["Customer Journey", "Service Blueprint", "Insight Synthesis", "Design QA / UAT", "CSAT / NPS / SLA", "Usability Testing for AI Accuracy", "Product Strategy & Growth"]],
+      [L("Công cụ", "Tools"), ["Figma", "Framer", "Pencil", "Spline", "Blender", "Adobe PS/AI", "HTML/CSS & Design Tokens", "Claude Code", "Figma MCP", "AI Motion", "Photography"]],
       [L("AI", "AI"), ["Claude", "Cursor", "Perplexity", "NotebookLM", "Prototype", "AI & Interaction Design", "AI Motion", "Usability Testing for AI Accuracy", "Prompt Engineering UX", "Generative UI"]],
-      [L("Lãnh đạo và phối hợp", "Leadership & Collaboration"), ["Mentoring", "Design review", "PM", "BA", "Dev", "Data", "Marketing", "Product Strategy & Growth"]],
+      [L("Lãnh đạo và phối hợp", "Leadership & Collaboration"), ["Mentoring", "Design review", "PM", "Tech Lead", "BA", "Dev", "Data", "Ops", "Product Strategy & Growth"]],
     ],
     // lưới công cụ (tên, ký hiệu, màu khi rê chuột)
     tools: [["Figma", "Fi", "#f24e1e"], ["Framer", "Fr", "#0099ff"], ["Pencil", "Pe", "#ffd02f"], ["Spline", "Sp", "#ff5ea8"], ["Photoshop", "Ps", "#31a8ff"], ["Illustrator", "Ai", "#ff9a00"], ["Claude", "Cl", "#d97757"], ["Cursor", "Cu", "#ffffff"], ["Perplexity", "Px", "#20b8cd"], ["NotebookLM", "Nb", "#4285f4"], ["HTML/CSS", "Ht", "#e44d26"]],

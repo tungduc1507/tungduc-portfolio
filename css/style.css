@@ -41,7 +41,7 @@
 
   --ease-out: cubic-bezier(0, 0, .2, 1);
   --ease-in-out: cubic-bezier(.4, 0, .2, 1);
-  --hero-liquid: #3b82f6;
+  --hero-liquid: #c4cddb; --hold-ink: #0b0d12;   /* silver by default (aurora / rain / snow) */
   color-scheme: only light;   /* "only" = browsers must not auto-darken the light theme (Opera GX / Chrome "force dark") */
 }
 
@@ -319,7 +319,11 @@ main { position: relative; isolation: isolate; }
 }
 .hold:hover { border-color: var(--fg-15); }
 .hold .clip { position: absolute; inset: 0; pointer-events: none; clip-path: inset(0 round var(--hold-radius)); }
-.hold .liquid { position: absolute; inset: 0; background: var(--hero-liquid); color: var(--hero-liquid); will-change: transform; transform: translateY(150%); transition: transform .5s var(--ease-out); }
+.hold .liquid { position: absolute; inset: 0; background: var(--hero-liquid); color: var(--hero-liquid); will-change: transform; transform: translateY(115%); transition: transform .5s var(--ease-out), background-color 2.5s, color 2.5s; }
+/* liquid colour follows the hero scene, like the reference: clouds / sun in light and dark; other scenes use --secondary */
+body:has(#heroBg[data-w="clouds"]) { --hero-liquid: #dff2fd; } body:has(#heroBg[data-w="sun"]) { --hero-liquid: #b2dffa; }
+html.dark { --hero-liquid: #dde4f0; }
+html.dark body:has(#heroBg[data-w="clouds"]) { --hero-liquid: #202f3f; --hold-ink: #fff; } html.dark body:has(#heroBg[data-w="sun"]) { --hero-liquid: #18405f; --hold-ink: #fff; }
 .hold.holding .liquid { transition: none; }
 .hold .liquid svg { position: absolute; top: -20px; left: 0; width: 200%; height: 24px; animation: wave 1.8s linear infinite; }
 @keyframes wave { to { transform: translateX(-50%); } }
@@ -327,7 +331,7 @@ main { position: relative; isolation: isolate; }
 .hold .labels span { grid-area: 1 / 1; white-space: nowrap; letter-spacing: -.02em; transition: opacity .2s; }
 .hold .labels span:nth-child(2), .hold .labels span:nth-child(3) { opacity: 0; }
 .hold.holding .labels span:nth-child(1) { opacity: 0; }
-.hold.holding .labels span:nth-child(2) { opacity: 1; color: #fff; }
+.hold.holding .labels span:nth-child(2) { opacity: 1; color: var(--hold-ink, #fff); }
 
 .metal-btn {
   position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; overflow: hidden;

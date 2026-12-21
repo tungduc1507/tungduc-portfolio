@@ -308,14 +308,14 @@ void main(){
       }
       sp = sp.filter(s => (s.vy += 900 * dt, s.x += s.vx * dt, s.y += s.vy * dt, s.life -= dt * 2.4, s.life > 0 && s.y < H));
       ctx.clearRect(0, 0, W, H); ctx.lineWidth = 1; ctx.lineCap = 'round';
-      if (mobile.matches) { ctx.strokeStyle = `rgb(${pal.drop} / .3)`; ctx.beginPath(); for (const o of drops) { ctx.moveTo(o.x, o.y); ctx.lineTo(o.x + .12 * o.l, o.y - o.l); } ctx.stroke(); }
+      if (mobile.matches) { ctx.strokeStyle = isDark() ? 'rgb(203 213 225 / .35)' : 'rgb(96 150 215 / .4)'; ctx.beginPath(); for (const o of drops) { ctx.moveTo(o.x, o.y); ctx.lineTo(o.x + .12 * o.l, o.y - o.l); } ctx.stroke(); }
       else for (const o of drops) { ctx.strokeStyle = `rgb(${pal.drop} / ${o.a})`; ctx.beginPath(); ctx.moveTo(o.x, o.y); ctx.lineTo(o.x + .12 * o.l, o.y - o.l); ctx.stroke(); }
       if (lvl > .3) {
         const g = ctx.createLinearGradient(0, sy - 6, 0, H); g.addColorStop(0, pal.top); g.addColorStop(1, pal.bot);
         ctx.beginPath(); trace(ctx, cols, COL, i => sy + d[i]); ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath(); ctx.fillStyle = g; ctx.fill();
         ctx.strokeStyle = pal.surf; ctx.lineWidth = 1.2; ctx.beginPath(); trace(ctx, cols, COL, i => sy + d[i]); ctx.stroke();
       }
-      ctx.fillStyle = `rgb(${pal.drop} / .5)`;
+      ctx.fillStyle = mobile.matches ? (isDark() ? 'rgb(203 213 225 / .5)' : 'rgb(96 150 215 / .5)') : `rgb(${pal.drop} / .5)`;
       for (const s of sp) { ctx.globalAlpha = Math.max(0, s.life); ctx.fillRect(s.x, s.y, 1.4, 1.4); }
       ctx.globalAlpha = 1;
     });
@@ -351,12 +351,12 @@ void main(){
       sp = sp.filter(s => (s.vy += 240 * dt, s.x += s.vx * dt, s.y += s.vy * dt, s.life -= dt * 1.2, s.life > 0 && s.y < H));
       ctx.clearRect(0, 0, W, H);
       const hl = dark ? halo.dark : halo.light;
-      if (mobile.matches) { ctx.fillStyle = `rgb(${pal.flake} / .55)`; ctx.beginPath(); for (const o of fl) { ctx.moveTo(o.x + o.r, o.y); ctx.arc(o.x, o.y, o.r, 0, 6.283); } ctx.fill(); }
+      if (mobile.matches) { ctx.fillStyle = dark ? 'rgb(241 245 249 / .7)' : 'rgb(150 170 205 / .7)'; ctx.beginPath(); for (const o of fl) { ctx.moveTo(o.x + o.r, o.y); ctx.arc(o.x, o.y, o.r, 0, 6.283); } ctx.fill(); }
       else for (const o of fl) {
         ctx.fillStyle = `rgb(${pal.flake} / ${.45 + .12 * o.r})`; ctx.beginPath(); ctx.arc(o.x, o.y, o.r, 0, 6.283); ctx.fill();
         if (o.r > 2.6) { ctx.globalAlpha = .55; ctx.drawImage(hl, o.x - o.r * 3, o.y - o.r * 3, o.r * 6, o.r * 6); ctx.globalAlpha = 1; }
       }
-      ctx.fillStyle = `rgb(${pal.flake} / .8)`; for (const s of sp) { ctx.globalAlpha = Math.max(0, s.life); ctx.beginPath(); ctx.arc(s.x, s.y, 1.6, 0, 6.283); ctx.fill(); }
+      ctx.fillStyle = mobile.matches ? (dark ? 'rgb(241 245 249 / .8)' : 'rgb(150 170 205 / .8)') : `rgb(${pal.flake} / .8)`; for (const s of sp) { ctx.globalAlpha = Math.max(0, s.life); ctx.beginPath(); ctx.arc(s.x, s.y, 1.6, 0, 6.283); ctx.fill(); }
       ctx.globalAlpha = 1;
       if (Math.max(...pile) > .5) {
         const g = ctx.createLinearGradient(0, H - 84, 0, H); g.addColorStop(0, pal.top); g.addColorStop(1, pal.bot);

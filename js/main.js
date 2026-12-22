@@ -598,7 +598,7 @@
     /* 3 ảnh thật. [tệp, mô tả, điểm cần giữ ở giữa khung (tỉ lệ x, y trong ảnh)]. Chủ thể luôn được căn vào giữa ô. */
     const PH = [
       ['me-1', 'Tran Tung Duc on a mountain ridge with a telephoto camera', .49, .62, 1, 1],       // không phóng: thấy trọn người và máy ảnh ống tele
-      ['me-3', 'Tran Tung Duc photographing a sunrise above the clouds', .5, .5, 1, 1],            // giữ nguyên khung: trời, mặt trời, máy trên chân máy
+      ['me-3', 'Tran Tung Duc photographing a sunrise above the clouds', .5, .65, 1, 1],            // giữ nguyên khung: trời, mặt trời, máy trên chân máy
       ['me-2', 'Tran Tung Duc framing a shot with a vintage rangefinder camera', .5, .5, 1, 1]    // không phóng: thấy trọn máy ảnh
     ];
     const photo = i => `<div class="photo" data-photo><img src="assets/photos/${PH[i][0]}.jpg" alt="${PH[i][1]}" loading="lazy" decoding="async" draggable="false"></div>`;

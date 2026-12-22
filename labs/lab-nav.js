@@ -107,11 +107,11 @@
       var S = window.SITE, M = (window.STR && window.STR.mm) || {}, up = '../';
       var items, label, foot, more, href;
       if (id === 'work') {
-        label = M.work; foot = S.projects.length + ' ' + M.cases; more = M.all; href = up + 'index.html#work';
-        items = S.projects.map(function (p) { return { icon: p.feats[0][0], t: p.short, d: p.sub + ' · ' + p.year, go: 'project.html?p=' + p.slug, year: p.year, text: p.title[0] + ' ' + p.title[1], left: p.sub, img: up + 'assets/projects/' + p.cover + '.jpg', vid: p.video ? up + 'assets/projects/video/' + p.video + '.mp4' : '', lock: p.locked ? p.bd : '' }; });
+        label = M.work; foot = S.projects.length + ' ' + M.cases; more = M.all; href = up + '#work';
+        items = S.projects.map(function (p) { return { icon: p.feats[0][0], t: p.short, d: p.sub + ' · ' + p.year, go: 'project?p=' + p.slug, year: p.year, text: p.title[0] + ' ' + p.title[1], left: p.sub, img: up + 'assets/projects/' + p.cover + '.jpg', vid: p.video ? up + 'assets/projects/video/' + p.video + '.mp4' : '', lock: p.locked ? p.bd : '' }; });
         items.forEach(function (i) { i.go = up + 'work/' + i.go; });
       } else {
-        label = M.exp; foot = M.expFoot; more = M.expMore; href = up + 'index.html#experiments';
+        label = M.exp; foot = M.expFoot; more = M.expMore; href = up + '#experiments';
         items = S.experiments.map(function (e, k) { var u = e.href === '#' ? M.soon : e.href.replace(/^https?:\/\//, ''); return { icon: ['cpu', 'sparkles'][k % 2], t: e.t, d: u, go: e.href === '#' ? '' : (/^https?:/.test(e.href) ? e.href : up + e.href), year: M.live, text: e.d, left: u, img: up + 'assets/exp/' + e.video + '.jpg', vid: e.video ? up + 'assets/exp/' + e.video + '.mp4' : '' }; });
       }
       var m = document.createElement('div'); m.className = 'pm'; m.setAttribute('role', 'menu');
@@ -147,7 +147,7 @@
     mountEdges();
     ['nav.nav', 'a.cta', '#theme', '.round'].forEach(function (q) { bar.querySelectorAll(q).forEach(function (n) { n.remove(); }); });
     var nav = document.createElement('nav'); nav.className = 'pnav'; nav.setAttribute('aria-label', 'Portfolio');
-    nav.innerHTML = ITEMS.map(function (i) { return '<a href="../index.html#' + i[0] + '"' + (i[0] === ACTIVE ? ' class="on" aria-current="page"' : '') + ' aria-label="' + i[1] + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + i[2] + '</svg><span class="pl" aria-hidden="true">' + i[1] + '</span></a>'; }).join('');
+    nav.innerHTML = ITEMS.map(function (i) { return '<a href="../#' + i[0] + '"' + (i[0] === ACTIVE ? ' class="on" aria-current="page"' : '') + ' aria-label="' + i[1] + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + i[2] + '</svg><span class="pl" aria-hidden="true">' + i[1] + '</span></a>'; }).join('');
     var t = 0, wide = function () { return innerWidth >= 960; }, open = function (on) { clearTimeout(t); if (on && innerWidth > 700) nav.classList.add('open'); else t = setTimeout(function () { if (!wide()) nav.classList.remove('open'); }, 240); };
     nav.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' && innerWidth > 700) open(true); });
     nav.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') open(false); });

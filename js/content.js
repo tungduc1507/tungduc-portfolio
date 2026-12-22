@@ -127,9 +127,9 @@
     ],
 
     experiments: [
-      { t: L("Tung Duc's Lab.", "Tung Duc's Lab."), d: L("Chiếc máy nghe đĩa than gỗ nâu kiểu cũ dựng bằng Blender: bấm công tắc Play, kéo cần kim để tua, vặn pitch, rồi di chuyển và xoay nó trong 3D. Nghe trọn Sonata Ánh trăng.", "A vintage brown-wood record player modelled in Blender: press Play, drag the tonearm to seek, turn the pitch knob, then move and rotate it in 3D. Plays the full Moonlight Sonata."), href: "labs/turntable.html", kind: "orb", video: "phono" },
-      { t: L("Component Library", "Component Library"), d: L("Thư viện thành phần cho giao diện AI: hộp nhập có viền phát sáng chạy quanh, tin nhắn, kế hoạch, nền chuyển động, kèm giao diện sáng tối.", "A component library for AI interfaces: a prompt input with a glowing border that rides around it, messages, plans, animated backgrounds, in light and dark."), href: "labs/components.html", kind: "orb", video: "comps" },
-      { t: L("Săn ảnh trời", "Sky photo planner"), d: L("Ứng dụng nhỏ cho người chụp phong cảnh và thiên văn: tính giờ vàng, giờ xanh, trăng và điểm săn sao theo nơi và ngày.", "A small app for landscape and astro photographers: golden hour, blue hour, the moon and a stargazing score for any place and date."), href: "labs/sky.html", kind: "orb", video: "sky" },
+      { t: L("Tung Duc's Lab.", "Tung Duc's Lab."), d: L("Chiếc máy nghe đĩa than gỗ nâu kiểu cũ dựng bằng Blender: bấm công tắc Play, kéo cần kim để tua, vặn pitch, rồi di chuyển và xoay nó trong 3D. Nghe trọn Sonata Ánh trăng.", "A vintage brown-wood record player modelled in Blender: press Play, drag the tonearm to seek, turn the pitch knob, then move and rotate it in 3D. Plays the full Moonlight Sonata."), href: "labs/turntable", kind: "orb", video: "phono" },
+      { t: L("Component Library", "Component Library"), d: L("Thư viện thành phần cho giao diện AI: hộp nhập có viền phát sáng chạy quanh, tin nhắn, kế hoạch, nền chuyển động, kèm giao diện sáng tối.", "A component library for AI interfaces: a prompt input with a glowing border that rides around it, messages, plans, animated backgrounds, in light and dark."), href: "labs/components", kind: "orb", video: "comps" },
+      { t: L("Săn ảnh trời", "Sky photo planner"), d: L("Ứng dụng nhỏ cho người chụp phong cảnh và thiên văn: tính giờ vàng, giờ xanh, trăng và điểm săn sao theo nơi và ngày.", "A small app for landscape and astro photographers: golden hour, blue hour, the moon and a stargazing score for any place and date."), href: "labs/sky", kind: "orb", video: "sky" },
     ],
 
     about: {

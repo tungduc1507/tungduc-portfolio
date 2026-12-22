@@ -4,9 +4,9 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dự án · Trần Tùng Đức</title>
 <script>window.LAB_ACTIVE = 'work';</script>
-<script src="../js/content.js?v=1797871412"></script>
+<script src="../js/content.js?v=1797928861"></script>
 <script src="../js/cases.js?v=1797900010"></script>
-<script src="../labs/lab-nav.js?v=1797900010"></script>
+<script src="../labs/lab-nav.js?v=1797928861"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=TikTok+Sans:opsz,wght@12..36,300..900&display=swap" rel="stylesheet">
 <style>
@@ -607,10 +607,12 @@ main .scene figcaption,main .scene2 figcaption,main .show figcaption,main .nocap
 <link rel="apple-touch-icon" href="../assets/favicon-180.png">
 </head>
 <body>
-<div class="bar"><a class="cta" href="../index.html#work">← Về portfolio</a></div>
+<div class="bar"><a class="cta" href="../#work">← Về portfolio</a></div>
 <main id="top"></main>
 <script>
 (function () {
+  /* old shared links end in .html: show the clean address */
+  if (/\.html$/.test(location.pathname) && /^http/.test(location.protocol)) history.replaceState(history.state, '', location.pathname.slice(0, -5) + location.search + location.hash);
   const S = window.SITE, C = window.CASES, lang = window.LANG;
   const T = (vi, en) => (lang === 'en' ? en : vi);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -619,7 +621,7 @@ main .scene figcaption,main .scene2 figcaption,main .show figcaption,main .nocap
   const p = S.projects[idx]; let c = C[slug];
   let vs = null, vcur = null;
   if (c && c.variants) { vs = c.variants; const vq = new URLSearchParams(location.search).get('v'); vcur = vs.find(x => x.id === vq) || vs[0]; c = Object.assign({}, c, vcur); }
-  if (!p || !c) { location.replace('../index.html#work'); return; }
+  if (!p || !c) { location.replace('../#work'); return; }
   document.title = `${p.short} · ${S.name}`;
   const IMG = '../assets/projects/';
   const next = S.projects[(idx + 1) % S.projects.length];
@@ -732,8 +734,8 @@ main .scene figcaption,main .scene2 figcaption,main .show figcaption,main .nocap
   };
 
   document.getElementById('top').innerHTML = `
-    <a class="back" href="../index.html#work">← ${T('Tất cả dự án', 'All work')}</a>
-    ${vs ? `<div class="vsw" role="tablist" aria-label="${T('Chọn case study', 'Choose case study')}">${vs.map(x => `<a role="tab" aria-selected="${x === vcur}" class="${x === vcur ? 'on' : ''}" href="project.html?p=${slug}&v=${x.id}"><small>0${vs.indexOf(x) + 1}</small>${esc(x.tab)}</a>`).join('')}</div>` : ''}
+    <a class="back" href="../#work">← ${T('Tất cả dự án', 'All work')}</a>
+    ${vs ? `<div class="vsw" role="tablist" aria-label="${T('Chọn case study', 'Choose case study')}">${vs.map(x => `<a role="tab" aria-selected="${x === vcur}" class="${x === vcur ? 'on' : ''}" href="project?p=${slug}&v=${x.id}"><small>0${vs.indexOf(x) + 1}</small>${esc(x.tab)}</a>`).join('')}</div>` : ''}
     <p class="eyebrow">${esc(p.short)}${c.focus ? ' · ' + esc(c.focus) : ''}</p>
     <h1>${c.title ? esc(c.title) : esc(p.title[0]) + ' ' + esc(p.title[1])}</h1>${c.value ? `<p class="value">${esc(c.value)}</p>` : ''}
     <ul class="tags">${p.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
@@ -746,8 +748,8 @@ main .scene figcaption,main .scene2 figcaption,main .show figcaption,main .nocap
     <div class="keys">${c.keys.map(k => `<div class="card"><div class="n">${esc(k[0])}</div><div class="l">${esc(k[1])}</div></div>`).join('')}<a class="go" href="#impact">${T('Xem tất cả kết quả ↓', 'See all results ↓')}</a></div>
     ${c.tldr ? `<div class="tldr"><h4 class="sub">${T('Tóm tắt 30 giây', '30-second summary')}</h4><dl>${c.tldr.map(x => `<div><dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd></div>`).join('')}</dl></div>` : ''}
     ${sections.map(sec).join('')}
-    <a class="next" href="project.html?p=${next.slug}"><div><div class="k">${T('Dự án tiếp theo', 'Next project')}</div><b>${esc(next.short)}</b></div><span class="ar">→</span></a>
-    <div class="all-wrap"><a class="metal-btn" href="../index.html#work"><span class="m-grad"></span><span class="m-glare"></span><span class="m-in"></span><span class="m-hi"></span><span class="m-t">${T('Tất cả dự án', 'All projects')}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></a></div>`;
+    <a class="next" href="project?p=${next.slug}"><div><div class="k">${T('Dự án tiếp theo', 'Next project')}</div><b>${esc(next.short)}</b></div><span class="ar">→</span></a>
+    <div class="all-wrap"><a class="metal-btn" href="../#work"><span class="m-grad"></span><span class="m-glare"></span><span class="m-in"></span><span class="m-hi"></span><span class="m-t">${T('Tất cả dự án', 'All projects')}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></a></div>`;
 
   document.querySelectorAll('[data-svg]').forEach(el => { fetch(el.dataset.svg).then(r => r.text()).then(svg => { el.innerHTML = svg; }).catch(() => {}); });
   document.addEventListener('click', e => {
@@ -794,6 +796,6 @@ main .scene figcaption,main .scene2 figcaption,main .show figcaption,main .nocap
 })();
 </script>
 <script src="../js/metal-btn.js"></script>
-<script src="../js/site-footer.js?v=1797900011"></script>
+<script src="../js/site-footer.js?v=1797928861"></script>
 </body>
 </html>

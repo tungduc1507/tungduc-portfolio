@@ -104,11 +104,11 @@
     var panels = {}, closeT = 0, intentT = 0, touch = !matchMedia('(hover: hover)').matches;
     function closeAll() { Object.keys(panels).forEach(function (k) { panels[k].classList.remove('open'); links[k].classList.remove('pm-open'); links[k].setAttribute('aria-expanded', 'false'); panels[k].querySelectorAll('video').forEach(function (v) { v.pause(); }); }); }
     function build(id) {
-      var S = window.SITE, M = (window.STR && window.STR.mm) || {}, up = '../';
+      var S = window.SITE, M = (window.STR && window.STR.mm) || {}, up = '/';
       var items, label, foot, more, href;
       if (id === 'work') {
         label = M.work; foot = S.projects.length + ' ' + M.cases; more = M.all; href = up + '#work';
-        items = S.projects.map(function (p) { return { icon: p.feats[0][0], t: p.short, d: p.sub + ' · ' + p.year, go: 'project?p=' + p.slug, year: p.year, text: p.title[0] + ' ' + p.title[1], left: p.sub, img: up + 'assets/projects/' + p.cover + '.jpg', vid: p.video ? up + 'assets/projects/video/' + p.video + '.mp4' : '', lock: p.locked ? p.bd : '' }; });
+        items = S.projects.map(function (p) { return { icon: p.feats[0][0], t: p.short, d: p.sub + ' · ' + p.year, go: 'project/' + p.slug, year: p.year, text: p.title[0] + ' ' + p.title[1], left: p.sub, img: up + 'assets/projects/' + p.cover + '.jpg', vid: p.video ? up + 'assets/projects/video/' + p.video + '.mp4' : '', lock: p.locked ? p.bd : '' }; });
         items.forEach(function (i) { i.go = up + 'work/' + i.go; });
       } else {
         label = M.exp; foot = M.expFoot; more = M.expMore; href = up + '#experiments';
@@ -139,7 +139,7 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(); });
     document.addEventListener('pointerdown', function (e) { if (!pw.contains(e.target)) closeAll(); });
     /* content.js chưa có trên các trang lab: nạp để lấy danh sách dự án */
-    if (!window.SITE) { var sc = document.createElement('script'); sc.src = '../js/content.js'; document.head.appendChild(sc); }
+    if (!window.SITE) { var sc = document.createElement('script'); sc.src = '/js/content.js'; document.head.appendChild(sc); }
   }
   function mount() {
     var bar = document.querySelector('.bar'); if (!bar) return;
@@ -147,7 +147,7 @@
     mountEdges();
     ['nav.nav', 'a.cta', '#theme', '.round'].forEach(function (q) { bar.querySelectorAll(q).forEach(function (n) { n.remove(); }); });
     var nav = document.createElement('nav'); nav.className = 'pnav'; nav.setAttribute('aria-label', 'Portfolio');
-    nav.innerHTML = ITEMS.map(function (i) { return '<a href="../#' + i[0] + '"' + (i[0] === ACTIVE ? ' class="on" aria-current="page"' : '') + ' aria-label="' + i[1] + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + i[2] + '</svg><span class="pl" aria-hidden="true">' + i[1] + '</span></a>'; }).join('');
+    nav.innerHTML = ITEMS.map(function (i) { return '<a href="/#' + i[0] + '"' + (i[0] === ACTIVE ? ' class="on" aria-current="page"' : '') + ' aria-label="' + i[1] + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + i[2] + '</svg><span class="pl" aria-hidden="true">' + i[1] + '</span></a>'; }).join('');
     var t = 0, wide = function () { return innerWidth >= 960; }, open = function (on) { clearTimeout(t); if (on && innerWidth > 700) nav.classList.add('open'); else t = setTimeout(function () { if (!wide()) nav.classList.remove('open'); }, 240); };
     nav.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' && innerWidth > 700) open(true); });
     nav.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') open(false); });
@@ -186,7 +186,7 @@
     };
     bar.appendChild(tb);
     /* Về portfolio */
-    var cta = document.createElement('a'); cta.className = 'pcta'; cta.href = '../assets/cv/TranTungDuc-CV-' + (lang === 'en' ? 'EN' : 'VI') + '.pdf'; cta.target = '_blank'; cta.rel = 'noopener noreferrer';
+    var cta = document.createElement('a'); cta.className = 'pcta'; cta.href = '/assets/cv/TranTungDuc-CV-' + (lang === 'en' ? 'EN' : 'VI') + '.pdf'; cta.target = '_blank'; cta.rel = 'noopener noreferrer';
     cta.innerHTML = '<span class="orb"><span class="dots">' + CH + '</span><span class="arrows" aria-hidden="true">' + ('<span>' + CH + '</span>').repeat(5) + '</span></span><span class="lbl">' + T('CV của tôi', 'My Resume') + '</span><span class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">' + T(' (PDF, mở trong tab mới)', ' (PDF, opens in a new tab)') + '</span>';
     bar.appendChild(cta);
     window.dispatchEvent(new CustomEvent('labtheme', { detail: theme }));

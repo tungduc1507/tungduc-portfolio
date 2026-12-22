@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Nội dung trang CHI TIẾT DỰ ÁN (work/project.html?p=<slug>).
+   Nội dung trang CHI TIẾT DỰ ÁN (work/project/<slug>).
    Mỗi dự án = một object trong CASES. Chỉnh chữ ngay tại đây, mỗi câu có hai bản: L("tiếng Việt", "English").
    Số liệu lấy từ CV. Chỗ nào còn thiếu dữ liệu thì để "[điền vào]" để bạn bổ sung, không tự bịa số.
 

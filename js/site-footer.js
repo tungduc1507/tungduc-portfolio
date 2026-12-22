@@ -1,7 +1,7 @@
 /* Footer for sub-pages (project / labs): same footer as the home page, self-contained. */
 (function () {
   const S = window.SITE || {}, en = window.LANG === 'en', T = (vi, e) => (en ? e : vi);
-  const root = location.pathname.includes('/work/') || location.pathname.includes('/labs/') ? '../' : '';
+  const root = '/';
   const css = `
 .sf{position:relative;z-index:1;background:var(--bg);overflow:clip;padding:40px 24px 0;margin-top:0;color:var(--fg)}@media(min-width:768px){.sf{padding:0 40px}}
 .sf-in{margin:0 auto;display:flex;width:100%;max-width:1200px;flex-direction:column;align-items:center;gap:64px;padding-top:96px}

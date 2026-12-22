@@ -159,7 +159,7 @@
     const filled = {};
     const T = {
       menuWork: () => ({ label: STR.mm.work, foot: `${S.projects.length} ${STR.mm.cases}`, more: STR.mm.all, href: '#work',
-        items: S.projects.map(p => ({ icon: p.feats[0][0], t: p.short, d: `${p.sub} · ${p.year}`, href: `work/project?p=${p.slug}`, year: p.year, text: `${p.title[0]} ${p.title[1]}`, left: p.sub,
+        items: S.projects.map(p => ({ icon: p.feats[0][0], t: p.short, d: `${p.sub} · ${p.year}`, href: `work/project/${p.slug}`, year: p.year, text: `${p.title[0]} ${p.title[1]}`, left: p.sub,
           img: p.locked ? '' : `assets/projects/${p.cover}.jpg`, lockBd: p.locked ? p.bd : '', vid: p.video ? `assets/projects/video/${p.video}.mp4` : '' })) }),
       menuExp: () => ({ label: STR.mm.exp, foot: STR.mm.expFoot, more: STR.mm.expMore, href: '#experiments',
         items: S.experiments.map((e, i) => ({ icon: ['cpu', 'sparkles'][i % 2], t: e.t, d: e.href === '#' ? STR.mm.soon : e.href.replace(/^https?:\/\//, ''), year: STR.mm.live, href: e.href === '#' ? '#experiments' : e.href, text: e.d, left: e.href === '#' ? STR.mm.soon : e.href.replace(/^https?:\/\//, ''),
@@ -399,7 +399,7 @@
               <div class="p-meta"><p class="n">${esc(p.sub)}</p><p class="r"><span>${esc(p.kind)}</span><span>Năm: ${esc(p.year)}</span></p></div></div>
             <div class="p-text"><p class="lead">${esc(p.lead)}</p>
               <div class="foot"><p class="m">Vai trò: ${esc(p.role)}</p><p>${esc(p.extra)}</p>
-                <a class="cta" href="work/project?p=${p.slug}">${ctaInner('Xem thêm')}<span class="sr-only">về ${esc(p.sub)}</span></a></div></div>
+                <a class="cta" href="work/project/${p.slug}">${ctaInner('Xem thêm')}<span class="sr-only">về ${esc(p.sub)}</span></a></div></div>
           </div>
           <ul class="feat">${p.feats.map(f => `<li>${ic(f[0])}<div><h4>${esc(f[1])}</h4><p>${esc(f[2])}</p></div></li>`).join('')}</ul>
         </div></div></article>`;
@@ -458,9 +458,9 @@
 
   function renderGrid(list) {
     return `<div class="frame"><div class="grid-view">${list.map(p => `<div class="g-card-wrap reveal"><div class="g-card" data-tilt>
-      <a class="g-open" href="work/project?p=${p.slug}"><div class="g-thumb"><span class="idx">${String(S.projects.indexOf(p) + 1).padStart(2, '0')}</span><div class="backdrop" style="position:absolute;inset:0;background:${p.bd}"></div><div style="position:absolute;inset:12% 10% 0;overflow:hidden;border-radius:12px 12px 0 0;box-shadow:0 20px 40px -10px rgb(0 0 0/.5)">${mock(p)}</div></div>
+      <a class="g-open" href="work/project/${p.slug}"><div class="g-thumb"><span class="idx">${String(S.projects.indexOf(p) + 1).padStart(2, '0')}</span><div class="backdrop" style="position:absolute;inset:0;background:${p.bd}"></div><div style="position:absolute;inset:12% 10% 0;overflow:hidden;border-radius:12px 12px 0 0;box-shadow:0 20px 40px -10px rgb(0 0 0/.5)">${mock(p)}</div></div>
       <span class="g-text"><span class="row"><span>${esc(p.short)}</span><small>${esc(p.year)}</small></span><p>${esc(p.sub)}</p></span></a>
-      <div class="g-foot"><ul>${p.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul><a href="work/project?p=${p.slug}">Xem dự án ${ic('arrow-up-right')}</a></div></div></div>`).join('')}</div></div>`;
+      <div class="g-foot"><ul>${p.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul><a href="work/project/${p.slug}">Xem dự án ${ic('arrow-up-right')}</a></div></div></div>`).join('')}</div></div>`;
   }
 
   function renderDeck(list) {
@@ -469,7 +469,7 @@
       <div class="deck" id="deck" tabindex="0" role="region" aria-label="Bộ thẻ dự án. Phím mũi tên để chuyển, Enter để lật thẻ trên cùng.">
         ${list.map((p, i) => `<div class="slot" data-i="${i}"><div class="d-card"><div class="d-flip">
           <div class="d-face d-front"><div class="d-in"><div class="shot" style="--bd:${p.bd}">${mock(p)}</div><div class="cap"><span class="k">${String(i + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}</span><span class="t">${esc(p.short)}<small>${esc(p.year)}</small></span></div></div><div class="d-bar"><span>Mặt trước · chạm để lật</span><span class="d-flipbtn">${ic('flip', 's14')}Lật</span></div></div>
-          <div class="d-face d-back"><div class="d-in"><span class="eb">${esc(p.sub)} · ${esc(p.year)}</span><h4>${esc(p.short)}</h4><ul class="tg">${p.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul><p class="lead">${esc(p.lead)}</p><p class="qt">${esc(p.extra)}</p><ul class="fts">${p.feats.map(f => `<li>${ic(f[0])}<span>${esc(f[1].replace(/\.$/, ''))}</span></li>`).join('')}</ul><div class="ft"><span>${esc(p.role)}</span><a class="vp" href="work/project?p=${p.slug}">Xem dự án ${ic('arrow-up-right')}</a></div></div><div class="d-bar"><span>Mặt sau · chạm để lật</span><span class="d-flipbtn">${ic('flip', 's14')}Lật</span></div></div>
+          <div class="d-face d-back"><div class="d-in"><span class="eb">${esc(p.sub)} · ${esc(p.year)}</span><h4>${esc(p.short)}</h4><ul class="tg">${p.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul><p class="lead">${esc(p.lead)}</p><p class="qt">${esc(p.extra)}</p><ul class="fts">${p.feats.map(f => `<li>${ic(f[0])}<span>${esc(f[1].replace(/\.$/, ''))}</span></li>`).join('')}</ul><div class="ft"><span>${esc(p.role)}</span><a class="vp" href="work/project/${p.slug}">Xem dự án ${ic('arrow-up-right')}</a></div></div><div class="d-bar"><span>Mặt sau · chạm để lật</span><span class="d-flipbtn">${ic('flip', 's14')}Lật</span></div></div>
           </div><span class="d-shade"></span></div></div>`).join('')}
       </div>
       <div class="deck-ctrl"><button class="arrow" id="deckPrev" type="button" aria-label="Dự án trước">${ic('chevron-left', 's20')}</button><div class="deck-dots" id="deckDots">${list.map(() => '<span></span>').join('')}</div><button class="arrow" id="deckNext" type="button" aria-label="Dự án sau">${ic('chevron-right', 's20')}</button></div>

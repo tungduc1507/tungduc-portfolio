@@ -35,5 +35,33 @@ export async function createGram(canvas, { url, alpha = true } = {}) {
     setCover(img) { if (parts.Record.userData.cover) parts.Record.remove(parts.Record.userData.cover); const t = new THREE.Texture(img); t.colorSpace = THREE.SRGBColorSpace; t.needsUpdate = true; const m = new THREE.Mesh(new THREE.CircleGeometry(.0455, 48), new THREE.MeshStandardMaterial({ map: t, roughness: .6 })); m.rotation.x = -Math.PI / 2; m.position.y = .0297; m.receiveShadow = true; parts.Record.add(m); parts.Record.userData.cover = m; },
     render() { api.applyView(); renderer.render(scene, cam); }
   };
+  printLabel(THREE, renderer, parts.Record);
   api.setArm(null, 1); return api;
+}
+
+/* Chữ in trên nhãn đĩa. Nhãn trong .glb chỉ là màu trơn, tròn đều, nên khi đĩa quay mắt không thấy gì chuyển động.
+   Lớp mực trong suốt này (con của Record) quay cùng đĩa, giữ nguyên màu nhãn gốc; ảnh bìa tải lên nằm cao hơn và che nó. */
+function printLabel(THREE, renderer, record) {
+  const S = 1024, c = document.createElement('canvas'); c.width = c.height = S; const g = c.getContext('2d'), R = S / 2, ink = 'rgba(66,38,16,.88)';
+  g.translate(R, R); g.fillStyle = ink; g.strokeStyle = ink; g.textAlign = 'center'; g.textBaseline = 'middle';
+  const sans = '"Helvetica Neue", Helvetica, Arial, sans-serif', serif = 'Georgia, "Times New Roman", serif';
+  const fit = (txt, font, px, maxW) => { g.font = font.replace('#', px); const w = g.measureText(txt).width; if (w > maxW) g.font = font.replace('#', Math.floor(px * maxW / w)); };
+  // chữ chạy theo cung tròn: top = phía trên đọc xuôi, còn lại là phía dưới đọc xuôi
+  const arc = (txt, r, px, font, top, spread) => {
+    g.font = font.replace('#', px); const ws = [...txt].map(ch => g.measureText(ch).width + px * spread), tot = ws.reduce((a, b) => a + b, 0);
+    let a = (top ? -Math.PI / 2 : Math.PI / 2) + (top ? -1 : 1) * tot / r / 2;
+    for (let i = 0; i < ws.length; i++) { const step = ws[i] / r, m = a + (top ? 1 : -1) * step / 2; g.save(); g.rotate(m); g.translate(r, 0); g.rotate(top ? Math.PI / 2 : -Math.PI / 2); g.fillText([...txt][i], 0, 0); g.restore(); a += (top ? 1 : -1) * step; }
+  };
+  arc("TUNG DUC'S LAB", 330, 54, `700 #px ${sans}`, true, .32);
+  arc('LUDWIG VAN BEETHOVEN · OP. 27 Nº 2', 345, 30, `500 #px ${sans}`, false, .22);
+  g.lineWidth = 3; g.beginPath(); g.arc(0, 0, 262, 0, Math.PI * 2); g.stroke();
+  g.lineWidth = 1.5; g.beginPath(); g.arc(0, 0, 395, 0, Math.PI * 2); g.stroke();
+  fit('Moonlight Sonata', `italic 400 #px ${serif}`, 64, 420); g.fillText('Moonlight Sonata', 0, -128);
+  g.font = `700 96px ${sans}`; g.fillText('A', -150, 6);
+  g.font = `600 52px ${sans}`; g.fillText('33⅓', 150, -4); g.font = `500 22px ${sans}`; g.fillText('RPM', 150, 38);
+  g.font = `500 26px ${sans}`; g.fillText('STEREO · TD-1801', 0, 132);
+  g.beginPath(); g.moveTo(-60, 92); g.lineTo(60, 92); g.lineWidth = 2; g.stroke();
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  const m = new THREE.Mesh(new THREE.CircleGeometry(.0455, 64), new THREE.MeshStandardMaterial({ map: t, transparent: true, roughness: .6, metalness: 0, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }));
+  m.name = 'LabelPrint'; m.rotation.x = -Math.PI / 2; m.position.y = .02955; m.receiveShadow = true; record.add(m); return m;
 }

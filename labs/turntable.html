@@ -159,7 +159,7 @@ deck.render();</pre>
 <input type="file" id="file" accept="audio/*,image/*" hidden>
 <div class="toast" id="toast"></div>
 <script type="module">
-import { createGram } from './gram3d.js';
+import { createGram } from './gram3d.js?v=2';
 const $ = id => document.getElementById(id), cvTT = $('cv'), cv2 = $('cv2'); let cv = cvTT;
 const TRACKS_TT = [
   { name: 'I. Adagio sostenuto', src: '../assets/music/moonlight-1-adagio-sostenuto.ogg' },
@@ -172,12 +172,13 @@ let beat = false;
 let TRACKS = TRACKS_TT, LABEL = 'Moonlight Sonata · ', dev = 'tt', S = null, GT = null;
 const HOME_SP = { pos: [0, 0, 0], rot: [.12, .55, 0] };
 const HOME = { pos: [0, 0, 0], rot: [.62, -.5, 0] };
-let G, mode = null, au = null, cur = -1, started = false, playing = false, pitch = 0, p = null, drag = null, spin = 0, last = performance.now(), toastT, lift = 1, engage = 0;
+let G, mode = null, au = null, cur = -1, started = false, playing = false, pitch = 0, p = null, drag = null, spin = 0, w = 0, last = performance.now(), toastT, lift = 1, engage = 0;
 const toast = t => { $('toast').textContent = t; $('toast').classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => $('toast').classList.remove('on'), 3200); };
 $('tracks').innerHTML = TRACKS.map((t, i) => `<button data-i="${i}">${t.name}</button>`).join('');
 $('tracks').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (dev === 'sp') return toggle(); pick(+b.dataset.i, true); };
 try { G = await createGram(cv, { url: '../assets/lab/turntable.glb' }); $('load').remove(); } catch (e) { $('load').textContent = 'Không tải được mô hình 3D (cần kết nối mạng để nạp three.js).'; console.error(e); throw e; }
 window.__G = G; GT = G;
+const RPM33 = 100 / 3 / 60 * Math.PI * 2;   // 33⅓ vòng/phút ≈ 3.49 rad/s
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const size = () => { const r = cv.getBoundingClientRect(); G.resize(Math.round(r.width), Math.round(r.height)); }; addEventListener('resize', size); size();
 const setView = v => { G.view.pos = [...v.pos]; G.view.rot = [...v.rot]; }; setView(HOME);
@@ -254,7 +255,7 @@ let swapping = false;
 $('swap').onclick = async () => {
   if (swapping) return; swapping = true; const toSp = dev === 'tt';
   if (toSp && !S) { try { toast(T('Đang tải loa…', 'Loading the speaker…')); const { createMania } = await import('./mania3d.js?v=2'); S = await createMania(cv2, { url: '../assets/lab/mania.glb?v=2' }); } catch (e) { console.error(e); toast(T('Không tải được mô hình loa.', 'Could not load the speaker model.')); swapping = false; return; } }
-  if (au) { au.pause(); au.onended = null; } au = null; started = false; p = null; cur = -1; pitch = 0; drag = null; if (mode) setMode(mode);
+  if (au) { au.pause(); au.onended = null; } au = null; started = false; p = null; cur = -1; pitch = 0; w = 0; drag = null; if (mode) setMode(mode);
   dev = toSp ? 'sp' : 'tt'; G = toSp ? S : GT; cv = toSp ? cv2 : cvTT; TRACKS = toSp ? TRACKS_SP : TRACKS_TT; LABEL = toSp ? '' : 'Moonlight Sonata · ';
   cvTT.hidden = toSp; cv2.hidden = !toSp; cvTT.setAttribute('aria-hidden', String(toSp)); cv2.setAttribute('aria-hidden', String(!toSp));
   size(); setView(homeNow());
@@ -271,10 +272,13 @@ $('swap').onclick = async () => {
 (function frame(now) {
   const dt = Math.min(.05, (now - last) / 1000); last = now; playing = !!au && !au.paused;
   if (dev === 'sp') { let lv = 0; if (beat) { const ph = (now / 1000 * 171 / 60) % 1; lv = Math.exp(-ph * 5.5) * .9 + .06; } S.setLevel(lv); S.render(); requestAnimationFrame(frame); return; }
-  if (playing) spin += dt * 3.49 * (1 + pitch / 100);
+  /* mô-tơ: 33⅓ vòng/phút nhân theo pitch; tốc độ đuổi theo mục tiêu như có quán tính (~0.7 s đạt 95%), dừng thì đĩa đứng ở góc đang có */
+  const target = playing ? RPM33 * (1 + pitch / 100) : 0; w += (target - w) * (1 - Math.exp(-dt / .23)); if (!playing && w < .002) w = 0;
+  spin = (spin + w * dt) % (Math.PI * 2);
   if (!drag || drag.t !== 'arm') p = au && au.duration ? clamp(au.currentTime / au.duration, 0, 1) : (started ? p : null);
   engage += ((started && au ? 1 : 0) - engage) * Math.min(1, dt * 2.5); lift += ((playing && !(drag && drag.t === 'arm') ? 0 : started ? .5 : 1) - lift) * Math.min(1, dt * 6);
-  G.parts.Record.rotation.y = spin; G.setArm(engage > .02 && p != null ? (1 - engage) * -.9 + engage * p : null, lift); G.setSwitch(playing); G.parts.KnobPitch.rotation.y = -pitch / 8 * 1.3;
+  G.parts.Record.rotation.y = -spin;   // đĩa than quay xuôi chiều kim đồng hồ khi nhìn từ trên xuống
+  G.setArm(engage > .02 && p != null ? (1 - engage) * -.9 + engage * p : null, lift); G.setSwitch(playing); G.parts.KnobPitch.rotation.y = -pitch / 8 * 1.3;
   $('pit').textContent = 'pitch ' + (pitch < 0 ? '-' : '') + Math.abs(pitch).toFixed(1) + '%'; G.render(); requestAnimationFrame(frame);
 })(last);
 </script>

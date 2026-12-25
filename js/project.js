@@ -23,7 +23,7 @@
 
   /* media đầu trang: video dự án, hoặc ảnh đầu tiên, hoặc ghi chú riêng tư cho dự án nội bộ */
   let media;
-  if (!p.locked && p.video) media = `<video autoplay muted loop playsinline preload="metadata" poster="${IMG}video/${p.video}.jpg" src="${IMG}video/${p.video}.mp4" aria-label="${esc(p.sub)}"></video>`;
+  if (!p.locked && p.video) media = `<video autoplay muted loop playsinline preload="metadata" poster="${IMG}video/${p.video}.jpg" src="${IMG}video/${p.video}${innerWidth < 760 || (navigator.connection && navigator.connection.saveData) ? '-m' : ''}.mp4" aria-label="${esc(p.sub)}"></video>`;
   else if (!p.locked && p.shots) media = `<img src="${IMG}${p.shots[0][0]}.jpg" alt="${esc(p.shots[0][2])}">`;
   if (c.heroImgs) media = c.heroImgs.map(x => `<img src="${IMG}${x}.jpg" alt="" loading="eager">`).join('');
   if (c.heroDeck) {

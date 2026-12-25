@@ -1,6 +1,6 @@
 /* ==========================================================================
    Main behaviour: loader, header, hero, carousel, work (showcase/grid/deck),
-   experiments, about, footer, chat, cookies.
+   experiments, about, footer, chat.
    ========================================================================== */
 (function () {
   'use strict';
@@ -177,10 +177,10 @@
     const T = {
       menuWork: () => ({ label: STR.mm.work, foot: `${S.projects.length} ${STR.mm.cases}`, more: STR.mm.all, href: '#work',
         items: S.projects.map(p => ({ icon: p.feats[0][0], t: p.short, d: `${p.sub} · ${p.year}`, href: `work/project/${p.slug}`, year: p.year, text: `${p.title[0]} ${p.title[1]}`, left: p.sub,
-          img: p.locked ? '' : `assets/projects/${p.cover}.jpg`, lockBd: p.locked ? p.bd : '', vid: p.video ? `assets/projects/video/${p.video}.mp4` : '' })) }),
+          img: p.locked ? '' : `assets/projects/${p.cover}.jpg`, lockBd: p.locked ? p.bd : '', vid: p.video ? `assets/projects/video/${p.video}-m.mp4` : '' })) }),
       menuExp: () => ({ label: STR.mm.exp, foot: STR.mm.expFoot, more: STR.mm.expMore, href: '#experiments',
         items: S.experiments.map((e, i) => ({ icon: ['cpu', 'sparkles'][i % 2], t: e.t, d: e.href === '#' ? STR.mm.soon : e.href.replace(/^https?:\/\//, ''), year: STR.mm.live, href: e.href === '#' ? '#experiments' : e.href, text: e.d, left: e.href === '#' ? STR.mm.soon : e.href.replace(/^https?:\/\//, ''),
-          img: `assets/exp/${e.video}.jpg`, vid: e.video ? `assets/exp/${e.video}.mp4` : '' })) }),
+          img: `assets/exp/${e.video}.jpg`, vid: e.video ? `assets/exp/${e.video}-m.mp4` : '' })) }),
     };
     const fill = id => {
       if (filled[id]) return; filled[id] = 1; const d = T[id](), m = menus[id];
@@ -326,11 +326,11 @@
     if (!reduce) {
       new IntersectionObserver(e => heroOn = e[0].isIntersecting).observe(bg);
       setInterval(() => { if (!hovering && heroOn && document.visibilityState === 'visible' && (held += 250) >= HOLD) advance(); }, 250);   // pointing at the sky holds the scene
-      addEventListener('pointermove', e => { hovering = e.pointerType === 'mouse' && inHero(e) && !(e.target instanceof Element && e.target.closest("a, button, input, textarea, select, [role='button'], nav, dialog, .menu, .cookie, .chat-panel")); }, { passive: true });
+      addEventListener('pointermove', e => { hovering = e.pointerType === 'mouse' && inHero(e) && !(e.target instanceof Element && e.target.closest("a, button, input, textarea, select, [role='button'], nav, dialog, .menu, .chat-panel")); }, { passive: true });
       document.documentElement.addEventListener('pointerleave', () => hovering = false);
       addEventListener('pointerdown', e => {          // a click or tap on the sky, anywhere but a link, button or field, moves on to the next scene
         if (!inHero(e)) return;
-        if (e.target instanceof Element && e.target.closest("a, button, input, textarea, select, [role='button'], nav, dialog, .menu, .cookie, .chat-panel")) return;
+        if (e.target instanceof Element && e.target.closest("a, button, input, textarea, select, [role='button'], nav, dialog, .menu, .chat-panel")) return;
         advance();
       }, { passive: true });
     }
@@ -421,10 +421,12 @@
         </div></div></article>`;
     }).join('');
   }
+  /* each clip comes in two sizes: 1280 px, and 720 px (-m) for phones, data saver and the small menu previews */
+  const MP4 = innerWidth < 760 || (navigator.connection && navigator.connection.saveData) ? '-m.mp4' : '.mp4';
   /* "video" of the chosen screens: slides cross-fade with a slow zoom, app screens swap inside two phones */
   function reel(p) {
     if (p.locked || !p.shots) return mock(p);
-    if (p.video) return `<img class="inline-poster" src="${IMG}video/${p.video}.jpg" alt="${esc(p.short)}" decoding="async" draggable="false"><video class="inline-video" muted loop playsinline preload="none" poster="${IMG}video/${p.video}.jpg" data-src="${IMG}video/${p.video}.mp4" aria-hidden="true" tabindex="-1"></video>`;
+    if (p.video) return `<img class="inline-poster" src="${IMG}video/${p.video}.jpg" alt="${esc(p.short)}" decoding="async" draggable="false"><video class="inline-video" muted loop playsinline preload="none" poster="${IMG}video/${p.video}.jpg" data-src="${IMG}video/${p.video}${MP4}" aria-hidden="true" tabindex="-1"></video>`;
     return mock(p);
   }
   const reelIOs = new WeakMap();
@@ -603,7 +605,7 @@
     const vis = k => k === 'turn' ? `<div class="exp-media"><div class="ex-turn"><div class="txt">Thử nghiệm cùng AI.</div><div class="deck3d"><div class="plate"></div><div class="vinyl"></div></div></div></div>`
       : k === 'orb' ? `<div class="exp-media"><div class="ex-orb"><canvas data-orb></canvas></div></div>`
         : `<div class="exp-media"><div class="ex-assess"><em>Game pixel-art</em><div class="box"><i></i><i></i><b></b></div></div></div>`;
-    const clip = e => e.video ? `<div class="exp-media"><video class="inline-video" muted loop playsinline preload="none" poster="assets/exp/${e.video}.jpg" data-src="assets/exp/${e.video}.mp4" aria-label="${esc(e.t)}"></video></div>` : vis(e.kind);
+    const clip = e => e.video ? `<div class="exp-media"><video class="inline-video" muted loop playsinline preload="none" poster="assets/exp/${e.video}.jpg" data-src="assets/exp/${e.video}${MP4}" aria-label="${esc(e.t)}"></video></div>` : vis(e.kind);
     $('#expGrid').innerHTML = S.experiments.map(e => `<li>${clip(e)}<div class="exp-info"><h3>${esc(e.t)}</h3><p>${esc(e.d)}</p><a class="btn-soft" href="${e.href}" target="_blank" rel="noopener noreferrer">Xem thử<span class="sr-only"> (mở ${esc(e.t)} trong tab mới)</span></a></div></li>`).join('');
     const o = $('[data-orb]'); o && FX.sphere(o, { n: 300, dot: 1.4, speed: .35, tilt: .2, alpha: .9 });
     initReels($('#expGrid'));
@@ -760,16 +762,6 @@
     document.addEventListener('keydown', e => e.key === 'Escape' && panel.classList.contains('open') && open(false));
     document.addEventListener('click', e => { if (panel.classList.contains('open') && !panel.contains(e.target) && !fab.contains(e.target) && !e.target.closest('#askForm')) open(false); });
   })();
-
-  /* ------------------------------------------------------------------ cookies */
-  (function cookies() {
-    const el = $('#cookie'); let v = null; try { v = localStorage.getItem('cookies'); } catch (e) { }
-    const hide = c => { el.classList.remove('show'); try { localStorage.setItem('cookies', c); } catch (e) { } };
-    $('#ckNo').onclick = () => hide('no'); $('#ckYes').onclick = () => hide('yes');
-    $('#cookiesBtn').onclick = () => el.classList.add('show');
-    if (!v) document.addEventListener('site:ready', () => setTimeout(() => el.classList.add('show'), 900), { once: true });
-  })();
-
 
   /* ------------------------------------------------------------------ language switch (VI / EN) */
   (function lang() {

@@ -5,7 +5,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { makePlayer, plan, unpack } from './beethoven-play.js?v=8';
-import { makeSnow, dusted, SUN } from './beethoven-snow.js?v=4';
+import { makeSnow, dusted, SUN } from './beethoven-snow.js?v=5';
 
 const DRACO = 'https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/libs/draco/gltf/';
 const again = async (f, n = 3) => { for (let i = 1; ; i++) try { return await f(); } catch (e) { if (i >= n) throw e; await new Promise(r => setTimeout(r, 400 * i)); } };   // mạng chập chờn: thử tải lại
@@ -231,12 +231,12 @@ export async function createBeethoven(canvas, { base = '../assets/lab/beethoven/
     cam.setViewOffset(box.w, box.h, -box.x, -box.y, box.cw, box.ch); renderer.render(scene, cam); cam.clearViewOffset(); onframe?.();
   }
   function tick(t) {
-    raf = 0; const snowing = seen && !still.matches, playing = !!(media && !media.paused); const lazy = snowing && !playing && !fly && !stir; if (lazy && t - shown < (small || sunny ? 30 : 14)) return ask();   // chỉ có tuyết rơi: không cần vẽ quá 60 hình một giây, máy nhỏ hay chỉ có mây trôi thì 30
+    raf = 0; const snowing = seen && !still.matches, playing = !!(media && !media.paused); const lazy = snowing && !playing && !fly && !stir; if (lazy && t - shown < (small ? 30 : 14)) return ask();   // chỉ có tuyết và mây: không cần vẽ quá 60 hình một giây, máy nhỏ thì 30
     if (snowing) clock += Math.min(.1, (t - shown) / 1000); shown = t; stir = false; let go = false; const alive = !!(player && seen && player.step(t, media)); if (alive) { renderer.shadowMap.needsUpdate = true; moving = true; } else if (moving) { renderer.shadowMap.needsUpdate = true; moving = false; }
     if (fly) { const k = Math.min(1, (t - fly.t0) / fly.ms), e = k < .5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2; ctl.target.lerpVectors(fly.a0, fly.a1, e); const sp = new THREE.Spherical(THREE.MathUtils.lerp(fly.s0.radius, fly.s1.radius, e), THREE.MathUtils.lerp(fly.s0.phi, fly.s1.phi, e), fly.s0.theta + fly.dth * e); cam.position.setFromSpherical(sp).add(ctl.target); cam.lookAt(ctl.target); go = k < 1; if (!go) { fly = null; ctl.enabled = true; ctl.update(); } }
     else { ctl.target.clamp(LO, HI); ctl.maxPolarAngle = Math.acos(Math.max(-1, Math.min(1, (.16 - ctl.target.y) / cam.position.distanceTo(ctl.target)))); go = ctl.update(); }   // không chui xuống dưới tuyết
     stir = go; draw(); go ||= alive || snowing;
-    if (go && last && t - last < 400) { frames++; slow += t - last; if (frames === 24) { if (slow / 24 > (small || lazy && sunny ? 45 : 34) && quality()) { } frames = slow = 0; } } last = go ? t : 0; if (go) ask();
+    if (go && last && t - last < 400) { frames++; slow += t - last; if (frames === 24) { if (slow / 24 > (small ? 45 : 34) && quality()) { } frames = slow = 0; } } last = go ? t : 0; if (go) ask();
   }
   const open = () => pad.clientWidth < pad.clientHeight ? TALL : HOME;
   const LO = v3([-.75, .1, -.75]), HI = v3([.75, 1.55, 1.9]);

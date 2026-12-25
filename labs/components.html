@@ -3,6 +3,16 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Component Library · Thư viện thành phần</title>
+<meta name="description" content="Thư viện thành phần cho giao diện AI: hộp nhập có viền phát sáng chạy quanh, tin nhắn, kế hoạch và x">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Component Library · Trần Tùng Đức">
+<meta property="og:description" content="Thư viện thành phần cho giao diện AI: hộp nhập có viền phát sáng chạy quanh, tin nhắn, kế hoạch, nền chuyển động, kèm giao diện sáng tối.">
+<meta property="og:url" content="https://tungduc.cv/labs/components">
+<meta property="og:image" content="https://tungduc.cv/assets/og/components.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://tungduc.cv/labs/components">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=TikTok+Sans:opsz,wght@12..36,300..900&display=swap" rel="stylesheet">
 <style>
@@ -193,7 +203,7 @@ td.st{font-family:inherit!important;white-space:nowrap}td.st.ok{color:var(--ok)}
 .pi .menu{bottom:calc(100% - 52px);left:12px}.pi .menu.m2{left:56px}
 </style>
 <script src="ds-i18n.js"></script>
-<script src="lab-nav.js?v=1797929155"></script>
+<script src="lab-nav.js?v=1798300000"></script>
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <link rel="icon" type="image/png" sizes="180x180" href="../assets/favicon-180.png">
 <link rel="apple-touch-icon" href="../assets/favicon-180.png">
@@ -373,7 +383,7 @@ add({ id: 'chat-alert', group: 'AI Agents', title: 'Chat Alert', desc: 'Một th
 add({ id: 'chat-widget', group: 'AI Agents', title: 'Chat Widget', desc: 'Khung chat nổi: một nút kính ở góc mở ra bảng có lời chào, các câu hỏi gợi ý, hội thoại và ô nhập. Bạn đưa vào một hàm trả lời; khung lo phần streaming, dừng, lỗi và focus.',
   preview(box) { const y0 = scrollY, keep = () => { if (cur === 'chat-widget') scrollTo(0, y0); }; const fr = frame(box, '../index.html?v=ds#about'); fr.addEventListener('load', () => { keep(); setTimeout(keep, 400); setTimeout(keep, 1400); }); const n = document.createElement('p'); n.style.cssText = 'position:absolute;left:16px;bottom:12px;font-size:12px;color:var(--mut);background:var(--bg);padding:4px 10px;border-radius:99px'; n.textContent = 'Bản chạy thật của site: bấm nút chat ở góc phải dưới.'; box.append(n); },
   usage: { html: "// js/main.js · chat(): answer(question) trả về chuỗi; ask() lo agent activity, streaming, dừng và lỗi\nask('Cho tôi xem dự án');\nopen(true);   // mở khung", react: "<ChatWidget title=\"Hỏi tôi bất cứ điều gì\" onAsk={answer} suggestions={chips} maxLength={500} />" },
-  codeSrc: () => snip('../js/main.js', "  (function chat() {", "  /* ------------------------------------------------------------------ cookies */", 'js/main.js'),
+  codeSrc: () => snip('../js/main.js', "  (function chat() {", "  /* ------------------------------------------------------------------ language switch (VI / EN) */", 'js/main.js'),
   props: [['onAsk', '(question, signal) => string | AsyncIterable', '—', 'Trả lời một câu hỏi: văn bản hoặc từng mảnh để streaming. Signal huỷ khi dừng hoặc đóng.', PART], ['title', 'string', '"Ask me anything"', 'Tiêu đề bảng và tên nút.', OK], ['subtitle', 'string', '—', 'Dòng nhỏ dưới tiêu đề.', OK], ['greeting', 'string', '—', 'Tin đầu tiên của trợ lý.', OK], ['suggestions', 'string[]', '—', 'Câu hỏi gợi ý dạng nút cho tới khi hỏi câu đầu tiên.', OK], ['placeholder', 'string', '—', 'Gợi ý trong ô nhập.', OK], ['note', 'ReactNode', '—', 'Dòng dưới ô nhập, ví dụ ai viết câu trả lời.', PART], ['maxLength', 'number', '500', 'Độ dài tối đa của câu hỏi.', OK], ['open', 'boolean', '—', 'Mở khi bạn tự điều khiển.', OK], ['onOpenChange', '(open) => void', '—', 'Gọi khi mở hoặc đóng.', NO], ['position', '"fixed" | "absolute"', '"fixed"', 'Cố định ở góc màn hình hoặc đặt trong khung có position.', NO]] });
 
 add({ id: 'weather-sky', group: 'Backgrounds', title: 'Weather Sky', desc: 'Bầu trời luân phiên năm kiểu thời tiết: cực quang đơn sắc, mưa gom thành vũng gợn sóng, tuyết chất thành đống, trời quang có mây trôi, và nắng với tia sáng vàng. Chỉ vào để giữ cảnh, bấm để sang cảnh kế.',
@@ -595,7 +605,7 @@ add({ id: "frame-rule", group: "Media & Cards", title: "Frame Rule", desc: "Đư
 add({ id: "consent-card", group: "Feedback & Overlays", title: "Consent Card", desc: "Một thẻ kính ở góc hỏi một lần xem công cụ thống kê có được đặt cookie không, với Từ chối và Đồng ý. Câu trả lời được nhớ và gửi cho bạn để nạp hoặc bỏ công cụ; mở lại từ nút Cookie.",
   preview(box) { frame(box, 'parts.html?c=cookie'); },
   usage: { html: "<div class=\"cookie\" id=\"cookie\" role=\"dialog\" aria-label=\"Cookie\">\n  <h2>Cookie</h2><p>…</p>\n  <div class=\"acts\"><button class=\"no\">Từ chối</button><button class=\"ok\">Đồng ý</button></div>\n</div>", react: "<ConsentCard onAnswer={(c) => c === \"granted\" && loadAnalytics()} />" },
-  codeSrc: () => snip("../js/main.js", "/* ------------------------------------------------------------------ cookies */", "/* ------------------------------------------------------------------ language switch (VI / EN) */", "js/main.js · cookies"),
+  codeSrc: () => snip("parts.html", "  /* ---------- Consent Card ---------- */", "  (P[C] || P.nav)();", "labs/parts.html · consent card"),
   props: [["onAnswer", "(consent: \"granted\" | \"denied\") => void", "—", "Gọi với câu trả lời của người xem.", "Một phần"], ["open", "boolean", "—", "Hiện thẻ, khi bạn điều khiển. Bỏ trống thì hiện cho tới khi người xem trả lời một lần.", "Chưa"], ["title", "ReactNode", "\"Cookies\"", "Tiêu đề của thẻ.", "Có"], ["description", "ReactNode", "—", "Điều bạn hỏi.", "Có"], ["acceptLabel", "string", "\"Accept\"", "Nút đồng ý.", "Có"], ["declineLabel", "string", "\"Decline\"", "Nút từ chối.", "Có"], ["storageKey", "string", "\"consent\"", "Nơi câu trả lời được nhớ trong localStorage.", "Có"], ["position", "\"fixed\" | \"absolute\"", "\"fixed\"", "Cố định ở góc màn hình, hoặc đặt trong khung có position.", "Một phần"], ["className", "string", "—", "Class cho phần tử gốc.", "Chưa"]] });
 add({ id: "following-avatar", group: "Feedback & Overlays", title: "Following Avatar", desc: "Một chân dung minh hoạ có gương mặt quay theo con trỏ, mỗi lớp trượt một khoảng khác nhau tạo chiều sâu, và thỉnh thoảng chớp mắt. Một SVG, làm mượt theo thời gian thay vì từng khung hình.",
   preview(box) { frame(box, 'parts.html?c=avatar'); },

@@ -28,7 +28,7 @@
   // theme before first paint: saved choice, otherwise dark (the reference site's default)
   try { var t = localStorage.getItem('theme'); if (t === 'light') document.documentElement.classList.remove('dark'); } catch (e) {}
 </script>
-<link rel="preload" as="image" href="assets/camera/line.webp">
+<link rel="preload" as="image" href="assets/camera/line.webp" crossorigin>
 <link rel="stylesheet" href="css/style.css?v=1798231000">
 </head>
 <body>
@@ -254,7 +254,6 @@
       <div class="credit">
         <p>Thiết kế và code bởi <span id="creditName">Trần Tùng Đức</span></p>
         <button class="agent" id="agentBtn" type="button" aria-label="Xem dưới dạng AI agent"><svg class="i"><use href="#i-bot"/></svg></button>
-        <button class="linkish" id="cookiesBtn" type="button">Cookie</button>
         <dialog class="agent-dialog" id="agentDialog">
           <header><div><h2>Agent view</h2><p>Trang này dưới dạng Markdown, cách một AI agent đọc nó.</p></div>
             <div><button class="ic" id="agentCopy" type="button"><svg class="i"><use href="#i-copy"/></svg><span class="sr-only">Sao chép Markdown</span></button>
@@ -284,14 +283,8 @@
 </section>
 
 
-<div class="cookie" id="cookie" role="dialog" aria-label="Cookie">
-  <h2>Cookie</h2>
-  <p>Tôi dùng công cụ thống kê để biết trang nào được xem. Cookie chỉ được đặt khi bạn đồng ý.</p>
-  <div class="acts"><button class="no" id="ckNo" type="button">Từ chối</button><button class="ok" id="ckYes" type="button">Đồng ý</button></div>
-</div>
-
-<script defer src="js/content.js?v=1798231000"></script>
-<script defer src="js/i18n.js?v=1798216000"></script>
+<script defer src="js/content.js?v=1798400000"></script>
+<script defer src="js/i18n.js?v=1798300000"></script>
 <script defer src="js/fx.js?v=1797869405"></script>
 <script defer src="js/tiles.js?v=1797758374"></script>
 <script defer src="js/winter-prompt.js?v=1797873344"></script>
@@ -299,6 +292,6 @@
 <script defer src="js/wall-figma.js?v=1797758374"></script>
 <script defer src="js/metal-btn.js?v=1797758374"></script>
 <script defer src="js/stack.js?v=1797900010"></script>
-<script defer src="js/main.js?v=1798231000"></script>
+<script defer src="js/main.js?v=1798300000"></script>
 </body>
 </html>

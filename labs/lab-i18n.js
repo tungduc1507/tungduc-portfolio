@@ -2,19 +2,21 @@
    - Ngôn ngữ lưu chung với site (localStorage "lang"), mặc định EN; nút EN | VI nằm ở lab-nav.js.
    - Chữ gốc viết bằng tiếng Việt. Gọi LabI18n.add({ "chữ Việt": "English" }) để khai báo bản dịch:
      mọi đoạn chữ hoặc nhãn (aria-label, title, placeholder) khớp đúng một khoá sẽ được thay khi chọn EN.
-   - Chuỗi có số liệu ghép trong JS thì dùng T("tiếng Việt", "English"). */
+   - Chuỗi có số liệu ghép trong JS thì dùng T("tiếng Việt", "English").
+   - LabI18n.set('vi' | 'en') đổi ngôn ngữ ngay, không tải lại trang: chữ gốc của từng chỗ được nhớ lại lúc dịch để trả về đúng.
+     Trang nào dùng được cách này thì đặt window.LAB_LIVE = 1; chữ dựng bằng T() thì tự viết lại khi nghe sự kiện "lablang". */
 (function () {
   var lang = 'en';
   try { var s = localStorage.getItem('lang'); if (s === 'en' || s === 'vi') lang = s; } catch (e) { }
   window.LANG = lang;
   document.documentElement.lang = lang;
   window.T = function (vi, en) { return lang === 'en' ? en : vi; };
-  var EN = {}, started = false, SKIP = 'script,style', ATTRS = ['aria-label', 'title', 'placeholder', 'alt'];
+  var EN = {}, SRC = new WeakMap(), named = null, started = false, SKIP = 'script,style', ATTRS = ['aria-label', 'title', 'placeholder', 'alt'];
 
   function tr(s) { if (lang !== 'en' || !s) return s; var t = s.trim(), h = EN[t]; return h === undefined ? s : s.replace(t, h); }
   window.tr = tr;
-  function text(n) { var p = n.parentElement; if (!p || p.closest(SKIP)) return; var v = tr(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; }
-  function attrs(e) { if (!e.getAttribute) return; for (var i = 0; i < ATTRS.length; i++) { var v = e.getAttribute(ATTRS[i]); if (v) { var t = tr(v); if (t !== v) e.setAttribute(ATTRS[i], t); } } }
+  function text(n) { var p = n.parentElement; if (!p || p.closest(SKIP)) return; var v = tr(n.nodeValue); if (v !== n.nodeValue) { SRC.set(n, [n.nodeValue, v]); n.nodeValue = v; } }
+  function attrs(e) { if (!e.getAttribute) return; for (var i = 0; i < ATTRS.length; i++) { var v = e.getAttribute(ATTRS[i]); if (v) { var t = tr(v); if (t !== v) { var r = SRC.get(e) || {}; r[ATTRS[i]] = [v, t]; SRC.set(e, r); e.setAttribute(ATTRS[i], t); } } } }
   function walk(root) {
     if (root.nodeType === 3) return text(root);
     if (root.nodeType !== 1) return;
@@ -22,7 +24,12 @@
     var w = document.createTreeWalker(root, NodeFilter.SHOW_ALL, null), n;
     while ((n = w.nextNode())) { if (n.nodeType === 3) text(n); else if (n.nodeType === 1) attrs(n); }
   }
-  function title() { var t = tr(document.title); if (t !== document.title) document.title = t; }
+  function title() { var t = tr(document.title); if (t !== document.title) { named = [document.title, t]; document.title = t; } }
+  function back() {   // trả chữ gốc, trừ chỗ đã bị viết đè bằng chữ khác từ lúc dịch
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_ALL, null), n = document.body;
+    do { var r = SRC.get(n); if (!r) continue; if (n.nodeType === 3) { if (n.nodeValue === r[1]) n.nodeValue = r[0]; } else for (var k in r) if (n.getAttribute(k) === r[k][1]) n.setAttribute(k, r[k][0]); } while ((n = w.nextNode()));
+    if (named && document.title === named[1]) document.title = named[0];
+  }
   function apply() {
     if (lang !== 'en') return;
     if (document.body) { walk(document.body); title(); }
@@ -32,7 +39,10 @@
       title();
     }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS });
   }
-  window.LabI18n = { add: function (d) { for (var k in d) EN[k] = d[k]; apply(); } };
+  window.LabI18n = {
+    add: function (d) { for (var k in d) EN[k] = d[k]; apply(); },
+    set: function (l) { if (l === lang) return; lang = window.LANG = l; document.documentElement.lang = l; if (l === 'en') apply(); else back(); }
+  };
 
   /* nút EN | VI nằm ở lab-nav.js */
   LabI18n.add({ 'Đổi ngôn ngữ': 'Switch language', 'Đổi giao diện sáng tối': 'Switch light / dark theme', 'Về portfolio': 'Back to portfolio' });

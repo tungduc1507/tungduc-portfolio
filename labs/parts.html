@@ -143,7 +143,6 @@ const hint = t => { const p = document.createElement('p'); p.className = 'cap-hi
   /* ---------- Footer ---------- */
   P.footer = () => {
     const f = tpl('.footer'); f.classList.add('ft'); st.classList.add('top'); st.style.padding = '12px 0'; st.append(f);
-    f.querySelector('#cookiesBtn') && f.querySelector('#cookiesBtn').remove();
     buildQuote($('#quote', f));
     const link = (id, href) => { const a = $('#' + id, f); if (a) a.href = href; }; link('fMail', 'mailto:'); link('fIn', '#'); link('fGh', '#');
     $('#creditName', f).textContent = S.firstName || S.name;
@@ -156,7 +155,7 @@ const hint = t => { const p = document.createElement('p'); p.className = 'cap-hi
 
   /* ---------- Agent View ---------- */
   P.agent = () => {
-    const f = tpl('.footer'), credit = $('.credit', f); credit.querySelector('#cookiesBtn') && credit.querySelector('#cookiesBtn').remove(); st.append(credit);
+    const f = tpl('.footer'), credit = $('.credit', f); st.append(credit);
     $('#creditName', credit).textContent = S.firstName || S.name;
     const dlg = $('#agentDialog', credit), pre = $('#agentPre', credit); const md = () => `# ${S.name} — Portfolio\n\n> ${S.intro[0].a}\n\n## ${T('Dự án', 'Projects')}\n${S.projects.map(p => `- **${p.short}** (${p.year}) — ${p.sub}. ${p.lead}`).join('\n')}\n\n## ${T('Thử nghiệm', 'Experiments')}\n${S.experiments.map(e => `- **${e.t}** — ${e.d}`).join('\n')}`;
     $('#agentBtn', credit).onclick = () => { pre.textContent = md(); dlg.showModal(); }; $('#agentClose', credit).onclick = () => dlg.close();
@@ -278,7 +277,9 @@ const hint = t => { const p = document.createElement('p'); p.className = 'cap-hi
   /* ---------- Consent Card ---------- */
   P.cookie = () => {
     st.innerHTML = `<div style="display:grid;gap:14px;justify-items:center"><p class="count" id="ans">${T('Chưa trả lời', 'Not answered yet')}</p><button class="mini-btn" id="again">${T('Cài đặt cookie', 'Cookie settings')}</button></div>`;
-    const el = tpl('#cookie'); el.removeAttribute('id'); document.body.append(el); const ans = $('#ans'); el.style.cssText = 'position:absolute;left:auto;right:16px;bottom:16px';
+    const el = document.createElement('div'); el.className = 'cookie'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Cookie');
+    el.innerHTML = `<h2>${T('Cookie', 'Cookies')}</h2><p>${T('Tôi dùng công cụ thống kê để biết trang nào được xem. Cookie chỉ được đặt khi bạn đồng ý.', 'I use analytics to see which pages get visited. It sets cookies only if you accept.')}</p><div class="acts"><button class="no" id="ckNo" type="button">${T('Từ chối', 'Decline')}</button><button class="ok" id="ckYes" type="button">${T('Đồng ý', 'Accept')}</button></div>`;
+    document.body.append(el); const ans = $('#ans'); el.style.cssText = 'position:absolute;left:auto;right:16px;bottom:16px';
     const set = c => { el.classList.remove('show'); ans.textContent = c === 'yes' ? T('Đã đồng ý', 'Accepted') : T('Đã từ chối', 'Declined'); };
     $('#ckNo', el).onclick = () => set('no'); $('#ckYes', el).onclick = () => set('yes'); $('#again').onclick = () => el.classList.add('show'); setTimeout(() => el.classList.add('show'), 400);
   };

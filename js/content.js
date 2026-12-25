@@ -128,7 +128,7 @@
     ],
 
     experiments: [
-      { t: L("Ánh trăng của Tùng Đức.", "Tung Duc's Moonlight."), d: L("Beethoven dựng 3D bằng Blender, ngồi giữa đêm tuyết chơi trọn Sonata Ánh trăng: bấm để phát, kéo để xoay quanh ông và cây đàn, hoặc tải nhạc của bạn lên.", "Beethoven, modelled in 3D with Blender, sits on a snowy night and plays the full Moonlight Sonata: tap to play, drag to turn him and the piano around, or upload your own music."), href: "moonlight/beethoven", kind: "orb", video: "beethoven" },
+      { t: L("Ánh trăng của Tùng Đức.", "Tung Duc's Moonlight."), d: L("Beethoven dựng 3D bằng Blender, ngồi giữa đêm tuyết chơi trọn Sonata Ánh trăng: bấm để phát, kéo để xoay quanh ông và cây đàn, hoặc dán link nhạc bạn thích.", "Beethoven, modelled in 3D with Blender, sits on a snowy night and plays the full Moonlight Sonata: tap to play, drag to turn him and the piano around, or paste a link to a song you love."), href: "moonlight/beethoven", kind: "orb", video: "beethoven" },
       { t: L("Component Library", "Component Library"), d: L("Thư viện thành phần cho giao diện AI: hộp nhập có viền phát sáng chạy quanh, tin nhắn, kế hoạch, nền chuyển động, kèm giao diện sáng tối.", "A component library for AI interfaces: a prompt input with a glowing border that rides around it, messages, plans, animated backgrounds, in light and dark."), href: "labs/components", kind: "orb", video: "comps" },
       { t: L("Săn ảnh trời", "Sky photo planner"), d: L("Ứng dụng nhỏ cho người chụp phong cảnh và thiên văn: tính giờ vàng, giờ xanh, trăng và điểm săn sao theo nơi và ngày.", "A small app for landscape and astro photographers: golden hour, blue hour, the moon and a stargazing score for any place and date."), href: "labs/sky", kind: "orb", video: "sky" },
     ],

@@ -805,8 +805,8 @@ html:not(.dark) .gauge .disc { background: #ececec; }
 .j-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 16px; border-bottom: 1px solid var(--fg-5); padding: 10px 12px; font-size: 12px; line-height: 16px; color: var(--muted-foreground); transition: background-color .25s; }
 .j-row:last-child { border-bottom: 0; } .j-row:hover { background: var(--fg-3); }
 .j-row .role { color: var(--foreground); font-size: 13px; }
-.j-row .when { text-align: right; }
-@media (min-width: 1024px) { .j-row { grid-template-columns: 42.5% 26.5% minmax(0, 1fr) 60px; } .j-row .role { grid-column: auto; } }
+.j-row .when { text-align: right; white-space: nowrap; }
+@media (min-width: 1024px) { .j-row { grid-template-columns: 40% 26% minmax(0, 1fr) max-content; } .j-row .role { grid-column: auto; } }
 .stack-grid { display: grid; grid-template-columns: repeat(3, 1fr); row-gap: 48px; } @media (min-width: 640px) { .stack-grid { grid-template-columns: repeat(6, 1fr); } } @media (min-width: 1024px) { .stack-grid { grid-template-columns: repeat(6, max-content); justify-content: space-between; column-gap: 24px; } }
 .stack-grid li { display: flex; height: 32px; align-items: center; justify-content: center; } @media (min-width: 768px) { .stack-grid li { justify-content: flex-start; } }
 .stack-grid .lg { position: relative; display: block; }

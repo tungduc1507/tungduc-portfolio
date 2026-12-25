@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ánh trăng của Tùng Đức · Beethoven</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Caveat:wght@400..700&family=Reenie+Beanie&family=TikTok+Sans:opsz,wght@12..36,300..900&display=swap" rel="stylesheet">
+<script src="../labs/lab-i18n.js"></script>
+<script src="../labs/lab-nav.js?v=1797929155"></script>
+<script>LabI18n.add({"Beethoven dựng 3D bằng Blender, ngồi giữa trời tuyết chơi trọn Sonata Ánh trăng, hai tay bấm phím theo nhạc. Bấm vào ông để phát, kéo để xoay và nhìn từ mọi phía.": "Beethoven, modelled in 3D with Blender, sits out in the snow and plays the full Moonlight Sonata, his hands following the music. Tap him to play, drag to turn and look from any side.", "Nhìn gần đôi tay": "Look at the hands up close", "Chơi theo từng nốt nhạc": "Plays along, note by note", "Bấm vào Beethoven, nút phát hoặc phím cách để bắt đầu. Hai tay ông dời theo các nốt nghe được trong bản thu, phím lún xuống, người đưa theo lúc to lúc nhỏ. Nền tối là đêm trăng tuyết rơi, có đèn lồng đặt trên đàn; nền sáng là trời nắng có mây.": "Tap Beethoven, the play button or the space bar to start. His hands follow the notes heard in the recording, the keys go down and his body sways as the music swells. In dark mode it is a moonlit night with falling snow and a lantern on the piano; in light mode, a sunny sky with clouds.", "Tải một tệp nhạc lên để nghe ngay tại đây, Beethoven sẽ đoán nốt và đánh theo. Tệp nằm trong trình duyệt của bạn, không gửi đi đâu cả.": "Upload a music file and hear it right here. Beethoven guesses the notes and plays along. The file stays in your browser and is never sent anywhere.", "Kéo để xoay quanh Beethoven và cây đàn. Chụm hai ngón, hoặc giữ Ctrl rồi lăn chuột, để phóng to. Có nút đưa bạn tới gần khuôn mặt và đôi tay.": "Drag to turn around Beethoven and the piano. Pinch, or hold Ctrl and scroll, to zoom. Two buttons bring you close to his face and hands.", "Góc nhìn 3D": "3D view", "Nhìn gần khuôn mặt": "Look at the face up close", "Về góc nhìn ban đầu": "Back to the first view", "Xoay mọi phía": "Turn it any way", "Các chương của bản sonata": "Movements of the sonata", "← Về portfolio": "← Back to portfolio", "Nhạc:": "Music:", "Làm được gì": "What you can do", "Bản sonata đầy đủ": "The full sonata", "Nhạc của bạn": "Your own music", "Trang chủ": "Home", "Dự án": "Projects", "Giới thiệu": "About", "Công cụ": "Tools", "Liên hệ": "Contact", "Thiết kế và code bởi Trần Tùng Đức": "Designed and built by Tran Tung Duc", "Ánh trăng của Tùng Đức · Beethoven": "Tung Duc's Moonlight · Beethoven", "Ánh trăng của Tùng Đức.": "Tung Duc's Moonlight.", "My Project · Ánh trăng của Tùng Đức": "My Project · Tung Duc's Moonlight", "Trình phát Sonata Ánh trăng": "Moonlight Sonata player", "Mô hình 3D Beethoven ngồi chơi đàn piano cổ kiểu Walter, khoảng năm 1800, giữa trời tuyết": "3D model of Beethoven playing a Walter fortepiano from around 1800, out in the snow", "Tải nhạc lên": "Upload music", "Vị trí trong bài": "Position in the track", "Phím cách để phát hoặc tạm dừng.": "Space plays or pauses.", "Ba chương nằm ở thanh trên cùng, hết chương này tự sang chương sau. Kéo thanh thời gian để tua tới đoạn bạn muốn.": "The three movements sit in the top bar, and each one leads into the next. Drag the time bar to seek to the part you want."});</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"}}</script>
+<style>
+:root{--bg:#0a0a0a;--bgc:10 10 10;--fg:#fafafa;--mut:#a1a1a1;--ln:255 255 255;--bd:rgb(var(--ln)/.1);--card:#141414;--code:#262626;--pill:rgb(30 30 30/.72);--pill2:rgb(24 24 24/.78);--sg:#d4d4d4;--sgh:#fff;color-scheme:dark}
+html:not(.dark){--ln:0 0 0;--bg:#fff;--bgc:255 255 255;--fg:#0a0a0a;--mut:#737373;--card:#f6f6f6;--code:#f1f1f2;--pill:rgb(255 255 255/.8);--pill2:rgb(255 255 255/.86);--sg:#525252;--sgh:#0a0a0a;color-scheme:light}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg)}
+body{color:var(--fg);font-family:"TikTok Sans",ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh;position:relative}
+/* hai đường kẻ dọc chỉ có từ mục "Làm được gì" (--vach, đo ở place()) để không cắt ngang khung cảnh */
+body::before,body::after{content:"";position:absolute;top:var(--vach,1200px);bottom:0;width:1px;background:linear-gradient(transparent,rgb(var(--ln)/.06) 64px);pointer-events:none}
+body::before{left:max(0px,calc(50% - 512px))}body::after{right:max(0px,calc(50% - 512px))}
+.bar{position:fixed;z-index:30;top:24px;left:0;right:0;display:flex;justify-content:center;gap:12px;align-items:center;pointer-events:none}
+.bar>*{pointer-events:auto}
+.seg{display:flex;gap:4px;padding:5px;width:fit-content;max-width:100%;margin:0;border-radius:999px;background:var(--pill);box-shadow:0 0 0 1px var(--bd);overflow-x:auto;scrollbar-width:none}
+.seg button{height:44px;padding:0 18px;border:0;border-radius:999px;background:transparent;color:var(--sg);font:inherit;font-size:14px;white-space:nowrap;cursor:pointer;transition:background .2s,color .2s}
+.seg button:hover{background:rgb(var(--ln)/.08)}.seg button.on{background:rgb(var(--ln)/.14);color:var(--sgh)}
+.cta{display:inline-flex;align-items:center;height:54px;padding:0 22px;border-radius:999px;background:#ececec;color:#0a0a0a;text-decoration:none;font-size:14px;font-weight:500;box-shadow:0 10px 40px -10px #000;white-space:nowrap}
+.cta:hover{background:#fff}
+main{width:min(100%,1024px);margin:0 auto;padding:128px 40px 120px}
+.eye{font:400 14px/20px "IBM Plex Mono",monospace;color:var(--mut)}
+header{max-width:672px}
+h1{margin-top:16px;font-size:60px;line-height:60px;font-weight:600;letter-spacing:-2.4px}
+.lead{margin-top:16px;font-size:20px;line-height:28px;color:var(--mut)}
+.reg{margin-top:64px;padding-bottom:12px}
+/* cảnh 3D là nền của trang: .scene trải hết bề ngang từ mép trên, tan vào màu nền ở dưới; .stage chỉ là chỗ cây đàn nằm và nhận thao tác.
+   Ảnh tĩnh hiện trước với mép mờ dần, cảnh xoay được tải xong thì hiện đè lên; không có WebGL thì giữ ảnh. --hz: chân trời, --near: đang nhìn gần tới đâu */
+.scene{--hz:640px;--near:0;position:absolute;z-index:-1;top:0;left:0;right:0;height:1180px;overflow:hidden;pointer-events:none}
+html:not(.dark) .scene{background:linear-gradient(#78aeee 0,#a9cff7 calc(var(--hz)*.55),#d3e7fc calc(var(--hz)*.84),#fbfdff var(--hz),#fbfdff)}
+.scene canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .6s}.scene.live canvas{opacity:1}
+.scene::before,.scene::after{content:"";position:absolute;z-index:1;left:0;right:0}
+.scene::before{top:0;height:calc(var(--top) + 24px);background:linear-gradient(var(--bg) 72%,transparent);opacity:var(--near);transition:opacity .2s}
+.scene::after{bottom:0;height:300px;background:linear-gradient(rgb(var(--bgc)/0),rgb(var(--bgc)/.55) 42%,rgb(var(--bgc)) 86%)}
+.stage{position:relative;width:100%;aspect-ratio:16/10;user-select:none;-webkit-user-select:none;cursor:pointer}
+.stage::before{content:"";position:absolute;inset:0;background:url(../assets/lab/beethoven-day.webp) center/cover no-repeat;-webkit-mask:linear-gradient(90deg,transparent,#000 7%,#000 94%,transparent),linear-gradient(transparent,#000 14%,#000 84%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 7%,#000 94%,transparent),linear-gradient(transparent,#000 14%,#000 84%,transparent);mask-composite:intersect;transition:opacity .6s}
+.dark .stage::before{background-image:url(../assets/lab/beethoven-snow.webp)}.stage.live::before{opacity:0}
+.pad{position:absolute;inset:0;outline:0;-webkit-touch-callout:none}.stage.live{cursor:grab}.stage.live:active{cursor:grabbing}
+.pad:focus-visible{outline:2px solid var(--fg);outline-offset:-4px;border-radius:18px}
+html:not(.dark) :is(.eye,.lead){color:#2b3642}html:not(.dark) .reg .hud span:last-child{color:#5a6470}
+.v3d[hidden]{display:none}.v3d{display:contents}.tool .sep{width:1px;height:24px;margin:0 6px;background:var(--bd)}
+.player{display:flex;align-items:center;gap:16px;margin:16px 0 0}
+.play{flex:none;display:grid;place-items:center;width:48px;height:48px;border:0;border-radius:50%;background:var(--fg);color:var(--bg);cursor:pointer;transition:transform .2s}.play:active{transform:scale(.95)}
+.play svg{width:20px;height:20px;fill:currentColor}.play .i-pause,.play.on .i-play{display:none}.play.on .i-pause{display:block}
+.seek{--p:0%;flex:1;min-width:0;height:44px;margin:0;appearance:none;-webkit-appearance:none;background:transparent;cursor:pointer}
+.seek::-webkit-slider-runnable-track{height:4px;border-radius:9px;background:linear-gradient(90deg,var(--fg) var(--p),rgb(var(--ln)/.18) var(--p))}
+.seek::-moz-range-track{height:4px;border-radius:9px;background:rgb(var(--ln)/.18)}.seek::-moz-range-progress{height:4px;border-radius:9px;background:var(--fg)}
+.seek::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-6px;border-radius:50%;background:var(--fg)}
+.seek::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:var(--fg)}
+.play:focus-visible,.seek:focus-visible{outline:2px solid var(--fg);outline-offset:4px;border-radius:999px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 16px}
+.tool{display:flex;align-items:center;gap:4px;padding:5px;border-radius:999px;background:var(--pill);backdrop-filter:blur(12px);box-shadow:0 0 0 1px var(--bd)}
+.ib{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:var(--fg);cursor:pointer;transition:background .2s,color .2s}
+.ib:hover{background:rgb(var(--ln)/.1)}.ib[aria-pressed=true]{background:var(--fg);color:var(--bg)}.ib svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.hud{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:12px 0 0;font-size:14px;line-height:20px}.hud span:last-child{flex:none;font:400 12px "IBM Plex Mono",monospace;color:var(--mut)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sec{margin-top:64px}
+h2{font-size:30px;line-height:36px;font-weight:600;letter-spacing:-1.2px}
+.cards{display:grid;gap:16px;margin-top:32px;grid-template-columns:repeat(2,1fr);list-style:none;padding:0}
+.cards li{background:var(--card);border:1px solid rgb(var(--ln)/.1);border-radius:18px;padding:24px}
+.cards h3{font-size:20px;line-height:28px;font-weight:500;letter-spacing:-.8px}.cards p{margin-top:8px;font-size:14px;line-height:20px;color:var(--mut)}
+.sec .intro{margin-top:16px;max-width:672px;font-size:16px;line-height:24px;color:var(--mut)}
+pre{margin-top:24px;padding:24px;border-radius:18px;background:var(--code);font:400 14px/20px "IBM Plex Mono",monospace;color:var(--fg);overflow:auto}
+/* ---- footer giống trang chính ---- */
+.footer{position:relative;z-index:1;background:var(--bg);overflow:clip;padding-inline:40px;padding-top:96px;margin-top:0;--foreground:var(--fg);--background:var(--bg);--muted-foreground:var(--mut);--fg-15:rgb(var(--ln)/.15)}
+.footer svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.footer ul{list-style:none;padding:0}.footer a{color:inherit;text-decoration:none}
+.footer-in{margin-inline:auto;display:flex;width:100%;max-width:1200px;flex-direction:column;align-items:center;gap:64px;padding-top:96px}
+.quote{display:flex;width:100%;max-width:560px;flex-direction:column;align-items:center;gap:8px;text-align:center;font-family:"Reenie Beanie",Caveat,cursive;font-size:clamp(26px,2.8vw,32px);line-height:1.18;color:var(--foreground);letter-spacing:-.01em;margin:0}
+.quote blockquote{margin:0}.quote p{margin:0}
+.quote .w{position:relative;display:inline-block}
+.quote .ink{display:inline-block;clip-path:inset(-.35em 100% -.35em -.15em)}
+.quote .tip{position:absolute;top:55%;left:0;width:4px;height:4px;border-radius:9999px;background:currentColor;filter:blur(.5px);opacity:0;pointer-events:none}
+.quote.go .ink{animation:hw-wipe var(--dur) cubic-bezier(.6,0,.4,1) var(--del) both}
+.quote.go .tip{animation:hw-tip var(--dur) cubic-bezier(.6,0,.4,1) var(--del) both}
+.quote .cap{display:flex;align-items:center;justify-content:center;gap:8px}
+.quote .rule2{height:1.5px;width:14px;background:currentColor;transform-origin:left;scale:0 1}
+.quote .who{opacity:0}
+.quote.go .rule2{animation:hw-rule .3s ease-out var(--cap-del,2.2s) both}.quote.go .who{animation:hw-fade .45s ease-out calc(var(--cap-del,2.2s) + .22s) both}
+@keyframes hw-wipe{0%{clip-path:inset(-.35em 100% -.35em -.15em);transform:translateY(2px)}to{clip-path:inset(-.35em -.2em -.35em -.15em);transform:translateY(0)}}
+@keyframes hw-tip{0%{opacity:0;left:0}10%,90%{opacity:.7}to{opacity:0;left:100%}}
+@keyframes hw-rule{0%{scale:0 1}to{scale:1}}
+@keyframes hw-fade{0%{opacity:0}to{opacity:1}}
+.foot-bottom{display:flex;width:100%;flex-direction:column;align-items:center;gap:36px}
+.foot-row{display:flex;width:100%;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:40px;padding:24px 0}
+.foot-logo{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--foreground);color:var(--background)}.foot-logo svg{width:100%;height:100%;display:block}
+.foot-cols{display:flex;gap:48px}.foot-cols nav{display:flex;flex-direction:column;gap:24px}
+.foot-cols p{font-size:16px;font-weight:500;line-height:22.8px;color:var(--muted-foreground)}
+.foot-cols ul{display:flex;flex-direction:column;gap:12px}
+.foot-cols a{display:block;width:120px;overflow:hidden;border-bottom:1px solid var(--fg-15);font-size:16px;line-height:22.8px;color:var(--muted-foreground);transition:color .2s}.foot-cols a:hover{color:var(--foreground)}
+.credit{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-size:16px;line-height:20px;color:var(--muted-foreground);text-align:center;margin:0}
+.music{margin:24px 0 0;font-size:12px;line-height:18px;color:var(--mut)}.music a{color:inherit;text-decoration:none}.music a:hover{text-decoration:underline}
+.giant{pointer-events:none;user-select:none;white-space:nowrap;text-align:center;font-size:min(800px,41.9vw);font-weight:800;line-height:.645;letter-spacing:-.0575em;color:#9b9b9b;opacity:.07;margin:0 0 -.02em;padding:0;font-family:"TikTok Sans",sans-serif}
+@media(prefers-reduced-motion:reduce){.quote.go .ink,.quote.go .tip,.quote.go .rule2,.quote.go .who{animation-duration:.01ms;animation-delay:0s}}
+@media(max-width:700px){.footer{padding-inline:24px}.foot-cols{gap:32px}}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:12px 18px;border-radius:14px;font-size:14px;z-index:50;opacity:0;pointer-events:none;transition:opacity .3s;max-width:calc(100vw - 32px)}.toast.on{opacity:1}
+@media(max-width:700px){.stage{aspect-ratio:4/5}.stage::before{background-image:url(../assets/lab/beethoven-day-m.webp)}.dark .stage::before{background-image:url(../assets/lab/beethoven-snow-m.webp)}.cards{grid-template-columns:1fr}main{padding-inline:20px}h1{font-size:44px;line-height:46px}.seg{max-width:100%;flex-wrap:wrap;justify-content:center;border-radius:20px;gap:4px}.seg button{height:36px;padding:0 12px;font-size:12.5px}.row{justify-content:center}.cta{display:none}}
+</style>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="180x180" href="../assets/favicon-180.png">
+<link rel="apple-touch-icon" href="../assets/favicon-180.png">
+</head>
+<body>
+<div class="scene" id="scene" aria-hidden="true"></div>
+<div class="bar"><a class="cta" href="../#experiments">← Về portfolio</a></div>
+<main>
+  <header>
+    <p class="eye">My Project · Ánh trăng của Tùng Đức</p>
+    <h1>Ánh trăng của Tùng Đức.</h1>
+    <p class="lead">Beethoven dựng 3D bằng Blender, ngồi giữa trời tuyết chơi trọn Sonata Ánh trăng, hai tay bấm phím theo nhạc. Bấm vào ông để phát, kéo để xoay và nhìn từ mọi phía.</p>
+  </header>
+  <section class="reg" aria-label="Trình phát Sonata Ánh trăng">
+    <div class="row">
+      <div class="seg" id="tracks" role="group" aria-label="Các chương của bản sonata"></div>
+      <div class="tool"><span class="v3d" id="v3d" role="group" aria-label="Góc nhìn 3D" hidden>
+        <button class="ib" id="bFace" type="button" aria-label="Nhìn gần khuôn mặt" title="Nhìn gần khuôn mặt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M9 10h.01M15 10h.01M9 14.5c1.8 1.6 4.2 1.6 6 0"/></svg></button>
+        <button class="ib" id="bHands" type="button" aria-label="Nhìn gần đôi tay" title="Nhìn gần đôi tay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 13V6.2a1.5 1.5 0 0 1 3 0V11M11 11V4.7a1.5 1.5 0 0 1 3 0V11M14 11V6.2a1.5 1.5 0 0 1 3 0V12M17 9.7a1.5 1.5 0 0 1 3 0V14a6 6 0 0 1-6 6h-1.6a6 6 0 0 1-4.6-2.2L4.3 14a1.6 1.6 0 0 1 2.3-2.2L8 13"/></svg></button>
+        <button class="ib" id="bHome" type="button" aria-label="Về góc nhìn ban đầu" title="Về góc nhìn ban đầu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v5h5M4.6 10A8 8 0 1 1 4 13"/></svg></button>
+        <span class="sep" aria-hidden="true"></span></span><button class="ib" id="bUp" type="button" aria-label="Tải nhạc lên" title="Tải nhạc lên"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5M5 15v4a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-4"/></svg></button></div>
+    </div>
+    <div class="stage" id="stage" role="img" aria-label="Mô hình 3D Beethoven ngồi chơi đàn piano cổ kiểu Walter, khoảng năm 1800, giữa trời tuyết"></div>
+    <div class="player">
+      <button class="play" id="play" type="button"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8a.8.8 0 0 0-1.2.7z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
+      <input class="seek" id="seek" type="range" min="0" max="1000" step="1" value="0" aria-label="Vị trí trong bài" disabled>
+    </div>
+    <div class="hud"><span id="ttl">Moonlight Sonata</span><span id="time">0:00</span></div>
+    <p class="sr">Phím cách để phát hoặc tạm dừng.</p>
+  </section>
+
+  <section class="sec">
+    <h2>Làm được gì</h2>
+    <ul class="cards">
+      <li><h3>Chơi theo từng nốt nhạc</h3><p>Bấm vào Beethoven, nút phát hoặc phím cách để bắt đầu. Hai tay ông dời theo các nốt nghe được trong bản thu, phím lún xuống, người đưa theo lúc to lúc nhỏ. Nền tối là đêm trăng tuyết rơi, có đèn lồng đặt trên đàn; nền sáng là trời nắng có mây.</p></li>
+      <li><h3>Xoay mọi phía</h3><p>Kéo để xoay quanh Beethoven và cây đàn. Chụm hai ngón, hoặc giữ Ctrl rồi lăn chuột, để phóng to. Có nút đưa bạn tới gần khuôn mặt và đôi tay.</p></li>
+      <li><h3>Bản sonata đầy đủ</h3><p>Ba chương nằm ở thanh trên cùng, hết chương này tự sang chương sau. Kéo thanh thời gian để tua tới đoạn bạn muốn.</p></li>
+      <li><h3>Nhạc của bạn</h3><p>Tải một tệp nhạc lên để nghe ngay tại đây, Beethoven sẽ đoán nốt và đánh theo. Tệp nằm trong trình duyệt của bạn, không gửi đi đâu cả.</p></li>
+    </ul>
+    <p class="music"><span>Nhạc:</span> <a href="http://www.piano-midi.de" target="_blank" rel="noopener noreferrer">Bernd Krueger, piano-midi.de</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/de/" target="_blank" rel="license noopener noreferrer">CC BY-SA 2.0 DE</a></p>
+  </section>
+</main>
+<script>
+/* nền trang cao tới dưới cây đàn một đoạn, đo theo chỗ của .stage nên chữ dài ngắn thế nào cũng khớp */
+(function () {
+  var s = document.getElementById('stage'), n = document.getElementById('scene');
+  function place() { var b = document.body.getBoundingClientRect(), r = s.getBoundingClientRect(), t = r.top - b.top; n.style.height = Math.round(t + r.height + 220) + 'px'; document.body.style.setProperty('--vach', Math.round(document.querySelector('.sec').getBoundingClientRect().top - b.top) + 'px'); n.style.setProperty('--top', Math.round(t) + 'px'); n.style.setProperty('--hz', Math.round(t + r.height * .31) + 'px'); }
+  place(); new ResizeObserver(place).observe(document.querySelector('main'));
+})();
+</script>
+<footer class="footer">
+  <div class="footer-in">
+    <figure class="quote" id="quote"></figure>
+    <div class="foot-bottom">
+      <div class="foot-row">
+        <span class="foot-logo" aria-hidden="true"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="40" fill="var(--foreground)"/><path fill="var(--background)" d="M21.2739 57.972C21.2179 58 21.1619 58 21.1059 58C20.8539 58 20.6579 57.776 20.6579 57.244V57.132C20.7139 55.648 22.5899 48.34 24.5219 41.144C23.2899 32.1 15.5339 28.516 15.5339 26.836C15.5339 25.24 17.0179 25.1 19.2299 25.1H21.0499C23.6259 25.1 26.2579 25.24 28.9179 25.352C29.0019 25.24 29.1139 25.184 29.2259 25.184C29.3379 25.184 29.4499 25.24 29.5059 25.352C32.3059 25.436 35.1339 25.604 37.9899 25.604C39.8659 25.604 41.7419 25.548 43.6179 25.408H43.7579C44.2619 25.408 44.5139 25.66 44.5139 25.912C44.5139 26.192 44.2339 26.472 43.6179 26.472C42.3019 26.5 41.0139 26.5 39.7819 26.5C35.8339 26.5 32.3899 26.388 29.4499 26.192C28.8059 27.564 26.8459 34.536 25.0259 41.592C25.1099 42.264 25.1379 42.992 25.1379 43.748C25.1379 47.416 24.2139 51.868 21.8059 57.244C21.7499 57.468 21.6659 57.692 21.4979 57.832L21.4699 57.888C21.4419 57.972 21.3859 58 21.3299 58C21.3019 58 21.2739 58 21.2739 57.972ZM24.8019 39.996C26.4819 33.696 28.1619 27.704 28.5539 26.136C24.2139 25.828 21.1059 25.548 19.0339 25.548C17.2139 25.548 16.2619 25.8 16.2619 26.64C16.2619 28.068 23.1779 31.372 24.8019 39.996ZM22.1979 54.136C23.9899 49.992 24.6619 46.464 24.6619 43.44V43.076C23.6259 47.22 22.7299 51.252 22.1979 54.136ZM45.3972 30.98C45.6212 30.98 45.7892 31.204 45.7892 31.568C45.7892 31.708 45.7612 31.876 45.7052 32.072C44.8092 33.724 43.5772 38.512 42.6812 43.16C47.3292 41.48 53.1532 40.36 59.7052 40.192C60.1532 38.428 60.4052 36.552 60.4052 34.564V34.34C60.2932 27.62 55.5612 24.764 50.2972 24.764C44.8932 24.764 38.2852 28.068 38.2852 34.34C38.2852 37.448 40.0772 37.98 40.8052 37.98C41.1412 37.98 41.3372 38.092 41.3372 38.204C41.3372 38.316 41.1412 38.428 40.7492 38.428C38.9852 38.428 36.8572 36.44 36.8572 33.724C36.8572 29.58 42.1492 24.064 50.1852 24.064C59.2572 24.064 61.9452 29.776 61.9452 34.62C61.9452 36.44 61.5812 38.316 61.0492 40.164C61.9452 40.164 62.8692 40.164 63.8212 40.192C64.5492 40.22 65.1092 40.472 65.1092 40.668C65.1092 40.808 64.8012 40.948 63.9892 40.948H63.7652C63.2892 40.92 62.7852 40.892 62.2812 40.892C61.7772 40.892 61.2732 40.92 60.7972 40.948C57.4932 50.272 47.6092 58.616 37.9492 58.616C33.6092 58.616 31.2292 56.656 31.2292 53.94C31.2292 49.936 35.2332 46.072 41.7852 43.524C42.8772 38.876 44.2492 33.584 44.8092 31.708C44.9492 31.176 45.2012 30.98 45.3972 30.98ZM32.0132 53.772C32.0132 56.656 34.0852 57.692 38.0052 57.692C46.0412 57.692 56.3452 51.252 59.4532 40.948C52.9012 41.144 47.1332 42.124 42.5692 43.748C42.0932 46.464 41.7012 49.152 41.5892 51.056C41.5332 51.504 41.1972 51.896 40.9172 51.896C40.6652 51.896 40.4132 51.644 40.4132 51.056V50.916C40.4132 49.824 40.9732 47.164 41.7012 44.112C35.6252 46.38 32.0132 49.824 32.0132 53.772Z"/></svg></span>
+        <div class="foot-cols">
+          <nav aria-label="Menu"><p>Menu</p><ul>
+            <li><a href="../#home">Trang chủ</a></li><li><a href="../#work">Dự án</a></li><li><a href="../#about">Giới thiệu</a></li><li><a href="../#stack">Công cụ</a></li></ul></nav>
+          <nav aria-label="Liên hệ"><p>Liên hệ</p><ul>
+            <li><a href="mailto:trantungduc2000@gmail.com">Email</a></li><li><a href="https://www.linkedin.com/in/tungduc/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li></ul></nav>
+        </div>
+      </div>
+      <p class="credit">Thiết kế và code bởi Trần Tùng Đức</p>
+      <p class="giant" id="giant" aria-hidden="true">tungduc</p>
+    </div>
+  </div>
+</footer>
+<input type="file" id="file" accept="audio/*" hidden>
+<div class="toast" id="toast"></div>
+<script type="module">
+const $ = id => document.getElementById(id);
+const TRACKS = [
+  { name: 'I. Adagio sostenuto', src: '../assets/music/moonlight-1-adagio-sostenuto.ogg' },
+  { name: 'II. Allegretto', src: '../assets/music/moonlight-2-allegretto.ogg' },
+  { name: 'III. Presto agitato', src: '../assets/music/moonlight-3-presto-agitato.ogg' }
+];
+const au = new Audio(), seek = $('seek'); let cur = 0, own = null, dragging = false, toastT, V = null, NOTES = null, mine = null;   // cur = -1 khi nghe tệp của người dùng
+const toast = t => { $('toast').textContent = t; $('toast').classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => $('toast').classList.remove('on'), 3200); };
+const mmss = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+
+/* ---- phát nhạc ---- */
+function load(src, name, i, play) {
+  if (own && own !== src) { URL.revokeObjectURL(own); own = null; }
+  cur = i; document.querySelectorAll('#tracks button').forEach((b, k) => { b.classList.toggle('on', k === i); b.setAttribute('aria-pressed', k === i); });
+  $('ttl').textContent = name; seek.disabled = true; au.preload = play ? 'auto' : 'metadata'; au.src = src; paint();
+  if (play) au.play().catch(() => { });
+  if (i >= 0) mine = null; notes();
+}
+function notes() { if (V) V.score(cur < 0 ? mine : NOTES && V.unpack(NOTES[cur])); }   // đưa danh sách nốt cho Beethoven đánh theo
+const pick = (i, play) => load(TRACKS[i].src, 'Moonlight Sonata · ' + TRACKS[i].name, i, play);
+const toggle = () => { au.paused ? au.play().catch(() => { }) : au.pause(); };
+
+/* ---- giao diện theo trạng thái của trình phát ---- */
+function paint() {
+  const d = Number.isFinite(au.duration) ? au.duration : 0, f = dragging ? seek.value / 1000 : d ? au.currentTime / d : 0, now = mmss(f * d), text = d ? now + ' / ' + mmss(d) : '0:00';
+  if (!dragging) seek.value = Math.round(f * 1000);
+  seek.style.setProperty('--p', f * 100 + '%'); seek.setAttribute('aria-valuetext', text); $('time').textContent = text;
+}
+function state() { const on = !au.paused; $('play').classList.toggle('on', on); $('play').setAttribute('aria-label', on ? T('Tạm dừng', 'Pause') : T('Phát', 'Play')); }
+['play', 'pause', 'emptied'].forEach(t => au.addEventListener(t, state));
+['timeupdate', 'seeked', 'durationchange'].forEach(t => au.addEventListener(t, paint));
+au.addEventListener('loadedmetadata', () => { seek.disabled = false; paint(); });
+au.addEventListener('ended', () => { if (cur >= 0 && cur < TRACKS.length - 1) pick(cur + 1, true); });
+au.addEventListener('error', () => { au.pause(); toast(cur < 0 ? T('Không giải mã được tệp nhạc này.', 'Could not decode this music file.') : T('Không tải được bản nhạc này.', 'Could not load this track.')); });
+
+$('tracks').innerHTML = TRACKS.map((t, i) => `<button type="button" data-i="${i}">${t.name}</button>`).join('');
+$('tracks').onclick = e => { const b = e.target.closest('button'); if (b) pick(+b.dataset.i, true); };
+$('play').onclick = toggle; $('stage').onclick = () => { if (!moved) toggle(); };
+seek.addEventListener('input', () => { dragging = true; paint(); });
+seek.addEventListener('change', () => { if (au.duration) au.currentTime = seek.value / 1000 * au.duration; dragging = false; });
+$('bUp').onclick = () => $('file').click();
+$('file').onchange = e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  if (!f.type.startsWith('audio/')) return toast(T('Chỉ nhận tệp nhạc.', 'Only music files are accepted.'));
+  if (f.size > 60 * 1024 * 1024) return toast(T('Tệp lớn hơn 60 MB, bạn chọn tệp nhỏ hơn nhé.', 'The file is larger than 60 MB. Please choose a smaller one.'));
+  const url = URL.createObjectURL(f); mine = null; load(url, f.name.replace(/\.[^.]+$/, ''), -1, true); own = url;
+  if (window.WebGL2RenderingContext) import('../labs/beethoven-listen.js?v=7').then(m => m.listen(f)).then(n => { if (own === url) { mine = n; notes(); } }).catch(e => console.warn('nghe nốt', e));   // không đoán được nốt thì vẫn nghe nhạc bình thường
+};
+addEventListener('keydown', e => {
+  if (e.code !== 'Space' || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+  const el = e.target.closest('button,a,input,textarea,select'); if (el && el !== seek && el.matches(':focus-visible')) return;   // đang đi bằng phím Tab: để phím cách bấm nút đó
+  e.preventDefault(); toggle();
+});
+pick(0, false); state();
+
+/* ---- mô hình 3D: tải sau cùng, lỗi thì trang vẫn chạy với ảnh tĩnh ---- */
+let moved = false; const stage = $('stage'), isDark = () => document.documentElement.classList.contains('dark');
+async function start3d() {
+  const cv = document.createElement('canvas'); if (!window.WebGL2RenderingContext) return;
+  const pad = document.createElement('div'); pad.className = 'pad'; pad.tabIndex = 0; pad.setAttribute('role', 'application'); pad.setAttribute('aria-label', T('Mô hình 3D Beethoven chơi piano. Phím mũi tên để xoay, cộng trừ để phóng to thu nhỏ, số 0 để về góc đầu.', '3D model of Beethoven at the piano. Arrow keys turn it, plus and minus zoom, 0 returns to the first view.')); stage.append(pad); $('scene').append(cv);
+  try {
+    const { createBeethoven } = await import('../labs/beethoven3d.js?v=14'); V = await createBeethoven(cv, { pad, day: !isDark(), onnear: n => $('scene').style.setProperty('--near', n), small: innerWidth < 760 || matchMedia('(pointer:coarse)').matches });
+  } catch (e) { cv.remove(); pad.remove(); console.warn('3D', e); return; }
+  stage.classList.add('live'); $('scene').classList.add('live'); stage.removeAttribute('role'); stage.removeAttribute('aria-label'); $('v3d').hidden = false;
+  let x0 = 0, y0 = 0; stage.addEventListener('pointerdown', e => { moved = false; x0 = e.clientX; y0 = e.clientY; }, true); stage.addEventListener('pointermove', e => { if (e.buttons && Math.hypot(e.clientX - x0, e.clientY - y0) > 6) moved = true; }, true);
+  stage.addEventListener('wheel', e => { if (!e.ctrlKey && !e.metaKey) e.stopPropagation(); }, { capture: true, passive: true });   // lăn chuột thường vẫn cuộn trang
+  $('bFace').onclick = V.face; $('bHands').onclick = V.hands; $('bHome').onclick = V.home;
+  pad.addEventListener('keydown', e => { const k = { ArrowLeft: [-.18, 0], ArrowRight: [.18, 0], ArrowUp: [0, -.12], ArrowDown: [0, .12] }[e.key]; if (k) V.turn(...k); else if (e.key === '+' || e.key === '=') V.zoom(.8); else if (e.key === '-') V.zoom(1.25); else if (e.key === '0') V.home(); else return; e.preventDefault(); });
+  new MutationObserver(() => V.theme(!isDark())).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+  if (!navigator.connection?.saveData) setTimeout(() => V.preload(isDark()).catch(() => { }), 4000);   // tải sẵn cảnh của giao diện còn lại để đổi sáng tối không phải chờ
+  V.follow(au); fetch('../assets/lab/beethoven/notes.json').then(r => r.ok ? r.json() : Promise.reject(r.status)).then(z => { NOTES = z; notes(); }).catch(e => console.warn('nốt nhạc', e));
+}
+document.readyState === 'complete' ? start3d() : addEventListener('load', start3d);
+
+/* ---- footer: câu trích viết tay + chữ lớn ---- */
+(function () {
+  const q = $('quote'), text = 'Design is not just what it looks like and feels like. Design is how it works.', words = ('“\u2009' + text + '”').split(' '); let t = 0; const html = [];
+  const esc = x => x.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+  words.forEach((w, wi) => { const dur = Math.max(28, w.length * 24), br = /[.!?]”?$/.test(w) && wi < words.length - 1; html.push(`<span class="w"><span class="ink" style="--dur:${dur}ms;--del:${t}ms">${esc(w)}</span><span class="tip" style="--dur:${dur}ms;--del:${t}ms"></span></span>`); t += dur + 40 + (br ? 180 : 0); });
+  const se = words.findIndex(w => /[.!?]$/.test(w)); const parts = html.map((h, i) => h + (i === se ? '<br>' : ' ')).join('');
+  q.style.setProperty('--cap-del', (t + 80) + 'ms');
+  q.innerHTML = `<blockquote><p class="sr">“${esc(text)}”</p><p aria-hidden="true">${parts}</p></blockquote><figcaption class="cap"><span class="rule2"></span><span class="who">Steve Jobs</span></figcaption>`;
+  new IntersectionObserver((es, ob) => { if (es[0].isIntersecting) { q.classList.add('go'); ob.disconnect(); } }, { threshold: .1 }).observe(q);
+  const gi = $('giant'), fit = () => { gi.style.fontSize = ''; gi.style.display = 'inline-block'; const base = parseFloat(getComputedStyle(gi).fontSize), w = gi.scrollWidth; gi.style.display = ''; if (w > 0) gi.style.fontSize = Math.min(base * innerWidth * .98 / w, innerWidth * .72) + 'px'; };
+  fit(); document.fonts && document.fonts.ready.then(fit); addEventListener('resize', fit);
+})();
+</script>
+</body></html>

@@ -19,14 +19,15 @@
     titles: [
       [L("Senior Product", "Senior Product"), L("Designer", "Designer")],
       [L("Thiết kế fintech,", "Fintech, healthcare"), L("y tế và AI", "and AI design")],
-      [L("Hơn 6 năm thiết kế", "6+ years of"), L("end-to-end", "end-to-end design")],
-      [L("Từ ý tưởng", "From brief"), L("đến bàn giao dev", "to dev handoff")],
+      [L("Thiết kế sản phẩm", "End-to-end"), L("end-to-end", "product design")],
+      [L("Service Design", "Service design"), L("và UX Research", "and UX research")],
     ],
 
+    // Hero: ba mục, rê chuột vào là mở (mục giữa mở sẵn), chữ do Tùng Đức tự viết, chia theo từng ý (bản tiếng Anh dịch theo); phần kỹ nằm ở About.
     intro: [
-      { q: L("Xin chào, tôi là Tùng Đức", "Hello, I’m Tung Duc"), a: L("Senior Product Designer với hơn 6 năm thiết kế sản phẩm end-to-end cho fintech, y tế và AI. Tôi thích biến những sản phẩm phức tạp thành trải nghiệm đơn giản, dễ dùng.", "A Senior Product Designer with 6+ years of end-to-end design across fintech, healthcare and AI. I turn complex products into experiences that feel simple and clear.") },
-      { q: L("Thiết kế để đo được kết quả", "Design that moves the numbers"), a: L("Retention +35%, CSAT 4.8/5, NPS +15% và adoption +36%, trên ATX Trading cùng Finpath AI.", "Retention +35%, CSAT 4.8/5, NPS +15% and adoption +36%, across ATX Trading and Finpath AI.") },
-      { q: L("Làm việc cùng PM, Tech Lead, Ops, Data", "Working with PM, Tech Lead, Ops and Data"), a: L("Đồng hành từ ý tưởng đến bàn giao cho dev, và đã hướng dẫn 12 intern, fresher trên đường trưởng thành.", "From first idea to dev handoff, and I have mentored 12 interns and freshers along the way.") },
+      { q: L("Xin chào, tôi là Tùng Đức", "Hello, I’m Tung Duc"), a: L("Tôi muốn gia nhập đội Product ở vị trí Senior Product Designer.", "I’m looking to join a Product team as a Senior Product Designer.") },
+      { q: L("Thiết kế trải nghiệm liền mạch", "Design that feels seamless"), a: L("Tôi muốn dùng các kỹ năng đã tích luỹ được của mình để tạo trải nghiệm liền mạch cho người dùng cuối và đội vận hành.", "I want to use the skills I’ve built up to create seamless experiences for end users and operational teams.") },
+      { q: L("Để lại tài sản thiết kế lâu dài", "Design assets that last"), a: L("Tôi hướng tới cải thiện các chỉ số cho sản phẩm và xây dựng tài sản thiết kế lâu dài cho công ty.", "I aim to improve product metrics and build long-term design assets for the company.") },
     ],
 
     logosLabel: L("Từng làm việc cùng", "Worked on products at"),
@@ -127,19 +128,21 @@
     ],
 
     experiments: [
-      { t: L("Tung Duc's Lab.", "Tung Duc's Lab."), d: L("Chiếc máy nghe đĩa than gỗ nâu kiểu cũ dựng bằng Blender: bấm công tắc Play, kéo cần kim để tua, vặn pitch, rồi di chuyển và xoay nó trong 3D. Nghe trọn Sonata Ánh trăng.", "A vintage brown-wood record player modelled in Blender: press Play, drag the tonearm to seek, turn the pitch knob, then move and rotate it in 3D. Plays the full Moonlight Sonata."), href: "labs/turntable", kind: "orb", video: "phono" },
+      { t: L("Ánh trăng của Tùng Đức.", "Tung Duc's Moonlight."), d: L("Beethoven dựng 3D bằng Blender, ngồi giữa đêm tuyết chơi trọn Sonata Ánh trăng: bấm để phát, kéo để xoay quanh ông và cây đàn, hoặc tải nhạc của bạn lên.", "Beethoven, modelled in 3D with Blender, sits on a snowy night and plays the full Moonlight Sonata: tap to play, drag to turn him and the piano around, or upload your own music."), href: "moonlight/beethoven", kind: "orb", video: "beethoven" },
       { t: L("Component Library", "Component Library"), d: L("Thư viện thành phần cho giao diện AI: hộp nhập có viền phát sáng chạy quanh, tin nhắn, kế hoạch, nền chuyển động, kèm giao diện sáng tối.", "A component library for AI interfaces: a prompt input with a glowing border that rides around it, messages, plans, animated backgrounds, in light and dark."), href: "labs/components", kind: "orb", video: "comps" },
       { t: L("Săn ảnh trời", "Sky photo planner"), d: L("Ứng dụng nhỏ cho người chụp phong cảnh và thiên văn: tính giờ vàng, giờ xanh, trăng và điểm săn sao theo nơi và ngày.", "A small app for landscape and astro photographers: golden hour, blue hour, the moon and a stargazing score for any place and date."), href: "labs/sky", kind: "orb", video: "sky" },
     ],
 
     about: {
       kick: L("Giới thiệu", "About me"),
-      h: L("Sản phẩm phức tạp, thiết kế cho rõ ràng. Chứng minh bằng con số.", "Complex products, made clear. Proven by the numbers."),
+      h: L("Trải nghiệm liền mạch, cho cả người dùng lẫn đội vận hành.", "Seamless experiences, for users and the teams behind them."),
       p: [
-        L("Tôi là Trần Tùng Đức, Senior Product Designer tại Hà Nội, với hơn 6 năm thiết kế end-to-end, từ nghiên cứu người dùng đến design system và bàn giao dev. Tôi từng làm tại Capi Agency, Vietcombank Securities, Vinmec và Finpath AI, nơi tôi phụ trách ATX Trading với hơn 2 triệu người dùng.",
-          "I’m Tran Tung Duc, a Senior Product Designer in Hanoi with 6+ years of end-to-end experience, from user research to design systems and dev handoff. I’ve worked at Capi Agency, Vietcombank Securities, Vinmec and Finpath AI, where I own ATX Trading, used by 2M+ people."),
-        L("Tôi vẽ hành trình người dùng trước, xây design system để đội ngũ triển khai nhanh, rồi đo kết quả: retention +35%, CSAT 4.8/5 và NPS +15% trên ATX Trading; adoption +36% trên Finpath AI. Tôi dùng AI để rút bản demo đầu từ vài ngày xuống nửa ngày, và chụp ảnh ngoài giờ làm. Tôi đang mở cơ hội cho vị trí Product Designer và UX/UI Designer tại Hà Nội (onsite, hybrid hoặc remote).",
-          "I map the user journey first, build design systems teams can ship from, then measure the outcome: retention +35%, CSAT 4.8/5 and NPS +15% on ATX Trading; adoption +36% on Finpath AI. I use AI to cut the first demo from days to half a day, and I take photographs outside work. I’m open to Product Designer and UX/UI Designer roles in Hanoi (on-site, hybrid or remote)."),
+        L("Tôi là Trần Tùng Đức, Senior Product Designer tại Hà Nội với hơn 6 năm kinh nghiệm, gần nhất phụ trách ATX Trading tại Finpath AI. Tôi dùng Service Design, Journey Mapping và UX Research để tạo trải nghiệm liền mạch cho người dùng cuối và đội vận hành.",
+          "I’m Tran Tung Duc, a Senior Product Designer in Hanoi with 6+ years of experience, most recently owning ATX Trading at Finpath AI. I use service design, journey mapping and UX research to create seamless experiences for end users and operational teams."),
+        L("Tôi thiết kế từng tính năng để cải thiện chỉ số: CSAT 4.8/5, NPS +15%, retention +35%, adoption +36%, thời gian xử lý SLA giảm 20%. Tôi cũng xây Customer Journey Map, Service Blueprint và Design System dùng chung, làm tài sản thiết kế lâu dài cho công ty.",
+          "I design each feature to move a metric: CSAT 4.8/5, NPS +15%, retention +35%, adoption +36% and 20% less SLA handling time. I also build Customer Journey Maps, Service Blueprints and a shared Design System as long-term design assets for the company."),
+        L("Tôi muốn gia nhập một đội Product tại Hà Nội ở vị trí Senior Product Designer (onsite, hybrid hoặc remote). Lúc rảnh, tôi chụp ảnh phong cảnh, nghe nhạc không lời và chơi piano.",
+          "I’m looking to join a Product team in Hanoi as a Senior Product Designer (on-site, hybrid or remote). In my free time, I photograph landscapes, listen to instrumental music and play the piano."),
       ],
     },
 
@@ -182,15 +185,15 @@
     vi: {
       work: "Dự án nổi bật: ", workTail: ". Hỏi tên dự án để biết thêm.", role: "Vai trò: ", contact: (e) => `Bạn có thể gửi email tới ${e}, nhắn qua LinkedIn, hoặc bấm nút CV của tôi ở đầu trang để mở CV.`,
       fallback: "Tôi chỉ trả lời dựa trên nội dung có trên site này. Bạn thử hỏi về dự án, công cụ, quá trình làm việc hoặc cách liên hệ nhé.", at: "tại",
-      mm: { work: "CÁC DỰ ÁN", cases: "dự án", all: "Xem tất cả", exp: "DỰ ÁN CÁ NHÂN", expFoot: "Làm với sự hỗ trợ của AI", expMore: "Xem tại đây", soon: "Sắp có link", live: "Dự án cá nhân" },
-      h: { work: "Dự án", exp: "Dự án cá nhân", about: "Giới thiệu", journey: "Hành trình", stack: "Công cụ", contact: "Liên hệ" },
+      mm: { work: "CÁC DỰ ÁN", cases: "dự án", all: "Xem tất cả", exp: "THỬ NGHIỆM AI", expFoot: "Làm với sự hỗ trợ của AI", expMore: "Xem tại đây", soon: "Sắp có link", live: "Dự án cá nhân" },
+      h: { work: "Dự án", exp: "Thử nghiệm AI", about: "Giới thiệu", journey: "Hành trình", stack: "Công cụ", contact: "Liên hệ" },
       re: { work: /dự án|du an|project|làm gì|xem/, stack: /công cụ|cong cu|kỹ năng|stack|figma|dùng/, contact: /liên hệ|lien he|email|gọi|đặt lịch|thuê|contact/, journey: /hành trình|kinh nghiệm|quá trình|đi làm|capi|finpath|học/, who: /bạn là ai|giới thiệu|ai/ },
     },
     en: {
       work: "Selected work: ", workTail: ". Ask about any of them for details.", role: "Role: ", contact: (e) => `You can email ${e}, find me on LinkedIn, or open My Resume at the top of the page.`,
       fallback: "I can only answer from what is on this site. Try asking about the work, the tools, how I work or how to get in touch.", at: "at",
-      mm: { work: "CASE STUDIES", cases: "case studies", all: "Browse all works", exp: "PERSONAL PROJECTS", expFoot: "Built with AI assistance", expMore: "See them here", soon: "Link coming soon", live: "Personal project" },
-      h: { work: "Work", exp: "Personal projects", about: "About me", journey: "Journey", stack: "Tools", contact: "Contact" },
+      mm: { work: "CASE STUDIES", cases: "case studies", all: "Browse all works", exp: "AI EXPERIMENTS", expFoot: "Built with AI assistance", expMore: "See them here", soon: "Link coming soon", live: "Personal project" },
+      h: { work: "Work", exp: "AI Experiments", about: "About me", journey: "Journey", stack: "Tools", contact: "Contact" },
       re: { work: /work|project|case|portfolio|what do you do|show/, stack: /tool|skill|stack|figma|use/, contact: /contact|reach|email|call|book|hire|talk/, journey: /journey|career|experience|background|study|education|capi|finpath/, who: /who|about|you/ },
     },
   };

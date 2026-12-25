@@ -128,6 +128,23 @@
     });
   })();
 
+  /* ------------------------------------------------------------------ scroll to a section */
+  // các thẻ phía trên dựng dần khi lướt qua nên trang cao thêm giữa chừng: thấy đích dời đi thì nhắm lại; người dùng tự cuộn thì thôi
+  let aim = 0;
+  function goTo(el) {
+    if (!el) return;
+    const id = ++aim, spot = () => el.getBoundingClientRect().top + scrollY, t0 = performance.now();
+    let y = spot(), last = scrollY, still = 0, at = t0;
+    el.scrollIntoView({ behavior: 'smooth' });
+    requestAnimationFrame(function watch(now) {
+      if (id !== aim || now - t0 > 5000) return;
+      if (Math.abs(spot() - y) > 1) { if (now - at > 100) { y = spot(); at = now; still = 0; el.scrollIntoView({ behavior: 'smooth' }); } }
+      else { still = scrollY === last ? still + 1 : 0; if (still > 40) return; }
+      last = scrollY; requestAnimationFrame(watch);
+    });
+  }
+  ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(ev => addEventListener(ev, () => aim++, { passive: true, capture: true }));
+
   /* ------------------------------------------------------------------ header nav */
   const nav = (function () {
     const navEl = $('#nav'), list = $('#navList'), pill = $('#navPill');
@@ -147,7 +164,7 @@
 
     // section tracking
     const onScroll = () => {
-      const secs = ['home', 'work', 'experiments', 'about', 'stack'].map(id => [id, document.getElementById(id)]);
+      const secs = ['home', 'work', 'experiments', 'about', 'stack'].map(id => [id, document.getElementById(id === 'about' ? 'ask' : id)]); // mục Giới thiệu bắt đầu từ ô hỏi (#ask)
       let cur = 'home'; const line = innerHeight * .42;
       for (const [id, el] of secs) if (el && el.getBoundingClientRect().top <= line) cur = id;
       setActive(cur);
@@ -182,7 +199,7 @@
     burger.addEventListener('click', e => { e.stopPropagation(); setNav(!navWrap.classList.contains('open')); });
     document.addEventListener('click', e => { if (isMob() && !e.target.closest('#navWrap')) setNav(false); });
     list.addEventListener('click', e => { if (isMob() && e.target.closest('.nav-item')) setNav(false); });
-    $$('[data-menu]').forEach(b => b.addEventListener('click', e => { if (!isMob()) return; e.stopImmediatePropagation(); const t = document.getElementById(b.dataset.sec); t && t.scrollIntoView({ behavior: 'smooth' }); setNav(false); }, true));
+    $$('[data-menu]').forEach(b => b.addEventListener('click', e => { if (!isMob()) return; e.stopImmediatePropagation(); goTo(document.getElementById(b.dataset.sec)); setNav(false); }, true));
     addEventListener('scroll', () => { if (isMob() && navWrap.classList.contains('open') && Math.abs(scrollY - navY) > 60) setNav(false); }, { passive: true });
     const closeAll = () => { Object.values(menus).forEach(m => { m.classList.remove('open'); $$('video', m).forEach(v => v.pause()); }); $$('[data-menu]').forEach(b => { b.setAttribute('aria-expanded', 'false'); b.classList.remove('menu-open'); }); };
     $$('[data-menu]').forEach(b => b.addEventListener('click', e => {
@@ -217,7 +234,7 @@
     // clicking Work / Experiments: touch toggles the panel, mouse (already open by hover) jumps to the section
     $$('[data-menu]').forEach(b => b.addEventListener('click', e => {
       e.stopImmediatePropagation(); const m = menus[b.dataset.menu];
-      if (m.classList.contains('open') && e.detail > 0 && matchMedia('(hover: hover)').matches) { closeAll(); const t = document.getElementById(b.dataset.sec); t && t.scrollIntoView({ behavior: 'smooth' }); }
+      if (m.classList.contains('open') && e.detail > 0 && matchMedia('(hover: hover)').matches) { closeAll(); goTo(document.getElementById(b.dataset.sec)); }
       else if (m.classList.contains('open')) closeAll(); else openMenu(b);
     }, true));
     return { setActive };
@@ -226,7 +243,7 @@
   function goProject(slug) {
     if (state.layout !== 'showcase') setLayout('showcase', true);
     if (state.cat !== 'all') setCat('all', true);
-    setTimeout(() => { const el = document.getElementById('work-' + slug); el && el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 450);
+    setTimeout(() => { goTo(document.getElementById('work-' + slug)); }, 450);
   }
 
   /* ------------------------------------------------------------------ hero */
@@ -273,7 +290,7 @@
     const tick = n => { if (!holding) return; prog = clamp((n - t0) / DUR, 0, 1); paint(prog); if (prog >= 1) return complete(); raf = requestAnimationFrame(tick); };
     const down = e => { if (e && e.button) return; holding = true; done = false; btn.classList.add('holding'); t0 = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); };
     const up = () => { if (!holding) return; holding = false; cancelAnimationFrame(raf); if (done) return; btn.classList.remove('holding'); prog = 0; liq.style.transform = 'translateY(115%)'; };
-    const complete = () => { done = true; holding = false; document.getElementById('about').scrollIntoView({ behavior: 'smooth' }); setTimeout(() => { btn.classList.remove('holding'); prog = 0; liq.style.transform = 'translateY(115%)'; }, 900); };
+    const complete = () => { done = true; holding = false; goTo(document.getElementById('about')); setTimeout(() => { btn.classList.remove('holding'); prog = 0; liq.style.transform = 'translateY(115%)'; }, 900); };
     btn.addEventListener('pointerdown', down); ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => btn.addEventListener(ev, up));
     btn.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); down(); } });
     btn.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') up(); });
@@ -290,10 +307,9 @@
     // accordion
     const ul = $('#heroList');
     ul.innerHTML = S.intro.map((it, i) => `<li class="${i === 1 ? 'open' : ''}"><button type="button" aria-expanded="${i === 1}">${esc(it.q)}</button><div class="acc"><p><span>${esc(it.a)}</span></p></div></li>`).join('');
-    $$('li', ul).forEach(li => li.firstElementChild.addEventListener('click', () => {
-      const was = li.classList.contains('open'); $$('li', ul).forEach(x => { x.classList.remove('open'); x.firstElementChild.setAttribute('aria-expanded', 'false'); });
-      if (!was) { li.classList.add('open'); li.firstElementChild.setAttribute('aria-expanded', 'true'); }
-    }));
+    // rê chuột, bấm hoặc Tab tới mục nào thì mục đó mở; rời chuột ra vẫn giữ, nên luôn có đúng một mục mở
+    const items = $$('li', ul), open = li => items.forEach(x => { x.classList.toggle('open', x === li); x.firstElementChild.setAttribute('aria-expanded', x === li); });
+    items.forEach(li => { li.addEventListener('mouseenter', () => open(li)); ['focus', 'click'].forEach(e => li.firstElementChild.addEventListener(e, () => open(li))); });
 
     // background
     const clouds = $('.hero-clouds');
@@ -389,7 +405,7 @@
     return list.map(p => {
       const i = S.projects.indexOf(p);
       const hx = (String(p.bd).match(/#[0-9a-f]{6}/gi) || ['#555', '#333']);
-      return `<article id="work-${p.slug}" class="reveal has-amb" style="scroll-margin-top:90px;--a1:${hx[0]};--a2:${hx[1] || hx[0]}"><div class="amb" aria-hidden="true"></div>
+      return `<article id="work-${p.slug}" class="reveal has-amb" style="--a1:${hx[0]};--a2:${hx[1] || hx[0]}"><div class="amb" aria-hidden="true"></div>
         <div class="frame">${rule}<header class="project-head"><h3>${esc(p.title[0])}<br class="br"> ${esc(p.title[1])}</h3><ul class="tags">${p.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul></header></div>
         <div class="frame project-body"><div class="p-stack">
           <div class="p-grid">
@@ -648,7 +664,7 @@
 
     // agent view
     const dlg = $('#agentDialog'), pre = $('#agentPre');
-    const md = () => [`# ${S.name} — Portfolio`, '', `> ${S.intro[0].a}`, '', '## ' + STR.h.work, ...S.projects.map(p => `- **${p.short}** (${p.year}) — ${p.sub}. ${p.lead}`), '', '## ' + STR.h.exp, ...S.experiments.map(e => `- **${e.t}** — ${e.d}`), '', '## ' + STR.h.about, S.about.h, ...S.about.p, '', '## ' + STR.h.journey, ...S.journey.map(r => `- ${r[3]} · ${r[0]} — ${r[1]}`), '', '## ' + STR.h.stack, ...S.stackGroups.map(g => `- **${g[0]}:** ${g[1].join(', ')}`), '', '## ' + STR.h.contact, `- ${S.email}`, `- ${S.resume.label}: ${new URL(S.resume.href, location.href).href}`, `- ${S.linkedin}`].join('\n');
+    const md = () => [`# ${S.name} — Portfolio`, '', `> ${S.about.p[0]}`, '', '## ' + STR.h.work, ...S.projects.map(p => `- **${p.short}** (${p.year}) — ${p.sub}. ${p.lead}`), '', '## ' + STR.h.exp, ...S.experiments.map(e => `- **${e.t}** — ${e.d}`), '', '## ' + STR.h.about, S.about.h, ...S.about.p, '', '## ' + STR.h.journey, ...S.journey.map(r => `- ${r[3]} · ${r[0]} — ${r[1]}`), '', '## ' + STR.h.stack, ...S.stackGroups.map(g => `- **${g[0]}:** ${g[1].join(', ')}`), '', '## ' + STR.h.contact, `- ${S.email}`, `- ${S.resume.label}: ${new URL(S.resume.href, location.href).href}`, `- ${S.linkedin}`].join('\n');
     $('#agentBtn').onclick = () => { pre.textContent = md(); dlg.showModal(); };
     $('#agentClose').onclick = () => dlg.close();
     $('#agentCopy').onclick = () => navigator.clipboard && navigator.clipboard.writeText(md());
@@ -681,7 +697,7 @@
       if (R.stack.test(q)) return S.stackGroups.map(g => `${g[0]}: ${g[1].slice(0, 4).join(', ')}`).join(' · ');
       if (R.contact.test(q)) return STR.contact(S.email);
       if (R.journey.test(q)) return S.journey.map(r => `${r[3]}: ${r[0]} ${STR.at} ${r[1]}`).join(' · ');
-      if (R.who.test(q)) return `${S.intro[0].a} ${S.intro[1].a}`;
+      if (R.who.test(q)) return `${S.about.p[0]} ${S.about.p[2]}`;
       return STR.fallback;
     };
     // Live assistant (Cloudflare Worker, see chat-worker/). Streams the reply; any failure falls back to the built-in keyword answers below.
@@ -827,6 +843,12 @@
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="#"]'); if (!a || a.dataset.open || a.dataset.more || a.dataset.go) return;
     const id = a.getAttribute('href').slice(1); if (!id) return; const t = document.getElementById(id);
-    if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); history.replaceState(null, '', '#' + id); }
+    if (t) { e.preventDefault(); goTo(t); history.replaceState(null, '', '#' + id); }
   });
+  // vào thẳng một mục từ trang khác (vd ../#about); tải lại trang thì để trình duyệt giữ chỗ đang xem
+  const nav0 = performance.getEntriesByType('navigation')[0];
+  if (location.hash.length > 1 && nav0 && nav0.type === 'navigate') {
+    const land = () => goTo(document.getElementById(location.hash.slice(1)));
+    document.readyState === 'complete' ? land() : addEventListener('load', land, { once: true });
+  }
 })();

@@ -29,7 +29,7 @@
   try { var t = localStorage.getItem('theme'); if (t === 'light') document.documentElement.classList.remove('dark'); } catch (e) {}
 </script>
 <link rel="preload" as="image" href="assets/camera/line.webp">
-<link rel="stylesheet" href="css/style.css?v=1797909054">
+<link rel="stylesheet" href="css/style.css?v=1798229000">
 </head>
 <body>
 
@@ -122,11 +122,11 @@
   <nav aria-label="Các phần trong trang">
     <a href="#home" aria-label="Trang chủ"><span></span></a>
     <a href="#work" aria-label="Dự án"><span></span></a>
-    <a href="#experiments" aria-label="Dự án cá nhân"><span></span></a>
-    <a href="#about" aria-label="Hỏi tôi"><span></span></a>
+    <a href="#experiments" aria-label="Thử nghiệm AI"><span></span></a>
+    <a href="#ask" aria-label="Hỏi tôi"><span></span></a>
     <a href="#stack" aria-label="Công cụ"><span></span></a>
   </nav>
-  <div class="side-labels" aria-hidden="true"><div>Trang chủ</div><div>Dự án</div><div>Dự án cá nhân</div><div>Hỏi tôi</div><div>Công cụ</div></div>
+  <div class="side-labels" aria-hidden="true"><div>Trang chủ</div><div>Dự án</div><div>Thử nghiệm AI</div><div>Hỏi tôi</div><div>Công cụ</div></div>
 </div>
 
 <main>
@@ -196,13 +196,13 @@
   <section id="experiments" class="sec">
     <div class="frame">
       <div class="rule"><div class="rule-line"></div><span class="rule-dot l"></span><span class="rule-dot r"></span></div>
-      <div class="sec-head"><h2 class="h2-32">Dự án cá nhân</h2></div>
+      <div class="sec-head"><h2 class="h2-32">Thử nghiệm AI</h2></div>
     </div>
     <div class="frame exp-body"><ul class="exp-grid" id="expGrid"></ul></div>
   </section>
 
   <!-- ABOUT -->
-  <section id="about" class="sec">
+  <section id="ask" class="sec">
     <div class="frame">
       <div class="rule"><div class="rule-line"></div><span class="rule-dot l"></span><span class="rule-dot r"></span></div>
       <div class="sec-head"><h2 class="h2-32">Hỏi tôi bất cứ điều gì...</h2></div>
@@ -219,7 +219,7 @@
         <p class="chat-note">Câu trả lời do AI viết và có thể có sai sót.</p>
       </div></div>
 
-      <div class="about-text">
+      <div class="about-text" id="about">
         <p class="kick" id="aboutKick"></p>
         <div class="body"><h3 id="aboutH"></h3><div id="aboutP"></div></div>
       </div>
@@ -290,8 +290,8 @@
   <div class="acts"><button class="no" id="ckNo" type="button">Từ chối</button><button class="ok" id="ckYes" type="button">Đồng ý</button></div>
 </div>
 
-<script defer src="js/content.js?v=1797928861"></script>
-<script defer src="js/i18n.js?v=1797873850"></script>
+<script defer src="js/content.js?v=1798229000"></script>
+<script defer src="js/i18n.js?v=1798216000"></script>
 <script defer src="js/fx.js?v=1797869405"></script>
 <script defer src="js/tiles.js?v=1797758374"></script>
 <script defer src="js/winter-prompt.js?v=1797873344"></script>
@@ -299,6 +299,6 @@
 <script defer src="js/wall-figma.js?v=1797758374"></script>
 <script defer src="js/metal-btn.js?v=1797758374"></script>
 <script defer src="js/stack.js?v=1797900010"></script>
-<script defer src="js/main.js?v=1797929155"></script>
+<script defer src="js/main.js?v=1798230000"></script>
 </body>
 </html>

@@ -7,7 +7,7 @@
 (function () {
   const D = {
     // nav + chung
-    'Trang chủ': 'Home', 'Dự án.': 'Works.', 'Dự án nổi bật': 'Selected work', 'Dự án cá nhân': 'Personal projects', 'Dự án': 'Work', 'Thử nghiệm': 'Experiments',
+    'Trang chủ': 'Home', 'Dự án.': 'Works.', 'Dự án nổi bật': 'Selected work', 'Dự án cá nhân': 'Personal projects', 'Dự án': 'Work', 'Thử nghiệm AI': 'AI Experiments', 'Thử nghiệm': 'Experiments',
     'Giới thiệu': 'About me', 'Công cụ': 'Tools', 'CV của tôi': 'My Resume', '(PDF, mở trong tab mới)': '(PDF, opens in a new tab)', '(mở trong tab mới)': '(opens in a new tab)',
     'Chuyển giao diện sáng/tối': 'Switch between light and dark mode', 'Đổi ngôn ngữ': 'Switch language', 'Các phần trong trang': 'Sections on this page',
     'Hỏi tôi bất cứ điều gì...': 'Ask me anything...', 'Hỏi tôi bất cứ điều gì': 'Ask me anything', 'Hỏi tôi': 'Ask me', 'Hỏi về tôi': 'Ask about me', 'Trợ lý của Tùng Đức': 'Tung Duc’s assistant', 'Hỏi trợ lý bất cứ điều gì...': 'Ask the assistant anything...', 'Hỏi trợ lý của Tùng Đức': 'Ask Tung Duc’s assistant', 'Hỏi về dự án, kinh nghiệm hoặc bất cứ điều gì': 'Ask about his work, his experience, or anything else', 'Trò chuyện với trợ lý của Tùng Đức': 'Chat with Tung Duc’s assistant',
@@ -52,7 +52,10 @@
   if (LANG !== 'en') return;
 
   const ATTRS = ['aria-label', 'placeholder', 'alt', 'title'];
+  // khung chat giữ nguyên chữ: câu hỏi và câu trả lời là của người dùng và trợ lý, không phải chữ giao diện
+  const inChat = n => { const e = n.nodeType === 1 ? n : n.parentElement; return !!(e && e.closest('#chatLog')); };
   const fix = root => {
+    if (inChat(root)) return;
     if (root.nodeType === 3) { const t = tr(root.data); if (t !== root.data) root.data = t; return; }
     if (root.nodeType !== 1 || /^(SCRIPT|STYLE)$/.test(root.tagName)) return;
     ATTRS.forEach(a => { if (root.hasAttribute && root.hasAttribute(a)) { const v = root.getAttribute(a), t = tr(v); if (t !== v) root.setAttribute(a, t); } });

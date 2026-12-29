@@ -63,25 +63,29 @@ class Deck extends EventTarget {
 
 const frame = (src, title, allow) => { const f = document.createElement('iframe'); Object.assign(f, { src, title, allow: allow || 'autoplay; encrypted-media; fullscreen; clipboard-write' }); f.allowFullscreen = true; return f; };
 const json = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
+/* Tên gốc do chủ video đặt. Không lấy tên từ trình phát: lúc bắt đầu chạy, YouTube thay nó bằng bản dịch theo ngôn ngữ của máy người xem. */
+const original = id => Promise.race([json('https://www.youtube.com/oembed?format=json&url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + id)), new Promise(ok => setTimeout(ok, 3000))]).then(j => j?.title || '');
+const TONGUES = [['vi', /[ăđơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]/i], ['ja', /[\u3040-\u30ff]/], ['ko', /[\uac00-\ud7af]/]], tongue = t => TONGUES.find(x => x[1].test(t.normalize('NFC')))?.[0];   // để tên ghi trong khung YouTube cũng không bị dịch
 
 /* box: ô chứa khung nhúng, theme: 'dark' | 'light'. Trả về Deck khi khung đã sẵn sàng nhận lệnh */
 export async function open(link, box, theme) {
   const d = new Deck(link), hole = document.createElement('div'); box.replaceChildren(hole); d.end.push(() => box.replaceChildren());
 
   if (link.kind === 'youtube') {
-    const A = await youtube(); let P; d.play = () => P.playVideo(); d.pause = () => P.pauseVideo(); d.seek = t => P.seekTo(t, true);
+    const [A, first] = await Promise.all([youtube(), link.id ? original(link.id) : '']), hl = tongue(first); let P, seen = first ? link.id : null; d.name(first); d.play = () => P.playVideo(); d.pause = () => P.pauseVideo(); d.seek = t => P.seekTo(t, true);
+    const name = () => { const v = P.getVideoData?.(); if (!v?.video_id || v.video_id === seen) return; const id = seen = v.video_id; original(id).then(t => { if (id === seen) d.name(t || v.title); }); };   // danh sách phát: sang video nào thì hỏi tên gốc của video đó
     await new Promise((ok, no) => {
       const late = setTimeout(() => no(new Error('load')), 15000);
       P = new A.Player(hole, {
-        width: '100%', height: '100%', host: 'https://www.youtube-nocookie.com', ...(link.id ? { videoId: link.id } : {}), playerVars: { playsinline: 1, rel: 0, ...(link.list ? { listType: 'playlist', list: link.list } : {}), ...(link.start ? { start: link.start } : {}) },
+        width: '100%', height: '100%', host: 'https://www.youtube-nocookie.com', ...(link.id ? { videoId: link.id } : {}), playerVars: { playsinline: 1, rel: 0, ...(hl ? { hl } : {}), ...(link.list ? { listType: 'playlist', list: link.list } : {}), ...(link.start ? { start: link.start } : {}) },
         events: {
           onReady: () => { clearTimeout(late); ok(); },
-          onStateChange: e => { const s = e.data; d.name(P.getVideoData?.().title); d.length(P.getDuration()); d.at(P.getCurrentTime()); if (s === 1) d.run(true); else if (s === 3) d.run(!d.paused, false); else if (s === 0) d.finish(); else if (s === 2 || s === -1 && !link.list) d.run(false); },
+          onStateChange: e => { const s = e.data; name(); d.length(P.getDuration()); d.at(P.getCurrentTime()); if (s === 1) d.run(true); else if (s === 3) d.run(!d.paused, false); else if (s === 0) d.finish(); else if (s === 2 || s === -1 && !link.list) d.run(false); },
           onError: e => { clearTimeout(late); const x = new Error([101, 150].includes(e.data) ? 'block' : 'gone'); no(x); d.emit('error', x.message); }
         }
       });
     });
-    d.end.unshift(() => P.destroy()); d.name(P.getVideoData?.().title); d.length(P.getDuration()); d.every(1000, () => { if (!d.paused) { d.at(P.getCurrentTime()); d.length(P.getDuration()); } });
+    d.end.unshift(() => P.destroy()); name(); d.length(P.getDuration()); d.every(1000, () => { if (!d.paused) { d.at(P.getCurrentTime()); d.length(P.getDuration()); } });
   }
 
   if (link.kind === 'spotify') {

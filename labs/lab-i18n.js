@@ -2,6 +2,7 @@
    - Ngôn ngữ lưu chung với site (localStorage "lang"), mặc định EN; nút EN | VI nằm ở lab-nav.js.
    - Chữ gốc viết bằng tiếng Việt. Gọi LabI18n.add({ "chữ Việt": "English" }) để khai báo bản dịch:
      mọi đoạn chữ hoặc nhãn (aria-label, title, placeholder) khớp đúng một khoá sẽ được thay khi chọn EN.
+   - Chỗ nào có translate="no" thì chữ bên trong được giữ nguyên (tên bài nhạc của người nghe).
    - Chuỗi có số liệu ghép trong JS thì dùng T("tiếng Việt", "English").
    - LabI18n.set('vi' | 'en') đổi ngôn ngữ ngay, không tải lại trang: chữ gốc của từng chỗ được nhớ lại lúc dịch để trả về đúng.
      Trang nào dùng được cách này thì đặt window.LAB_LIVE = 1; chữ dựng bằng T() thì tự viết lại khi nghe sự kiện "lablang". */
@@ -11,7 +12,7 @@
   window.LANG = lang;
   document.documentElement.lang = lang;
   window.T = function (vi, en) { return lang === 'en' ? en : vi; };
-  var EN = {}, SRC = new WeakMap(), named = null, started = false, SKIP = 'script,style', ATTRS = ['aria-label', 'title', 'placeholder', 'alt'];
+  var EN = {}, SRC = new WeakMap(), named = null, started = false, SKIP = 'script,style,[translate=no]', ATTRS = ['aria-label', 'title', 'placeholder', 'alt'];
 
   function tr(s) { if (lang !== 'en' || !s) return s; var t = s.trim(), h = EN[t]; return h === undefined ? s : s.replace(t, h); }
   window.tr = tr;

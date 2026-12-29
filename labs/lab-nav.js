@@ -1,5 +1,5 @@
 /* Thanh trên cùng chung cho các dự án cá nhân (Moonlight Vigil, Sky Planner, Component Library).
-   Bố cục: [thanh điều hướng biểu tượng] [EN | VI] [nút đổi giao diện tròn] [nút Về portfolio có quả cầu].
+   Bố cục: [thanh điều hướng biểu tượng] [EN | VI, trên điện thoại thì xuống góc dưới] [nút đổi giao diện tròn] [nút Về portfolio có quả cầu].
    - Ngôn ngữ (localStorage "lang"): mặc định EN; bấm EN/VI thì tải lại trang, trừ trang có window.LAB_LIVE (đang phát nhạc)
      thì đổi chữ tại chỗ rồi báo bằng sự kiện "lablang".
    - Giao diện (localStorage "theme"): mặc định tối; đổi sáng tối bằng vòng tròn lan ra từ nút, giống trang chủ.
@@ -45,8 +45,8 @@
     '.pcta{--c-bg:#e5e5e5;--c-fg:#171717;--o-bg:#262626;--o-fg:#fafafa;position:relative;display:inline-flex;align-items:center;overflow:hidden;flex:none;background:var(--c-bg);color:var(--c-fg);padding:6px;height:52px;border-radius:9999px;text-decoration:none;user-select:none;box-shadow:0 10px 40px -10px rgb(0 0 0/.3);transition:transform .3s cubic-bezier(0,0,.2,1)}' +
     'html:not(.dark) .pcta{--c-bg:#171717;--c-fg:#fafafa;--o-bg:#f5f5f5;--o-fg:#171717}' +
     '.pcta:active{transform:scale(.97)}.pcta:focus-visible{outline:2px solid var(--pnav-hi,#fff);outline-offset:2px}' +
-    '.pcta .orb{position:absolute;top:6px;bottom:6px;left:6px;z-index:10;overflow:hidden;width:40px;border-radius:20px;background:var(--o-bg);color:var(--o-fg);transition:width .5s cubic-bezier(.2,.9,.25,1)}' +
-    '.pcta .dots{position:absolute;inset:0 auto 0 0;width:40px;display:grid;place-items:center;transition:opacity .15s}.pcta .dots svg{width:20px;height:28px}' +
+    '.pcta .orb{position:absolute;top:6px;bottom:6px;left:6px;z-index:10;overflow:hidden;width:40px;height:auto;margin:0;opacity:1;-webkit-mask:none;mask:none;border-radius:20px;background:var(--o-bg);color:var(--o-fg);transition:width .5s cubic-bezier(.2,.9,.25,1)}' +
+    '.pcta .dots{position:absolute;inset:0 auto 0 0;width:40px;display:grid;place-items:center;transition:opacity .15s}.pcta .dots svg{width:20px;height:28px;fill:currentColor;stroke:none}' +
     '.pcta .arrows{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-around;padding:0 12px}' +
     '.pcta .arrows span{display:inline-grid;place-items:center;opacity:0;transform:translateX(-6px);transition:opacity .2s ease-out,transform .2s ease-out}.pcta .arrows span:nth-child(2){color:color-mix(in srgb,currentColor 75%,transparent)}.pcta .arrows span:nth-child(3){color:color-mix(in srgb,currentColor 50%,transparent)}.pcta .arrows span:nth-child(4){color:color-mix(in srgb,currentColor 30%,transparent)}.pcta .arrows span:nth-child(5){color:color-mix(in srgb,currentColor 15%,transparent)}' +
     '.pcta .arrows svg{width:20px;height:28px;fill:currentColor;stroke:none}' +
@@ -85,6 +85,8 @@
     '.pwrap.nav-on .pnav{opacity:1;visibility:visible;pointer-events:auto;transform:none;transition-delay:0s}' +
     '.pnav a{height:54px;padding:0 16px;gap:16px;border-radius:18px;font-size:17px}.pnav svg{width:22px;height:22px}.pnav .pl,.pnav.open .pl{max-width:none;margin:0;opacity:1}.pnav .pl .chev{display:none}.pnav a.on{color:var(--pnav-hi,#fff)}.pnav a.on::after{content:"";width:8px;height:8px;margin-left:auto;border-radius:50%;background:currentColor}' +
     '.pcta{width:52px}.pcta .lbl,.pcta .arrows{display:none}.pcta .orb{width:40px!important}.pcta:hover .dots,.pcta:focus-visible .dots{opacity:1}}' +
+    /* điện thoại: EN | VI nằm ở góc dưới bên phải như trang chủ; thông báo nhỏ của trang nhích lên trên nút */
+    '@media(max-width:700px){.lang{position:fixed;right:14px;bottom:14px}.toast,.toasts{bottom:84px}}' +
     '@media(prefers-reduced-motion:reduce){.pnav,.pwrap.nav-on .pnav,.pburger svg,.pnav .pl,.pcta .orb{transition:none}}';
 
   /* làm mờ dần ở mép trên và dưới màn hình khi cuộn, giống trang chính: nhiều lớp backdrop-filter xếp chồng, mỗi lớp phủ một dải */

@@ -171,11 +171,11 @@ const hint = t => { const p = document.createElement('p'); p.className = 'cap-hi
     const btn = tpl('#holdBtn'); $('#hb').append(btn); const liq = $('#holdLiquid', btn), cnt = $('#cnt'); let n = 0; cnt.textContent = T('Nhấn giữ. Đã hoàn thành 0 lần.', 'Press and hold. Completed 0 times.');
     const labels = $$('.labels span', btn); labels[0].textContent = T('Giữ để xác nhận', 'Hold to confirm'); labels[1].textContent = T('Giữ tiếp', 'Keep holding'); labels[2].textContent = T('Xong', 'Done'); btn.style.width = '170px';
     let prog = 0, holding = false, t0 = 0, raf = 0, done = false; const DUR = 1500;
-    const paint = p => { liq.style.transform = `translateY(${115 - p * 115}%)`; };
+    const paint = p => { liq.style.transform = `translateY(calc((100% + 22px) * ${1 - p}))`; };
     const tick = n2 => { if (!holding) return; prog = clamp((n2 - t0) / DUR, 0, 1); paint(prog); if (prog >= 1) return complete(); raf = requestAnimationFrame(tick); };
     const down = e => { if (e && e.button) return; holding = true; done = false; btn.classList.add('holding'); t0 = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); };
-    const up = () => { if (!holding) return; holding = false; cancelAnimationFrame(raf); if (done) return; btn.classList.remove('holding'); prog = 0; liq.style.transform = 'translateY(115%)'; };
-    const complete = () => { done = true; holding = false; n++; cnt.textContent = T(`Nhấn giữ. Đã hoàn thành ${n} lần.`, `Press and hold. Completed ${n} times.`); labels[1].style.opacity = 0; labels[2].style.opacity = 1; setTimeout(() => { btn.classList.remove('holding'); labels[1].style.opacity = labels[2].style.opacity = ''; prog = 0; liq.style.transform = 'translateY(115%)'; }, 900); };
+    const up = () => { if (!holding) return; holding = false; cancelAnimationFrame(raf); if (done) return; btn.classList.remove('holding'); prog = 0; liq.style.transform = ''; };
+    const complete = () => { done = true; holding = false; n++; cnt.textContent = T(`Nhấn giữ. Đã hoàn thành ${n} lần.`, `Press and hold. Completed ${n} times.`); labels[1].style.opacity = 0; labels[2].style.opacity = 1; setTimeout(() => { btn.classList.remove('holding'); labels[1].style.opacity = labels[2].style.opacity = ''; prog = 0; liq.style.transform = ''; }, 900); };
     btn.addEventListener('pointerdown', down); ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => btn.addEventListener(ev, up));
     btn.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); down(); } }); btn.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') up(); });
   };
@@ -226,13 +226,13 @@ const hint = t => { const p = document.createElement('p'); p.className = 'cap-hi
 
   /* ---------- Project Showcase ---------- */
   P.showcase = () => {
-    const IMG = '../assets/projects/', p = S.projects.find(x => x.video && !x.locked) || S.projects[0];
+    const IMG = '../assets/projects/', p = S.projects.find(x => x.video && !x.locked) || S.projects[0], cut = p.title[0].indexOf('. ') + 1;
     const rule = '<div class="rule"><div class="rule-line"></div><span class="rule-dot l"></span><span class="rule-dot r"></span></div>';
     const ch = '<svg viewBox="0 0 20 28" fill="currentColor" aria-hidden="true"><circle cx="5" cy="5" r="2"/><circle cx="10.5" cy="9.5" r="2"/><circle cx="16" cy="14" r="2"/><circle cx="10.5" cy="18.5" r="2"/><circle cx="5" cy="23" r="2"/></svg>';
     const cta = l => `<span class="cta-orb"><span class="dots">${ch}</span><span class="arrows" aria-hidden="true">${('<span>' + ch + '</span>').repeat(5)}</span></span><span class="cta-label">${l}</span>`;
     const media = p.video ? `<video class="inline-video" muted loop playsinline preload="none" poster="${IMG}video/${p.video}.jpg" data-src="${IMG}video/${p.video}.mp4" aria-hidden="true" tabindex="-1"></video>` : `<div class="mock shotimg"><img src="${IMG}${p.cover}.jpg" alt=""></div>`;
     st.classList.add('top'); st.style.padding = 0;
-    st.innerHTML = `<article class="sc"><div class="frame">${rule}<header class="project-head"><h3>${esc(p.title[0])}<br class="br"> ${esc(p.title[1])}</h3><ul class="tags">${p.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul></header></div>
+    st.innerHTML = `<article class="sc"><div class="frame">${rule}<header class="project-head"><h3>${esc(p.title[0].slice(0, cut))}<span class="rest">${esc(p.title[0].slice(cut))}<br class="br"> ${esc(p.title[1])}</span></h3><ul class="tags">${p.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul></header></div>
       <div class="frame project-body"><div class="p-stack"><div class="p-grid"><div class="p-media"><div class="backdrop" style="--bd:${p.bd}"></div><div class="p-screen"><div class="inner"><div class="p-video">${media}</div></div><div class="p-prompt"><p><span>${esc(p.prompt)}</span></p><span class="send">${ic('spinner')}</span></div></div><div class="p-meta"><p class="n">${esc(p.sub)}</p><p class="r"><span>${esc(p.kind)}</span><span>${T('Năm', 'Year')}: ${esc(p.year)}</span></p></div></div>
       <div class="p-text"><p class="lead">${esc(p.lead)}</p><div class="foot"><p class="m">${T('Vai trò', 'Role')}: ${esc(p.role)}</p><p>${esc(p.extra)}</p><a class="cta" href="#" onclick="return false">${cta(T('Xem thêm', 'Learn more'))}</a></div></div></div>
       <ul class="feat">${p.feats.map(f => `<li>${ic(f[0])}<div><h4>${esc(f[1])}</h4><p>${esc(f[2])}</p></div></li>`).join('')}</ul></div></div></article>`;

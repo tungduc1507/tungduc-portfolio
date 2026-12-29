@@ -16,7 +16,8 @@
 .sf-cols a{display:block;width:120px;overflow:hidden;border-bottom:1px solid rgb(var(--ln)/.15);font-size:16px;line-height:23px;color:var(--mut);text-decoration:none;transition:color .2s}.sf-cols a:hover{color:var(--fg)}
 .sf-credit{font-size:16px;line-height:16px;color:var(--mut);text-align:center}
 .sf-giant{pointer-events:none;user-select:none;white-space:nowrap;text-align:center;font-size:min(800px,41.9vw);font-weight:800;line-height:.645;letter-spacing:-.0575em;color:#9b9b9b;opacity:.07;margin:0 0 -.02em;padding:0}
-@media(max-width:639px){.sf{padding-bottom:20px}.sf-in{gap:56px;padding-top:72px}.sf-row{gap:28px}.sf-cols{gap:32px}}`;
+@media(max-width:700px){.sf{padding-bottom:84px}}
+@media(max-width:639px){.sf-in{gap:56px;padding-top:72px}.sf-row{gap:28px}.sf-cols{gap:32px}}`;
   const st = document.createElement('style'); st.textContent = css; document.head.append(st);
   if (!document.querySelector('link[href*="Reenie"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Reenie+Beanie&display=swap'; document.head.append(l); }
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));

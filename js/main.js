@@ -286,11 +286,11 @@
     // hold-to-continue button
     const btn = $('#holdBtn'), liq = $('#holdLiquid');
     let prog = 0, holding = false, t0 = 0, raf = 0, done = false; const DUR = 1500;
-    const paint = p => { liq.style.transform = `translateY(${115 - p * 115}%)`; };
+    const paint = p => { liq.style.transform = `translateY(calc((100% + 22px) * ${1 - p}))`; };
     const tick = n => { if (!holding) return; prog = clamp((n - t0) / DUR, 0, 1); paint(prog); if (prog >= 1) return complete(); raf = requestAnimationFrame(tick); };
     const down = e => { if (e && e.button) return; holding = true; done = false; btn.classList.add('holding'); t0 = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); };
-    const up = () => { if (!holding) return; holding = false; cancelAnimationFrame(raf); if (done) return; btn.classList.remove('holding'); prog = 0; liq.style.transform = 'translateY(115%)'; };
-    const complete = () => { done = true; holding = false; goTo(document.getElementById('about')); setTimeout(() => { btn.classList.remove('holding'); prog = 0; liq.style.transform = 'translateY(115%)'; }, 900); };
+    const up = () => { if (!holding) return; holding = false; cancelAnimationFrame(raf); if (done) return; btn.classList.remove('holding'); prog = 0; liq.style.transform = ''; };
+    const complete = () => { done = true; holding = false; goTo(document.getElementById('about')); setTimeout(() => { btn.classList.remove('holding'); prog = 0; liq.style.transform = ''; }, 900); };
     btn.addEventListener('pointerdown', down); ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => btn.addEventListener(ev, up));
     btn.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); down(); } });
     btn.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') up(); });
@@ -401,12 +401,15 @@
   };
   const rule = '<div class="rule"><div class="rule-line"></div><span class="rule-dot l"></span><span class="rule-dot r"></span></div>';
 
+  /* "Tên. Mô tả": điện thoại chỉ hiện tên cho gọn 1 dòng, phần mô tả (.rest) vẫn còn cho trình đọc màn hình */
+  const headline = ([a, b]) => { const i = a.indexOf('. ') + 1; return `${esc(a.slice(0, i))}<span class="rest">${esc(a.slice(i))}<br class="br"> ${esc(b)}</span>`; };
+
   function renderShowcase(list) {
     return list.map(p => {
       const i = S.projects.indexOf(p);
       const hx = (String(p.bd).match(/#[0-9a-f]{6}/gi) || ['#555', '#333']);
       return `<article id="work-${p.slug}" class="reveal has-amb" style="--a1:${hx[0]};--a2:${hx[1] || hx[0]}"><div class="amb" aria-hidden="true"></div>
-        <div class="frame">${rule}<header class="project-head"><h3>${esc(p.title[0])}<br class="br"> ${esc(p.title[1])}</h3><ul class="tags">${p.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul></header></div>
+        <div class="frame">${rule}<header class="project-head"><h3>${headline(p.title)}</h3><ul class="tags">${p.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul></header></div>
         <div class="frame project-body"><div class="p-stack">
           <div class="p-grid">
             <div class="p-media"><div class="backdrop" style="--bd:${p.bd}"></div>
@@ -568,7 +571,7 @@
   function placeThumbs() {
     [[filterSeg, '[data-cat]', state.cat, 'cat'], [layoutSeg, '[data-layout]', state.layout, 'layout']].forEach(([seg, sel, val, key]) => {
       const th = $('.thumb', seg);
-      $$(sel, seg).forEach(b => { const on = b.dataset[key] === val; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); if (on) { th.style.width = b.offsetWidth + 'px'; th.style.transform = `translateX(${b.offsetLeft}px)`; } });
+      $$(sel, seg).forEach(b => { const on = b.dataset[key] === val; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); if (on) { th.style.width = b.offsetWidth + 'px'; th.style.transform = `translateX(${b.offsetLeft}px)`; seg.scrollTo({ left: b.offsetLeft - (seg.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' }); } });
     });
   }
   function setCat(c, silent) { state.cat = c; placeThumbs(); renderWork(!silent); }
@@ -582,7 +585,7 @@
   function stickToolbar() {
     const work = $('#work'), head = tbWrap.closest('.work-head');
     const wr = work.getBoundingClientRect(), hr = (tbSpacer || tbWrap).getBoundingClientRect();
-    const want = state.layout !== 'showcase' && hr.top < 24 && wr.bottom > 200;
+    const want = innerWidth >= 640 && state.layout !== 'showcase' && hr.top < 24 && wr.bottom > 200;   // điện thoại: không dính, vì trùng chỗ nút menu
     if (want && !tbWrap.classList.contains('fixed')) {
       const r = tbWrap.getBoundingClientRect();
       tbSpacer = document.createElement('div'); tbSpacer.style.cssText = `height:${r.height}px;order:3`; tbWrap.after(tbSpacer);

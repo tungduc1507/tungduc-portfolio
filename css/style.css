@@ -364,16 +364,22 @@ html.dark body:has(#heroBg[data-w="clouds"]) { --hero-liquid: #202f3f; --hold-in
 .carousel { position: relative; width: 100%; height: 310px; touch-action: pan-y; clip-path: inset(0); user-select: none; cursor: grab; }
 .carousel:active { cursor: grabbing; }
 .carousel .logo { position: absolute; top: 50%; left: 50%; width: 209px; height: 209px; margin: -104.5px 0 0 -104.5px; will-change: transform; }
-.logo-disc { --lg-f: brightness(0) invert(1); width: 100%; height: 100%; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(120% 120% at 30% 20%, #2f2f2f, #151515 70%); border: 1px solid var(--fg-3); box-shadow: 0 0 0 1px rgb(255 255 255 / .15); overflow: hidden; }
-.logo-disc[data-m="g"] { --lg-f: grayscale(1) brightness(1.6) contrast(1.1); }
-html:not(.dark) .logo-disc { --lg-f: brightness(0); background: radial-gradient(120% 120% at 30% 20%, #fff, #ececec 75%); box-shadow: none; border-color: var(--fg-10); }
-html:not(.dark) .logo-disc[data-m="g"] { --lg-f: grayscale(1) contrast(1.15) brightness(.6); }
-.logo-disc img { display: block; width: calc(var(--w) * 1%); height: auto; max-height: 50%; object-fit: contain; filter: var(--lg-f); pointer-events: none; -webkit-user-drag: none; }
+.logo-disc { width: 100%; height: 100%; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(120% 120% at 30% 20%, #2f2f2f, #151515 70%); border: 1px solid var(--fg-3); box-shadow: 0 0 0 1px rgb(255 255 255 / .15); overflow: hidden; }
+html:not(.dark) .logo-disc { background: radial-gradient(120% 120% at 30% 20%, #fff, #ececec 75%); box-shadow: none; border-color: var(--fg-10); }
+.logo-disc img { display: block; width: calc(var(--w) * 1%); height: auto; max-height: 50%; object-fit: contain; pointer-events: none; -webkit-user-drag: none; }
+.dark .logo-disc .lg-l, html:not(.dark) .logo-disc .lg-d { display: none; }
 
 /* ---------- Showcase ---------- */
-.big-line { padding: 24px 10px; font-size: 30px; line-height: 1.2; font-weight: 500; }
-@media (min-width: 640px) { .big-line { font-size: 36px; } }
-@media (min-width: 1024px) { .big-line { font-size: 48px; } }
+/* tường thẻ gói trong 1 màn hình: tiêu đề và khung đứng yên, thẻ trôi bên trong (main.js tính quãng trôi) */
+.show-stick { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; gap: 16px; padding: 88px 0 64px; container-type: inline-size; }
+.big-line { font-size: 21px; line-height: 1.25; font-weight: 500; padding: 0 10px; text-wrap: balance; }
+@media (min-width: 640px) { .show-stick { gap: 24px; padding: 98px 0 68px; } .big-line { font-size: clamp(22px, 3.7cqi, 44px); line-height: 1.16; } }
+.show-stick .wall-wrap { flex: 1; min-height: 0; padding-block: 0; }
+.show-stick .wall-in { padding-top: 0; }
+.show-pin:not(.flow) .wall-panel { height: 100%; max-height: none; overflow: clip; }
+.show-pin:not(.flow) .wall { will-change: transform; }
+.show-pin.flow .show-stick { position: static; height: auto; }
+.show-pin.flow .wall-panel { max-height: none; overflow: visible; }
 .morph-in .w { display: inline-block; opacity: 0; filter: blur(10px); transform: translateY(.3em); transition: opacity .8s var(--ease-out), filter .8s var(--ease-out), transform .9s var(--ease-out); transition-delay: calc(var(--i) * 22ms); }
 .morph-in.shown .w { opacity: 1; filter: blur(0); transform: none; }
 .wall-wrap { display: flex; justify-content: center; padding: 24px 10px; }
@@ -507,12 +513,14 @@ html:not(.dark) .gauge .disc { background: #ececec; }
 .p-prompt p { display: flex; height: 36px; min-width: 0; max-width: 320px; flex: 1; align-items: center; border-radius: 8px; background: var(--background); padding: 0 12px; font-size: 14px; color: var(--muted-foreground); box-shadow: var(--shadow-card); }
 .p-prompt p span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .p-prompt .send { display: flex; height: 36px; width: 56px; flex: none; align-items: center; justify-content: center; border-radius: 8px; background: var(--background); box-shadow: var(--shadow-card); }
-.p-prompt .send svg { width: 18px; height: 18px; animation: spin 1.8s linear infinite; color: var(--muted-foreground); }
+.p-prompt .send svg { width: 16px; height: 16px; animation: spin 1.8s linear infinite; color: var(--muted-foreground); }
 .p-prompt .send:hover svg { animation-play-state: paused; }
 @keyframes spin { to { transform: rotate(360deg); } }
 .p-meta { position: relative; display: flex; flex-direction: column; gap: 16px; padding: 0 28px; line-height: 22px; }
 .p-meta .n { font-size: 16px; font-weight: 600; color: rgb(255 255 255 / .8); }
 .p-meta .r { display: flex; justify-content: space-between; gap: 16px; font-size: 14px; color: #fff; }
+.p-meta .r > :last-child { flex: none; }
+.p-meta .note { display: inline-block; font-size: 14px; font-weight: 400; color: rgb(255 255 255 / .7); }
 .p-text { display: flex; flex-direction: column; justify-content: space-between; gap: 48px; border-radius: 24px; background: var(--secondary); padding: 48px 24px; }
 .p-text .lead { border-radius: 32px; background: var(--background); padding: 68px 20px; font-size: 16px; line-height: 24px; }
 .p-text .foot { display: flex; flex-direction: column; align-items: flex-end; gap: 16px; font-size: 15px; line-height: 22px; }
@@ -1041,7 +1049,6 @@ html.lock-scroll { overflow: hidden; }
 
 /* wall: thẻ thành phần / màn hình dự án. Chỉ dùng biến theme của web nên tự đổi sáng-tối. Không box-shadow. */
 .wall:has(.wx) { aspect-ratio: auto; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; align-items: stretch; }
-.wall-panel:has(.wx) { max-height: none; overflow: visible; }
 .wall .wx { --up: #16a34a; --dn: #dc2626; grid-column: span var(--span, 2); min-height: var(--h, 380px); position: relative; border-radius: 28px; border: 1px solid var(--fg-6); background: color-mix(in srgb, var(--secondary) 55%, transparent); display: grid; place-items: center; padding: 22px; overflow: hidden; transition: border-color .3s, transform .45s var(--ease-out); }
 .dark .wall .wx { --up: #22c55e; --dn: #ff6568; }
 @media (hover: hover) { .wall .wx:hover { border-color: var(--fg-15); } }
@@ -1085,15 +1092,13 @@ html.lock-scroll { overflow: hidden; }
 
  .wx-b1 { height: 34px; padding: 0 16px; border-radius: 999px; border: 0; font: 600 12px/1 inherit; } .wx-b1 { background: var(--primary); color: var(--primary-foreground); }
 .wx-tg { width: 40px; height: 24px; border-radius: 99px; background: var(--fg-15); position: relative; transition: background .3s; } .wx-tg i { position: absolute; top: 2px; left: 2px; width: 20px; height: 20px; border-radius: 50%; background: var(--card); transition: transform .35s var(--ease-out); } .wx-tg.on { background: var(--up); } .wx-tg.on i { transform: translateX(16px); }
-@media (max-width: 959px) { .wall:has(.wx) { grid-template-columns: repeat(2, minmax(0, 1fr)); } .wall .wx { grid-column: span 1; } .wall .wx[style*="--span: 3"] { grid-column: span 2; } }
-/* điện thoại: thẻ thu nhỏ, 2 cột, khung thấp hơn màn hình và cuộn bên trong. Vị trí và tỉ lệ --z do fit() trong wall-figma.js tính */
-@media (max-width: 639px) {
-  .wall-panel:has(.wx) { max-height: min(800px, 84svh); overflow-y: auto; overscroll-behavior: auto; scrollbar-width: none; }
-  .wall:has(.wx) { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1px; gap: 0 10px; }
+/* điện thoại 2 cột, máy tính bảng 3 cột: thẻ thu nhỏ. Vị trí và tỉ lệ --z do fit() trong wall-figma.js tính */
+@media (max-width: 959px) {
+  .wall:has(.wx) { grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); grid-auto-rows: 1px; gap: 0 10px; }
   .wall .wx { display: block; padding: 0; min-height: 0; border-radius: 18px; }
   .wall .wx-body { position: absolute; left: 0; top: 0; width: 300px; height: var(--m); padding: 12px; transform: scale(var(--z, .55)); transform-origin: 0 0; }
 }
-@media (max-width: 639px) { .wx-card, .wx-chart, .wx-ai, .wx-ds, .wx-browser { width: 100%; max-width: 100%; min-width: 0; } .wx-chart { padding: 12px; } .wx-chart .wx-hd { flex-wrap: wrap; gap: 6px; } .wx-px b { font-size: 20px; } .wx-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .wx-tfs { flex-wrap: wrap; gap: 4px; } .wx-ma { margin-left: 0; } .wx-phone { width: min(230px, 82%); } }
+@media (max-width: 959px) { .wx-card, .wx-chart, .wx-ai, .wx-ds, .wx-browser { width: 100%; max-width: 100%; min-width: 0; } .wx-chart { padding: 12px; } .wx-chart .wx-hd { flex-wrap: wrap; gap: 6px; } .wx-px b { font-size: 20px; } .wx-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .wx-tfs { flex-wrap: wrap; gap: 4px; } .wx-ma { margin-left: 0; } .wx-phone { width: min(230px, 82%); } }
 @media (prefers-reduced-motion: reduce) { .wx *, .wx { animation: none !important; transition: none !important; } }
 .wx-body { position: relative; } .wx-cur { position: absolute; left: 0; top: 0; z-index: 5; pointer-events: none; transition: transform .75s cubic-bezier(.45,0,.2,1); } .wx-cur svg { display: block; transform-origin: 2px 2px; } .wx-cur.tap svg { animation: wxtap .35s ease-out; } @keyframes wxtap { 40% { transform: scale(.82); } }
 .wx-chart { max-width: 580px; gap: 8px; } .wx-chart .wx-hd { margin-bottom: 0; } .wx-pair b { font-size: 17px; } .wx-px b { font-size: 24px; font-variant-numeric: tabular-nums; }
@@ -1144,7 +1149,7 @@ html.lock-scroll { overflow: hidden; }
   .sec, #work.sec, #work .sec { padding-inline: 10px; }
   .sec-head { padding: 72px 14px 20px; }
   .exp-body, .about-wrap { padding: 20px 14px 64px; }
-  .wall-wrap { padding: 16px 0; }
+  .wall-wrap { padding-inline: 0; }
   .wall-panel { padding: 8px; border-radius: 20px; }
   .project-body { padding: 24px 10px; }
   /* Works: tiêu đề một hàng, hàng dưới là bộ lọc bên trái và nút đổi kiểu xem bên phải. Nhãn dài thì bộ lọc tự cuộn ngang */

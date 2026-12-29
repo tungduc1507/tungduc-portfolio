@@ -63,7 +63,7 @@
             { id: 'research', nav: L('Nghiên cứu', 'Research'), label: L('Nghiên cứu và Insight', 'Research and insight'),
               h: L('Kết hợp phân tích đối thủ, phỏng vấn 10–15 master, phản hồi CSKH và số liệu Data để khoanh đúng rào cản của người mới', 'Combining competitor analysis, interviews with 10–15 masters, support tickets and Data metrics to pinpoint newcomer friction'),
               tables: [
-                { title: L('Nguồn nghiên cứu và điều rút ra', 'Research sources and what they gave me'), cls: '', hl: -1,
+                { title: L('Nguồn nghiên cứu và điều rút ra', 'Research sources and what they gave me'), cls: 'stack', hl: -1,
                   head: [L('Nguồn', 'Source'), L('Làm gì', 'What I did'), L('Điều rút ra', 'What it showed')],
                   rows: [
                     [L('Binance, OKX, Bybit', 'Binance, OKX, Bybit'), L('Tách logic màn đặt lệnh và quản lý vị thế', 'Broke down the order screen and position management logic'), L('Xác định tập tính năng bắt buộc: đòn bẩy, loại lệnh, chốt lời, cắt lỗ, vị thế, lệnh chờ, giá thanh lý', 'Settled the must-have set: leverage, order types, take profit, stop loss, positions, pending orders, liquidation price')],
@@ -76,7 +76,7 @@
             { id: 'define', label: L('Lite và Pro', 'Lite and Pro'),
               h: L('Lite rút bỏ những gì người mới có thể bỏ qua; những gì đó vẫn còn nguyên ở Futures Pro cho trader chuyên nghiệp', 'Lite removes what newcomers can skip; all of it remains in Futures Pro for professional traders'),
               tables: [
-                { title: L('So sánh Futures Lite và Futures Pro trên màn giao dịch', 'Futures Lite vs Futures Pro on the trading screen'), cls: '', hl: 1,
+                { title: L('So sánh Futures Lite và Futures Pro trên màn giao dịch', 'Futures Lite vs Futures Pro on the trading screen'), cls: 'stack cmp', hl: 1,
                   head: [L('Thành phần', 'Element'), 'Futures Lite', 'Futures Pro'],
                   rows: [
                     [L('Biểu đồ', 'Chart'), L('Phóng to ngay giữa màn hình', 'Enlarged at the centre of the screen'), L('Nhường chỗ cho sổ lệnh, chuyển được sang dạng biểu đồ', 'Gives way to the order book, switchable to chart view')],
@@ -90,15 +90,15 @@
                   ],
                   cap: L('Theo bản thiết kế Futures Lite và Futures Pro trong Figma.', 'From the Futures Lite and Futures Pro designs in Figma.') }
               ],
-              duo: { hl: L('Một sản phẩm, hai mức chiều sâu.', 'One product, two depths.'), sub: L('Lite cho thao tác nhanh, Pro cho người cần sổ lệnh và công cụ nâng cao.', 'Lite for quick action, Pro for those who need the order book and advanced tools.'), labels: ['Futures Lite', 'Futures Pro'], app: [{ src: 'atx-ft-lite', cap: 'Futures Lite' }, { src: 'atx-ft-pro', cap: 'Futures Pro' }] },
-              cardsTitle: L('Ba nguyên tắc', 'Three principles'),
+              duo: { hl: L('Một sản phẩm, 2 mức chiều sâu.', 'One product, 2 depths.'), sub: L('Lite cho thao tác nhanh, Pro cho người cần sổ lệnh và công cụ nâng cao.', 'Lite for quick action, Pro for those who need the order book and advanced tools.'), labels: ['Futures Lite', 'Futures Pro'], app: [{ src: 'atx-ft-lite', cap: 'Futures Lite' }, { src: 'atx-ft-pro', cap: 'Futures Pro' }] },
+              cardsTitle: L('3 nguyên tắc', '3 principles'),
               cards: [
                 [L('01 Biểu đồ là trung tâm', '01 The chart is the centre'), L('Người dùng vào để xem giá và ra quyết định, nên biểu đồ chiếm vị trí lớn nhất.', 'People come to read price and decide, so the chart takes the biggest space.')],
                 [L('02 Bỏ cái có thể bỏ, giữ cái bắt buộc', '02 Remove what can go, keep what must stay'), L('Thuật ngữ và công cụ chuyên sâu được rút khỏi màn chính hoặc để ở Pro. Phần cốt lõi để giao dịch và quản lý rủi ro luôn còn, thứ cần giải thích được giải thích tại chỗ.', 'Jargon and expert tools leave the main screen or live in Pro. The core needed to trade and manage risk always stays, and what needs explaining is explained in place.')],
                 [L('03 Rủi ro luôn nhìn thấy được', '03 Risk is always visible'), L('Không giấu rủi ro để cho gọn: cảnh báo đúng lúc, giới hạn giá trị nguy hiểm, nhắc lại hậu quả trước khi khóa tiền.', 'Never hide risk for tidiness: warnings at the right moment, limits on dangerous values, consequences restated before funds are locked.')]
               ] },
             { id: 'decisions', label: L('User Flow và Quyết định', 'Flow and Decisions'),
-              h: L('Từ nguyên tắc đến màn hình: ba quyết định chính của Futures Lite', 'From principles to screens: the three main decisions in Futures Lite'),
+              h: L('Từ nguyên tắc đến màn hình: 3 quyết định chính của Futures Lite', 'From principles to screens: the 3 main decisions in Futures Lite'),
               showcase: { light: 'atx-ftw-empty', dark: 'atx-ftw-pos', cap: L('Futures Lite trên web, bản sáng và bản tối', 'Futures Lite on web, light and dark') },
               flows: [
                 { id: 'order', both: true, tpl: 'dark', hl: L('Biểu đồ ở giữa, đặt lệnh trong tầm ngón cái.', 'Chart at the centre, ordering within thumb reach.'), sub: L('Giữ đủ chức năng, bỏ những gì người mới có thể bỏ qua.', 'Every function kept, what newcomers can skip removed.'), n: 1,
@@ -127,7 +127,7 @@
                   notes: [] }
               ] },
             { id: 'system', label: L('Hệ thống & Phối hợp kỹ thuật', 'System & Engineering'),
-              h: L('Tổ chức Design System thành hai tầng component và xử lý các trạng thái thời gian thực cùng đội kỹ thuật', 'Structuring the Design System into two component tiers and handling realtime states with engineering'),
+              h: L('Tổ chức Design System thành 2 tầng component và xử lý các trạng thái thời gian thực cùng đội kỹ thuật', 'Structuring the Design System into 2 component tiers and handling realtime states with engineering'),
               cards: [
                 [L('Tầng 1: Base Components', 'Tier 1: Base Components'), L('Thư viện lõi trong ATX Design System dùng chung xuyên suốt các dự án (nút bấm, ô nhập, modal, bottom sheet, hệ màu sáng/tối và typography) để đồng nhất và giảm thời gian dựng UI.', 'Core library in the ATX Design System reused across products (buttons, inputs, modals, bottom sheets, light/dark tokens and typography) to stay consistent and speed up UI builds.')],
                 [L('Tầng 2: Component đặc thù App & Web', 'Tier 2: Domain & Platform Components'), L('Các module riêng theo ngữ cảnh giao dịch phái sinh và kích thước màn hình App/Web như khung biểu đồ nến, thẻ vị thế, thanh trượt đòn bẩy và form đặt lệnh gọn.', 'Derivatives-specific modules tailored to App and Web viewports such as candlestick chart containers, position cards, leverage sliders and compact order forms.')],
@@ -137,7 +137,7 @@
             { id: 'test', label: L('QA và phát hành', 'QA and release'),
               h: L('Tôi bàn giao tệp Figma Design System kèm toàn bộ ma trận trạng thái (trống, lỗi, cảnh báo, biến động giá), kiểm tra thiết kế trên bản dev tới khi sạch (QA thiết kế, không thay cho test với người dùng), rồi public và theo dõi số liệu cùng Data, CSKH và các Master', 'I hand off the Figma Design System with full UI state coverage (empty, error, warning, live price changes), run design QA on the dev build until clean (not a substitute for user testing), then launch and monitor with Data, Support and Masters'),
               tables: [
-                { cls: '', hl: -1,
+                { cls: 'stack', hl: -1,
                   head: [L('Bước', 'Step'), L('Tôi làm gì', 'What I do'), L('Đầu ra', 'Output')],
                   rows: [
                     [L('Review với CEO và Tech Lead', 'Review with CEO and Tech Lead'), L('Chốt cấu trúc, tính khả thi kỹ thuật và các quy tắc đồng bộ Pro/Lite trước khi làm hi-fi', 'Settle structure, technical feasibility and Pro/Lite sync rules before hi-fi'), L('Cấu trúc đã duyệt', 'Approved structure')],
@@ -152,10 +152,10 @@
               stats: [['5x', L('Volume giao dịch (tháng đầu)', 'Trading volume (first month)')], ['67% → 96%', L('Tỷ lệ hoàn tất lệnh', 'Order completion rate')], ['2x', L('D30 retention (user mới & trong 90 ngày)', 'D30 retention (new & 90-day cohort)')]],
               p: [L('Volume chịu ảnh hưởng của nhịp thị trường, nên tôi xem tỷ lệ hoàn tất lệnh và D30 retention là thước đo trực tiếp hơn của chất lượng trải nghiệm: sóng thị trường kéo người vào, trải nghiệm bớt ngợp mới giúp họ đặt được lệnh và ở lại.', 'Volume is shaped by market waves, so I treat order completion and D30 retention as more direct measures of experience quality: waves bring people in, a less overwhelming experience helps them finish orders and stay.'), L('Tỷ lệ hoàn tất lệnh tăng từ mức ~67% trước khi có bản Lite lên 96% sau khi ra mắt. D30 retention tăng gấp đôi trên nhóm người dùng mới giao dịch Futures lần đầu và nhóm bắt đầu giao dịch Futures trong vòng 90 ngày kể từ khi mở tài khoản.', 'Order completion climbed from ~67% before Lite to 96% post-launch. D30 retention doubled across newcomers trading Futures for the first time and users starting Futures within 90 days of account registration.')] },
             { id: 'lessons', label: L('Bài học', 'Lessons'),
-              h: L('Ba điều tôi mang theo', 'Three things I carry forward'),
+              h: L('3 điều tôi mang theo', '3 things I carry forward'),
               cards: [
                 [L('Bỏ cái có thể bỏ, không bỏ cái bắt buộc', 'Remove what can go, never what must stay'), L('Đơn giản hóa là phân biệt thứ người mới thực sự cần với thứ chỉ trader chuyên nghiệp cần, rồi mới rút bớt.', 'Simplifying means telling what newcomers truly need from what only professional traders need, and only then removing.')],
-                [L('Hai mức chiều sâu cho hai nhu cầu', 'Two depths for two needs'), L('Lite cho thao tác nhanh, Pro cho người cần sổ lệnh và công cụ nâng cao, thay vì ép một màn hình phục vụ tất cả.', 'Lite for quick action, Pro for people who need the order book and advanced tools, instead of forcing one screen to serve everyone.')],
+                [L('2 mức chiều sâu cho 2 nhu cầu', '2 depths for 2 needs'), L('Lite cho thao tác nhanh, Pro cho người cần sổ lệnh và công cụ nâng cao, thay vì ép một màn hình phục vụ tất cả.', 'Lite for quick action, Pro for people who need the order book and advanced tools, instead of forcing one screen to serve everyone.')],
                 [L('Rủi ro phải luôn nhìn thấy được', 'Risk must stay visible'), L('Gọn không có nghĩa là giấu. Các cảnh báo đòn bẩy, thanh lý, funding vẫn xuất hiện đúng lúc.', 'Tidy does not mean hidden. Leverage, liquidation and funding warnings still appear at the right time.')]
               ] }
           ] },
@@ -198,10 +198,10 @@
               ],
               quote: L('Làm thế nào để người Việt đưa tiền vào và rút tiền ra khỏi sàn nhanh như một lần chuyển khoản, mà không phải tính tỷ giá và ít phải lo bị lừa hơn?', 'How might Vietnamese users move money in and out of the exchange as fast as a bank transfer without calculating rates and with less fear of scams?') },
             { id: 'research', nav: L('Nghiên cứu', 'Research'), label: L('Nghiên cứu và Insight', 'Research and insight'),
-              h: L('Kết hợp so sánh ba sàn lớn, phỏng vấn 10–15 master, ticket CSKH và dữ liệu Data để tách đúng ba nỗi lo: tỷ giá, lừa đảo và chờ đợi', 'Combining analysis of three major exchanges, interviews with 10–15 masters, support tickets and Data metrics to isolate three worries: rate, scams and waiting'),
+              h: L('Kết hợp so sánh 3 sàn lớn, phỏng vấn 10–15 master, ticket CSKH và dữ liệu Data để tách đúng 3 nỗi lo: tỷ giá, lừa đảo và chờ đợi', 'Combining analysis of 3 major exchanges, interviews with 10–15 masters, support tickets and Data metrics to isolate 3 worries: rate, scams and waiting'),
               ev: L('Tổng hợp từ phân tích P2P trên Binance, OKX, Bybit cùng quy trình nghiên cứu nội bộ của team Product ATX (phỏng vấn master, ticket CSKH và dữ liệu hành vi từ đội Data).', 'Synthesised from P2P benchmarks on Binance, OKX and Bybit alongside the ATX product team research loop (master interviews, support tickets and Data analytics).'),
               tables: [
-                { title: L('Nguồn nghiên cứu và điều rút ra', 'Research sources and what they gave me'), cls: '', hl: -1,
+                { title: L('Nguồn nghiên cứu và điều rút ra', 'Research sources and what they gave me'), cls: 'stack', hl: -1,
                   head: [L('Nguồn', 'Source'), L('Làm gì', 'What I did'), L('Điều rút ra', 'What it showed')],
                   rows: [
                     [L('Binance, OKX, Bybit', 'Binance, OKX, Bybit'), L('Phân tích quy trình P2P VND, cơ chế ký quỹ, đồng hồ chờ và luồng khiếu nại', 'Mapped VND P2P flows, escrow mechanics, timers and dispute paths'), L('Mô hình chợ quảng cáo tự do ép người mới tự so tỷ giá và tự đánh giá độ uy tín người bán — gây ngập thông tin ngay trước khi kịp giao dịch', 'Open ad marketplaces force newcomers to compare rates and vet sellers themselves — adding friction before their first trade')],
@@ -209,7 +209,7 @@
                     [L('Khiếu nại & ticket CSKH', 'Support tickets & user complaints'), L('Rà soát các nhóm ticket nạp rút lặp lại nhiều nhất từ đội ngũ CSKH', 'Reviewed the most frequent deposit and withdrawal ticket clusters logged by Support'), L('Phần lớn ticket đến từ chuyển sai nội dung, dùng tài khoản không chính chủ, sốt ruột mở khiếu nại sớm, hoặc hoang mang khi lệnh bị giữ kiểm tra AML mà không rõ lý do', 'Most tickets stemmed from wrong transfer notes, non-owner bank accounts, premature disputes, or panic when orders paused for AML review without explanation')],
                     [L('Số liệu từ đội Data', 'Data team analytics'), L('Theo dõi tỷ lệ rớt bước ở luồng nạp lần đầu và thời gian hoàn tất giao dịch', 'Tracked drop-off across the first-deposit funnel and transaction completion times'), L('Khẳng định cần rút gọn số bước khởi tạo, hiện mã QR + nút sao chép từng trường và giữ luồng nhất quán trên cả App lẫn Web', 'Confirmed the need to cut setup steps, offer QR + per-field copy buttons and keep flows consistent across App and Web')]
                   ] },
-                { title: L('Nạp VND vào sàn: sàn quốc tế và ATX', 'Funding with VND: global exchanges and ATX'), cls: '', hl: 2,
+                { title: L('Nạp VND vào sàn: sàn quốc tế và ATX', 'Funding with VND: global exchanges and ATX'), cls: 'stack cmp', hl: 2,
                   head: [L('Tiêu chí', 'Criterion'), L('Binance, OKX, Bybit', 'Binance, OKX, Bybit'), L('ATX với VNDC', 'ATX with VNDC')],
                   rows: [
                     [L('Đơn vị nạp', 'Funding unit'), L('Mua USDT bằng VND, rồi mới giao dịch', 'Buy USDT with VND, then trade'), L('VNDC, 1 VNDC bằng 1 VND', 'VNDC, 1 VNDC equals 1 VND')],
@@ -226,9 +226,9 @@
                 [L('Chờ đợi mà không biết chuyện gì xảy ra sinh ra lo lắng và cuộc gọi CSKH.', 'Waiting without knowing what happens breeds anxiety and support calls.'), L('Mỗi trạng thái chờ (đợi đối tác, quá hạn 15 phút, kiểm tra AML) đều nói rõ đang chờ ai, bao lâu, và bước tiếp theo là gì.', 'Every waiting state (partner confirmation, 15-minute timeout, AML check) states who it waits on, for how long, and what to do next.')]
               ] },
             { id: 'decisions', label: L('User Flow và Quyết định', 'Flow and Decisions'),
-              h: L('Từ ba nỗi lo đến bốn quyết định thiết kế, đồng nhất trên cả App và Web cho người mua lẫn người bán', 'From three worries to four design decisions, aligned across App and Web for both buyers and sellers'),
+              h: L('Từ 3 nỗi lo đến 4 quyết định thiết kế, đồng nhất trên cả App và Web cho người mua lẫn người bán', 'From 3 worries to 4 design decisions, aligned across App and Web for both buyers and sellers'),
               tables: [
-                { title: L('Ba quyết định khó và cái giá của chúng', 'Three hard decisions and their cost'), cls: '', hl: -1,
+                { title: L('3 quyết định khó và cái giá của chúng', '3 hard decisions and their cost'), cls: 'stack', hl: -1,
                   head: [L('Quyết định', 'Decision'), L('Vì sao', 'Why'), L('Đánh đổi', 'Trade-off')],
                   rows: [
                     [L('Chỉ làm việc với đối tác ATX đã xác thực & bảo lãnh, thay vì để tự do đăng quảng cáo', 'Only ATX-verified, backed partners instead of open ads'), L('Giảm rủi ro lừa đảo và bảo đảm thời gian thanh toán tối thiểu cho người dùng', 'Lower scam risk and a minimum payout time for users'), L('Ít lựa chọn hơn, phụ thuộc đối tác đang trực tuyến, nên phải thiết kế riêng màn Chưa có đối tác trực tuyến gợi ý chia nhỏ lệnh hoặc liên hệ CSKH', 'Fewer choices and dependence on online partners, hence a dedicated No partner online screen suggesting a smaller amount or support')],
@@ -237,14 +237,14 @@
                   ] }
               ],
               flows: [
-                { id: 'buy', both: true, tpl: 'steps', steps: [L('Thêm tài khoản ngân hàng', 'Add a bank account'), L('Chọn đối tác, nhập số tiền', 'Pick a partner, enter an amount'), L('Chuyển khoản', 'Transfer'), L('Nhận VNDC trong 1 đến 3 phút', 'Receive VNDC in 1 to 3 minutes')], hl: L('Bốn bước, không cần tính tỷ giá.', 'Four steps, no rate to calculate.'), sub: L('Chọn đối tác đã xác thực, chuyển khoản, nhận VNDC.', 'Pick a verified partner, transfer, receive VNDC.'), n: 1,
-                  title: L('Mua VNDC: bốn bước, có hướng dẫn ngay từ đầu', 'Buying VNDC: four steps, guided from the start'),
+                { id: 'buy', both: true, tpl: 'steps', steps: [L('Thêm tài khoản ngân hàng', 'Add a bank account'), L('Chọn đối tác, nhập số tiền', 'Pick a partner, enter an amount'), L('Chuyển khoản', 'Transfer'), L('Nhận VNDC trong 1 đến 3 phút', 'Receive VNDC in 1 to 3 minutes')], hl: L('4 bước, không cần tính tỷ giá.', '4 steps, no rate to calculate.'), sub: L('Chọn đối tác đã xác thực, chuyển khoản, nhận VNDC.', 'Pick a verified partner, transfer, receive VNDC.'), n: 1,
+                  title: L('Mua VNDC: 4 bước, có hướng dẫn ngay từ đầu', 'Buying VNDC: 4 steps, guided from the start'),
                   problem: L('Người mới chưa có tài sản crypto không biết bắt đầu từ đâu, và quy trình P2P thông thường có nhiều bước ẩn.', 'Newcomers with no crypto assets do not know where to start, and standard P2P has hidden steps.'),
                   tradeoffs: [L('Tách lối vào theo trạng thái người dùng: chưa có tài sản thì Mua VNDC qua đối tác lên đầu, đã có thì Nhận Crypto.', 'Split the entry by user state: with no assets Buy VNDC via partners comes first, with assets Receive Crypto.'), L('Hiện hướng dẫn bốn bước trước khi bắt đầu, kèm video, thay vì để người dùng tự mò.', 'Show a four-step guide with a video before starting instead of letting users find their way.'), L('Hiện thẳng danh sách đối tác kèm điều kiện, hạn mức và tốc độ xử lý, thay vì bắt người dùng đi lọc quảng cáo.', 'Show partners directly with their terms, limits and speed instead of making users filter open ads.')],
                   why: L('Bốn bước: thêm tài khoản ngân hàng, chọn đối tác và nhập số tiền, chuyển khoản, chờ nhận VNDC (mục tiêu 1 đến 3 phút). Mỗi thẻ đối tác đã có tên xác thực, số lệnh, tỷ lệ hoàn tất, thời gian trung bình, tỷ giá 1đ và hạn mức (từ 200K VNDC), giúp người dùng chọn trong vài giây.', 'Four steps: add a bank account, pick a partner and amount, transfer, wait for VNDC (target 1 to 3 minutes). Each partner card on app surfaces verified name, order count, completion rate, average time, 1đ rate and limits (starting from 200K VNDC) so choosing takes seconds.'),
                   edge: [L('Chưa thêm tài khoản ngân hàng: dẫn thẳng tới thêm', 'No bank account yet: lead straight to adding one'), L('Mua tối thiểu 200K VNDC, hạn mức mỗi đối tác hiện trên thẻ', 'Minimum 200K VNDC; limits per partner on the card'), L('Có giao dịch chưa xử lý: khóa tạo lệnh mới và nhắc hoàn tất lệnh cũ', 'Pending transaction: block new order and prompt to resolve first')],
                   media: {
-                    app: [{ src: 'atx-vd-entry', cap: L('Lối vào Nạp tài sản', 'Deposit entry') }, { src: 'atx-vd-guide', cap: L('Hướng dẫn bốn bước', 'Four-step guide') }, { src: 'atx-vd-partner', cap: L('Chọn thương nhân đã xác thực', 'Choose a verified merchant') }],
+                    app: [{ src: 'atx-vd-entry', cap: L('Lối vào Nạp tài sản', 'Deposit entry') }, { src: 'atx-vd-guide', cap: L('Hướng dẫn 4 bước', '4-step guide') }, { src: 'atx-vd-partner', cap: L('Chọn thương nhân đã xác thực', 'Choose a verified merchant') }],
                   },
                   notes: [] },
                 { id: 'pay', both: true, tpl: 'count', num: '15:00', bar: L('Chuyển từ tài khoản chính chủ, đúng nội dung', 'Transfer from your own account, exact note'), hl: L('Chuyển đúng, không sót thông tin.', 'Transfer right, nothing missed.'), sub: L('Sao chép từng trường, mã QR, đồng hồ 15 phút.', 'Copy every field, QR code, a 15-minute clock.'), n: 2,
@@ -279,7 +279,7 @@
                   notes: [] }
               ] },
             { id: 'system', label: L('Hệ thống & Phối hợp kỹ thuật', 'System & Engineering'),
-              h: L('Thiết kế state machine trọn vòng đời lệnh P2P trên nền ATX Design System 2 tầng để đồng bộ App, Web và CSKH', 'Designing the full P2P order state machine on the two-tier ATX Design System to align App, Web and Support'),
+              h: L('Thiết kế state machine trọn vòng đời lệnh P2P trên nền ATX Design System 2 tầng để đồng bộ App, Web và CSKH', 'Designing the full P2P order state machine on the 2-tier ATX Design System to align App, Web and Support'),
               cards: [
                 [L('Tầng 1: Base Components', 'Tier 1: Base Components'), L('Tái sử dụng thư viện lõi ATX Design System (modal, bottom sheet, nút sao chép, toast, banner cảnh báo và token màu trạng thái) để đồng nhất App–Web và tăng tốc độ code.', 'Reused core ATX Design System primitives (modals, bottom sheets, copy buttons, toasts, alert banners and status colour tokens) to keep App and Web consistent and speed up builds.')],
                 [L('Tầng 2: Component P2P App & Web', 'Tier 2: P2P Domain Components'), L('Bộ module chuyên biệt cho nạp/rút: thẻ thương nhân xác thực, khối thanh toán QR + sao chép từng trường, bộ đếm 15 phút/2 giờ và hộp thoại xác nhận trên Web.', 'Funding-specific modules: verified merchant cards, QR + per-field copy payment blocks, 15-minute/2-hour timers and Web confirmation dialogs.')],
@@ -289,7 +289,7 @@
             { id: 'test', label: L('QA và phát hành', 'QA and release'),
               h: L('Tôi bàn giao tệp Figma Design System kèm toàn bộ ma trận 90+ màn hình trạng thái, QA thiết kế trên bản dev tới khi sạch (không thay cho test người dùng), rồi public và theo dõi phản hồi cùng Data, CSKH và các Master', 'I hand off the Figma Design System with the full 90+ screen state matrix, run design QA on the dev build until clean (not a substitute for user testing), then release and monitor with Data, Support and Masters'),
               tables: [
-                { cls: '', hl: -1,
+                { cls: 'stack', hl: -1,
                   head: [L('Bước', 'Step'), L('Tôi làm gì', 'What I do'), L('Đầu ra', 'Output')],
                   rows: [
                     [L('Review nghiệp vụ với PM, Tech Lead & CSKH', 'Review with PM, Tech Lead & Support'), L('Chốt state machine ký quỹ, ngưỡng 15 phút / 2 giờ, quy tắc khóa hủy và kịch bản kiểm tra AML trước khi lên hi-fi', 'Align on escrow state machine, 15m/2h thresholds, cancel guards and AML triggers before hi-fi'), L('Sơ đồ trạng thái đã duyệt', 'Approved state diagram')],
@@ -304,11 +304,11 @@
               stats: [['1 : 1', L('VNDC so với VND, bỏ hoàn toàn bước quy đổi tỷ giá', 'VNDC to VND, eliminating rate conversion')], [L('4 bước', '4 steps'), L('từ chọn đối tác xác thực tới nhận VNDC (mục tiêu 1–3 phút)', 'from verified partner to VNDC received (1–3 min target)')], ['90+', L('màn hình & trạng thái (App + Web, timeout, khiếu nại, AML)', 'screens & states (App + Web, timeout, dispute, AML)')]],
               p: [L('Luồng Nạp và Rút VNDC là cửa ngõ trực tiếp nuôi lưu lượng cho Futures Lite: thay vì để người mới bỏ cuộc ở bước mua USDT qua chợ P2P phức tạp, toàn bộ trải nghiệm đưa tiền vào sàn được rút về một thao tác chuyển khoản VND quen thuộc với đối tác được ATX bảo lãnh.', 'VNDC Deposit and Withdraw serves as the direct funding gateway into Futures Lite: instead of losing newcomers on complex USDT P2P marketplaces, funding the exchange becomes a familiar VND bank transfer with ATX-backed partners.'), L('Ở phía vận hành, việc thiết kế rõ ràng từng trạng thái ngoại lệ (đếm ngược 15 phút, mẹo liên hệ đối tác trước khi khiếu nại, giải thích khung xử lý AML 30 phút – 48 giờ) giúp người dùng tự xử lý được phần lớn tình huống chờ đợi, để đội CSKH tập trung vào các ca tranh chấp và đối soát thực sự.', 'Operationally, making every exception state explicit (15-minute countdown, contact-first dispute tips, 30-minute to 48-hour AML explanations) lets users self-navigate routine waiting states so Support focuses on genuine disputes and reconciliations.')] },
             { id: 'lessons', label: L('Bài học', 'Lessons'),
-              h: L('Ba điều tôi mang theo', 'Three things I carry forward'),
+              h: L('3 điều tôi mang theo', '3 things I carry forward'),
               cards: [
                 [L('Niềm tin là một tính năng', 'Trust is a feature'), L('Dấu xác thực bảo lãnh, tỷ lệ hoàn tất, thời gian chờ và đường khiếu nại quan trọng ngang nút bấm.', 'Verified backing badges, completion rates, waiting times and dispute paths matter as much as buttons.')],
                 [L('Thiết kế cho lúc xấu nhất', 'Design for the worst moment'), L('Hết giờ, không có đối tác, chuyển nhầm nội dung hay bị giữ kiểm tra AML: luồng chỉ đáng tin khi các nhánh này cũng rõ ràng.', 'Timeout, no partner, wrong transfer note or AML hold: a flow is only trustworthy when these branches are clear too.')],
-                [L('Hai phía cùng được bảo vệ bằng cơ chế ký quỹ rõ ràng', 'Protect both sides with clear escrow rules'), L('Người mua và người bán đối mặt rủi ro khác nhau, nên trạng thái khóa hủy, Smart OTP và cửa sổ xác nhận phải khớp chặt với logic backend.', 'Buyers and sellers face different risks, so cancel guards, Smart OTP and confirmation windows must align tightly with backend logic.')]
+                [L('2 phía cùng được bảo vệ bằng cơ chế ký quỹ rõ ràng', 'Protect both sides with clear escrow rules'), L('Người mua và người bán đối mặt rủi ro khác nhau, nên trạng thái khóa hủy, Smart OTP và cửa sổ xác nhận phải khớp chặt với logic backend.', 'Buyers and sellers face different risks, so cancel guards, Smart OTP and confirmation windows must align tightly with backend logic.')]
               ] }
           ] }
       ]
@@ -337,11 +337,11 @@
           cards: [
             [L('Nội dung tài chính', 'Financial content'), L('Mọi khuyến nghị phải ghi rõ chỉ mang tính tham khảo, không phải lời khuyên đầu tư.', 'Every recommendation must state that it is for reference only, not investment advice.')],
             [L('Nhiều vai trò, nhiều quyền', 'Many roles, many permissions'), L('Thành viên, VIP, trưởng nhóm và quản trị viên thấy và làm được những việc khác nhau.', 'Members, VIPs, group owners and admins see and can do different things.')],
-            [L('Chat thời gian thực trên hai nền tảng', 'Realtime chat on two platforms'), L('Điện thoại 390px và web ba cột 1920px, cùng một ngôn ngữ thiết kế.', 'A 390px phone and a three-pane 1920px web, one design language.')],
+            [L('Chat thời gian thực trên 2 nền tảng', 'Realtime chat on 2 platforms'), L('Điện thoại 390px và web ba cột 1920px, cùng một ngôn ngữ thiết kế.', 'A 390px phone and a three-pane 1920px web, one design language.')],
             [L('Dùng chung Design System Finpath', 'One Finpath Design System'), L('Bong bóng chat, thẻ khuyến nghị, bình chọn đều là component dùng lại được.', 'Chat bubbles, recommendation cards and polls are reusable components.')]
           ] },
         { id: 'insights', label: L('Phát hiện chính', 'Key insights'),
-          h: L('Bốn phát hiện dẫn đến bốn quyết định thiết kế', 'Four insights, four design decisions'),
+          h: L('4 phát hiện dẫn đến 4 quyết định thiết kế', '4 insights, 4 design decisions'),
           insights: [
             [L('Nhà đầu tư chọn chuyên gia bằng hiệu suất, không phải bằng tên.', 'Investors pick experts by performance, not by name.'), L('Trang Khám phá hiện hiệu suất đầu tư, đánh giá và số thành viên ngay trên mỗi nhóm.', 'Discover shows investment performance, rating and member count on every group.')],
             [L('Khuyến nghị bị trôi trong dòng chat.', 'Recommendations drown in the chat stream.'), L('Thẻ khuyến nghị có cấu trúc, tin nhắn ghim và bộ lọc Tất cả/Khuyến nghị/Bình chọn.', 'Structured recommendation cards, pinned messages and an All/Recommendations/Polls filter.')],
@@ -349,7 +349,7 @@
             [L('Người chưa VIP cần thấy giá trị trước khi trả tiền.', 'Non-VIPs need to see value before they pay.'), L('Nội dung VIP mở khóa sau một khoảng thời gian, kèm lời mời nâng cấp rõ ràng.', 'VIP content unlocks after a delay, with a clear upgrade invitation.')]
           ] },
         { id: 'decisions', label: L('Quyết định thiết kế', 'Key decisions'),
-          h: L('Ba luồng phức tạp nhất, mỗi luồng có đánh đổi và lý do chọn', 'The three most complex flows, each with its trade-offs and rationale'),
+          h: L('3 luồng phức tạp nhất, mỗi luồng có đánh đổi và lý do chọn', 'The 3 most complex flows, each with its trade-offs and rationale'),
           flows: [
             { id: 'recs', n: 1,
               title: L('Khuyến nghị có cấu trúc: biến tin nhắn thành thẻ có thể hành động', 'Structured recommendations: turn a message into an actionable card'),
@@ -357,7 +357,8 @@
               tradeoffs: [L('Ép chuyên gia nhập nhiều trường làm chậm họ. Tôi chỉ bắt buộc các trường cốt lõi (mua/bán, giá, kỳ vọng), phần lý do vẫn viết tự do.', 'Forcing experts through many fields slows them down. I made only the core fields mandatory (buy/sell, price, expectation) and left the rationale free text.'), L('Thẻ làm chat dài hơn. Tôi thêm bộ lọc theo loại tin và tin ghim để tìm lại nhanh.', 'Cards make the chat longer. I added a type filter and pinned messages for quick retrieval.')],
               why: L('Người đọc nhìn một thẻ là biết mua hay bán, giá bao nhiêu, rủi ro ở đâu, và chuyên gia dễ chứng minh kết quả theo thời gian.', 'A reader sees buy or sell, price and risk in one card, and experts can prove results over time.'),
               edge: [L('Mua và Bán khác màu và nhãn', 'Buy and Sell differ in colour and label'), L('Chỉnh sửa khuyến nghị đã đăng', 'Editing a published recommendation'), L('Ghi chú "chỉ mang tính tham khảo"', 'A "for reference only" notice'), L('Ảnh biểu đồ đính kèm lý do', 'A chart image attached to the rationale')],
-              media: { app: [{ src: 'fp-com-app-signal', cap: L('Nhóm tín hiệu', 'Signal group'), pins: [[46, 17, 1], [76, 26, 2], [51, 92, 3]] }, { src: 'fp-com-app-feed', cap: L('Dòng nội dung của nhóm', 'Group feed') }], web: [{ src: 'fp-com-web-chat', cap: L('Nhóm tín hiệu trên web', 'Signal group on web'), pins: [[47, 20, 1], [34, 75, 2], [34, 52, 3], [50, 96, 4], [91, 53, 5]] }, { src: 'fp-com-web-opportunity', cap: L('Chi tiết cơ hội: Mua và Bán', 'Opportunity detail: Buy and Sell') }] },
+              media: { app: [{ src: 'fp-com-app-signal', cap: L('Nhóm tín hiệu', 'Signal group'), pins: [[5, 16, 1], [58.5, 21, 2], [5, 92.3, 3]] }, { src: 'fp-com-app-feed', cap: L('Dòng nội dung của nhóm', 'Group feed') }], web: [{ src: 'fp-com-web-chat', cap: L('Nhóm tín hiệu trên web', 'Signal group on web'), pins: [[47, 20, 1], [34, 75, 2], [34, 52, 3], [50, 96, 4], [91, 53, 5]] }, { src: 'fp-com-web-opportunity', cap: L('Chi tiết cơ hội: Mua và Bán', 'Opportunity detail: Buy and Sell') }] },
+              notesApp: [[1, L('Tin ghim giữ thông tin quan trọng của nhóm luôn ở trên cùng.', 'A pinned message keeps the group’s key info on top.')], [2, L('Bộ lọc tách khuyến nghị và bình chọn khỏi trò chuyện.', 'A filter separates recommendations and polls from chat.')], [3, L('Lời mời nâng cấp nêu lợi ích cụ thể.', 'The upgrade invitation names a concrete benefit.')]],
               notes: [[1, L('Tin ghim giữ thông tin quan trọng của nhóm luôn ở trên cùng.', 'A pinned message keeps the group’s key info on top.')], [2, L('Bộ lọc tách khuyến nghị và bình chọn khỏi trò chuyện.', 'A filter separates recommendations and polls from chat.')], [3, L('Nội dung VIP hiện dòng khóa, có thời gian mở khóa.', 'VIP content shows a lock line with an unlock time.')], [4, L('Lời mời nâng cấp nêu lợi ích cụ thể.', 'The upgrade invitation names a concrete benefit.')], [5, L('Hiệu suất của nhóm hiện ngay trong thông tin nhóm.', 'The group’s performance appears right in the group info.')]] },
             { id: 'vip', n: 2,
               title: L('Mở khóa VIP: cho thấy giá trị trước khi yêu cầu trả tiền', 'VIP unlock: show the value before asking for payment'),
@@ -373,7 +374,8 @@
               tradeoffs: [L('Mỗi thẻ cơ hội chỉ giữ bốn thông tin: Mua/Bán và giá, lợi nhuận kỳ vọng, thời gian nắm giữ, người đăng. Phần lý do và biểu đồ đẩy xuống trang chi tiết để lưới 4 cột vẫn đọc nhanh.', 'Each opportunity card keeps four facts: Buy/Sell and price, expected return, holding period, author. Rationale and charts live in the detail view so the 4-column grid stays scannable.'), L('Hai nút trên mỗi thẻ (Xem chi tiết, Đặt lệnh thử) làm thẻ nặng hơn, đổi lại người dùng đi từ khám phá đến hành động trong một chạm.', 'Two buttons per card (View details, Try an order) make the card heavier, in exchange for one tap from discovery to action.'), L('Cột bên phải (Nổi bật, Đề xuất) chiếm chỗ của lưới, đổi lại người dùng luôn thấy chuyên gia và phòng tín hiệu để tham gia.', 'The right rail (Featured, Suggested) takes space from the grid, in exchange for always showing experts and signal rooms to join.')],
               why: L('Người dùng so sánh chuyên gia bằng hiệu suất thật, và "Đặt lệnh thử" cho họ bước đầu tiên không rủi ro.', 'Users compare experts by real performance, and "Try an order" gives them a risk-free first step.'),
               edge: [L('Lợi nhuận kỳ vọng dương và âm khác màu', 'Positive and negative expected return differ in colour'), L('Kèo đang chạy và kèo đã đóng', 'Running and closed trades'), L('Nội dung bị khóa: "Tham gia cộng đồng để xem thêm"', 'Locked content: "Join the community to see more"'), L('Theo dõi và Tham gia là hai mức cam kết khác nhau', 'Follow and Join are two levels of commitment')],
-              media: { app: [{ src: 'fp-com-app-discover', cap: L('Khám phá cộng đồng trên app', 'Discover communities on app'), pins: [[51, 27, 1], [51, 53, 2]] }], web: [{ src: 'fp-disc-web-list', cap: L('Khám phá cơ hội đầu tư trên web', 'Discovering investment opportunities on web'), pins: [[8, 7.5, 1], [10, 24, 2], [15, 33, 3], [91, 20, 4]] }, { src: 'fp-disc-web-expert', cap: L('Hồ sơ chuyên gia', 'Expert profile'), pins: [[31, 26, 5], [31, 41, 6], [53, 32, 7], [31, 83, 8]] }, { src: 'fp-disc-web-detail', cap: L('Chi tiết cơ hội', 'Opportunity detail') }] },
+              media: { app: [{ src: 'fp-com-app-discover', cap: L('Khám phá cộng đồng trên app', 'Discover communities on app'), pins: [[5, 27, 1], [5, 46, 2]] }], web: [{ src: 'fp-disc-web-list', cap: L('Khám phá cơ hội đầu tư trên web', 'Discovering investment opportunities on web'), pins: [[8, 7.5, 1], [10, 24, 2], [15, 33, 3], [91, 20, 4]] }, { src: 'fp-disc-web-expert', cap: L('Hồ sơ chuyên gia', 'Expert profile'), pins: [[31, 26, 5], [31, 41, 6], [53, 32, 7], [31, 83, 8]] }, { src: 'fp-disc-web-detail', cap: L('Chi tiết cơ hội', 'Opportunity detail') }] },
+              notesApp: [[1, L('3 cách xem: Đề xuất, Nổi bật và Lãi/lỗ 30 ngày.', '3 views: Suggested, Featured and 30-day PnL.')], [2, L('Thẻ nhóm gom số thành viên, điểm đánh giá, trưởng nhóm và hiệu suất đầu tư.', 'A group card gathers members, rating, owner and investment performance.')]],
               notes: [[1, L('Ba cách sắp xếp: Admin chọn lọc, Mới nhất, Lãi nhất.', 'Three ways to sort: Admin picks, Newest, Best return.')], [2, L('Thẻ cơ hội: Mua/Bán, giá, lợi nhuận kỳ vọng và thời gian nắm giữ.', 'Opportunity card: Buy/Sell, price, expected return and holding period.')], [3, L('Đặt lệnh thử: bước hành động không rủi ro.', 'Try an order: a risk-free action step.')], [4, L('Cột Nổi bật và Đề xuất để khám phá chuyên gia và phòng tín hiệu.', 'Featured and Suggested rail to discover experts and signal rooms.')], [5, L('Tỷ lệ thắng, lãi/lỗ 30 ngày và số người theo dõi gom trong một dải.', 'Win rate, 30-day PnL and followers gathered in one strip.')], [6, L('Hiệu suất của chuyên gia so với VN-INDEX.', 'The expert’s performance against VN-INDEX.')], [7, L('Các kèo đang chạy, chuyển được sang Kèo đã đóng.', 'Running trades, switchable to closed trades.')], [8, L('CTA tham gia cộng đồng ở cuối cột thông tin.', 'A join-community CTA at the bottom of the info column.')]] }
           ] },
         { id: 'system', label: L('Hệ thống, bàn giao và kiểm soát chất lượng', 'System, handoff and quality control'),
@@ -420,7 +422,7 @@
             [L('Làm onsite', 'Working onsite'), L('Thiết kế, phản hồi và bàn giao diễn ra trong cùng đội dự án, theo tiến độ chặt.', 'Design, feedback and handoff happen inside the project team, on a tight schedule.')]
           ] },
         { id: 'insights', label: L('Phát hiện chính', 'Key insights'),
-          h: L('Bốn phát hiện dẫn đến bốn quyết định thiết kế', 'Four insights, four design decisions'),
+          h: L('4 phát hiện dẫn đến 4 quyết định thiết kế', '4 insights, 4 design decisions'),
           insights: [
             [L('Nhà đầu tư quét bằng màu trước khi đọc số.', 'Investors scan by colour before reading numbers.'), L('Màu theo trạng thái giá, ô được tô khi có khớp lệnh.', 'Colour by price state, with cells highlighted on a match.')],
             [L('Người mới cần dẫn dắt, người chuyên cần tốc độ.', 'Newcomers need guidance, pros need speed.'), L('Hai chế độ Cơ bản và Nâng cao, cùng bước hướng dẫn công cụ nhanh.', 'Basic and Advanced modes, plus a quick-tools tour.')],
@@ -428,7 +430,7 @@
             [L('Phải nhìn toàn thị trường trước khi chọn mã.', 'The whole market has to be seen before picking a ticker.'), L('Bản đồ nhiệt theo mức tăng giảm của từng mã.', 'A heat map of each ticker’s move.')]
           ] },
         { id: 'decisions', label: L('Quyết định thiết kế', 'Key decisions'),
-          h: L('Ba quyết định lớn của bảng giá, mỗi quyết định có đánh đổi và lý do chọn', 'Three big decisions on the price board, each with trade-offs and rationale'),
+          h: L('3 quyết định lớn của bảng giá, mỗi quyết định có đánh đổi và lý do chọn', '3 big decisions on the price board, each with trade-offs and rationale'),
           flows: [
             { id: 'board', n: 1,
               title: L('Bảng giá nâng cao: quét hàng trăm mã bằng màu và nhóm cột', 'Advanced price board: scan hundreds of tickers by colour and column groups'),
@@ -439,7 +441,7 @@
               media: { web: [{ src: 'vcbs-order', cap: L('Bảng giá nâng cao với 3 bước giá và đặt lệnh', 'Advanced board with 3 price levels and ordering'), pins: [[36.5, 3, 1], [34, 16, 2], [26, 32, 3], [47, 37, 4], [82.8, 32, 5], [96.6, 32, 6]] }] },
               notes: [[1, L('Thông báo phiên ATO có đếm ngược, đặt đúng nơi mắt người dùng hay nhìn.', 'The ATO notice has a countdown, placed where users look.')], [2, L('Dải chỉ số thị trường luôn hiện ở đầu.', 'The market-index strip is always on top.')], [3, L('Bộ lọc sàn và danh mục nằm ngay trên bảng.', 'Exchange and watchlist filters sit right above the board.')], [4, L('Nhóm cột Bên mua, Khớp lệnh, Bên bán giúp đọc theo ba vùng.', 'Column groups Buy side, Matched and Sell side let users read in three zones.')], [5, L('Chuyển Nâng cao và Cơ bản ngay trên thanh công cụ.', 'Switch Advanced and Basic right on the toolbar.')], [6, L('ĐẶT LỆNH là nút nhấn mạnh duy nhất trên thanh công cụ.', 'ORDER is the only emphasised button on the toolbar.')]] },
             { id: 'basic', n: 2,
-              title: L('Hai chế độ Cơ bản và Nâng cao: một bảng giá cho hai kiểu nhà đầu tư', 'Basic and Advanced modes: one board for two kinds of investor'),
+              title: L('2 chế độ Cơ bản và Nâng cao: một bảng giá cho 2 kiểu nhà đầu tư', 'Basic and Advanced modes: one board for 2 kinds of investor'),
               problem: L('Người mới cần thấy mã, giá, khối lượng và vài chỉ số cơ bản. Người chuyên cần đủ cột. Một bảng cho cả hai nhóm thì hoặc quá nặng hoặc quá thiếu.', 'Newcomers need ticker, price, volume and a few basics. Pros need every column. One board for both is either too heavy or too thin.'),
               tradeoffs: [L('Thêm một công tắc chế độ làm thêm một lựa chọn, đổi lại mỗi nhóm có một bảng đúng với nhu cầu.', 'A mode switch adds one more choice, in exchange for a board that fits each group.'), L('Chế độ Cơ bản thay cột giá mua bán bằng các chỉ số cơ bản (P/E, P/B, ROA, ROE) để người mới đánh giá được mã.', 'Basic mode swaps bid/ask columns for fundamentals (P/E, P/B, ROA, ROE) so newcomers can judge a ticker.')],
               why: L('Người mới không bị ngợp, người chuyên không mất công cụ, và cả hai dùng chung một hệ thống.', 'Newcomers are not overwhelmed, pros lose no tool, and both share one system.'),
@@ -456,7 +458,7 @@
               notes: [[1, L('Bản đồ nhiệt: màu và độ đậm theo mức tăng giảm.', 'Heat map: colour and intensity by the move.')], [2, L('Hướng dẫn 4 bước giới thiệu các công cụ hỗ trợ nhanh.', 'A 4-step tour introduces the quick-support tools.')], [3, L('Bỏ qua, Quay lại hoặc Bắt đầu sử dụng.', 'Skip, Back or Start using.')]] }
           ] },
         { id: 'system', label: L('Hệ thống, bàn giao và kiểm soát chất lượng', 'System, handoff and quality control'),
-          h: L('Một Design System cho toàn bộ web giao dịch, bàn giao trực tiếp tại đội dự án', 'One Design System for the whole trading web, handed off directly inside the project team'),
+          h: L('Design System cho toàn bộ web giao dịch, bàn giao trực tiếp tại đội dự án', 'A Design System for the whole trading web, handed off directly inside the project team'),
           cards: [
             [L('Design System', 'Design System'), L('Bộ component cho toàn bộ web giao dịch: bảng, bộ lọc, nút, tooltip và các trạng thái.', 'A component set for the whole trading web: table, filters, buttons, tooltips and their states.')],
             [L('Màu ngữ nghĩa', 'Semantic colour'), L('Bảng màu trạng thái giá được định nghĩa một lần và dùng nhất quán trên mọi màn hình.', 'The price-state palette is defined once and used consistently across screens.')],
@@ -474,128 +476,215 @@
     /* ---------------------------------------------------------------- EMR */
     'emr-vinmec': {
       v: 2,
+      tight: 1,   // luồng gọn: 'Vì sao' nằm chung cột với 'Vấn đề'
       focus: L('Bệnh án điện tử', 'Electronic record'),
-      value: L('Bệnh án điện tử giúp bác sĩ và điều dưỡng Vinmec thay hồ sơ giấy bằng một hệ thống nhanh và ít sai sót.', 'The electronic record helps Vinmec doctors and nurses replace paper files with a fast, low-error system.'),
-      summary: L('Tôi là designer duy nhất của hệ thống Bệnh án điện tử số hóa hồ sơ giấy cho bác sĩ: chuyển yêu cầu từ BA thành thiết kế, bàn giao dev và phối hợp tester kiểm tra lỗi.', 'I was the sole designer of the Electronic Medical Record system that digitises paper records for doctors: turning BA requirements into designs, handing off to dev and working with testers to verify bugs.'),
-      meta: [L('UX/UI Designer (onsite)', 'UX/UI Designer (onsite)'), L('BA, Dev, Tester, Marketing', 'BA, Dev, Testers, Marketing'), L('06/2023 đến 12/2023', 'Jun 2023 to Dec 2023'), L('Hệ thống nội bộ (Web 1440px)', 'Internal system (Web 1440px)')],
+      value: L('Bệnh án điện tử để bác sĩ và điều dưỡng Vinmec tìm người bệnh, chỉ định dịch vụ, theo dõi và trả kết quả trên một hệ thống.', 'An electronic medical record for Vinmec doctors and nurses to find a patient, order services, then follow and return results in one system.'),
+      summary: L('Tôi là designer duy nhất của hệ thống Bệnh án điện tử cho bác sĩ và điều dưỡng Vinmec: chuyển yêu cầu từ BA thành thiết kế, bàn giao dev và phối hợp tester kiểm tra lỗi.', 'I was the sole designer of the Electronic Medical Record system for Vinmec doctors and nurses: turning BA requirements into designs, handing off to dev and working with testers to verify bugs.'),
+      meta: [L('UX/UI Designer (onsite)', 'UX/UI Designer (onsite)'), L('BA, Dev, Tester', 'BA, Dev, Testers'), L('06/2023 đến 12/2023', 'Jun 2023 to Dec 2023'), L('Dashboard nội bộ, khung chính 1440px', 'Internal dashboard, main frame 1440px')],
       highlights: [
-        L('Số hóa 100% luồng quản lý bệnh án cốt lõi, thay quy trình lưu trữ và tra cứu hồ sơ giấy.', 'Digitised 100% of the core medical-record flow, replacing paper storage and lookup.'),
-        L('Các phân hệ hoàn thiện chính: Đăng nhập & chọn khu vực làm việc, Danh sách bệnh nhân, Chỉ định dịch vụ, Hồ sơ bệnh nhân (Profile).', 'Core completed modules: Login & workspace selection, Patient list, Service orders and Patient profile.'),
-        L('Design System quy mô lớn (Style Guide, Component, System Icons, Illustration) và quy trình UI QA sau bàn giao.', 'A large-scale Design System (Style Guide, Components, System Icons, Illustrations) and a UI QA process after handoff.')
+        L('Thiết kế các luồng bệnh án cốt lõi: tìm người bệnh, chỉ định dịch vụ, theo dõi từng chỉ định, trả kết quả thăm dò chức năng và hồ sơ bệnh nhân.', 'Designed the core record flows: finding the patient, ordering services, following each order, returning functional test results and the patient profile.'),
+        L('Đặt an toàn người bệnh lên trước: họ tên, PID và nhãn dị ứng nằm ở banner đầu trang, kể cả khi banner thu gọn.', 'Patient safety first: name, PID and allergy label sit in the banner at the top, even when it is collapsed.'),
+        L('Design System dùng chung với 49 bộ component, 262 biến thể, và quy trình UI QA sau bàn giao.', 'A shared Design System with 49 component sets and 262 variants, and a UI QA process after handoff.')
       ],
-      keys: [['100%', L('luồng cốt lõi được số hóa', 'of the core flow digitised')]],
+      keys: [['4', L('phân hệ đã thiết kế', 'modules designed')], ['8', L('trạng thái khám trong một danh sách', 'visit statuses in one list')], ['1', L('designer phụ trách toàn bộ', 'designer covering everything')]],
+      /* giao diện thật không công khai (NDA): đầu trang là sơ đồ luồng, vẽ bằng HTML để đọc được trên điện thoại */
+      heroFlow: {
+        steps: [
+          [L('Đăng nhập', 'Sign in'), L('Tài khoản AD, chọn cơ sở và khoa làm việc', 'AD account, pick a facility and department')],
+          [L('Tìm người bệnh', 'Find the patient'), L('Nhập PID, đối chiếu lượt khám đang mở', 'Enter the PID, check the open visit')],
+          [L('Chọn dịch vụ', 'Pick services'), L('Xem cảnh báo, khai phiếu giải phẫu bệnh, vi sinh', 'See alerts, fill in pathology and microbiology forms')],
+          [L('Xác nhận chỉ định', 'Confirm the order'), L('Xem lại tổng tiền, biết dịch vụ nào gửi thất bại', 'Check the total, see which services failed')],
+          [L('Theo dõi, trả kết quả', 'Follow and return results'), L('6 trạng thái, trả kết quả thăm dò chức năng', '6 statuses, functional test results')]
+        ],
+        pin: L('Banner đầu trang khi chỉ định và xem hồ sơ', 'Banner at the top while ordering and reviewing'),
+        chips: [L('Dị ứng', 'Allergy'), L('Ngoại trú phức tạp', 'Complex outpatient'), L('Nguy cơ ngã', 'Fall risk'), L('Sinh hiệu', 'Vital signs')],
+        note: L('Thiết kế UI chính được bảo mật. Các màn hình trong trang này là wireframe vẽ lại, dùng dữ liệu giả lập.', 'The main UI design is confidential. The screens on this page are redrawn wireframes with mock data.')
+      },
       sections: [
         { id: 'problem', label: L('Bài toán và ràng buộc', 'Problem and constraints'),
           h: L('Bác sĩ làm việc dưới áp lực thời gian, nên hệ thống bệnh án phải nhanh, rõ và khó nhầm', 'Doctors work under time pressure, so a records system must be fast, clear and hard to get wrong'),
+          p: [L('Theo sitemap, hệ thống gồm đăng nhập, danh sách bệnh nhân, chỉ định dịch vụ, hồ sơ bệnh nhân, kê đơn thuốc và kho hồ sơ bệnh án. Case này trình bày bốn phần đầu. Hai phần cuối mới dừng ở tài liệu BA nên tôi không trình bày chi tiết.', 'The sitemap covers sign-in, patient list, service orders, patient profile, prescriptions and the record archive. This case covers the first four. The last two had only reached BA documents, so I do not detail them here.')],
           split: [
-            [L('Nỗi đau người dùng', 'User pain'), [L('Hồ sơ giấy nằm rải rác, khó tìm lại khi cần.', 'Paper records are scattered and hard to find again.'), L('Tra cứu và lưu trữ tốn thời gian của đội ngũ y tế.', 'Storing and looking up records costs the medical team time.'), L('Một thao tác nhầm trong y tế có hệ quả lớn.', 'A wrong action in healthcare has big consequences.')]],
-            [L('Mục tiêu vận hành', 'Operational goals'), [L('Số hóa toàn bộ luồng quản lý bệnh án cốt lõi.', 'Digitise the entire core medical-record flow.'), L('Rút ngắn thời gian bàn giao thiết kế cho dev.', 'Shorten design-to-dev handoff time.'), L('Kiểm soát giao diện trước khi vận hành nội bộ.', 'Control the interface before internal rollout.')]]
+            [L('Nỗi đau người dùng', 'User pain'), [L('Nhiều ca khám cùng lúc, khó thấy ngay ca nào đang chờ gì.', 'Many visits at once, hard to see which one is waiting for what.'), L('Dễ chọn nhầm người bệnh hoặc bỏ sót cảnh báo khi chỉ định.', 'Easy to pick the wrong patient or miss an alert while ordering.'), L('Một phiếu chỉ định đi qua nhiều khoa, khó biết từng dịch vụ đã đến đâu.', 'One order passes through several departments, so it is hard to tell where each service stands.')]],
+            [L('Mục tiêu vận hành', 'Operational goals'), [L('Số hóa các luồng bệnh án cốt lõi.', 'Digitise the core medical-record flows.'), L('Rút ngắn thời gian bàn giao thiết kế cho dev.', 'Shorten design-to-dev handoff time.'), L('Kiểm soát giao diện trước khi vận hành nội bộ.', 'Control the interface before internal rollout.')]]
           ],
           cards: [
             [L('Một designer duy nhất', 'A sole designer'), L('Mọi màn hình và luồng ngoại lệ phải nhất quán mà không có người review thiết kế khác.', 'Every screen and exception flow must stay consistent without another design reviewer.')],
-            [L('Yêu cầu đến từ BA', 'Requirements come from the BA'), L('Thiết kế phải bám yêu cầu nghiệp vụ, đồng thời theo brand guideline của Marketing.', 'Design must follow business requirements while respecting Marketing’s brand guideline.')],
+            [L('Yêu cầu đến từ BA', 'Requirements come from the BA'), L('Thiết kế phải bám yêu cầu nghiệp vụ, đồng thời giữ nhận diện gốc của Vinmec.', 'Design must follow business requirements while keeping Vinmec’s original brand identity.')],
             [L('Người dùng bận', 'Busy users'), L('Luồng thao tác phải ngắn, ít sai sót, đọc được trong vài giây.', 'Flows have to be short, low on errors and readable in seconds.')],
-            [L('Dữ liệu nhạy cảm', 'Sensitive data'), L('Dự án nội bộ, nên không có hình ảnh công khai.', 'An internal project, so no public visuals.')]
+            [L('Dữ liệu dự án', 'Project data'), L('Dự án nội bộ, nên không có hình ảnh công khai.', 'An internal project, so no public visuals.')]
           ] },
         { id: 'insights', label: L('Phát hiện chính', 'Key insights'),
-          h: L('Ba phát hiện từ phân tích nghiệp vụ cùng BA', 'Three findings from business analysis with the BA'),
+          h: L('3 phát hiện từ phân tích nghiệp vụ cùng BA', '3 findings from business analysis with the BA'),
           insights: [
-            [L('Bác sĩ cần nắm trạng thái cả ca khám và tìm đúng bệnh nhân trước khi thao tác.', 'Doctors need a quick pulse on the whole shift and the right patient before acting.'), L('Trang Danh sách bệnh nhân kết hợp biểu đồ tổng quan 8 trạng thái, lọc nhanh và hai chế độ xem Thẻ/Bảng.', 'The Patient list pairs an 8-status overview donut, quick filters and Card/Table view modes.')],
-            [L('Chỉ định dịch vụ vừa phải nhanh vừa không được mất cảnh báo sinh hiệu hay dị ứng.', 'Service ordering has to be fast without ever hiding allergy alerts or vital signs.'), L('Banner bệnh nhân có thể thu gọn luôn gắn đầu trang, kèm tab Thường dùng và nhãn tách luồng chuyên sâu (GPB, VS).', 'A collapsible patient banner stays pinned on top, paired with a Frequently Used tab and specialised tags (GPB, VS).')],
-            [L('Hồ sơ bệnh nhân có quá nhiều trường hành chính và phân nhóm OH dễ gây rối mắt.', 'Patient profiles carry dense administrative fields and OH tags that easily clutter the screen.'), L('Tách 3 tab, hỗ trợ sửa trực tiếp BHYT tại chỗ và đẩy thông tin phụ (cá nhân/cơ quan) vào popover khi di chuột.', 'Split into 3 tabs, support inline insurance editing and move secondary contact details into hover popovers.')]
+            [L('Bác sĩ cần nắm trạng thái cả ca khám và tìm đúng bệnh nhân trước khi thao tác.', 'Doctors need a quick pulse on the whole shift and the right patient before acting.'), L('Biểu đồ 8 trạng thái, bộ lọc nhanh, xem dạng thẻ hoặc dạng bảng.', 'An 8-status chart, quick filters, and a card or table view.')],
+            [L('Chỉ định dịch vụ vừa phải nhanh vừa không được mất cảnh báo dị ứng.', 'Service ordering has to be fast without losing the allergy alert.'), L('Banner đầu trang luôn giữ nhãn dị ứng. Tab Thường dùng và nhãn GPB, VS giúp chọn nhanh mà không sót phiếu.', 'The top banner always keeps the allergy label. The Frequent tab and GPB/VS badges speed up picking without missing a form.')],
+            [L('Hồ sơ bệnh nhân có quá nhiều trường hành chính, dễ gây rối mắt.', 'Patient profiles carry too many administrative fields and clutter easily.'), L('Tách 3 tabs và cho sửa thẻ BHYT ngay tại chỗ.', 'Split into 3 tabs, with the insurance card edited in place.')]
           ] },
+        { id: 'safety', nav: L('An toàn người bệnh', 'Patient safety'), label: L('An toàn người bệnh', 'Patient safety'),
+          h: L('8 rủi ro trong luồng khám và cách giao diện giảm từng cái', '8 risks in the clinical flow and how the interface reduces each one'),
+          p: [L('Nhãn và tooltip chỉ nhắc bác sĩ, không khóa thao tác. Vì vậy cột cuối ghi rõ giao diện đang kiểm tra, nhắc hay giúp khôi phục.', 'Labels and tooltips remind doctors, they do not lock an action. So the last column states whether the interface checks, reminds or helps recover.')],
+          tables: [{ cls: 'stack', head: [L('Rủi ro', 'Risk'), L('Xảy ra ở đâu', 'Where it happens'), L('Giao diện hỗ trợ thế nào', 'How the interface helps')], rows: [
+            [L('Nhầm người bệnh', 'Wrong patient'), L('Tìm hoặc thêm bệnh nhân', 'Finding or adding a patient'), L('Kiểm tra: nhập PID thì hiện ngày sinh, địa chỉ và lượt khám để đối chiếu.', 'Checks: entering a PID shows the date of birth, address and visit to compare.')],
+            [L('Bỏ sót dị ứng, nguy cơ ngã', 'Missed allergy or fall risk'), L('Chỉ định dịch vụ', 'Ordering services'), L('Nhắc: nhãn nằm trong banner đầu trang, thu gọn vẫn còn, và không trôi đi khi cuộn danh sách dịch vụ.', 'Reminds: labels sit in the top banner, stay when it collapses, and do not scroll away with the service list.')],
+            [L('Đọc nhầm sinh hiệu', 'Misread vital signs'), L('Dải sinh hiệu', 'Vital-signs strip'), L('Nhắc: tooltip ghi ngưỡng huyết áp 90–140 | 60–90 ngay tại số đo.', 'Reminds: a tooltip gives the blood-pressure range, 90–140 | 60–90, right at the reading.')],
+            [L('Thiếu phiếu chuyên môn', 'Missing specialist form'), L('Chọn xét nghiệm', 'Picking lab tests'), L('Nhắc: nhãn GPB và VS báo trước dịch vụ nào cần khai phiếu. Kiểm tra: nút Đồng ý của phiếu khóa đến khi điền đủ.', 'Reminds: GPB and VS badges flag which services need a form. Checks: the form’s Confirm button stays disabled until it is complete.')],
+            [L('Chỉ định trùng', 'Duplicate order'), L('Chọn dịch vụ', 'Picking services'), L('Nhắc: biểu tượng vàng cạnh dịch vụ cho biết ai đã chỉ định và lúc nào.', 'Reminds: a yellow icon next to the service says who already ordered it and when.')],
+            [L('Gửi thiếu mà không biết', 'Part of an order fails unnoticed'), L('Xác nhận chỉ định', 'Confirming the order'), L('Kiểm tra: nút Xác nhận ghi số dịch vụ sẽ gửi. Gửi xong báo rõ bao nhiêu thành công, bao nhiêu thất bại.', 'Checks: the Confirm button carries the number of services. After sending, a message says how many succeeded and how many failed.')],
+            [L('Mất chỉ định đang làm dở', 'Losing an unfinished order'), L('Chưa hoàn thiện được ngay', 'The order cannot be finished yet'), L('Khôi phục: bản nháp có tên, ghi chú và giờ tạo, bấm Chọn là lấy lại danh sách.', 'Recovers: a draft has a name, note and time, and one click brings the list back.')],
+            [L('Trả kết quả nhầm người', 'Result given to the wrong patient'), L('Trả kết quả', 'Returning results'), L('Nhắc: PID, họ tên, giới tính, ngày sinh và bác sĩ chỉ định đứng đầu màn nhập kết quả.', 'Reminds: PID, name, sex, date of birth and the ordering doctor head the result form.')]
+          ] }] },
+        { id: 'rules', nav: L('Nghiệp vụ', 'Business rules'), label: L('Quy tắc nghiệp vụ', 'Business rules'),
+          h: L('Một phiếu chỉ định đi qua nhiều khoa, nên mỗi dịch vụ có trạng thái và cảnh báo riêng', 'One order passes through several departments, so every service has its own status and alerts'),
+          p: [L('Lịch sử chỉ định theo dõi từng dịch vụ thay vì cả phiếu. Trong cùng một phiếu, dịch vụ này đã có kết quả thì dịch vụ khác vẫn có thể chưa thanh toán hoặc bị từ chối mẫu.', 'Order history tracks each service rather than the whole order. Within one order, one service can already have a result while another is still unpaid or had its sample rejected.')],
+          life: { title: L('6 trạng thái của một dịch vụ', '6 statuses of a service'), steps: [
+            [L('Đã chỉ định', 'Ordered'), L('Bác sĩ đã gửi', 'Sent by the doctor')],
+            [L('Đã thanh toán', 'Paid'), L('Đã thu viện phí', 'Fee collected')],
+            [L('Đã lấy mẫu', 'Sample taken'), L('Mẫu lấy từ người bệnh', 'Collected from the patient')],
+            [L('Đang thực hiện', 'In progress'), L('Dịch vụ đang được làm', 'Service being performed')],
+            [L('Đã có kết quả', 'Result ready'), L('Đọc được kết quả', 'Result can be read')]
+          ], off: [L('Từ chối mẫu', 'Sample rejected'), L('Nhánh rẽ sau bước lấy mẫu, hiện nhãn đỏ ngay trên dịch vụ đó.', 'A branch after sampling, shown as a red label on that service.')] },
+          tables: [{ cls: 'stack', title: L('Ai vào được đâu, ai làm gì', 'Who can go where, and who does what'), head: [L('Ai', 'Who'), L('Giao diện xử lý thế nào', 'How the interface handles it')], rows: [
+            [L('Mọi tài khoản', 'Every account'), L('Đăng nhập bằng tài khoản AD của chính mình. Tài khoản bị khóa có màn báo riêng.', 'People sign in with their own AD account. A locked account gets its own screen.')],
+            [L('Người làm ở nhiều nơi', 'People working in several places'), L('Danh sách cơ sở và khoa theo từng tài khoản. Chọn nơi làm việc rồi mới vào danh sách bệnh nhân.', 'The facility and department list depends on the account. They choose a workspace before reaching the patient list.')],
+            [L('Bác sĩ', 'Doctors'), L('Chỉ định dịch vụ, nhập và trả kết quả thăm dò chức năng.', 'Order services, then enter and return functional test results.')],
+            [L('Điều dưỡng', 'Nurses'), L('Ghi người thực hiện và khu vực thực hiện của từng dịch vụ.', 'Record who performed each service and where.')],
+            [L('Người xem lại sau', 'Anyone checking later'), L('Mỗi chỉ định ghi rõ ai chỉ định, ai hoàn thành và lúc nào. Kết quả đã trả mở ở bản chỉ đọc.', 'Every order shows who ordered it, who completed it and when. A returned result opens as read only.')]
+          ] }, { cls: 'stack', title: L('Các quy tắc đã đưa vào giao diện', 'Rules built into the interface'), head: [L('Tình huống', 'Situation'), L('Giao diện xử lý thế nào', 'How the interface handles it')], rows: [
+            [L('Dịch vụ chưa dùng được', 'Service not available yet'), L('Cảnh báo nêu đúng lý do: chưa thiết lập cho bệnh viện này, chưa có giá, thiếu GL Account hoặc thiếu Cost Center.', 'The alert names the exact reason: not set up for this hospital, no price, no GL Account or no Cost Center.')],
+            [L('BHYT có thể không chi trả', 'Insurance may not cover it'), L('Dòng chữ đỏ dưới dịch vụ trong danh sách đã chọn, kèm đường dẫn xem chi tiết.', 'A red line under the service in the selected list, with a link to the details.')],
+            [L('Giá sắp thay đổi', 'Price about to change'), L('Ghi giá mới và ngày bắt đầu áp dụng ngay dưới dịch vụ.', 'The new price and its start date appear right under the service.')],
+            [L('Phiếu chuyên môn', 'Specialist forms'), L('Giải phẫu bệnh có năm loại phiếu, mỗi loại chỉ hiện các trường của mình. Vi sinh hỏi loại mẫu và nhóm phân tầng kháng sinh, kèm hướng dẫn chọn ngay trong phiếu.', 'Pathology has five form types, each showing only its own fields. Microbiology asks for the sample type and the antibiotic-risk group, with guidance inside the form.')],
+            [L('Gói dịch vụ cá nhân', 'Personal order sets'), L('Chia sẻ được cho đồng nghiệp. Báo khi mã gói đã tồn tại hoặc dịch vụ đã có trong gói.', 'Can be shared with colleagues. Warns when a set code exists or a service is already in the set.')],
+            [L('Khóa hồ sơ sau 24 giờ', 'Record locks after 24 hours'), L('Quy tắc hiện ngay ở trang đầu: tính từ lúc tiếp nhận, hoặc từ giờ hẹn trả kết quả nếu còn chờ cận lâm sàng.', 'The rule is shown on the first page: counted from admission, or from the result appointment when tests are still pending.')]
+          ] }] },
         { id: 'decisions', label: L('Quyết định thiết kế', 'Key decisions'),
-          h: L('Ba luồng cốt lõi đã hoàn thiện trên hệ thống', 'The three core completed flows of the system'),
+          h: L('5 luồng chính, từ chọn khu vực làm việc đến hồ sơ bệnh nhân', '5 main flows, from choosing a workspace to the patient profile'),
           flows: [
-            { id: 'patients', n: 1, title: L('Danh sách bệnh nhân: quét nhanh hàng trăm ca khám với hai chế độ xem', 'Patient list: scan hundreds of visits fast with two view modes'),
-              problem: L('Bác sĩ mở hệ thống để theo dõi toàn bộ ca khám và chọn đúng bệnh nhân cần xử lý. Nếu tìm chậm hoặc nhầm hồ sơ, mọi bước sau đều có rủi ro.', 'Doctors open the system to monitor the whole shift and pick the right patient. If lookup is slow or the record is wrong, every clinical step after it carries risk.'),
+            { id: 'workspace', n: 1, title: L('Chọn khu vực làm việc: vào đúng khoa trước khi mở hồ sơ', 'Choosing a workspace: be in the right department before opening a record'),
+              problem: L('Một tài khoản có thể làm việc ở nhiều cơ sở và nhiều khoa. Vào nhầm khoa thì danh sách bệnh nhân và nơi chỉ định đều sai theo.', 'One account can work in several facilities and departments. Sign in to the wrong one and the patient list and the ordering department are wrong too.'),
               tradeoffs: [
-                L('Thiết kế hai chế độ hiển thị Dạng Thẻ và Dạng Bảng, kèm thanh điều hướng trái có thể thu gọn/mở rộng. Đổi lại phải duy trì hai layout song song trên màn 1440px, nhưng mỗi bác sĩ chọn được cách quét phù hợp với thói quen.', 'Designed both Card and Table views alongside a collapsible left sidebar. Maintaining two parallel layouts on 1440px adds effort, but lets each doctor scan in the format they prefer.'),
-                L('Đặt biểu đồ donut tổng quan 8 trạng thái khám (Đang khám, Chờ khám, Hoàn thành, Nhập nội trú, Chuyển viện, Chuyển cấp cứu, Chuyển khoa, Không khám) ngay cạnh khung Quy tắc chung ở đầu trang, chấp nhận chiếm một phần chiều dọc để bác sĩ nhìn là nắm được khối lượng ca.', 'Placed an 8-status donut chart (In progress, Waiting, Completed, Inpatient, Transferred, Emergency, Dept transfer, No-show) next to a General Rules panel at the top, trading vertical space for instant shift visibility.')
+                L('Chọn cơ sở và khoa là một bước riêng sau khi đăng nhập. Thêm một lần bấm, đổi lại mọi chỉ định về sau đều ghi đúng nơi chỉ định.', 'Choosing the facility and department is its own step after sign-in. It adds a click, but every later order carries the right department.'),
+                L('Mã loại hình khám đứng trước tên khoa: OPD là ngoại trú, IPD là nội trú, ED là cấp cứu. Dòng chữ dài hơn, đổi lại không lẫn hai khoa trùng tên.', 'The care-type code comes before the department: OPD for outpatient, IPD for inpatient, ED for emergency. Lines get longer, but two departments with the same name are not confused.')
               ],
-              why: L('Bác sĩ nắm ngay bức tranh ca khám, lọc nhanh theo Trạng thái, Khoảng ngày, Khoa/Phòng, Bác sĩ dưới dạng filter tag, và định danh chuẩn bằng cặp PID + mã lượt khám.', 'Doctors see the shift at a glance, filter quickly by Status, Date range, Department and Doctor via removable filter tags, and identify patients accurately by PID + visit code.'),
-              edge: [
-                L('Thêm bệnh nhân ngay tại trang qua modal nhập PID: đầy đủ trạng thái mặc định, đang điền, đã tìm thấy hồ sơ và lỗi "PID không chính xác"', 'Add patient modal by PID: covers default, typing, matched preview and "Invalid PID" error states'),
-                L('Đăng nhập phân nhánh theo quyền: tài khoản có 1 khu vực làm việc đi thẳng, tài khoản nhiều khu vực có bước chọn cơ sở/khoa', 'Role-based workspace login: single-location accounts go straight in, multi-location accounts pick facility/department first'),
-                L('Phân biệt nhanh bệnh nhân VIP (biểu tượng kim cương) và 8 nhãn trạng thái màu riêng biệt', 'Quick visual markers for VIP patients (diamond icon) and 8 colour-coded visit statuses'),
-                L('Chọn khoảng ngày trực tiếp bằng lịch thả xuống và xóa nhanh từng thẻ lọc đang áp dụng', 'Inline date-range picker and one-click removal of active filter tags')
-              ],
-              media: { web: [{ src: L('emr-wf-patients-vi', 'emr-wf-patients'), cap: L('Sơ đồ wireframe kiến trúc Danh sách bệnh nhân (ẩn giao diện thật theo NDA)', 'Architectural wireframe of the Patient List flow (real UI redacted under NDA)'), pins: [[25.3, 22.2, 1], [90.1, 42.1, 2], [25, 47.1, 3], [56.7, 75, 4]] }] },
-              notes: [
-                [1, L('Biểu đồ donut tổng quan 8 trạng thái ca khám đặt cạnh khung Quy tắc chung.', '8-status shift overview donut paired with the General Rules panel.')],
-                [2, L('Chuyển nhanh giữa Dạng Thẻ và Dạng Bảng, kèm sidebar thu gọn trên khung 1440px.', 'Instant Card/Table view switcher paired with a collapsible sidebar on 1440px.')],
-                [3, L('Thẻ lọc đang áp dụng (Filter Tag Group) cho phép xóa nhanh từng điều kiện.', 'Active filter tags (Filter Tag Group) let doctors clear criteria in one click.')],
-                [4, L('Modal Thêm bệnh nhân bằng PID kèm đủ trạng thái lỗi và xem trước lịch sử khám.', 'Add-patient modal by PID covering validation errors and matched visit previews.')]
+              why: L('Cơ sở và khoa đã chọn hiện cạnh tài khoản ở góc trên mọi màn hình, nên luôn biết mình đang làm việc ở đâu.', 'The chosen facility and department stay next to the account at the top of every screen, so people always know where they are working.'),
+              media: { web: [
+                { src: L('emr-wf-workspace-vi', 'emr-wf-workspace'), cap: L('Wireframe vẽ lại Chọn khu vực làm việc, dữ liệu giả lập', 'Redrawn wireframe of choosing a workspace, with mock data'), pins: [[49.5, 32.7, 1], [85.8, 32.7, 2]] }
               ] },
-            { id: 'orders', n: 2, title: L('Chỉ định dịch vụ: giữ ngữ cảnh sinh hiệu và định tuyến luồng chuyên sâu', 'Service orders: keep vital-sign context visible and route specialised requisitions'),
-              problem: L('Chỉ định dịch vụ gắn liền với tình trạng lâm sàng của từng bệnh nhân và nhiều nhóm xét nghiệm đặc thù. Một nhầm lẫn nhỏ về dị ứng hay thiếu phiếu chuyên môn đều gây rủi ro và chậm trễ.', 'Service orders tie directly to a patient’s clinical state and specialised lab rules. Missing an allergy alert or a required pathology form causes clinical risk and delays.'),
-              tradeoffs: [
-                L('Ghim Banner thông tin bệnh nhân (có thể thu gọn) ở đầu trang với 3 nhãn cảnh báo lâm sàng nổi bật (Dị ứng, Ca bệnh ngoại trú phức tạp, Nguy cơ ngã) và dải sinh hiệu đầy đủ (chiều cao, cân nặng, huyết áp kèm tooltip ngưỡng chuẩn 90–140 | 60–90, mạch, SpO2, nhịp thở, nhiệt độ), đổi lại chiều cao vùng chọn dịch vụ ngắn hơn khi banner mở.', 'Pinned a collapsible Patient Banner at the top with three prominent clinical alerts (Allergy, Complex outpatient, Fall risk) and a full vital-signs strip (height, weight, blood pressure with a 90–140 | 60–90 normal-range tooltip, pulse, SpO2, respiration, temperature), trading vertical room when expanded.'),
-                L('Mở mặc định tab Thường dùng dạng lưới checkbox 3 cột (bên cạnh Tất cả, Gói chỉ định, Xét nghiệm, CĐHA, TDCN, Dịch vụ chung) và gắn nhãn màu GPB (Giải phẫu bệnh) / VS (Vi sinh) ngay trên từng dịch vụ để bác sĩ biết trước dịch vụ nào cần khai phiếu bổ sung.', 'Defaulted to a 3-column Frequently Used checkbox grid (alongside All, Order packages, Lab, Imaging, Functional diagnostics, General) with inline GPB (Pathology) and VS (Microbiology) badges so doctors know upfront which orders require extra forms.')
-              ],
-              why: L('Bác sĩ luôn thấy cảnh báo dị ứng và sinh hiệu ngay khi gõ Chẩn đoán/Lịch sử lâm sàng (bắt buộc, giới hạn 150 ký tự) và chọn nhanh dịch vụ quen thuộc mà không cần lục tìm nhiều cấp menu.', 'Doctors always see allergy alerts and vitals while entering the required Diagnosis/Clinical history (150-char limit) and picking routine orders without digging through nested menus.'),
-              edge: [
-                L('Khai phiếu chuyên biệt cho dịch vụ gắn nhãn GPB (Giải phẫu bệnh), VS (Vi sinh) và Radiology Procedure Plan', 'Dedicated requisition forms for GPB (Pathology), VS (Microbiology) and Radiology Procedure Plan'),
-                L('Lưu nháp chỉ định khi cần hoàn thiện sau mà không mất danh sách đã chọn', 'Save draft orders to finish later without losing selected services'),
-                L('Tạo gói cá nhân và sử dụng Danh sách gói được chia sẻ để tăng tốc các bộ chỉ định lặp lại', 'Create personal order sets and reuse Shared packages for recurring workflows'),
-                L('Liên kết trực tiếp Lịch sử chỉ định, Trả kết quả CĐHA, Trả kết quả TDCN và trang lỗi 404', 'Direct sub-navigation to Order history, Imaging/Functional results and a 404 fallback page')
-              ],
-              media: { web: [{ src: L('emr-wf-orders-vi', 'emr-wf-orders'), cap: L('Sơ đồ wireframe kiến trúc Chỉ định dịch vụ & định tuyến phiếu chuyên môn (NDA-safe)', 'Architectural wireframe of Service Orders & conditional requisition routing (NDA-safe)'), pins: [[40.8, 20.1, 1], [48.6, 31.5, 2], [42.4, 70.6, 3], [73.5, 88.5, 4]] }] },
               notes: [
-                [1, L('3 nhãn cảnh báo lâm sàng (Dị ứng, Ca bệnh phức tạp, Nguy cơ ngã) luôn nằm trên cùng.', 'Three clinical safety badges (Allergy, Complex outpatient, Fall risk) stay pinned on top.')],
-                [2, L('Dải sinh hiệu đầy đủ kèm tooltip ngưỡng huyết áp chuẩn (90–140 | 60–90) ngay tại nơi đọc.', 'Full vitals strip with an inline normal blood-pressure range tooltip (90–140 | 60–90).')],
-                [3, L('Lưới 3 cột tab Thường dùng gắn nhãn màu GPB / VS để báo trước dịch vụ cần khai phiếu riêng.', '3-column Frequently Used grid with colour-coded GPB / VS badges signalling extra forms.')],
-                [4, L('Tách nhánh luồng khai phiếu chuyên sâu, Lưu nháp và Gói chỉ định cá nhân / chia sẻ.', 'Conditional routing to Pathology/Microbiology forms, Save Draft and Personal/Shared sets.')]
+                [1, L('Danh sách cơ sở theo từng tài khoản. Người chỉ có một khu vực có màn riêng.', 'The facility list depends on the account. People with a single workspace get their own version.')],
+                [2, L('Tìm khoa theo tên, mỗi khoa có mã loại hình khám.', 'Search departments by name, each with its care-type code.')]
               ] },
-            { id: 'profile', n: 3, title: L('Hồ sơ bệnh nhân (Profile): gom thông tin định danh, BHYT và phân nhóm OH', 'Patient profile: organise identity, insurance and OH tags without clutter'),
-              problem: L('Hồ sơ hành chính và phân nhóm bệnh nhân theo chuẩn bệnh viện (OH) chứa rất nhiều trường dữ liệu (giấy tờ tùy thân, BHYT, liên hệ cá nhân/cơ quan, người nhà, tài chính), rất dễ biến thành một biểu mẫu dài khó đọc.', 'Hospital administrative records and OH patient classifications carry dozens of fields (IDs, insurance, personal/work contacts, relatives, financial info) that easily turn into an unreadable wall of inputs.'),
+            { id: 'patients', n: 2, title: L('Danh sách bệnh nhân: quét nhanh các ca khám với 2 chế độ xem', 'Patient list: scan visits fast with 2 view modes'),
+              problem: L('Bác sĩ phải theo dõi toàn bộ ca khám và chọn đúng người cần xử lý. Tìm chậm hoặc nhầm hồ sơ thì mọi bước sau đều có rủi ro.', 'Doctors follow the whole shift and must pick the right person. If lookup is slow or the record is wrong, every step after it carries risk.'),
               tradeoffs: [
-                L('Tái sử dụng đúng Banner bệnh nhân & sinh hiệu của màn Chỉ định dịch vụ, đồng thời tách nội dung thành 3 tab (Thông tin bệnh nhân, Thông tin người nhà, Financial) với các khối Identification, Contact và Personal Details rõ ràng.', 'Reused the exact Patient & Vitals Banner from Service Orders and split details into 3 tabs (Patient info, Relatives, Financial) with clear Identification, Contact and Personal sections.'),
-                L('Giữ giao diện gọn bằng cách ẩn chi tiết phụ (số CMT, ngày cấp/nơi cấp, SĐT/email/địa chỉ cá nhân và cơ quan) trong popover khi di chuột, và cho phép chỉnh sửa Bảo hiểm y tế trực tiếp tại chỗ (inline edit kèm nút Lưu/Hủy) thay vì mở trang sửa riêng.', 'Kept the screen airy by tucking secondary details (ID issue date/place, personal vs. work phone/email/address) into hover popovers, and enabled inline editing (Save/Cancel) for health insurance instead of a separate edit page.')
+                L('Có cả dạng thẻ và dạng bảng, vẽ lại ở bốn cỡ màn hình 1280, 1366, 1440 và 1920px. Tốn công duy trì hơn, đổi lại mỗi bác sĩ chọn được cách quét quen mắt.', 'Both a card and a table view, redrawn for four widths: 1280, 1366, 1440 and 1920px. More upkeep, but each doctor scans the way they are used to.'),
+                L('Biểu đồ 8 trạng thái khám đặt ở đầu trang. Chiếm một phần chiều dọc, đổi lại bác sĩ nhìn là nắm được khối lượng ca.', 'The 8-status chart sits at the top. It costs vertical space, but doctors read the workload at a glance.')
               ],
-              why: L('Nhân viên y tế tra cứu nhanh thông tin cần thiết và cập nhật BHYT ngay trên một màn hình mà không bị ngợp bởi hàng chục trường phụ.', 'Clinical staff scan key identity details and update insurance on a single screen without wading through dozens of secondary fields.'),
-              edge: [
-                L('Chỉnh sửa BHYT trực tiếp tại chỗ với ngày hết hạn và trạng thái Lưu / Hủy rõ ràng', 'Inline health-insurance editing with expiry date picker and clear Save / Cancel actions'),
-                L('Hiển thị nhiều thẻ phân nhóm theo OH (CareManager, Đái tháo đường ngoại trú, Hội viên tim mạch, NNN - foreign patient)', 'Multi-tag OH patient classification (CareManager, Outpatient diabetes, Cardiology member, NNN - foreign patient)'),
-                L('Popover phân tách thông tin cá nhân và cơ quan cho SĐT, email và địa chỉ mà không làm vỡ lưới 3 cột', 'Hover popovers separating personal and work phone, email and address without breaking the 3-column grid'),
-                L('Tách riêng tab Thông tin người nhà và Financial để dễ phân quyền hiển thị', 'Dedicated Relatives and Financial tabs to support role-based visibility')
-              ],
-              media: { web: [{ src: L('emr-wf-profile-vi', 'emr-wf-profile'), cap: L('Sơ đồ wireframe kiến trúc Hồ sơ bệnh nhân, sửa BHYT tại chỗ & popover (NDA-safe)', 'Architectural wireframe of Patient Profile, inline insurance edit & hover popovers (NDA-safe)'), pins: [[40, 20, 1], [65.8, 49.2, 2], [47.5, 58.6, 3], [35, 77.2, 4]] }] },
+              why: L('Mỗi thẻ có họ tên, giới tính, PID và mã lượt khám, nên bác sĩ đối chiếu được người bệnh trước khi mở hồ sơ.', 'Each card carries name, sex, PID and visit code, so doctors can check the patient before opening the record.'),
+              media: { web: [
+                { src: L('emr-wf-patients-vi', 'emr-wf-patients'), cap: L('Wireframe vẽ lại Danh sách bệnh nhân ở dạng thẻ, dữ liệu giả lập', 'Redrawn wireframe of the Patient list in card view, with mock data'), pins: L([[71.3, 11.3, 1], [89.2, 36.7, 2], [96, 43.2, 3]], [[71.3, 11.3, 1], [89.2, 36.7, 2], [88.8, 43.2, 3]]) },
+                { src: L('emr-wf-table-vi', 'emr-wf-table'), cap: L('Dạng bảng, mỗi ca khám một hàng', 'Table view, one visit per row') },
+                { src: L('emr-wf-add-vi', 'emr-wf-add'), cap: L('Thêm bệnh nhân bằng PID rồi chọn đúng lượt khám', 'Add a patient by PID, then pick the right visit'), pins: [[92.9, 34.2, 4]] }
+              ] },
               notes: [
-                [1, L('Tái sử dụng cùng component Banner bệnh nhân & sinh hiệu xuyên suốt các phân hệ.', 'Reuses the same Patient & Vitals Banner component consistently across modules.')],
-                [2, L('Chỉnh sửa Bảo hiểm y tế trực tiếp tại chỗ (Lưu / Hủy) không cần mở trang sửa riêng.', 'Inline health-insurance editing (Save / Cancel) without navigating away.')],
-                [3, L('Dải thẻ phân nhóm theo OH giúp nhận diện nhanh các nhóm bệnh nhân đặc thù.', 'OH classification tag strip surfaces key patient care cohorts at a glance.')],
-                [4, L('Popover khi di chuột tách thông tin cá nhân và cơ quan, giữ lưới 3 cột gọn mắt.', 'Hover popovers separate personal and work contact details, keeping the 3-column grid clean.')]
+                [1, L('Biểu đồ 8 trạng thái khám, cạnh khung Quy tắc chung.', '8-status chart next to the General rules panel.')],
+                [2, L('Chuyển nhanh giữa dạng thẻ và dạng bảng.', 'Switch between card and table views.')],
+                [3, L('Điều kiện lọc đang áp dụng, xóa được từng cái.', 'Active filters, each removable on its own.')],
+                [4, L('Nhập PID, đối chiếu hồ sơ rồi mới tiếp nhận.', 'Enter the PID and check the record before admitting.')]
+              ] },
+            { id: 'orders', n: 3, title: L('Chỉ định dịch vụ: thấy người bệnh, thấy cảnh báo và thấy mình sắp gửi gì', 'Service orders: see the patient, the alerts and exactly what is about to be sent'),
+              problem: L('Bác sĩ chọn nhiều dịch vụ một lúc. Bỏ sót dị ứng hoặc thiếu phiếu chuyên môn đều gây rủi ro và chậm trễ.', 'Doctors pick many services at once. Missing an allergy or a specialist form causes risk and delays.'),
+              tradeoffs: [
+                L('Banner bệnh nhân nằm đầu trang với ba nhãn cảnh báo và sinh hiệu. Banner chiếm chỗ của vùng chọn dịch vụ, nên có bản thu gọn: bỏ sinh hiệu, giữ họ tên, PID và nhãn.', 'The patient banner sits at the top with three alert labels and the vital signs. It takes room from the service picker, so a collapsed version drops the vitals but keeps the name, PID and labels.'),
+                L('Mở sẵn tab Thường dùng thay vì toàn bộ danh mục. Dịch vụ ít gặp phải tìm bằng mã hoặc tên, đổi lại dịch vụ hay dùng nằm ngay trước mắt.', 'Opens on the Frequent tab instead of the full catalogue. Rarer services have to be searched by code or name, but the common ones are right in front of the doctor.'),
+                L('Danh sách đã chọn mở ra bên phải thay cho một bước xem lại riêng. Lưới dịch vụ hẹp đi, đổi lại bác sĩ thấy cảnh báo và tổng tiền trong lúc chọn.', 'The selected list opens on the right instead of a separate review step. The service grid gets narrower, but doctors see alerts and the total while picking.')
+              ],
+              why: L('Gõ chẩn đoán, chọn dịch vụ và kiểm tra lại trên cùng một màn hình, nhãn dị ứng luôn ở phía trên.', 'Diagnosis, picking and checking happen on one screen, with the allergy label always above.'),
+              media: { web: [
+                { src: L('emr-wf-orders-vi', 'emr-wf-orders'), cap: L('Wireframe vẽ lại Chỉ định dịch vụ và danh sách đã chọn, dữ liệu giả lập', 'Redrawn wireframe of Service orders and the selected list, with mock data'), pins: L([[55.5, 14.7, 1], [61.5, 25.1, 2], [35.9, 55.7, 3], [71, 27.9, 4]], [[54, 14.7, 1], [63.1, 25.1, 2], [35.9, 54, 3], [71, 27.9, 4]]) },
+                { src: L('emr-wf-micro-vi', 'emr-wf-micro'), cap: L('Phiếu vi sinh, đang chọn loại mẫu', 'Microbiology form, choosing the sample type'), pins: [[39.7, 54, 5]] },
+                { src: L('emr-wf-history-vi', 'emr-wf-history'), cap: L('Gửi thành công một phần và 6 trạng thái dịch vụ', 'A partly successful order and the 6 service statuses'), pins: [[94.3, 11.6, 6]] }
+              ] },
+              notes: [
+                [1, L('Ba nhãn cảnh báo, còn nguyên khi banner thu gọn.', 'Three alert labels that stay when the banner collapses.')],
+                [2, L('Ngưỡng huyết áp (90–140 | 60–90) hiện ngay tại số đo.', 'The blood-pressure range (90–140 | 60–90) shows right at the reading.')],
+                [3, L('Nhãn GPB, VS báo trước dịch vụ cần khai phiếu.', 'GPB and VS badges flag services that need a form.')],
+                [4, L('Cảnh báo, giá và tổng tiền của các dịch vụ đã chọn.', 'Alerts, prices and the total for the selected services.')],
+                [5, L('Nút Đồng ý chỉ bấm được khi phiếu đủ thông tin.', 'Confirm unlocks only when the form is complete.')],
+                [6, L('Báo rõ bao nhiêu dịch vụ thành công, bao nhiêu thất bại.', 'States how many services went through and how many failed.')]
+              ] },
+            { id: 'results', n: 4, title: L('Trả kết quả thăm dò chức năng: một danh sách cho cả điều dưỡng và bác sĩ', 'Returning functional test results: one list for nurses and doctors'),
+              problem: L('Một dịch vụ thăm dò chức năng cần điều dưỡng thực hiện rồi bác sĩ trả kết quả. Không thấy ca nào đang chờ ai thì kết quả dễ bị bỏ sót.', 'A functional test is performed by a nurse and then returned by a doctor. If nobody can see who each case is waiting for, a result is easily missed.'),
+              tradeoffs: [
+                L('Hai vai trò chung một danh sách, mỗi bên một cột. Hàng cao hơn, đổi lại hai bên luôn nhìn cùng một tình trạng.', 'Both roles share one list, with a column each. Rows are taller, but both sides always see the same status.'),
+                L('Nhập kết quả trong hộp thoại ngay trên danh sách. Chỗ viết hẹp hơn, đổi lại đóng là về đúng chỗ đang làm.', 'Results are entered in a dialog on top of the list. There is less room to write, but closing it returns to the same spot.')
+              ],
+              why: L('PID, họ tên, giới tính, ngày sinh và bác sĩ chỉ định đứng đầu màn nhập, nên bác sĩ đối chiếu đúng người trước khi viết kết luận.', 'PID, name, sex, date of birth and the ordering doctor head the form, so the doctor checks the right person before writing the conclusion.'),
+              media: { web: [
+                { src: L('emr-wf-results-vi', 'emr-wf-results'), cap: L('Wireframe vẽ lại Trả kết quả thăm dò chức năng, dữ liệu giả lập', 'Redrawn wireframe of returning functional test results, with mock data'), pins: [[82.2, 22.6, 1]] },
+                { src: L('emr-wf-nurse-vi', 'emr-wf-nurse'), cap: L('Điều dưỡng ghi người thực hiện và khu vực', 'The nurse records who performed the test and where'), pins: [[92.9, 46, 2]] },
+                { src: L('emr-wf-form-vi', 'emr-wf-form'), cap: L('Bác sĩ nhập kết quả chẩn đoán', 'The doctor enters the diagnostic result'), pins: [[92.9, 13.6, 3], [49, 87.4, 4]] }
+              ] },
+              notes: [
+                [1, L('Mỗi vai trò một cột, nên nhìn là biết ca đang chờ điều dưỡng hay chờ bác sĩ.', 'One column per role, so it is clear whether a case is waiting for the nurse or the doctor.')],
+                [2, L('Điều dưỡng và khu vực là hai ô bắt buộc.', 'Nurse and area are both required.')],
+                [3, L('Thông tin định danh đứng đầu, trước mọi ô nhập.', 'Patient identity comes first, above every field.')],
+                [4, L('Bản đang nhập có nút Lưu, bản chỉ đọc có nút Quay lại.', 'The editing view has Save, the read-only view has Back.')]
+              ] },
+            { id: 'profile', n: 5, title: L('Hồ sơ bệnh nhân: giấy tờ, BHYT và liên hệ chia vào 3 tabs', 'Patient profile: IDs, insurance and contacts split into 3 tabs'),
+              problem: L('Hồ sơ hành chính có rất nhiều trường: giấy tờ tùy thân, BHYT, liên hệ, người nhà, tài chính. Dồn vào một trang thì thành biểu mẫu dài khó đọc.', 'Administrative records carry many fields: IDs, insurance, contacts, relatives, finance. On one page they become a long form that is hard to read.'),
+              tradeoffs: [
+                L('Chia thành 3 tabs và dùng lại đúng banner bệnh nhân của màn Chỉ định dịch vụ. Phải bấm thêm để đổi tab, đổi lại mỗi tab chỉ có một nhóm thông tin.', 'Split into 3 tabs and reused the exact patient banner from Service orders. Switching takes an extra click, but each tab holds one group of information.')
+              ],
+              why: L('Thẻ BHYT sửa ngay tại chỗ với nút Lưu và Hủy, nên nhân viên y tế cập nhật xong mà không phải rời hồ sơ.', 'Health insurance is edited in place with Save and Cancel, so staff can update it without leaving the profile.'),
+              media: { web: [
+                { src: L('emr-wf-profile-vi', 'emr-wf-profile'), cap: L('Wireframe vẽ lại Hồ sơ bệnh nhân, đang sửa thẻ BHYT, dữ liệu giả lập', 'Redrawn wireframe of the Patient profile while editing health insurance, with mock data'), pins: L([[55.5, 17.1, 1], [51.3, 33.6, 2], [86.2, 56.2, 3]], [[54, 17.1, 1], [42.9, 33.6, 2], [86.2, 56.2, 3]]) }
+              ] },
+              notes: [
+                [1, L('Dùng lại đúng banner của màn Chỉ định dịch vụ, nên nhãn cảnh báo luôn ở một chỗ.', 'The same banner as Service orders, so alert labels always sit in the same place.')],
+                [2, L('3 tabs: Thông tin bệnh nhân, Thông tin người nhà, Tài chính.', '3 tabs: Patient details, Relatives, Financial.')],
+                [3, L('Số thẻ và ngày hết hạn BHYT sửa tại chỗ, có Lưu và Hủy.', 'The insurance number and expiry date are edited in place, with Save and Cancel.')]
               ] }
           ] },
         { id: 'system', label: L('Hệ thống, bàn giao và kiểm soát chất lượng', 'System, handoff and quality control'),
-          h: L('Design System quy mô lớn giúp mọi màn hình nhất quán và rút ngắn thời gian bàn giao', 'A large-scale Design System keeps every screen consistent and shortens handoff'),
+          h: L('Design System dùng chung giữ các phân hệ nhất quán từ thiết kế đến bàn giao', 'A shared Design System keeps the modules consistent from design to handoff'),
           cards: [
-            [L('Style Guide & Tokens', 'Style Guide & Tokens'), L('Bảng màu nhận diện Vinmec, typography, elevation (Tooltip, Section, Dropdown, Dialog) và layout grid 1440px định nghĩa tập trung.', 'Vinmec brand palette, typography, elevation styles (Tooltip, Section, Dropdown, Dialog) and 1440px layout grid defined centrally.')],
-            [L('Thư viện Component', 'Component Library'), L('Patient Banner, Filter Tag Group, Inputs, Cards, Dialog, Popover, System Icons và Illustration dùng lại xuyên suốt.', 'Patient Banner, Filter Tag Group, Inputs, Cards, Dialog, Popovers, System Icons and Illustrations reused across modules.')],
-            [L('Phối hợp với BA và Marketing', 'Working with the BA and Marketing'), L('Yêu cầu nghiệp vụ y tế từ BA, brand guideline từ Marketing, cả hai quy về một hệ thống thống nhất.', 'Clinical requirements from the BA and brand guidelines from Marketing resolved into one unified system.')],
+            [L('Style Guide & Tokens', 'Style Guide & Tokens'), L('Bắt đầu từ nhận diện gốc của Vinmec. Tôi quyết định các biến thể màu, dải neutral và màu accent cho giao diện, cùng typography, elevation và layout grid 1440px.', 'Built from Vinmec’s original brand. I decided the colour variants, the neutral scale and the accent colours for the interface, plus typography, elevation and the 1440px layout grid.')],
+            [L('Thư viện Component', 'Component Library'), L('49 bộ component với 262 biến thể: Patient Banner, Filter Tag, Field, Button, Card, Popover, Toast và bộ icon y tế. Nhãn trạng thái luôn có chữ, không chỉ dựa vào màu.', '49 component sets with 262 variants: Patient Banner, Filter Tag, Field, Button, Card, Popover, Toast and a medical icon set. Status labels always carry words, not colour alone.')],
             [L('UI QA sau bàn giao', 'UI QA after handoff'), L('Cùng tester kiểm tra từng luồng thao tác, trạng thái lỗi và giao diện trước khi vận hành nội bộ.', 'Verified flows, error states and UI details with testers before internal rollout.')]
           ],
-          stats: [['1440×900', L('px, khung thiết kế chuẩn của hệ thống EMR', 'px, standard design frame of the EMR system')]] },
+          tables: [{ cls: 'stack', title: L('Trạng thái đã thiết kế và bàn giao', 'States designed and handed off'), head: [L('Loại trạng thái', 'Type of state'), L('Đã thiết kế', 'Designed')], rows: [
+            [L('Trống', 'Empty'), L('Chưa có thông tin bệnh nhân, gói cá nhân chưa có dịch vụ, trang không tồn tại. Có bộ minh họa riêng cho các màn này.', 'No patient loaded yet, a personal order set with no services, page not found. These screens have their own illustration set.')],
+            [L('Đang tải', 'Loading'), L('Vòng xoay cỡ 10px và 16px trong thư viện component.', 'A spinner in 10px and 16px sizes in the component library.')],
+            [L('Lỗi', 'Error'), L('PID sai, không có lượt khám đang mở, người bệnh đang ở khoa khác, lượt khám thiếu bác sĩ chính hoặc khu vực khám, đăng nhập sai, Caps Lock đang bật, tài khoản bị khóa.', 'Wrong PID, no open visit, patient in another department, visit without a lead doctor or clinic area, wrong credentials, Caps Lock on, locked account.')],
+            [L('Kết quả gửi chỉ định', 'After sending an order'), L('Thành công, thất bại, thành công một phần.', 'Sent, failed, partly sent.')],
+            [L('Hỏi lại trước khi xóa', 'Confirm before deleting'), L('Xóa một dịch vụ, xóa cả danh sách, hủy phiếu đang khai, xóa bản nháp.', 'Removing one service, clearing the list, discarding a form, deleting a draft.')],
+            [L('Chỉ đọc và đang sửa', 'Read only and editing'), L('Kết quả thăm dò chức năng, thẻ BHYT.', 'Functional test results, health insurance card.')]
+          ] }] },
         { id: 'impact', label: L('Tác động', 'Impact'),
-          h: L('Luồng quản lý bệnh án cốt lõi đã chuyển hoàn toàn sang hệ thống điện tử', 'The core medical-record flow moved fully to the electronic system'),
-          stats: [['100%', L('luồng cốt lõi được số hóa', 'of the core flow digitised')]] }
+          h: L('4 phân hệ đã thiết kế và bàn giao cho các luồng khám cốt lõi', '4 modules designed and handed off for the core clinical flows'),
+          p: [L('Phần này chỉ ghi những gì tôi đã thiết kế và bàn giao đến tháng 12/2023, không gồm số liệu sau khi vận hành.', 'This section only covers what I designed and handed off up to December 2023. It includes no figures from after rollout.')],
+          cards: [
+            [L('4 phân hệ', '4 modules'), L('Đăng nhập và chọn khu vực làm việc, Danh sách bệnh nhân, Chỉ định dịch vụ (gồm trả kết quả thăm dò chức năng), Hồ sơ bệnh nhân.', 'Sign-in and workspace selection, Patient list, Service orders (including functional test results), Patient profile.')],
+            [L('Design System', 'Design System'), L('Style Guide, component, icon hệ thống và minh họa để dev dùng lại giữa các phân hệ.', 'Style Guide, components, system icons and illustrations for developers to reuse across modules.')]
+          ] }
       ]
     },
 
     /* ----------------------------------------------------------- Medlatec */
     'medlatec-web': {
       v: 2,
-      focus: L('Đặt lịch khám', 'Booking a visit'),
-      value: L('Website Medlatec giúp khách hàng tìm đúng dịch vụ và đặt lịch khám trong vài bước, trên mọi kích thước màn hình.', 'The Medlatec website helps customers find the right service and book a visit in a few steps, on any screen size.'),
-      summary: L('Tôi thiết kế website cho hệ thống y tế Medlatec trên PC và Mobile: trang chủ, đặt lịch khám, tra cứu kết quả, dịch vụ y tế, đội ngũ chuyên gia, tin tức và hướng dẫn khách hàng.', 'I designed the website of the Medlatec healthcare system for PC and Mobile: home page, appointment booking, result lookup, medical services, expert team, news and customer guides.'),
-      meta: [L('UX/UI Designer', 'UX/UI Designer'), L('Dev, Tester', 'Dev, Testers'), '2022', L('Web PC (1280-1920px) và Mobile', 'Web PC (1280-1920px) and Mobile')],
+      focus: L('Đặt lịch, lấy mẫu, trả kết quả', 'Booking, sampling, results'),
+      value: L('Website Medlatec đi cùng người bệnh từ lúc đặt lịch, lấy mẫu cho đến khi đọc được kết quả xét nghiệm.', 'The Medlatec website stays with patients from booking and sample collection to reading their lab results.'),
+      summary: L('Tôi thiết kế website cho hệ thống y tế Medlatec, trên Web và mobile responsive: trang chủ, đặt lịch khám, lấy mẫu tại nhà, tra cứu kết quả xét nghiệm và trang cá nhân theo mã PID/SID.', 'I designed the website of the Medlatec healthcare system, for web and responsive mobile: home page, appointment booking, home sample collection, lab-result lookup and a personal page tied to PID/SID codes.'),
+      meta: [L('UX/UI Designer', 'UX/UI Designer'), L('Dev, Tester', 'Dev, Testers'), '2022', L('Web và mobile responsive', 'Web and mobile responsive')],
       highlights: [
         L('Ba luồng cốt lõi được tái cấu trúc: Tra cứu kết quả, Đặt lịch lấy mẫu tận nơi, Trang cá nhân.', 'Three core flows restructured: Result lookup, Home sample-collection booking, Personal page.'),
         L('Nghiên cứu trước khi thiết kế: phỏng vấn, Persona, Empathy Map, khảo sát UI, Usability Testing.', 'Research before design: interviews, Personas, Empathy Maps, UI survey and usability testing.'),
-        L('Hiển thị nhất quán từ 1280px đến 1920px và vượt kiểm thử UI ở giai đoạn ghép code.', 'Consistent from 1280px to 1920px and passed UI testing at code integration.')
+        L('Web từ 1280px đến 1920px và mobile responsive, dùng chung một bộ component.', 'Web from 1280px to 1920px and mobile responsive, built on one shared component set.')
       ],
-      keys: [['1280-1920', L('px, hiển thị nhất quán', 'px, consistent display')], ['UI QA', L('đạt ở giai đoạn ghép code', 'passed at code integration')]],
+      keys: [['2022-2026', L('medlatec.vn vẫn giữ khung thiết kế này', 'medlatec.vn still keeps this design structure')], ['14', L('nhóm màn hình đã thiết kế', 'screen groups designed')], ['1280-1920', L('px trên web, kèm mobile responsive', 'px on web, plus mobile responsive')]],
       sections: [
         { id: 'problem', label: L('Bài toán và ràng buộc', 'Problem and constraints'),
           h: L('Một hệ thống y tế phục vụ nhiều nhóm khách hàng, và mỗi nhóm cần đến đúng dịch vụ mà không phải tìm', 'A healthcare system serves many customer groups, and each needs to reach the right service without searching'),
@@ -604,48 +693,89 @@
             [L('Mục tiêu kinh doanh', 'Business goals'), [L('Tăng lượt đặt lịch khám trực tuyến.', 'Grow online appointment bookings.'), L('Giảm cuộc gọi hỏi thông tin cho tổng đài.', 'Reduce information calls to the call centre.'), L('Một website nhất quán cho cả tập đoàn.', 'One consistent website for the whole group.')]]
           ],
           cards: [
-            [L('Nhiều kích thước màn hình', 'Many screen sizes'), L('Từ 1280px đến 1920px trên PC, cộng Mobile.', 'From 1280px to 1920px on PC, plus Mobile.')],
+            [L('Nhiều kích thước màn hình', 'Many screen sizes'), L('Web từ 1280px đến 1920px, và mobile responsive cho điện thoại.', 'Web from 1280px to 1920px, and mobile responsive for phones.')],
             [L('Dữ liệu y tế cá nhân', 'Personal health data'), L('Trang cá nhân và kết quả khám cần rõ ràng và đáng tin cậy.', 'The personal page and test results must be clear and trustworthy.')],
             [L('Thương hiệu có sẵn', 'An existing brand'), L('Thiết kế phải giữ nhận diện xanh và vàng của Medlatec.', 'Design must keep Medlatec’s blue and yellow identity.')],
             [L('Phối hợp với dev', 'Working with dev'), L('Giao diện phải qua kiểm thử chất lượng khi ghép code.', 'The interface has to pass quality testing at code integration.')]
           ] },
         { id: 'insights', label: L('Phát hiện chính', 'Key insights'),
-          h: L('Nghiên cứu dẫn đến ba quyết định cho luồng cốt lõi', 'Research led to three decisions for the core flows'),
+          h: L('Nghiên cứu dẫn đến 3 quyết định cho luồng cốt lõi', 'Research led to 3 decisions for the core flows'),
           insights: [
-            [L('Khách hàng đến để làm một việc cụ thể: đặt lịch, tra cứu kết quả hoặc xem dịch vụ.', 'Customers come to do one specific thing: book, look up results or browse services.'), L('Menu dịch vụ và các lối tắt đặt lịch, tra cứu nằm ngay trên đầu trang chủ.', 'The services menu and booking/lookup shortcuts sit at the very top of the home page.')],
-            [L('Biểu mẫu dài làm người dùng bỏ dở.', 'Long forms make users drop off.'), L('Đặt lịch chia nhóm trường rõ, đánh dấu bắt buộc và có đường dẫn tư vấn trực tiếp.', 'Booking groups fields clearly, marks required ones and offers a direct-consultation link.')],
+            [L('Khách hàng đến để làm một việc cụ thể: đặt lịch, tra cứu kết quả hoặc xem dịch vụ.', 'Customers come to do one specific thing: book, look up results or browse services.'), L('Menu dịch vụ nằm trên thanh điều hướng, các lối tắt đặt lịch và tra cứu nằm ngay dưới banner trang chủ.', 'The services menu sits in the navigation, and the booking and lookup shortcuts come right below the home banner.')],
+            [L('Đặt lịch cần nhiều thông tin, nên biểu mẫu dễ dài và rối.', 'Booking needs a lot of information, so the form easily gets long and messy.'), L('Đặt lịch chia nhóm trường rõ, đánh dấu bắt buộc và có đường dẫn tư vấn trực tiếp.', 'Booking groups fields clearly, marks required ones and offers a direct-consultation link.')],
             [L('Thông tin cá nhân y tế cần một nơi tập trung.', 'Personal health information needs one place.'), L('Trang cá nhân gom hồ sơ PID/SID, lịch sử khám và chỉ số BMI.', 'A personal page gathers the PID/SID profile, visit history and BMI tracking.')]
           ] },
         { id: 'decisions', label: L('Quyết định thiết kế', 'Key decisions'),
-          h: L('Hai luồng chính, mỗi luồng có đánh đổi và lý do chọn', 'Two main flows, each with trade-offs and rationale'),
+          h: L('5 quyết định chính, mỗi quyết định có đánh đổi và lý do chọn', '5 key decisions, each with trade-offs and rationale'),
           flows: [
-            { id: 'booking', n: 1, title: L('Đặt lịch khám: một biểu mẫu dài nhưng không gây nản', 'Booking a visit: a long form that does not discourage'),
-              problem: L('Đặt lịch cần nhiều thông tin: người khám, liên hệ, cơ sở, chuyên khoa, bác sĩ. Nếu không có trật tự, người dùng bỏ dở giữa chừng.', 'Booking needs a lot of information: patient, contact, facility, specialty, doctor. Without order, users abandon halfway.'),
-              tradeoffs: [L('Hai cột cho các trường ngắn để biểu mẫu thấp hơn, đổi lại phải căn chỉnh nhãn và lỗi thật gọn.', 'Two columns for short fields keep the form shorter, in exchange for tight label and error alignment.'), L('Ảnh bên phải tạo cảm giác tin cậy, đổi lại chiếm một cột ở màn hình nhỏ nên trên Mobile bị lược bỏ.', 'The image on the right builds trust but takes a column on small screens, so it is dropped on Mobile.')],
-              why: L('Người dùng thấy rõ họ còn bao nhiêu việc phải làm, và luôn có lối thoát sang tư vấn trực tiếp.', 'Users see how much is left to do, and always have a way out to direct consultation.'),
-              edge: [L('Trường bắt buộc đánh dấu sao đỏ', 'Required fields marked with a red asterisk'), L('Nút Tiếp theo bị khóa đến khi đủ thông tin', 'The Next button stays disabled until the form is complete'), L('Chọn cơ sở trước, rồi chuyên khoa và bác sĩ', 'Pick the facility first, then specialty and doctor'), L('Lối tắt "Cần tư vấn trực tiếp?"', 'A "Need direct advice?" shortcut')],
-              media: { web: [{ src: 'med-booking', cap: L('Đặt lịch thăm khám', 'Book a visit'), pins: [[25, 24, 1], [30.6, 37.7, 2], [30.6, 67, 3], [44, 95.4, 4]] }] },
-              notes: [[1, L('Tiêu đề và một dòng giải thích lợi ích của việc đặt lịch.', 'A heading and one line explaining the benefit of booking.')], [2, L('Các trường ngắn xếp hai cột.', 'Short fields in two columns.')], [3, L('Cơ sở khám chọn trước, các lựa chọn sau phụ thuộc vào nó.', 'Facility is picked first and later options depend on it.')], [4, L('Hành động chính và lối tắt tư vấn trực tiếp nằm cùng một hàng.', 'The main action and the direct-consultation link share one row.')]] },
-            { id: 'home', n: 2, title: L('Trang chủ và menu dịch vụ: dẫn khách hàng đến đúng nơi ngay từ cái nhìn đầu', 'Home page and services menu: lead customers to the right place at first glance'),
+            { id: 'lookup', n: 1, title: L('Tra cứu kết quả: một trang cho 3 nhóm người dùng', 'Result lookup: one page for 3 kinds of users'),
+              problem: L('Cùng một kết quả xét nghiệm nhưng có ba kiểu người tìm: khách hàng cầm mã trên phiếu, bác sĩ hoặc cộng tác viên gửi mẫu cho nhiều bệnh nhân, và khách đã có thẻ PID. Mỗi nhóm có thông tin khác nhau trong tay.', 'Three kinds of people look for the same lab result: a customer holding the code on their slip, a doctor or partner who sends samples for many patients, and a customer who already has a PID card. Each has different information at hand.'),
+              tradeoffs: [L('Một trang với 3 tabs thay vì 3 trang riêng. Người dùng phải đọc nhãn tab trước, đổi lại chỉ cần nhớ một địa chỉ và mỗi tab chỉ hỏi đúng thứ nhóm đó có.', 'One page with 3 tabs instead of 3 pages. Users read the tab label first, but there is one address to remember and each tab only asks for what that group has.'), L('Mở kết quả cần đủ ngày khám, mã tra cứu và mã bảo mật. Nhập lâu hơn một chút, đổi lại kết quả của người này khó bị người khác mở nhầm.', 'Opening a result takes the visit date, lookup code and security code. It is slightly slower, but one person’s result is hard to open by mistake for someone else.')],
+              why: L('Đơn vị gửi mẫu đăng nhập xong thấy ngay danh sách bệnh nhân của mình, lọc theo tháng hoặc tên rồi mở từng kết quả bằng mã. Khách hàng lẻ không phải đi qua màn hình đó.', 'Sample-sending partners land straight on their own patient list, filter by month or name and open each result by its code. Individual customers never have to pass through that screen.'),
+              edge: [L('Nút Tra cứu khóa đến khi nhập đủ', 'The Look up button stays disabled until the form is complete'), L('Thông tin không khớp: báo lỗi ngay trên biểu mẫu', 'Details do not match: the error shows right on the form')],
+              media: { web: [{ src: 'med-lookup', cap: L('Tra cứu kết quả, tab dành cho khách hàng', 'Result lookup, customer tab'), pins: [[50, 31.7, 1], [50, 54.7, 2], [25, 70.9, 3]] }, { src: 'med-partner', cap: L('Đơn vị gửi mẫu: danh sách bệnh nhân và mã kết quả (dữ liệu giả)', 'Sample-sending partner: patient list with result codes (mock data)') }, { src: 'med-card', cap: L('Khách đã có thẻ: vị trí, mã thẻ và mật khẩu', 'Card holders: location, card number and password') }] },
+              notes: [[1, L('3 tabs theo người dùng: Mã tra cứu, Đơn vị gửi mẫu, Thẻ khách hàng.', '3 tabs by user: Lookup code, Sample-sending partner, Customer card.')], [2, L('Khách hàng chỉ điền ba ô: ngày khám, mã tra cứu, mã bảo mật.', 'Customers fill in just three fields: visit date, lookup code, security code.')], [3, L('Hướng dẫn tra cứu cho người dùng lần đầu.', 'A lookup guide for first-time users.')]] },
+            { id: 'results', n: 2, title: L('Chỉ số bất thường: nhìn vào là biết cao hay thấp', 'Abnormal values: high or low at a glance'),
+              problem: L('Phiếu xét nghiệm toàn số và tên viết tắt. Người bệnh không biết chỉ số nào đáng lo và dễ lướt qua một giá trị nằm ngoài ngưỡng.', 'A lab report is all numbers and abbreviations. Patients cannot tell which value matters and easily skim past one that is out of range.'),
+              tradeoffs: [L('Trang tổng quan chỉ đưa lên các chỉ số bất thường trong 6 tháng gần đây. Ít dữ liệu hơn phiếu đầy đủ, đổi lại thứ cần chú ý không bị chìm.', 'The overview only surfaces abnormal values from the last six months. It shows less than the full report, but what needs attention does not get buried.'), L('Mỗi dòng có đủ kết quả kèm đơn vị, khoảng tham chiếu và nhận định. Bảng rộng hơn, đổi lại người đọc tự đối chiếu được ngay trên một dòng.', 'Every row carries the result with its unit, the reference range and the reading. The table is wider, but anyone can check the value within a single row.')],
+              why: L('Nhận định luôn viết bằng chữ "Cao" hoặc "Thấp", không chỉ dựa vào màu đỏ, nên người khó phân biệt màu vẫn đọc được. Trang cũng ghi rõ cảnh báo chỉ để tham khảo, không thay kết luận của bác sĩ.', 'The reading is always spelled out as "High" or "Low" rather than relying on red alone, so people with colour-vision deficiency can still read it. The page also states that alerts are for reference and do not replace a doctor’s conclusion.'),
+              edge: [L('Chưa có thẻ PID: chỉ thấy thông tin cơ bản và BMI', 'No PID card yet: only basic information and BMI'), L('Đã gửi đăng ký PID và đang chờ liên hệ', 'PID registration sent and waiting for contact')],
+              media: { web: [{ src: 'med-abnormal', cap: L('Chỉ số bất thường trên trang cá nhân (dữ liệu giả)', 'Abnormal values on the personal page (mock data)'), pins: [[55.5, 21, 1], [97, 32.6, 2], [82.5, 66, 3], [96, 74, 4]] }] },
+              notes: [[1, L('Giá trị, đơn vị, ngày đo và nhãn "cao" gom vào một chỗ.', 'Value, unit, date and the "high" label in one place.')], [2, L('Hai vạch ngưỡng trên và dưới của khoảng tham chiếu.', 'Upper and lower lines of the reference range.')], [3, L('Khoảng tham chiếu đứng ngay cạnh kết quả.', 'The reference range sits right beside the result.')], [4, L('Nhận định bằng chữ, đi kèm màu.', 'The reading in words, supported by colour.')]] },
+            { id: 'journey', n: 3, title: L('Theo dõi tiến trình: từ lúc đặt lịch đến lúc trả kết quả', 'Progress tracking: from booking to results'),
+              problem: L('Đặt lịch xong, khách không biết mẫu của mình đang ở đâu hay tiếp theo phải tới phòng nào. Ở bệnh viện, một lần khám có thể đi qua nhiều phòng, nhiều tầng và cả quầy thu ngân.', 'After booking, customers do not know where their sample is or which room comes next. In hospital, one visit can run through several rooms, several floors and the cashier.'),
+              tradeoffs: [L('Hai thanh tiến trình riêng: lấy mẫu tại nhà có 4 bước, khám tại viện có 7 bước. Phải duy trì hai bản, đổi lại mỗi khách chỉ thấy bước của mình.', 'Two separate trackers: 4 steps for home sampling, 7 for a hospital visit. Two versions to maintain, but each customer only sees their own steps.'), L('Ghi thẳng số phòng và số tầng vào tên bước. Nhãn dài hơn, đổi lại khách đi được ngay mà không phải hỏi quầy.', 'Room and floor numbers go straight into the step name. Labels get longer, but customers can walk there without asking the front desk.')],
+              why: L('Bước đã xong, bước đang làm và bước chưa tới khác nhau ở cả màu, viền và dấu tích, nên liếc qua là biết mình đang ở đâu.', 'Done, current and upcoming steps differ in colour, outline and tick mark, so one glance tells customers where they are.'),
+              edge: [L('Thanh chỉ hiện sau khi đặt lịch thành công', 'The tracker only appears after a successful booking'), L('Có trạng thái hoàn thành toàn bộ dịch vụ', 'A completed state for the whole service')],
+              media: { web: [{ src: 'med-journey', cap: L('2 thanh tiến trình: lấy mẫu tại nhà và khám tại viện', '2 trackers: home sampling and hospital visit'), pins: [[52, 12.5, 1], [65, 61, 2], [96, 80.5, 3]] }] },
+              notes: [[1, L('Lấy mẫu tại nhà: đặt lịch, nhắc lịch, mẫu về trung tâm xét nghiệm, trả kết quả.', 'Home sampling: booking, reminder, sample reaches the lab, results returned.')], [2, L('Khám tại viện: đăng ký, khám, thu ngân, xét nghiệm máu, chụp X-quang, gặp bác sĩ kết luận, hoàn thành.', 'Hospital visit: registration, consultation, cashier, blood test, X-ray, doctor’s conclusion, completed.')], [3, L('Nút xem các bước phía sau.', 'A button to see the later steps.')]] },
+            { id: 'booking', n: 4, title: L('Đặt lịch khám và lấy mẫu tại nhà: biểu mẫu dài nhưng có trật tự', 'Booking a visit or home sampling: a long form that stays in order'),
+              problem: L('Đặt lịch cần nhiều thông tin: người khám, liên hệ, cơ sở, chuyên khoa, bác sĩ. Nếu không có trật tự, người dùng dễ bỏ dở giữa chừng.', 'Booking needs a lot of information: patient, contact, facility, specialty, doctor. Without order, users may well give up halfway.'),
+              tradeoffs: [L('Hai cột cho các trường ngắn để biểu mẫu thấp hơn, đổi lại phải căn chỉnh nhãn và lỗi thật gọn.', 'Two columns for short fields keep the form shorter, in exchange for tight label and error alignment.'), L('Ảnh bên phải tạo cảm giác tin cậy, đổi lại chiếm một cột. Trên điện thoại, ảnh chuyển lên đầu và biểu mẫu còn một cột.', 'The image on the right builds trust, but it takes a full column. On phones it moves to the top and the form becomes a single column.')],
+              why: L('Đặt lịch khám hỏi thông tin trước, ngày và giờ ở bước sau, nên mỗi màn chỉ lo một việc. Người dùng luôn có lối sang tư vấn trực tiếp.', 'Booking a visit asks for details first and the date and time on the next step, so each screen handles one job. Direct consultation is always within reach.'),
+              edge: [L('Nút Tiếp theo khóa đến khi đủ thông tin', 'The Next button stays disabled until the form is complete'), L('Ô nhập sai báo lỗi ngay bên dưới', 'A wrong entry shows its error right below the field'), L('Đặt lịch xong có màn xác nhận riêng', 'A separate screen confirms the booking')],
+              media: { web: [{ src: 'med-booking', cap: L('Đặt lịch thăm khám', 'Book a visit'), pins: [[38, 23.5, 1], [50.6, 39.4, 2], [50.6, 67.2, 3], [50.6, 95.6, 4]] }, { src: 'med-booking-error', cap: L('Nhập sai số điện thoại và email: lỗi hiện ngay dưới từng ô', 'Wrong phone number and email: each error shows right below its field') }, { src: 'med-booking-time', cap: L('Bước sau: chọn ngày và giờ khám', 'Next step: picking the date and time') }, { src: 'med-sampling', cap: L('Lấy mẫu tại nhà: chọn khung giờ', 'Home sampling: picking a time slot') }, { src: 'med-sampling-ok', cap: L('Xác nhận đặt lịch thành công', 'Booking confirmed') }] },
+              notes: [[1, L('Tiêu đề và một dòng giải thích lợi ích của việc đặt lịch.', 'A heading and one line explaining the benefit of booking.')], [2, L('Các trường ngắn xếp hai cột.', 'Short fields in two columns.')], [3, L('Chọn khu vực và cơ sở khám trước, rồi mới đến chuyên khoa và bác sĩ.', 'Area and facility come first, then specialty and doctor.')], [4, L('Hành động chính và lối tắt tư vấn trực tiếp nằm cùng một hàng.', 'The main action and the direct-consultation link share one row.')]] },
+            { id: 'home', n: 5, title: L('Trang chủ và menu dịch vụ: dẫn khách đến đúng nơi', 'Home page and services menu: lead customers to the right place'),
               problem: L('Hệ thống có phòng khám, bệnh viện, xét nghiệm tận nơi, khám doanh nghiệp, bảo hiểm. Khách mới không biết nên bắt đầu từ đâu.', 'The group has clinics, a hospital, at-home testing, corporate check-ups and insurance. A new visitor does not know where to start.'),
-              tradeoffs: [L('Menu thả xuống liệt kê dịch vụ ngay trên thanh điều hướng, đổi lại thanh điều hướng có nhiều mục và cần rất gọn.', 'A dropdown lists services right in the navigation, in exchange for a crowded nav that needs to stay tidy.'), L('Banner lớn nói thương hiệu và dịch vụ chính, đổi lại đẩy nội dung tiện ích xuống dưới.', 'A large banner states the brand and the main service, pushing utilities lower.')],
-              why: L('Khách hàng tới đúng dịch vụ chỉ trong hai bước, còn thương hiệu vẫn được thể hiện rõ.', 'Customers reach the right service in two steps while the brand stays visible.'),
-              edge: [L('Hotline và liên hệ hỗ trợ luôn hiện ở đầu trang', 'Hotline and support contact always shown at the top'), L('Đăng ký và Đăng nhập tách khỏi điều hướng chính', 'Register and Sign in separated from the main nav'), L('Chuyển ngôn ngữ', 'Language switch')],
-              media: { web: [{ src: 'med-hero', cap: L('Trang chủ và menu dịch vụ', 'Home page and services menu'), pins: [[34, 24, 1], [37.5, 46.6, 2], [18, 58.8, 3], [56, 4.7, 4]] }] },
-              notes: [[1, L('Menu Dịch vụ y tế mở xuống bốn dịch vụ chính.', 'The Medical services menu opens to four main services.')], [2, L('Banner nói rõ giá trị của hệ thống y tế.', 'The banner states the value of the healthcare system.')], [3, L('Một CTA duy nhất, màu vàng nổi bật trên nền xanh.', 'A single CTA, yellow standing out on blue.')], [4, L('Hotline và hỗ trợ khách hàng luôn trong tầm mắt.', 'Hotline and customer support always in sight.')]] }
+              tradeoffs: [L('Menu thả xuống liệt kê dịch vụ ngay trên thanh điều hướng, đổi lại thanh điều hướng có nhiều mục và cần rất gọn.', 'A dropdown lists services right in the navigation, in exchange for a crowded nav that needs to stay tidy.'), L('Bốn lối tắt đặt ngay dưới banner. Phần giới thiệu bị đẩy xuống, đổi lại việc khách cần làm nằm trước.', 'Four shortcuts sit right below the banner. The introduction moves down, but what customers came to do comes first.')],
+              why: L('Khách mới mở menu, chọn dịch vụ là tới nơi. Khách quay lại dùng lối tắt để đặt lịch hoặc xem kết quả mà không cần mở menu.', 'New visitors open the menu, pick a service and are there. Returning customers use the shortcuts to book or see results without opening the menu.'),
+              media: { web: [{ src: 'med-hero', cap: L('Trang chủ, menu Dịch vụ y tế đang mở', 'Home page with the medical services menu open'), pins: [[41.4, 14.3, 1], [69.6, 5.3, 2]] }, { src: 'med-tools', cap: L('Tiện ích cho khách hàng, ngay dưới banner', 'Customer shortcuts, right below the banner'), pins: [[49.4, 17.3, 3]] }] },
+              notes: [[1, L('Bốn dịch vụ trong menu: lấy mẫu tận nơi, khám doanh nghiệp, bảo hiểm và gói khám.', 'Four services in the menu: at-home sampling, corporate check-ups, insurance and check-up packages.')], [2, L('Hotline và hỗ trợ khách hàng ở đầu trang.', 'Hotline and customer support in the header.')], [3, L('Bốn lối tắt: đặt lịch, tra cứu kết quả, bảng giá, hỏi đáp chuyên gia.', 'Four shortcuts: booking, result lookup, price list, ask an expert.')]] }
           ] },
         { id: 'system', label: L('Hệ thống, bàn giao và kiểm soát chất lượng', 'System, handoff and quality control'),
-          h: L('Design System và kiểm thử UI giúp một website nhất quán từ 1280px đến 1920px', 'A Design System and UI testing keep one website consistent from 1280px to 1920px'),
+          h: L('Design System giữ website nhất quán từ 1280px đến 1920px', 'The Design System keeps the website consistent from 1280px to 1920px'),
           cards: [
             [L('Design Tokens', 'Design Tokens'), L('Màu, chữ, khoảng cách định nghĩa một lần.', 'Colour, type and spacing defined once.')],
             [L('Component', 'Components'), L('Button, Card, Field, Dialog, Toast… dùng lại giữa các trang.', 'Button, Card, Field, Dialog, Toast… reused across pages.')],
-            [L('Responsive', 'Responsive'), L('Quy chuẩn hiển thị cho 1280px, 1440px, 1920px và Mobile.', 'Display rules for 1280px, 1440px, 1920px and Mobile.')],
-            [L('Kiểm thử UI', 'UI testing'), L('Phối hợp dev để vượt qua kiểm thử chất lượng UI ở giai đoạn ghép code.', 'Worked with dev to pass UI quality testing at code integration.')]
+            [L('Responsive', 'Responsive'), L('Quy chuẩn hiển thị cho web 1280px, 1440px, 1920px và mobile responsive.', 'Display rules for web at 1280px, 1440px and 1920px, and for mobile responsive.')],
+            [L('Kiểm thử UI', 'UI testing'), L('Cùng dev và tester rà giao diện ở giai đoạn ghép code.', 'Reviewed the interface with dev and testers during code integration.')]
           ],
-          stats: [['1280-1920', L('px, hiển thị nhất quán trên PC', 'px, consistent display on PC')]] },
+          tables: [{ cls: 'stack', title: L('Trạng thái đã thiết kế', 'States designed'), head: [L('Thành phần', 'Element'), L('Các trạng thái', 'States')], rows: [
+            [L('Ô nhập', 'Input field'), L('Trống, đang gõ, đã điền, lỗi kèm lời nhắn ngay bên dưới', 'Empty, typing, filled, error with a message right below')],
+            [L('Nút chính', 'Primary button'), L('Khóa khi chưa đủ thông tin, sẵn sàng, có biểu tượng, dạng viền', 'Disabled until complete, ready, with icon, outlined')],
+            [L('Thanh tiến trình', 'Progress tracker'), L('Đã xong, đang làm, chưa tới, hoàn thành', 'Done, current, upcoming, completed')],
+            [L('Tài khoản', 'Account'), L('Chưa có thẻ PID, đã gửi đăng ký và chờ liên hệ, đã đồng bộ PID', 'No PID card, registration sent and awaiting contact, PID synced')],
+            [L('Mã SID', 'SID code'), L('Trống, đang nhập, đủ thông tin, thông tin không khớp', 'Empty, typing, complete, details do not match')],
+            [L('Tìm kiếm', 'Search'), L('Đang gõ, có kết quả, không có kết quả theo từ khóa', 'Typing, results found, no results for the keyword')]
+          ] }],
+          diagram: { src: 'med-states', cap: L('Một phần thư viện: ô nhập, lịch, nút, khung giờ và danh sách chọn', 'Part of the library: inputs, calendar, buttons, time slots and dropdowns') },
+          stats: [['410', L('component, gồm cả bộ icon', 'components, icon set included')], ['25', L('kiểu chữ', 'text styles')], ['18', L('màu dùng chung', 'shared colours')]] },
         { id: 'impact', label: L('Tác động', 'Impact'),
-          h: L('Một website nhất quán trên mọi màn hình và đạt kiểm thử UI', 'A website consistent on every screen that passed UI testing'),
-          stats: [['1280-1920', L('px, hiển thị nhất quán', 'px, consistent display')], ['UI QA', L('đạt ở giai đoạn ghép code', 'passed at code integration')]] }
+          h: L('Thiết kế từ năm 2022, đến tháng 12/2026 medlatec.vn vẫn giữ khung này', 'Designed in 2022, and medlatec.vn still keeps this structure in December 2026'),
+          p: [L('Tôi không có số liệu về lượt đặt lịch và cuộc gọi tổng đài sau khi ra mắt, nên bằng chứng ở đây là thiết kế vẫn còn được dùng.', 'I do not have booking or call-centre figures from after launch, so the evidence here is that the design is still in use.'), L('Đối chiếu ngày 29/12/2026 trên bốn trang công khai. Trang cá nhân cần đăng nhập nên không nằm trong bảng.', 'Compared on 29 December 2026 across four public pages. The personal page needs a login, so it is not in the table.')],
+          tables: [{ cls: 'stack', title: L('Bản thiết kế và website đang chạy', 'The design and the live website'), head: [L('Màn hình', 'Screen'), L('Bản thiết kế 2022', '2022 design'), L('medlatec.vn, tháng 12/2026', 'medlatec.vn, December 2026')], rows: [
+            [L('Trang chủ', 'Home page'), L('Bốn lối tắt: đặt lịch, tra cứu kết quả, bảng giá, hỏi đáp chuyên gia', 'Four shortcuts: booking, result lookup, price list, ask an expert'), L('Vẫn bốn lối tắt đó, cùng thứ tự. Có thêm biểu mẫu Đặt lịch nhanh', 'The same four shortcuts in the same order, plus a quick booking form')],
+            [L('Tra cứu kết quả', 'Result lookup'), L('3 tabs theo nhóm người dùng', '3 tabs by user group'), L('Vẫn 3 tabs. Tab đầu đổi tên thành Khách hàng', 'Still 3 tabs. The first is now labelled Customer')],
+            [L('Lấy mẫu tại nhà', 'Home sampling'), L('Biểu mẫu hai cột bên trái, ảnh bên phải', 'Two-column form on the left, photo on the right'), L('Giữ bố cục. Địa chỉ tách thêm tỉnh/thành và phường/xã', 'Same layout. The address now has separate province and ward fields')],
+            [L('Đặt lịch khám', 'Booking a visit'), L('Biểu mẫu hai cột, đánh dấu ô bắt buộc', 'Two-column form with required fields marked'), L('Giữ bố cục. Thêm các ô địa chỉ', 'Same layout, with address fields added')]
+          ] }],
+          links: [[L('Mở medlatec.vn', 'Open medlatec.vn'), 'https://medlatec.vn']],
+          phones: { title: L('Mobile responsive trên website đang chạy', 'Mobile responsive on the live website'), note: L('Ảnh chụp medlatec.vn ở bề rộng 375px, ngày 29/12/2026. Đây là website đang chạy, không phải file thiết kế.', 'medlatec.vn captured at 375px wide on 29 December 2026. This is the live website, not the design file.'), items: [
+            { src: 'med-m-home', cap: L('Trang chủ: các lối tắt xếp thành một cột', 'Home page: the shortcuts stack in one column') },
+            { src: 'med-m-lookup', cap: L('Tra cứu kết quả: vẫn đủ 3 tabs trên một hàng', 'Result lookup: all 3 tabs still fit on one row') },
+            { src: 'med-m-sampling', cap: L('Lấy mẫu tại nhà: biểu mẫu 2 cột còn 1 cột', 'Home sampling: the 2-column form becomes 1') }
+          ] } }
       ]
     }
   };

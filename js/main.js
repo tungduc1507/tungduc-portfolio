@@ -173,23 +173,23 @@
 
     // mega menus (preview card + list), like the reference
     const menus = { menuWork: $('#menuWork'), menuExp: $('#menuExp') };
-    const filled = {};
+    const filled = {}; let menuReel = null;                       // phim ngắn đang chạy trong ô xem trước
     const T = {
       menuWork: () => ({ label: STR.mm.work, foot: `${S.projects.length} ${STR.mm.cases}`, more: STR.mm.all, href: '#work',
         items: S.projects.map(p => ({ icon: p.feats[0][0], t: p.short, d: `${p.sub} · ${p.year}`, href: `work/project/${p.slug}`, year: p.year, text: `${p.title[0]} ${p.title[1]}`, left: p.sub,
-          img: p.locked ? '' : `assets/projects/${p.cover}.jpg`, lockBd: p.locked ? p.bd : '', vid: p.video ? `assets/projects/video/${p.video}-m.mp4` : '' })) }),
+          img: p.locked ? '' : `assets/projects/${p.cover}.jpg`, wf: p.wf, lockBd: p.locked ? p.bd : '', vid: p.video ? `assets/projects/video/${p.video}-m.mp4` : '' })) }),
       menuExp: () => ({ label: STR.mm.exp, foot: STR.mm.expFoot, more: STR.mm.expMore, href: '#experiments',
         items: S.experiments.map((e, i) => ({ icon: ['cpu', 'sparkles'][i % 2], t: e.t, d: e.href === '#' ? STR.mm.soon : e.href.replace(/^https?:\/\//, ''), year: STR.mm.live, href: e.href === '#' ? '#experiments' : e.href, text: e.d, left: e.href === '#' ? STR.mm.soon : e.href.replace(/^https?:\/\//, ''),
           img: `assets/exp/${e.video}.jpg`, vid: e.video ? `assets/exp/${e.video}-m.mp4` : '' })) }),
     };
     const fill = id => {
       if (filled[id]) return; filled[id] = 1; const d = T[id](), m = menus[id];
-      const prev = i => `<div class="mm-thumb">${i.lockBd ? `<div class="mock locked" style="background:${i.lockBd}"><div class="lk-bars"><i></i><i></i><i></i><i></i></div><div class="lk-badge">${ic('lock', 's20')}<span>Thiết kế được bảo mật</span></div></div>` : i.vid ? `<img src="${i.img}" alt="" draggable="false"><video src="${i.vid}" poster="${i.img}" muted loop playsinline autoplay preload="auto" aria-hidden="true" tabindex="-1"></video>` : `<img src="${i.img}" alt="" decoding="async" draggable="false">`}</div><p class="mm-desc">${esc(i.text)}</p><p class="mm-meta"><span>${esc(i.left)}</span><span>${esc(i.year)}</span></p>`;
+      const prev = i => `<div class="mm-thumb">${i.wf ? EMRReel.html() : i.lockBd ? `<div class="mock locked" style="background:${i.lockBd}"><div class="lk-bars"><i></i><i></i><i></i><i></i></div><div class="lk-badge">${ic('lock', 's20')}<span>Thiết kế được bảo mật</span></div></div>` : i.vid ? `<img src="${i.img}" alt="" draggable="false"><video src="${i.vid}" poster="${i.img}" muted loop playsinline autoplay preload="auto" aria-hidden="true" tabindex="-1"></video>` : `<img src="${i.img}" alt="" decoding="async" draggable="false">`}</div><p class="mm-desc">${esc(i.text)}</p><p class="mm-meta"><span>${esc(i.left)}</span><span>${esc(i.year)}</span></p>`;
       m.innerHTML = `<div class="mm-body"><div class="mm-prev">${prev(d.items[0])}</div><div class="mm-list"><p class="mm-label">${esc(d.label)}</p><ul>${d.items.map((i, k) => `<li><a href="${esc(i.href || d.href)}" role="menuitem" data-k="${k}"><span class="mm-ic">${ic(i.icon)}</span><span class="mm-tx"><b>${esc(i.t)}</b><small>${esc(i.d)}</small></span></a></li>`).join('')}</ul></div></div>
         <div class="mm-foot"><span>${esc(d.foot)}</span><a href="${d.href}">${esc(d.more)} →</a></div>`;
-      const pv = $('.mm-prev', m);
+      const pv = $('.mm-prev', m), reelOn = () => { const e = $('[data-er]', pv); menuReel && menuReel.disconnect(); menuReel = e && EMRReel.init(e); }; reelOn();
       $$('.mm-list a', m).forEach(a => {
-        a.addEventListener('mouseenter', () => { pv.innerHTML = prev(d.items[+a.dataset.k]); $$('.mm-list a', m).forEach(x => x.classList.toggle('on', x === a)); });
+        a.addEventListener('mouseenter', () => { pv.innerHTML = prev(d.items[+a.dataset.k]); reelOn(); $$('.mm-list a', m).forEach(x => x.classList.toggle('on', x === a)); });
       });
       $('.mm-foot a', m).addEventListener('click', () => closeAll());
     };
@@ -201,7 +201,7 @@
     list.addEventListener('click', e => { if (isMob() && e.target.closest('.nav-item')) setNav(false); });
     $$('[data-menu]').forEach(b => b.addEventListener('click', e => { if (!isMob()) return; e.stopImmediatePropagation(); goTo(document.getElementById(b.dataset.sec)); setNav(false); }, true));
     addEventListener('scroll', () => { if (isMob() && navWrap.classList.contains('open') && Math.abs(scrollY - navY) > 60) setNav(false); }, { passive: true });
-    const closeAll = () => { Object.values(menus).forEach(m => { m.classList.remove('open'); $$('video', m).forEach(v => v.pause()); }); $$('[data-menu]').forEach(b => { b.setAttribute('aria-expanded', 'false'); b.classList.remove('menu-open'); }); };
+    const closeAll = () => { Object.values(menus).forEach(m => { m.classList.remove('open'); $$('video', m).forEach(v => v.pause()); }); menuReel && menuReel.play(false); $$('[data-menu]').forEach(b => { b.setAttribute('aria-expanded', 'false'); b.classList.remove('menu-open'); }); };
     $$('[data-menu]').forEach(b => b.addEventListener('click', e => {
       e.stopPropagation(); const m = menus[b.dataset.menu], was = m.classList.contains('open'); closeAll();
       if (!was) { fill(b.dataset.menu); const w = Math.min(720, innerWidth - 16), wrap = b.closest('.nav-wrap').getBoundingClientRect(); const want = b.getBoundingClientRect().left - wrap.left - 10; m.style.left = Math.max(8 - wrap.left, Math.min(want, innerWidth - 8 - w - wrap.left)) + 'px'; m.classList.add('open'); b.setAttribute('aria-expanded', 'true'); b.classList.add('menu-open'); }
@@ -221,7 +221,7 @@
     const openMenu = b => {
       const id = b.dataset.menu, m = menus[id]; if (m.classList.contains('open')) return; closeAll(); fill(id);
       const w = Math.min(720, innerWidth - 16), wr = wrap.getBoundingClientRect(), want = b.getBoundingClientRect().left - wr.left - 10;
-      m.style.left = Math.max(8 - wr.left, Math.min(want, innerWidth - 8 - w - wr.left)) + 'px'; m.classList.add('open'); b.setAttribute('aria-expanded', 'true'); b.classList.add('menu-open'); $$('.mm-thumb video', m).forEach(v => v.play().catch(() => {}));
+      m.style.left = Math.max(8 - wr.left, Math.min(want, innerWidth - 8 - w - wr.left)) + 'px'; m.classList.add('open'); b.setAttribute('aria-expanded', 'true'); b.classList.add('menu-open'); $$('.mm-thumb video', m).forEach(v => v.play().catch(() => {})); menuReel && menuReel.play(true);
     };
     wrap.addEventListener('pointerenter', e => { if (e.pointerType !== 'mouse') return; clearTimeout(colT); clearTimeout(menuT); expand(true); });
     wrap.addEventListener('pointerleave', e => { if (e.pointerType !== 'mouse') return; clearTimeout(intentT); colT = setTimeout(() => expand(false), 240); menuT = setTimeout(closeAll, 200); });
@@ -348,7 +348,9 @@
      items grow and climb as they leave the centre, and the ones past |d| = 3.3 are hidden. Everything scales with the panel width. */
   (function logos() {
     const items = S.logos, n = items.length, car = $('#carousel');
-    car.innerHTML = items.map(([name, file, w, mode]) => `<div class="logo"><div class="logo-disc" data-m="${mode}"><img loading="lazy" decoding="async" src="assets/partners/${file}" alt="${esc(name)}" draggable="false" style="--w:${w}"></div></div>`).join('');
+    // logo có 2 bản (sáng, tối) thì gắn cả hai, CSS hiện bản hợp nền; bản đang ẩn không tải về
+    const img = (name, file, w, cls) => `<img class="${cls}" loading="lazy" decoding="async" src="assets/partners/${file}" alt="${esc(name)}" draggable="false" style="--w:${w}">`;
+    car.innerHTML = items.map(([name, file, w, two]) => `<div class="logo"><div class="logo-disc">${two ? img(name, file, w, 'lg-l') + img(name, file.replace('.', '-d.'), w, 'lg-d') : img(name, file, w, '')}</div></div>`).join('');
     const els = $$('.logo', car);
     // reference curve measured on the original (design pixels at a 1198px panel), d = distance from the centre in items:
     // x grows faster than d (sampled every half item), scale is linear in |d|, y bows downwards like a smile turned upside down
@@ -385,7 +387,20 @@
     const h = $('#showcaseLine');
     h.innerHTML = `<span class="sr-only">${esc(S.showcaseLine)}</span><span aria-hidden="true">` + S.showcaseLine.split(' ').map((w, i) => `<span class="w" style="--i:${i}">${esc(w)}</span> `).join('') + '</span>';
     new IntersectionObserver((es, ob) => { if (es[0].isIntersecting) { h.classList.add('shown'); ob.disconnect(); } }, { threshold: .3 }).observe(h);
-    buildWall($('#wall'));
+    const wall = $('#wall'); buildWall(wall);
+    // cả phần này gói trong 1 màn hình: tiêu đề đứng yên, thẻ trôi trong khung theo nhịp cuộn trang, hết thẻ mới nhả ra
+    const pin = $('#showPin'), stick = $('.show-stick', pin), panel = $('.wall-panel', pin);
+    let run = 0;
+    const slide = () => { wall.style.transform = run ? `translate3d(0,${-Math.min(run, Math.max(0, -pin.getBoundingClientRect().top)).toFixed(1)}px,0)` : ''; };
+    const measure = () => {
+      const flow = innerHeight < 520; pin.classList.toggle('flow', flow);      // điện thoại xoay ngang: quá thấp, để trôi bình thường
+      const cs = getComputedStyle(panel);
+      run = flow ? 0 : Math.max(0, wall.offsetHeight + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) - panel.clientHeight);
+      pin.style.height = flow ? '' : stick.offsetHeight + run + 'px'; slide();
+    };
+    measure();      // đo ngay để chiều cao trang đúng trước khi khôi phục vị trí cuộn hay nhảy tới một mục
+    const ro = new ResizeObserver(measure); ro.observe(wall); ro.observe(stick); ro.observe(h);
+    addEventListener('scroll', slide, { passive: true });
   })();
 
   /* ------------------------------------------------------------------ work */
@@ -393,6 +408,7 @@
   const projects = () => S.projects.filter(p => state.cat === 'all' || p.cats.includes(state.cat));
   const IMG = 'assets/projects/';
   const mock = (p, big) => {
+    if (p.wf) return '<div class="mock wfimg svg-slot" data-wf></div>';      // EMRReel.still() điền hình
     if (p.locked) return `<div class="mock locked"><div class="lk-bars"><i></i><i></i><i></i><i></i></div><div class="lk-badge">${ic('lock', 's20')}<span>Thiết kế được bảo mật</span></div></div>`;
     if (p.cover) return `<div class="mock shotimg"><img src="${IMG}${p.cover}.jpg" alt="${esc(p.short)}" decoding="async" draggable="false"></div>`;
     const m = p.mock; const acc = m.acc ? `--m-acc:${m.acc};` : '';
@@ -415,7 +431,7 @@
             <div class="p-media"><div class="backdrop" style="--bd:${p.bd}"></div>
               <div class="p-screen"><div class="inner"><div class="p-video">${reel(p)}</div></div>
                 <div class="p-prompt"><p><span>${esc(p.prompt)}</span></p><span class="send">${ic('spinner')}</span></div></div>
-              <div class="p-meta"><p class="n">${esc(p.sub)}</p><p class="r"><span>${esc(p.kind)}</span><span>Năm: ${esc(p.year)}</span></p></div></div>
+              <div class="p-meta"><p class="n">${esc(p.sub)}${p.note ? ` <span class="note">(${esc(p.note)})</span>` : ''}</p><p class="r"><span>${esc(p.kind)}</span><span>Năm: ${esc(p.year)}</span></p></div></div>
             <div class="p-text"><p class="lead">${esc(p.lead)}</p>
               <div class="foot"><p class="m">Vai trò: ${esc(p.role)}</p><p>${esc(p.extra)}</p>
                 <a class="cta" href="work/project/${p.slug}">${ctaInner('Xem thêm')}<span class="sr-only">về ${esc(p.sub)}</span></a></div></div>
@@ -428,6 +444,7 @@
   const MP4 = innerWidth < 760 || (navigator.connection && navigator.connection.saveData) ? '-m.mp4' : '.mp4';
   /* "video" of the chosen screens: slides cross-fade with a slow zoom, app screens swap inside two phones */
   function reel(p) {
+    if (p.wf && window.EMRReel) return EMRReel.html();      // dự án không công khai giao diện: phim ngắn dựng từ wireframe vẽ lại
     if (p.locked || !p.shots) return mock(p);
     if (p.video) return `<img class="inline-poster" src="${IMG}video/${p.video}.jpg" alt="${esc(p.short)}" decoding="async" draggable="false"><video class="inline-video" muted loop playsinline preload="none" poster="${IMG}video/${p.video}.jpg" data-src="${IMG}video/${p.video}${MP4}" aria-hidden="true" tabindex="-1"></video>`;
     return mock(p);
@@ -448,6 +465,7 @@
         else v.pause();
       }), { threshold: .3 }); io.observe(v); obs.push(io);
     });
+    $$('[data-er]', root).forEach(el => obs.push(EMRReel.init(el))); EMRReel.still(root);
     reelIOs.set(root, obs);
   }
 

@@ -1,0 +1,36 @@
+/* ===== Wireframe EMR Vinmec. Dùng ở trang dự án và ở thẻ dự án trên Home ===== */
+/* màu của wireframe, đổi theo nền sáng, tối */
+.svg-slot{--w-bg:#0f0f10;--w-pn:#161617;--w-cd:#1c1c1e;--w-in:#121213;--w-ln:rgb(255 255 255/.09);--w-l2:rgb(255 255 255/.17);--w-f1:#fafafa;--w-f2:#adadb2;--w-f3:#87878d;--w-pl:rgb(255 255 255/.075);--w-on:#f4f4f5;--w-oi:#0c0c0d;--w-rd:#ff7477;--w-rb:rgb(255 90 95/.15);--w-am:#f3c063;--w-a2:#f3c063;--w-ab:rgb(243 189 91/.13);--w-gn:#5ddc8b;--w-gb:rgb(74 222 128/.12);--w-gd:#15803d;--w-d1:#9a9aa1;--w-d2:#77777e;--w-d3:#5c5c63;--w-d4:#47474d;--w-d5:#36363b;--w-sh:rgb(0 0 0/.35)}
+html:not(.dark) .svg-slot{--w-bg:#efeff1;--w-pn:#fff;--w-cd:#fff;--w-in:#fff;--w-ln:rgb(0 0 0/.09);--w-l2:rgb(0 0 0/.18);--w-f1:#0a0a0a;--w-f2:#5c5c63;--w-f3:#74747b;--w-pl:rgb(0 0 0/.05);--w-on:#111112;--w-oi:#fff;--w-rd:#cc2027;--w-rb:rgb(208 38 44/.09);--w-am:#8f5a00;--w-a2:#e2a336;--w-ab:rgb(214 140 0/.14);--w-gn:#157a3a;--w-gb:rgb(21 128 61/.1);--w-gd:#22a355;--w-d1:#6d6d74;--w-d2:#94949b;--w-d3:#b1b1b7;--w-d4:#c8c8cd;--w-d5:#dcdce0;--w-sh:rgb(0 0 0/.07)}
+
+/* phim ngắn (js/emr-reel.js). Mọi thứ đặt trên khung 1022 x 644 rồi thu theo --k */
+.er{--er-m:#aeb2bd;position:absolute;inset:0;overflow:hidden;border-radius:inherit;color:var(--w-f1);background:radial-gradient(120% 130% at 50% -10%,#596070 0%,#373c48 42%,#1f222a 100%);box-shadow:inset 0 0 0 1px rgb(255 255 255/.1);user-select:none;-webkit-user-select:none}
+html:not(.dark) .er{--er-m:var(--w-f3);background:radial-gradient(75% 85% at 50% 42%,#fff,#f4f4f6);box-shadow:inset 0 0 0 1px var(--w-ln)}
+:is(.p-video,.scr,.mm-thumb,.pm-thumb):has(>.er),.hero:has(>.scr>.er){background:none}
+.scr:has(>.er){position:relative}
+.er,.mock.wfimg{font-family:"TikTok Sans",ui-sans-serif,system-ui,sans-serif;letter-spacing:-.64px}
+.mock.wfimg{display:block;background:var(--w-bg)}.mock.wfimg svg{display:block;width:100%;height:auto}
+.d-front .shot .mock.wfimg,.g-thumb .mock.wfimg{border-radius:10px}
+.er-st{position:absolute;left:50%;top:50%;width:1022px;height:644px;margin:-322px 0 0 -511px;transform:scale(var(--k,.5))}
+.er-st>*{position:absolute}
+.er svg{display:block;width:100%;height:auto;max-width:none;overflow:visible}
+.er-st>:not(.er-a){visibility:hidden}
+.er-t{left:0;right:0;text-align:center;white-space:nowrap;font-size:48px;line-height:58px;font-weight:600}
+.er-t i{font-style:normal;color:var(--er-m)}
+.er-t .w{display:inline-block}
+.er-a{top:248px;font-size:var(--er-big,62px);line-height:76px}
+.er-b{top:246px;font-size:62px;line-height:76px}
+.er-a small{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:22px;font-size:26px;line-height:32px;font-weight:500}
+.er-a small svg{width:28px}
+.er-n{left:0;right:0;bottom:30px;text-align:center;font-size:20px;line-height:26px;color:var(--er-m)}
+.er-w{overflow:hidden;border-radius:18px;background:var(--w-bg);box-shadow:0 0 0 1.5px var(--w-l2),0 34px 70px -24px rgb(0 0 0/.6)}
+html:not(.dark) .er-w{box-shadow:0 0 0 1.5px var(--w-ln),0 34px 70px -30px rgb(0 0 0/.28)}
+.er-w svg{overflow:hidden}
+.er-c{filter:drop-shadow(0 22px 30px rgb(0 0 0/.32))}
+html:not(.dark) .er-c{filter:drop-shadow(0 18px 26px rgb(0 0 0/.1))}
+.er-r{position:absolute;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;border:2.5px solid var(--w-f1);background:color-mix(in srgb,var(--w-f1) 16%,transparent);opacity:0}
+/* khung nhỏ (điện thoại, ảnh xem trước trong menu): js gắn .sm khi khung hẹp hơn 440px, chữ và mảnh phóng to lớn hơn */
+.sm .er-t{font-size:60px;line-height:70px}.sm .er-a{font-size:calc(var(--er-big,62px) + 8px);line-height:84px}.sm .er-b{font-size:76px;line-height:90px;top:232px}
+.sm .er-a small{font-size:34px;line-height:40px}.sm .er-a small svg{width:36px}.sm .er-n{font-size:30px;line-height:36px;bottom:34px}
+.sm .er-t[data-k=d]{top:62px!important}.sm .er-t[data-k=e]{top:26px!important}.sm .er-t[data-k=f]{top:92px!important}
+.sm .er-c[data-k=d1]{left:51px!important;width:920px!important;top:196px!important}.sm .er-c[data-k=d2]{left:51px!important;width:920px!important;top:320px!important}

@@ -42,7 +42,9 @@
     const sp = t => esc(t).split(' ').map((w, k) => `<span style="--i:${k}">${w}</span>`).join(' ');
     media = c.heroReel.map((r, k) => `<div class="rs ${r.tpl}${k === 0 ? ' on' : ''}"><i class="bl b1"></i><i class="bl b2"></i><div class="rt">${r.num ? `<div class="rnum" data-t="${esc(r.num)}">${esc(r.num)}</div>` : ''}<h3 class="rh">${sp(r.hl)}</h3><p class="rsub">${esc(r.sub)}</p></div><div class="rw"><div class="bbar"><i></i><i></i><i></i></div><img src="${IMG}${r.web}.jpg" alt="" loading="eager"></div><div class="rp"><img src="${IMG}${r.app}.jpg" alt="" loading="eager"></div>${(r.chips || []).map((t, n) => `<b class="rc c${n + 1}">${esc(t)}</b>`).join('')}</div>`).join('') + `<div class="rd">${c.heroReel.map((r, k) => `<i class="${k === 0 ? 'on' : ''}"></i>`).join('')}</div>`;
   }
-  const hero = media ? `<div class="scr${c.heroImgs ? ' hp' : ''}${c.heroReel ? ' reel' : ''}${c.heroCollage ? ' collage' : ''}${c.heroDeck ? ' deck' : ''}">${media}</div>` : `<div class="priv">${T('Hệ thống nội bộ của Vinmec — hình ảnh UI thật không công khai. Sơ đồ wireframe bên dưới minh họa cấu trúc luồng.', 'Internal Vinmec system — real UI screens are not public. Architectural wireframes below illustrate the flow structure.')}</div>`;
+  const flowMap = c.heroFlow && ((h) => `<div class="fmap"><ol>${h.steps.map((x, k) => `<li><i>${k + 1}</i><b>${esc(x[0])}</b><span>${esc(x[1])}</span></li>`).join('')}</ol><div class="fpin"><small>${esc(h.pin)}</small><p>${h.chips.map((x, k) => `<em${k === 0 ? ' class="al"' : ''}>${esc(x)}</em>`).join('')}</p></div><p class="fnote">${esc(h.note)}</p></div>`)(c.heroFlow);
+  const film = p.wf && window.EMRReel ? `<div class="hero"><div class="scr">${EMRReel.html()}</div></div>` : '';      // phim ngắn, nằm trên thẻ 5 bước
+  const hero = flowMap ? '' : (media ? `<div class="scr${c.heroImgs ? ' hp' : ''}${c.heroReel ? ' reel' : ''}${c.heroCollage ? ' collage' : ''}${c.heroDeck ? ' deck' : ''}">${media}</div>` : `<div class="priv">${T('Hệ thống nội bộ của Vinmec, hình ảnh UI thật không công khai. Sơ đồ wireframe bên dưới minh họa cấu trúc luồng.', 'Internal Vinmec system, real UI screens are not public. Architectural wireframes below illustrate the flow structure.')}</div>`);
 
   const label = [T('Vai trò', 'Role'), T('Đội ngũ', 'Team'), T('Thời gian', 'Timeline'), T('Nền tảng', 'Platform')];
   const sections = c.sections;
@@ -53,11 +55,16 @@
   const ul = (arr, cls = 'tl') => `<ul class="${cls}">${arr.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
   const JPG = /^(atx-fut-web-(calc|margin|share|tpsl)|atx-(cp|ft|ftw|vd|vdw)-.*|vcbs-.*|med-.*)$/;
   const SVG = /^(emr-wf-|atx-flow)/;
+  /* kích thước thật của ảnh Medlatec: trình duyệt giữ chỗ trước, bấm nhảy tới phần dưới không bị lệch khi ảnh tải chậm */
+  const SZ = {'med-abnormal': [1600, 1640], 'med-booking': [1600, 897], 'med-booking-error': [1600, 998], 'med-booking-time': [1600, 998], 'med-hero': [1600, 897], 'med-tools': [1600, 620], 'med-home': [820, 5020], 'med-journey': [1700, 850], 'med-lookup': [1600, 930], 'med-m-home': [600, 1299], 'med-m-lookup': [600, 1299], 'med-m-sampling': [600, 1299], 'med-partner': [1200, 780], 'med-sampling-ok': [1200, 750], 'med-sampling': [1200, 750], 'med-card': [1200, 780], 'med-states': [1560, 900]};
+  const ZI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h5v5M9 20H4v-5M20 4l-6.5 6.5M4 20l6.5-6.5"/></svg>';
   const fig = (src, pins, cap, extra = '') => {
     const isSvg = SVG.test(src);
-    const mediaEl = isSvg ? `<div class="svg-slot" data-svg="${IMG}${src}.svg" role="img" aria-label="${esc(cap)}"></div>` : `<img src="${IMG}${src}.${JPG.test(src) ? 'jpg' : 'png'}" alt="${esc(cap)}" loading="lazy">`;
+    const mediaEl = isSvg ? `<div class="svg-slot" data-svg="${IMG}${src}.svg" role="img" aria-label="${esc(cap)}"></div>` : `<img src="${IMG}${src}.${JPG.test(src) ? 'jpg' : 'png'}${SZ[src] ? '?v=1799136000' : ''}" alt="${esc(cap)}"${SZ[src] ? ` width="${SZ[src][0]}" height="${SZ[src][1]}"` : ''} loading="lazy">`;
     const hint = isSvg ? `<p class="scroll-hint" aria-hidden="true">${T('← Vuốt ngang để xem chi tiết sơ đồ →', '← Swipe horizontally to view wireframe →')}</p>` : '';
-    return `<figure class="${extra}"><div class="imgw ${extra === 'tall' ? 'tall' : ''}">${mediaEl}${(pins || []).map(q => `<i class="pin" style="left:${q[0]}%;top:${q[1]}%">${q[2]}</i>`).join('')}</div>${hint}<figcaption>${esc(cap)}</figcaption></figure>`;
+    const body = mediaEl + (pins || []).map(q => `<i class="pin" style="left:${q[0]}%;top:${q[1]}%">${q[2]}</i>`).join('');
+    /* sơ đồ rộng hơn khung trên điện thoại: bọc chung để số chú thích trượt theo sơ đồ, không bám vào khung nhìn */
+    return `<figure class="${extra}"><div class="imgw ${extra === 'tall' ? 'tall' : ''}">${isSvg ? `<div class="pinbox">${body}</div>` : body}</div>${hint}<figcaption>${esc(cap)} <button type="button" class="zb" aria-label="${T('Phóng to', 'Enlarge')}: ${esc(cap)}">${ZI}<span>${T('Phóng to', 'Enlarge')}</span></button></figcaption></figure>`;
   };
   /* khung graphic: thiết bị đặt trên nền gradient, hiện dần theo ô, chuyển App/Web và Sáng/Tối */
   const ACC = c.accent || ['#6d4bff', '#2a1b78'];
@@ -88,14 +95,19 @@
     const app = (f.media && f.media.app) || [], web = (f.media && f.media.web) || [];
     const first = app.length ? 'app' : 'web';
     const seg = app.length && web.length ? `<div class="seg2" role="tablist" data-flow="${f.id}"><button type="button" data-pane="app" class="${first === 'app' ? 'on' : ''}">${T('App', 'App')}</button><button type="button" data-pane="web" class="${first === 'web' ? 'on' : ''}">${T('Web', 'Web')}</button></div>` : '';
-    const appHtml = app.length ? `<div class="pane ${first === 'app' ? 'on' : ''}" data-pane="app">${f.both ? stageMedia(f) : `<div class="phones${/^atx-(ft|vd)-/.test(app[0].src) ? ' uni' : ''}">${app.map(m => `<div class="phone">${fig(m.src, m.pins, m.cap, /calc|feed/.test(m.src) ? 'tall' : '')}</div>`).join('')}</div>`}</div>` : '';
-    const webHtml = web.length ? `<div class="pane ${first === 'web' ? 'on' : ''}" data-pane="web"><div class="webs">${web.map(m => `<div class="web">${fig(m.src, m.pins, m.cap)}</div>`).join('')}</div></div>` : '';
-    const legend = f.notes && f.notes.length ? `<ol class="legend">${f.notes.map(n => `<li><i>${n[0]}</i><span>${esc(n[1])}</span></li>`).join('')}</ol>` : '';
-    const mediaHtml = f.both && !web.length ? stageMedia(f) : seg + appHtml + webHtml + legend;
+    /* số chú thích: có cả App lẫn Web thì mỗi tab chỉ liệt kê số đang có trên màn hình của tab đó */
+    const legend = (items, own) => {
+      const on = items.flatMap(m => (m.pins || []).map(q => q[2])), both = app.length && web.length;
+      const ls = own || (f.notes || []).filter(n => !both || on.includes(n[0]));
+      return ls.length ? `<ol class="legend">${ls.map(n => `<li><i>${n[0]}</i><span>${esc(n[1])}</span></li>`).join('')}</ol>` : '';
+    };
+    const appHtml = app.length ? `<div class="pane ${first === 'app' ? 'on' : ''}" data-pane="app">${f.both ? stageMedia(f) : `<div class="phones${/^atx-(ft|vd)-/.test(app[0].src) ? ' uni' : ''}">${app.map(m => `<div class="phone">${fig(m.src, m.pins, m.cap, /calc|feed/.test(m.src) ? 'tall' : '')}</div>`).join('')}</div>`}${legend(app, f.notesApp)}</div>` : '';
+    const webHtml = web.length ? `<div class="pane ${first === 'web' ? 'on' : ''}" data-pane="web"><div class="webs">${web.map(m => `<div class="web">${fig(m.src, m.pins, m.cap)}</div>`).join('')}</div>${legend(web)}</div>` : '';
+    const mediaHtml = f.both && !web.length ? stageMedia(f) : seg + appHtml + webHtml;
     return `<article class="flow" id="flow-${f.id}"><div class="fh"><span class="fn">${T('Luồng', 'Flow')} ${f.n}</span><h3>${esc(f.title)}</h3></div>
-      <div class="fgrid"><div class="card"><h4>${T('Vấn đề', 'Problem')}</h4><p>${esc(f.problem)}</p></div><div class="card"><h4>${T('Đánh đổi', 'Trade-offs')}</h4>${ul(f.tradeoffs)}</div></div>
-      <div class="card why"><h4>${T('Vì sao chọn cách này', 'Why this way')}</h4>${Array.isArray(f.why) ? ul(f.why) : `<p>${esc(f.why)}</p>`}</div>
-      <div class="edge"><h4 class="sub" style="margin-top:28px">${T('Trạng thái ngoại lệ đã xử lý', 'Edge cases handled')}</h4>${ul(f.edge, 'chips')}</div>
+      <div class="fgrid"><div class="card"><h4>${T('Vấn đề', 'Problem')}</h4><p>${esc(f.problem)}</p>${c.tight ? `<h4 class="wh">${T('Vì sao chọn cách này', 'Why this way')}</h4><p>${esc(f.why)}</p>` : ''}</div><div class="card"><h4>${T('Đánh đổi', 'Trade-offs')}</h4>${ul(f.tradeoffs)}</div></div>
+      ${c.tight ? '' : `<div class="card why"><h4>${T('Vì sao chọn cách này', 'Why this way')}</h4>${Array.isArray(f.why) ? ul(f.why) : `<p>${esc(f.why)}</p>`}</div>`}
+      ${f.edge ? `<div class="edge"><h4 class="sub" style="margin-top:28px">${T('Trạng thái ngoại lệ đã xử lý', 'Edge cases handled')}</h4>${ul(f.edge, 'chips')}</div>` : ''}
       ${mediaHtml}${f.webduo ? webDuo(f.webduo) : ''}${f.copy ? `<div class="copyrow"><h4 class="sub">${T('Lời nhắn trong sản phẩm', 'In-product copy')}</h4><div class="copyg">${f.copy.map(x => `<blockquote class="copyc"><b>${esc(x[0])}</b><p>${esc(x[1])}</p></blockquote>`).join('')}</div></div>` : ''}</article>`;
   };
   const sec = s => {
@@ -107,7 +119,8 @@
     if (s.phases) h += `<ol class="phases">${s.phases.map(x => `<li class="phase"><h3>${esc(x[0])}<small>${esc(x[1])}</small></h3>${ul(x[2], '')}</li>`).join('')}</ol>`;
     if (s.split) h += `<div class="split">${s.split.map(x => `<div class="card"><h4>${esc(x[0])}</h4>${ul(x[1])}</div>`).join('')}</div>`;
     if (s.insights) h += `<div class="insights">${s.insights.map(x => `<div class="card ins"><span class="ik">Insight</span><p class="it">${esc(x[0])}</p><p class="ia"><b>${T('Hành động', 'Action')}:</b> ${esc(x[1])}</p></div>`).join('')}</div>`;
-    if (s.tables) h += s.tables.map(t => `${t.title ? `<h4 class="sub">${esc(t.title)}</h4>` : ''}<div class="tbl ${t.cls || ''}"><table><thead><tr>${t.head.map((x, i) => `<th class="${t.hl === i ? 'chl' : ''}">${esc(x)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r => `<tr>${r.map((x, i) => `<td class="${t.hl === i ? 'chl' : ''}">${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="scroll-hint" aria-hidden="true">${T('← Vuốt ngang để xem đầy đủ bảng →', '← Swipe horizontally to view full table →')}</p>${t.cap ? `<p class="tcap">${esc(t.cap)}</p>` : ''}`).join('');
+    if (s.life) h += `<h4 class="sub">${esc(s.life.title)}</h4><div class="life"><ol>${s.life.steps.map((x, k) => `<li><i>${k + 1}</i><b>${esc(x[0])}</b><span>${esc(x[1])}</span></li>`).join('')}</ol><p class="off"><em>${esc(s.life.off[0])}</em>${esc(s.life.off[1])}</p></div>`;
+    if (s.tables) h += s.tables.map(t => `${t.title ? `<h4 class="sub">${esc(t.title)}</h4>` : ''}<div class="tbl ${t.cls || ''}"><table><thead><tr>${t.head.map((x, i) => `<th class="${t.hl === i ? 'chl' : ''}">${esc(x)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r => `<tr>${r.map((x, i) => `<td class="${t.hl === i ? 'chl' : ''}" data-l="${esc(t.head[i] || '')}">${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="scroll-hint" aria-hidden="true">${T('← Vuốt ngang để xem đầy đủ bảng →', '← Swipe horizontally to view full table →')}</p>${t.cap ? `<p class="tcap">${esc(t.cap)}</p>` : ''}`).join('');
     if (s.cards) h += (s.cardsTitle ? `<h4 class="sub">${esc(s.cardsTitle)}</h4>` : s.split ? `<h4 class="sub">${T('Ràng buộc thực tế', 'Real constraints')}</h4>` : '') + grid(cols(s.cards.length, 4), s.cards.map(x => `<div class="card"><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p></div>`).join(''));
     if (s.steps) h += grid(3, s.steps.map(x => `<div class="card"><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p></div>`).join(''));
     if (s.duo) h += stageMedia({ tpl: 'duo', hl: s.duo.hl, sub: s.duo.sub, labels: s.duo.labels, media: { app: s.duo.app } });
@@ -120,6 +133,8 @@
       if (false) h += `<div class="dctl" data-plat="all" data-theme="light">${hasWeb ? `<div class="seg3" data-k="plat"><button type="button" data-v="all" class="on">${T('Tất cả', 'All')}</button><button type="button" data-v="app">App</button><button type="button" data-v="web">Web</button></div>` : ''}${hasDark ? `<div class="seg3" data-k="theme"><button type="button" data-v="light" class="on">${T('Sáng', 'Light')}</button><button type="button" data-v="dark">${T('Tối', 'Dark')}</button></div>` : ''}</div>`;
       h += s.flows.map(flow).join('');
     }
+    if (s.links) h += `<p class="lnks">${s.links.map(x => `<a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])} ↗</a>`).join('')}</p>`;
+    if (s.phones) h += `<h4 class="sub">${esc(s.phones.title)}</h4><div class="bd"><p>${esc(s.phones.note)}</p></div><div class="phones row">${s.phones.items.map(m => `<div class="phone">${fig(m.src, m.pins, m.cap)}</div>`).join('')}</div>`;
     if (s.stats) h += grid(Math.min(3, s.stats.length), s.stats.map(x => `<div class="card stat"><div class="n">${esc(x[0])}</div><div class="l">${esc(x[1])}</div></div>`).join(''), 'st-row');
     if (s.shots && p.shots) h += `<div class="shots">${p.shots.map(x => `<figure class="shot ${x[1]}" style="--bgd:${p.bd}"><img src="${IMG}${x[0]}.jpg" alt="${esc(x[2])}" loading="lazy"><figcaption>${esc(x[2])}</figcaption></figure>`).join('')}</div>`;
     if (s.note) h += `<p class="todo">${esc(s.note)}<b>${T('[điền vào]', '[to fill in]')}</b></p>`;
@@ -130,10 +145,10 @@
     <a class="back" href="/#work">← ${T('Tất cả dự án', 'All work')}</a>
     ${vs ? `<div class="vsw" role="tablist" aria-label="${T('Chọn case study', 'Choose case study')}">${vs.map(x => `<a role="tab" aria-selected="${x === vcur}" class="${x === vcur ? 'on' : ''}" href="${url(slug, x.id)}"><small>0${vs.indexOf(x) + 1}</small>${esc(x.tab)}</a>`).join('')}</div>` : ''}
     <p class="eyebrow">${esc(p.short)}${c.focus ? ' · ' + esc(c.focus) : ''}</p>
-    <h1>${c.title ? esc(c.title) : esc(p.title[0]) + ' ' + esc(p.title[1])}</h1>${c.value ? `<p class="value">${esc(c.value)}</p>` : ''}
+    <h1>${c.title ? esc(c.title) : esc(p.title[0]) + ' ' + esc(p.title[1])}</h1>${c.value ? `<p class="value">${esc(c.value)}</p>` : ''}${p.note ? `<p class="nda">(${esc(p.note)})</p>` : ''}
     <ul class="tags">${p.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
     <nav class="pills" aria-label="${T('Các phần của trang', 'Page sections')}">${sections.map(s => `<a href="#${s.id}">${esc(s.nav || NAV[s.id] || s.label)}</a>`).join('')}</nav>
-    <div class="hero" style="--bgd:${p.bd}">${hero}</div>
+    ${film}${flowMap ? `<div class="card fcard">${flowMap}</div>` : `<div class="hero" style="--bgd:${p.bd}">${hero}</div>`}
     <div class="sumrow">
       <div class="card sum"><p>${esc(c.summary)}</p>${c.highlights ? `<ul class="hl">${c.highlights.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</div>
       <div class="meta">${c.meta.map((m, i) => `<div class="card"><span class="k">${label[i]}</span><span class="v">${esc(m)}</span></div>`).join('')}</div>
@@ -144,7 +159,8 @@
     <a class="next" href="${url(next.slug)}"><div><div class="k">${T('Dự án tiếp theo', 'Next project')}</div><b>${esc(next.short)}</b></div><span class="ar">→</span></a>
     <div class="all-wrap"><a class="metal-btn" href="/#work"><span class="m-grad"></span><span class="m-glare"></span><span class="m-in"></span><span class="m-hi"></span><span class="m-t">${T('Tất cả dự án', 'All projects')}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></a></div>`;
 
-  document.querySelectorAll('[data-svg]').forEach(el => { fetch(el.dataset.svg).then(r => r.text()).then(svg => { el.innerHTML = svg; }).catch(() => {}); });
+  document.querySelectorAll('.hero [data-er]').forEach(el => EMRReel.init(el));
+  document.querySelectorAll('[data-svg]').forEach(el => { fetch(el.dataset.svg + '?v=1799135000').then(r => r.text()).then(svg => { el.innerHTML = svg; }).catch(() => {}); });
   document.addEventListener('click', e => {
     const g = e.target.closest('.seg3 button'); if (!g) return;
     const sec_ = g.closest('.sec'), ctl = g.closest('.dctl'), k = g.parentNode.dataset.k;
@@ -153,6 +169,28 @@
     if (k === 'theme') sec_.querySelectorAll('.dev img').forEach(im => { const s = g.dataset.v === 'dark' && im.dataset.d ? im.dataset.d : im.dataset.l; if (im.getAttribute('src') !== s) im.setAttribute('src', s); });
   });
   document.addEventListener('click', e => { const b = e.target.closest('.seg2 button'); if (!b) return; const f = b.closest('.flow'); f.querySelectorAll('.seg2 button').forEach(x => x.classList.toggle('on', x === b)); f.querySelectorAll('.pane').forEach(x => x.classList.toggle('on', x.dataset.pane === b.dataset.pane)); });
+
+  /* bấm vào ảnh hoặc nút Phóng to: mở bản lớn. Trên điện thoại hình ngang rộng hơn màn hình, vuốt để xem */
+  let zd;
+  const zoom = f => {
+    const w = f && f.querySelector('.imgw'), m = w && w.querySelector('svg, img'); if (!m) return;
+    if (m.tagName === 'IMG' && !m.naturalWidth) { m.addEventListener('load', () => zoom(f), { once: true }); m.loading = 'eager'; return; }   // ảnh chưa tải xong thì đợi
+    if (!zd) {
+      zd = document.createElement('dialog'); zd.className = 'zoom';
+      zd.innerHTML = `<div class="zh"><p id="zcap"></p><button type="button" class="zx" aria-label="${T('Đóng', 'Close')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="zs" tabindex="0"><div class="zi"></div></div>`;
+      zd.setAttribute('aria-labelledby', 'zcap'); document.querySelector('main').append(zd);
+      zd.addEventListener('click', e => { if (e.target.closest('.zx') || !e.target.closest('.zh, .zi')) zd.close(); });
+      zd.addEventListener('close', () => { if (zd.open) return; document.documentElement.style.overflow = ''; zd.querySelector('.zi').innerHTML = ''; });
+    }
+    const svg = m.tagName !== 'IMG', vb = svg ? m.viewBox.baseVal : 0, nw = svg ? vb.width : m.naturalWidth, nh = svg ? vb.height : m.naturalHeight, r = nw / nh, vw = innerWidth, sm = vw < 700;
+    let W = r > 1.15 ? (sm ? 1300 : Math.min(vw - 64, 1680)) : r > .7 ? (sm ? 600 : Math.min(vw - 64, 880)) : Math.min(vw - 24, 520);
+    if (!svg) W = Math.min(W, nw);
+    const i = zd.querySelector('.zi'); i.style.width = Math.round(W) + 'px'; i.innerHTML = (w.querySelector('.pinbox') || w).innerHTML;
+    i.querySelectorAll('img').forEach(x => { x.loading = 'eager'; });
+    zd.querySelector('#zcap').textContent = f.querySelector('figcaption').firstChild.textContent.trim();
+    document.documentElement.style.overflow = 'hidden'; zd.showModal(); zd.querySelector('.zs').scrollTo(0, 0); zd.querySelector('.zx').focus();
+  };
+  document.addEventListener('click', e => { const b = e.target.closest('.zb, figure > .imgw'); if (b) zoom(b.closest('figure')); });
 
   document.querySelectorAll('.sc').forEach(sc => { sc.addEventListener('pointermove', e => { const r = sc.getBoundingClientRect(); sc.style.setProperty('--mx', ((e.clientX - r.left) / r.width - .5).toFixed(3)); sc.style.setProperty('--my', ((e.clientY - r.top) / r.height - .5).toFixed(3)); }); sc.addEventListener('pointerleave', () => { sc.style.setProperty('--mx', 0); sc.style.setProperty('--my', 0); }); });
   document.querySelectorAll('.reel').forEach(r => { const s = [...r.querySelectorAll('.rs')], d = [...r.querySelectorAll('.rd i')]; let i = 0; setInterval(() => { s[i].classList.remove('on'); d[i].classList.remove('on'); i = (i + 1) % s.length; s[i].classList.add('on'); d[i].classList.remove('on'); void d[i].offsetWidth; d[i].classList.add('on'); }, 4600); r.querySelectorAll('.rnum').forEach(el => { const t = el.dataset.t.split(':'); let sec = (+t[0]) * 60 + (+t[1] || 0); const tot = sec; setInterval(() => { if (!el.closest('.rs').classList.contains('on')) return; sec = sec <= 0 ? tot : sec - 1; el.textContent = String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0'); }, 1000); }); });

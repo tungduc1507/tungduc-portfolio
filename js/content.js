@@ -31,8 +31,8 @@
     ],
 
     logosLabel: L("Từng làm việc cùng", "Worked on products at"),
-    // đối tác đã làm việc cùng: [tên, file trong assets/partners, độ rộng logo trong đĩa (%), chế độ màu: w = đơn sắc (trắng trên nền tối, đen trên nền sáng)]
-    logos: [["Finpath", "finpath.svg", 62, "w"], ["ATX Trading", "atx.svg", 62, "w"], ["VCBS", "vcbs.svg", 56, "w"], ["Vinmec", "vinmec.svg", 42, "w"], ["Capi Agency", "capi.svg", 64, "w"], ["D-Invest", "dinvest.svg", 66, "w"], ["IFIS", "ifis.svg", 50, "w"], ["Nobi", "nobi.png", 56, "w"], ["FWD", "fwd.svg", 62, "w"], ["247Express", "x247.svg", 60, "w"], ["Medlatec", "medlatec.svg", 64, "w"], ["HBH Architects", "hbh.svg", 54, "w"]],
+    // đối tác đã làm việc cùng: [tên, file trong assets/partners, độ rộng logo trong đĩa (%), 1 = có thêm bản "-d" cho nền tối (chữ đen đổi sang trắng)]
+    logos: [["Finpath", "finpath.svg", 62, 1], ["ATX Trading", "atx.svg", 62, 1], ["VCBS", "vcbs.svg", 56, 1], ["Vinmec", "vinmec.svg", 42, 1], ["Capi Agency", "capi.svg", 64, 1], ["D-Invest", "dinvest.svg", 66, 1], ["IFIS", "ifis.svg", 50, 1], ["Nobi", "nobi.png", 56, 1], ["FWD", "fwd.svg", 62, 1], ["247Express", "x247.svg", 60, 0], ["Medlatec", "medlatec.svg", 64, 0], ["HBH Architects", "hbh.svg", 54, 1]],
     showcaseLine: L("Thiết kế sản phẩm số từ ý tưởng đến bàn giao dev, dựa trên dữ liệu hành vi, phản hồi người dùng và những con số đo được.", "Designing digital products from brief to dev handoff, grounded in behavioural data, user feedback and measurable results."),
 
     categories: [
@@ -93,32 +93,33 @@
         bd: "linear-gradient(160deg,#25a862 0%,#12663a 36%,#0a2c1b 70%,#070a08 100%)", mock: { t: L("Bảng giá chứng khoán", "Securities price board"), cls: "", acc: "#111" },
       },
       {
-        slug: "emr-vinmec", locked: true, cats: ["health"], tags: ["#Healthcare", "#Enterprise"],
-        title: [L("EMR Vinmec. Bệnh án điện tử", "EMR Vinmec. An electronic medical record"), L("thay hồ sơ giấy cho bác sĩ.", "replacing paper records for doctors.")],
+        slug: "emr-vinmec", locked: true, wf: true, cats: ["health"], tags: ["#Healthcare", "#Enterprise"],
+        title: [L("EMR Vinmec. Bệnh án điện tử,", "EMR Vinmec. An electronic medical record,"), L("từ tìm người bệnh đến trả kết quả.", "from finding a patient to returning results.")],
         short: "EMR Vinmec", sub: L("Hệ thống Bệnh án điện tử", "Electronic Medical Record system"), kind: L("Healthcare / Internal system", "Healthcare / Internal system"), year: "2023",
-        prompt: L("Kê đơn cho bệnh nhân.", "Write a prescription."),
-        lead: L("Designer duy nhất của hệ thống Bệnh án điện tử số hoá hồ sơ giấy cho bác sĩ: chuyển yêu cầu từ BA thành thiết kế, bàn giao dev và phối hợp tester kiểm tra bug.", "Sole designer of the EMR system that digitises paper records for doctors: turned BA requirements into designs, handed off to dev and worked with testers to verify bugs."),
+        note: L("Thiết kế UI chính được bảo mật", "Main UI design is confidential"),
+        prompt: L("Chỉ định xét nghiệm cho bệnh nhân.", "Order lab tests for a patient."),
+        lead: L("Designer duy nhất của hệ thống Bệnh án điện tử cho bác sĩ và điều dưỡng: chuyển yêu cầu từ BA thành thiết kế, bàn giao dev và phối hợp tester kiểm tra lỗi.", "Sole designer of the EMR system for doctors and nurses: turned BA requirements into designs, handed off to dev and worked with testers to verify bugs."),
         role: L("UX/UI Designer (onsite)", "UX/UI Designer (onsite)"),
-        extra: L("Số hóa 100% luồng quản lý bệnh án cốt lõi, thay quy trình lưu trữ và tra cứu hồ sơ giấy cho đội ngũ bác sĩ và điều dưỡng Vinmec.", "Digitised 100% of the core medical-record flow, replacing paper storage and lookup for Vinmec doctors and nurses."),
+        extra: L("Thiết kế các luồng bệnh án cốt lõi để bác sĩ và điều dưỡng Vinmec làm việc trên cùng một hệ thống.", "Designed the core medical-record flows so Vinmec doctors and nurses can work in one shared system."),
         feats: [
-          ["layers", L("Số hóa 100% luồng cốt lõi.", "100% of the core flow digitised."), L("Chuyển hồ sơ giấy sang nền tảng bệnh án điện tử tập trung cho bác sĩ và điều dưỡng.", "Moved paper records to a central electronic record platform for doctors and nurses.")],
-          ["user", L("Toàn trình UX/UI.", "End-to-end ownership."), L("Designer duy nhất, làm cùng BA từ phân tích nghiệp vụ, theo brand guideline của Marketing đến thiết kế mọi màn hình chính và luồng ngoại lệ.", "Sole designer, working with the BA from business analysis and Marketing's brand guideline to every main screen and exception flow.")],
-          ["shapes", L("Design System quy mô lớn.", "A large-scale Design System."), L("Design Tokens, Inputs, Cards, Dialog, Toast… thống nhất trải nghiệm và rút ngắn thời gian bàn giao cho dev.", "Design Tokens, Inputs, Cards, Dialog, Toast… for a consistent experience and faster handoff to developers.")],
+          ["layers", L("4 phân hệ cốt lõi.", "4 core modules."), L("Đăng nhập, danh sách bệnh nhân, chỉ định dịch vụ (kèm trả kết quả thăm dò chức năng) và hồ sơ bệnh nhân.", "Sign-in, patient list, service orders (with functional test results) and patient profile.")],
+          ["user", L("Toàn trình UX/UI.", "End-to-end ownership."), L("Designer duy nhất, làm cùng BA từ phân tích nghiệp vụ, theo nhận diện gốc của Vinmec, đến thiết kế mọi màn hình chính và luồng ngoại lệ.", "Sole designer, working with the BA from business analysis, on Vinmec's original brand, to every main screen and exception flow.")],
+          ["shapes", L("Design System dùng chung.", "A shared Design System."), L("Design Tokens, Inputs, Cards, Dialog, Toast… thống nhất trải nghiệm, dev dùng lại được giữa các phân hệ.", "Design Tokens, Inputs, Cards, Dialog, Toast… for a consistent experience that developers can reuse across modules.")],
           ["check", L("UI QA sau bàn giao.", "UI QA after handoff."), L("Thiết lập quy trình kiểm thử giao diện để kiểm soát luồng thao tác và giao diện trước khi vận hành nội bộ.", "Set up a UI QA process to verify flows and interface before internal rollout.")],
         ],
         bd: "linear-gradient(160deg,#6f7683 0%,#3b404c 36%,#1c1f26 70%,#0a0b0d 100%)", mock: { t: L("Bệnh án điện tử", "Electronic medical record"), cls: "", acc: "#111" },
       },
       {
         slug: "medlatec-web", cats: ["health"], tags: ["#Healthcare", "#Web"], cover: "med-hero", video: "medlatec",
-        shots: [["med-hero", "web", L("Trang chủ và menu dịch vụ — cấu trúc lại điều hướng và CTA đặt lịch/tư vấn xuyên suốt", "Home page and services menu — restructured navigation with persistent booking and consultation CTAs")], ["med-booking", "web", L("Đặt lịch thăm khám — rút gọn biểu mẫu và luồng chọn dịch vụ, chi nhánh theo tỉnh thành", "Appointment booking — streamlined form with province-based clinic selection")], ["med-home", "web", L("Toàn bộ trang chủ — chuẩn hóa lưới hiển thị và Design System đồng bộ từ 1280px đến 1920px", "Full home page — standardised grid and Design System consistent from 1280px to 1920px")]],
+        shots: [["med-hero", "web", L("Trang chủ và menu dịch vụ: bốn dịch vụ mở ngay trên thanh điều hướng", "Home page and services menu: four services open right from the navigation")], ["med-booking", "web", L("Đặt lịch thăm khám: chọn khu vực, cơ sở rồi đến chuyên khoa và bác sĩ", "Booking a visit: area and facility first, then specialty and doctor")], ["med-home", "web", L("Toàn bộ trang chủ: lưới hiển thị và Design System đồng bộ từ 1280px đến 1920px", "Full home page: one grid and Design System from 1280px to 1920px")]],
         title: [L("Medlatec. Web hệ thống y tế,", "Medlatec. A healthcare system website,"), L("từ đặt lịch đến tra cứu.", "from booking to lookup.")],
         short: "Medlatec", sub: L("Medlatec, website hệ thống y tế", "Medlatec healthcare system website"), kind: L("Healthcare / Web", "Healthcare / Web"), year: "2022",
         prompt: L("Đặt lịch khám trong vài bước.", "Book a visit in a few steps."),
         lead: L("Thiết kế website cho hệ thống y tế Medlatec: trang chủ, đặt lịch khám, tra cứu kết quả, dịch vụ y tế, đội ngũ chuyên gia, tin tức và hướng dẫn khách hàng.", "Designed the website for the Medlatec healthcare system: home page, appointment booking, result lookup, medical services, expert team, news and customer guides."),
         role: L("UX/UI Designer", "UX/UI Designer"),
-        extra: L("Thiết kế lại toàn bộ website trên PC và Mobile (1280–1920px), vượt qua kiểm thử chất lượng UI ở giai đoạn ghép code.", "Redesigned the whole website for PC and Mobile (1280–1920px) and passed UI quality testing at the code-integration stage."),
+        extra: L("Thiết kế lại toàn bộ website, Web và mobile responsive, vượt qua kiểm thử chất lượng UI ở giai đoạn ghép code.", "Redesigned the whole website, web and mobile responsive, and passed UI quality testing at the code-integration stage."),
         feats: [
-          ["layers", L("Chuẩn hóa đa nền tảng.", "Cross-platform consistency."), L("Thiết kế lại website Tập đoàn trên PC và Mobile, hiển thị nhất quán từ 1280px đến 1920px.", "Redesigned the group website for PC and Mobile, consistent from 1280px to 1920px.")],
+          ["layers", L("Web và mobile responsive.", "Web and mobile responsive."), L("Thiết kế lại website Tập đoàn, web nhất quán từ 1280px đến 1920px, kèm mobile responsive cho điện thoại.", "Redesigned the group website, with web consistent from 1280px to 1920px and mobile responsive for phones.")],
           ["check", L("Tối ưu luồng dịch vụ cốt lõi.", "Core service flows."), L("Tái cấu trúc Tra cứu kết quả, Đặt lịch lấy mẫu tận nơi và Trang cá nhân (hồ sơ PID/SID, lịch sử khám, chỉ số BMI).", "Restructured result lookup, home sample-collection booking and the personal page (PID/SID profile, visit history, BMI tracking).")],
           ["search", L("Dựa trên nghiên cứu và kiểm thử.", "Research and testing."), L("Phỏng vấn người dùng và stakeholder, Persona, Empathy Map, khảo sát UI và Usability Testing trước khi bàn giao.", "User and stakeholder interviews, Persona, Empathy Map, UI survey and usability testing before handoff.")],
           ["shapes", L("Xây dựng Design System.", "Building the Design System."), L("Thư viện chuẩn: Design Tokens, Button, Card, Field, Dialog, Toast… giúp phối hợp nhanh với đội phát triển.", "A standard library: Design Tokens, Button, Card, Field, Dialog, Toast… for faster work with developers.")],

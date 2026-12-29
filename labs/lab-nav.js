@@ -110,28 +110,35 @@
   function ico(n) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + (MI[n] || MI.layers) + '</svg>'; }
   function esc(x) { return String(x == null ? '' : x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function small() { return innerWidth <= 700; }
+  /* phim ngắn của EMR Vinmec trong ô xem trước: chỉ tải khi rê tới dự án đó */
+  function needReel(cb) {
+    if (window.EMRReel) return cb();
+    if (!document.querySelector('link[href*="emr-wf.css"]')) { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/css/emr-wf.css?v=1799108000'; document.head.appendChild(l); }
+    var s = document.createElement('script'); s.src = '/js/emr-reel.js?v=1799135000'; s.onload = cb; document.head.appendChild(s);
+  }
   function initMenus(pw, nav) {
     var links = {}; nav.querySelectorAll('a').forEach(function (a) { var id = a.getAttribute('href').split('#')[1]; if (id === 'work' || id === 'experiments') links[id] = a; });
     Object.keys(links).forEach(function (id) { var pl = links[id].querySelector('.pl'); if (pl) pl.insertAdjacentHTML('beforeend', '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true">' + MI['chevron-down'] + '</svg>'); links[id].setAttribute('aria-haspopup', 'true'); links[id].setAttribute('aria-expanded', 'false'); });
-    var panels = {}, closeT = 0, intentT = 0, touch = !matchMedia('(hover: hover)').matches;
-    function closeAll() { Object.keys(panels).forEach(function (k) { panels[k].classList.remove('open'); links[k].classList.remove('pm-open'); links[k].setAttribute('aria-expanded', 'false'); panels[k].querySelectorAll('video').forEach(function (v) { v.pause(); }); }); }
+    var panels = {}, pr = {}, closeT = 0, intentT = 0, touch = !matchMedia('(hover: hover)').matches;
+    function closeAll() { Object.keys(panels).forEach(function (k) { panels[k].classList.remove('open'); links[k].classList.remove('pm-open'); links[k].setAttribute('aria-expanded', 'false'); panels[k].querySelectorAll('video').forEach(function (v) { v.pause(); }); if (pr[k] && pr[k].r) pr[k].r.play(false); }); }
     function build(id) {
       var S = window.SITE, M = (window.STR && window.STR.mm) || {}, up = '/';
       var items, label, foot, more, href;
       if (id === 'work') {
         label = M.work; foot = S.projects.length + ' ' + M.cases; more = M.all; href = up + '#work';
-        items = S.projects.map(function (p) { return { icon: p.feats[0][0], t: p.short, d: p.sub + ' · ' + p.year, go: 'project/' + p.slug, year: p.year, text: p.title[0] + ' ' + p.title[1], left: p.sub, img: up + 'assets/projects/' + p.cover + '.jpg', vid: p.video ? up + 'assets/projects/video/' + p.video + '-m.mp4' : '', lock: p.locked ? p.bd : '' }; });
+        items = S.projects.map(function (p) { return { icon: p.feats[0][0], t: p.short, d: p.sub + ' · ' + p.year, go: 'project/' + p.slug, year: p.year, text: p.title[0] + ' ' + p.title[1], left: p.sub, img: up + 'assets/projects/' + p.cover + '.jpg', vid: p.video ? up + 'assets/projects/video/' + p.video + '-m.mp4' : '', wf: p.wf, lock: p.locked ? p.bd : '' }; });
         items.forEach(function (i) { i.go = up + 'work/' + i.go; });
       } else {
         label = M.exp; foot = M.expFoot; more = M.expMore; href = up + '#experiments';
         items = S.experiments.map(function (e, k) { var u = e.href === '#' ? M.soon : e.href.replace(/^https?:\/\//, ''); return { icon: ['cpu', 'sparkles'][k % 2], t: e.t, d: u, go: e.href === '#' ? '' : (/^https?:/.test(e.href) ? e.href : up + e.href), year: M.live, text: e.d, left: u, img: up + 'assets/exp/' + e.video + '.jpg', vid: e.video ? up + 'assets/exp/' + e.video + '-m.mp4' : '' }; });
       }
       var m = document.createElement('div'); m.className = 'pm'; m.setAttribute('role', 'menu');
-      var prev = function (i) { return '<div class="pm-thumb">' + (i.lock ? '<div class="pm-lock" style="background:' + i.lock + '"><span>' + ico('lock') + T('Thiết kế được bảo mật', 'Design kept private') + '</span></div>' : '<img src="' + i.img + '" alt="" draggable="false">' + (i.vid ? '<video src="' + i.vid + '" poster="' + i.img + '" muted loop playsinline autoplay preload="auto" aria-hidden="true" tabindex="-1"></video>' : '')) + '</div><p class="pm-desc">' + esc(i.text) + '</p><p class="pm-meta"><span>' + esc(i.left) + '</span><span>' + esc(i.year) + '</span></p>'; };
+      var prev = function (i) { return '<div class="pm-thumb"' + (i.wf ? ' data-reel>' : '>') + (i.wf ? '' : i.lock ? '<div class="pm-lock" style="background:' + i.lock + '"><span>' + ico('lock') + T('Thiết kế được bảo mật', 'Design kept private') + '</span></div>' : '<img src="' + i.img + '" alt="" draggable="false">' + (i.vid ? '<video src="' + i.vid + '" poster="' + i.img + '" muted loop playsinline autoplay preload="auto" aria-hidden="true" tabindex="-1"></video>' : '')) + '</div><p class="pm-desc">' + esc(i.text) + '</p><p class="pm-meta"><span>' + esc(i.left) + '</span><span>' + esc(i.year) + '</span></p>'; };
       m.innerHTML = '<div class="pm-body"><div class="pm-prev">' + prev(items[0]) + '</div><div class="pm-list"><p class="pm-label">' + esc(label) + '</p><ul>' + items.map(function (i, k) { return '<li><a href="' + (i.go || '#') + '" role="menuitem" data-k="' + k + '"' + (/^https?:/.test(i.go) ? ' target="_blank" rel="noopener noreferrer"' : '') + '><span class="pm-ic">' + ico(i.icon) + '</span><span class="pm-tx"><b>' + esc(i.t) + '</b><small>' + esc(i.d) + '</small></span></a></li>'; }).join('') + '</ul></div></div><div class="pm-foot"><span>' + esc(foot) + '</span><a href="' + href + '">' + esc(more) + ' →</a></div>';
-      var pv = m.querySelector('.pm-prev');
-      m.querySelectorAll('.pm-list a').forEach(function (a) { a.addEventListener('mouseenter', function () { pv.innerHTML = prev(items[+a.dataset.k]); m.querySelectorAll('.pm-list a').forEach(function (x) { x.classList.toggle('on', x === a); }); }); });
-      pw.appendChild(m); panels[id] = m; return m;
+      var pv = m.querySelector('.pm-prev'), mine = {}; pr[id] = mine;
+      var reelOn = function () { if (mine.r) mine.r.disconnect(); mine.r = null; var b = pv.querySelector('[data-reel]'); if (b) needReel(function () { if (!b.isConnected || b.firstChild) return; b.innerHTML = EMRReel.html(); mine.r = EMRReel.init(b.firstChild); mine.r.play(m.classList.contains('open')); }); };
+      m.querySelectorAll('.pm-list a').forEach(function (a) { a.addEventListener('mouseenter', function () { pv.innerHTML = prev(items[+a.dataset.k]); reelOn(); m.querySelectorAll('.pm-list a').forEach(function (x) { x.classList.toggle('on', x === a); }); }); });
+      pw.appendChild(m); panels[id] = m; reelOn(); return m;
     }
     function open(id) {
       if (small() || !window.SITE || !window.SITE.projects) return;
@@ -139,7 +146,7 @@
       var wr = pw.getBoundingClientRect(), want = a.getBoundingClientRect().left - wr.left - 10, w = Math.min(720, innerWidth - 16);
       m.style.left = Math.max(8 - wr.left, Math.min(want, innerWidth - 8 - w - wr.left)) + 'px';
       m.classList.add('open'); a.classList.add('pm-open'); a.setAttribute('aria-expanded', 'true');
-      m.querySelectorAll('video').forEach(function (v) { v.play().catch(function () { }); });
+      m.querySelectorAll('video').forEach(function (v) { v.play().catch(function () { }); }); if (pr[id].r) pr[id].r.play(true);
     }
     Object.keys(links).forEach(function (id) {
       links[id].addEventListener('pointerenter', function (e) { if (e.pointerType !== 'mouse') return; clearTimeout(closeT); clearTimeout(intentT); intentT = setTimeout(function () { open(id); }, 70); });

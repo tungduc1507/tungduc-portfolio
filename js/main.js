@@ -17,9 +17,8 @@
   const isDark = () => root.classList.contains('dark');
 
   /* ------------------------------------------------------------------ static text */
-  document.title = `${S.name} — Portfolio`;
   $('#logosLabel').textContent = S.logosLabel;
-  $('#resumeCta').href = S.resume.href; $('#resumeLabel').textContent = S.resume.label;
+  $('#resumeCta').href = $('#fCv').href = S.resume.href; $('#resumeLabel').textContent = $('#fCv').textContent = S.resume.label;
   $('#fMail').href = 'mailto:' + S.email; $('#fIn').href = S.linkedin;
   $('#creditName').textContent = S.fullName; $('#giant').textContent = S.brand;
   $('#aboutKick').textContent = S.about.kick; $('#aboutH').textContent = S.about.h;
@@ -171,7 +170,7 @@
     };
     addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
-    // mega menus (preview card + list), like the reference
+    // mega menus (preview card + list)
     const menus = { menuWork: $('#menuWork'), menuExp: $('#menuExp') };
     const filled = {}; let menuReel = null;                       // phim ngắn đang chạy trong ô xem trước
     const T = {
@@ -344,7 +343,7 @@
   })();
 
   /* ------------------------------------------------------------------ logos carousel
-     Same geometry as the reference: a ring seen from the front and a little above. The item in the middle is the smallest and sits lowest,
+     A ring seen from the front and a little above. The item in the middle is the smallest and sits lowest,
      items grow and climb as they leave the centre, and the ones past |d| = 3.3 are hidden. Everything scales with the panel width. */
   (function logos() {
     const items = S.logos, n = items.length, car = $('#carousel');
@@ -352,7 +351,7 @@
     const img = (name, file, w, cls) => `<img class="${cls}" loading="lazy" decoding="async" src="assets/partners/${file}" alt="${esc(name)}" draggable="false" style="--w:${w}">`;
     car.innerHTML = items.map(([name, file, w, two]) => `<div class="logo"><div class="logo-disc">${two ? img(name, file, w, 'lg-l') + img(name, file.replace('.', '-d.'), w, 'lg-d') : img(name, file, w, '')}</div></div>`).join('');
     const els = $$('.logo', car);
-    // reference curve measured on the original (design pixels at a 1198px panel), d = distance from the centre in items:
+    // size and position curve (design pixels at a 1198px panel), d = distance from the centre in items:
     // x grows faster than d (sampled every half item), scale is linear in |d|, y bows downwards like a smile turned upside down
     const XS = [0, 73, 146, 232, 330, 445, 620, 826, 1000];
     const cr = (t, a) => { const i = Math.min(a.length - 2, Math.max(0, Math.floor(t))), f = t - i, p0 = a[Math.max(0, i - 1)], p1 = a[i], p2 = a[i + 1], p3 = a[Math.min(a.length - 1, i + 2)]; return p1 + .5 * f * (p2 - p0 + f * (2 * p0 - 5 * p1 + 4 * p2 - p3 + f * (3 * (p1 - p2) + p3 - p0))); };
@@ -407,13 +406,10 @@
   const state = { cat: 'all', layout: 'showcase' };
   const projects = () => S.projects.filter(p => state.cat === 'all' || p.cats.includes(state.cat));
   const IMG = 'assets/projects/';
-  const mock = (p, big) => {
-    if (p.wf) return '<div class="mock wfimg svg-slot" data-wf></div>';      // EMRReel.still() điền hình
+  /* still image, only for a project that has no clip yet */
+  const mock = p => {
     if (p.locked) return `<div class="mock locked"><div class="lk-bars"><i></i><i></i><i></i><i></i></div><div class="lk-badge">${ic('lock', 's20')}<span>Thiết kế được bảo mật</span></div></div>`;
-    if (p.cover) return `<div class="mock shotimg"><img src="${IMG}${p.cover}.jpg" alt="${esc(p.short)}" decoding="async" draggable="false"></div>`;
-    const m = p.mock; const acc = m.acc ? `--m-acc:${m.acc};` : '';
-    if (m.cls.includes('phone')) return `<div class="mock ${m.cls}" style="${acc}"><div class="ph"><i class="a"></i><i></i><i></i><i></i><i></i></div></div>`;
-    return `<div class="mock ${m.cls}" style="${acc}"><div class="bar"><i></i><i></i><i></i><u></u></div><div class="body"><div class="dots-bg"></div><h5>${esc(m.t)}</h5><div class="sub"></div><div class="sub s2"></div><div class="btns"><b></b><b></b></div><div class="cards">${Array.from({ length: 4 }, (_, k) => `<i style="--k:${k}"></i>`).join('')}</div></div></div>`;
+    return `<div class="mock shotimg"><img src="${IMG}${p.cover}.jpg" alt="${esc(p.short)}" decoding="async" draggable="false"></div>`;
   };
   const rule = '<div class="rule"><div class="rule-line"></div><span class="rule-dot l"></span><span class="rule-dot r"></span></div>';
 
@@ -442,12 +438,12 @@
   }
   /* each clip comes in two sizes: 1280 px, and 720 px (-m) for phones, data saver and the small menu previews */
   const MP4 = innerWidth < 760 || (navigator.connection && navigator.connection.saveData) ? '-m.mp4' : '.mp4';
-  /* "video" of the chosen screens: slides cross-fade with a slow zoom, app screens swap inside two phones */
-  function reel(p) {
-    if (p.wf && window.EMRReel) return EMRReel.html();      // dự án không công khai giao diện: phim ngắn dựng từ wireframe vẽ lại
-    if (p.locked || !p.shots) return mock(p);
-    if (p.video) return `<img class="inline-poster" src="${IMG}video/${p.video}.jpg" alt="${esc(p.short)}" decoding="async" draggable="false"><video class="inline-video" muted loop playsinline preload="none" poster="${IMG}video/${p.video}.jpg" data-src="${IMG}video/${p.video}${MP4}" aria-hidden="true" tabindex="-1"></video>`;
-    return mock(p);
+  /* moving cover of a project, the same clip in all three layouts; "small" cards (grid, deck) take the 720 px file */
+  function reel(p, small) {
+    if (p.wf) return EMRReel.html();      // dự án không công khai giao diện: phim ngắn dựng từ wireframe vẽ lại
+    if (p.locked || !p.video) return mock(p);
+    const f = IMG + 'video/' + p.video;
+    return `<img class="inline-poster" src="${f}.jpg" alt="${esc(p.short)}" decoding="async" draggable="false"><video class="inline-video" muted loop playsinline preload="none" poster="${f}.jpg" data-src="${f}${small ? '-m.mp4' : MP4}" aria-hidden="true" tabindex="-1"></video>`;
   }
   const reelIOs = new WeakMap();
   function stopReels(root) {
@@ -456,39 +452,21 @@
     $$('video', root).forEach(v => { try { v.pause(); v.removeAttribute('src'); v.load(); } catch (e) { } });
   }
   function initReels(root) {
-    // like the reference: muted looping clip, loaded on demand, plays only while on screen
+    // muted looping clip, loaded on demand, plays only while on screen; play(false) holds it (deck cards underneath)
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const obs = [];
     $$('video[data-src]', root).forEach(v => {
-      const io = new IntersectionObserver(es => es.forEach(e => {
-        if (e.isIntersecting && !reduce) { if (!v.src) { v.src = v.dataset.src; v.load(); } const pr = v.play(); pr && pr.catch(() => { }); }
-        else v.pause();
-      }), { threshold: .3 }); io.observe(v); obs.push(io);
+      let seen = false, hold = false;
+      const go = () => {
+        if (!seen || hold || reduce) return v.pause();
+        if (!v.src) { v.src = v.dataset.src; v.load(); } const pr = v.play(); pr && pr.catch(() => { });
+      };
+      const io = new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; go(); }, { threshold: .3 }); io.observe(v);
+      obs.push({ el: v, play(on) { hold = !on; go(); }, disconnect() { io.disconnect(); } });
     });
-    $$('[data-er]', root).forEach(el => obs.push(EMRReel.init(el))); EMRReel.still(root);
+    $$('[data-er]', root).forEach(el => obs.push(Object.assign(EMRReel.init(el), { el })));
     reelIOs.set(root, obs);
   }
-
-  /* gallery: "Xem thêm" opens the chosen screens of a project (web first, then app) */
-  let galleryEl = null, galleryFrom = null;
-  function closeGallery() {
-    if (!galleryEl) return; const el = galleryEl; galleryEl = null; el.classList.remove('open');
-    document.documentElement.classList.remove('lock-scroll'); setTimeout(() => el.remove(), 300); galleryFrom && galleryFrom.focus && galleryFrom.focus();
-  }
-  function openGallery(slug, from) {
-    const p = S.projects.find(x => x.slug === slug); if (!p || galleryEl) return; galleryFrom = from;
-    const web = (p.shots || []).filter(s => s[1] === 'web'), app = (p.shots || []).filter(s => s[1] === 'app');
-    const fig = (s, k) => `<figure class="gl-${k}"><div class="gl-frame${s[0] === 'med-home' || s[1] === 'app' ? ' tall' : ''}"><img src="${IMG}${s[0]}.jpg" alt="${esc(s[2])}" loading="lazy" decoding="async" draggable="false"></div><figcaption>${esc(s[2])}</figcaption></figure>`;
-    const body = p.locked
-      ? `<div class="gl-locked">${ic('lock', 's20')}<p>Thiết kế của dự án này được giữ kín theo thỏa thuận bảo mật, nên tôi không đăng hình ảnh. Tôi có thể kể về bài toán, quy trình và cách làm khi trao đổi trực tiếp.</p></div>`
-      : `${web.length ? `<h4 class="gl-h">Web</h4><div class="gl-web">${web.map(s => fig(s, 'web')).join('')}</div>` : ''}${app.length ? `<h4 class="gl-h">App</h4><div class="gl-app">${app.map(s => fig(s, 'app')).join('')}</div>` : ''}`;
-    const el = document.createElement('div'); el.className = 'gallery'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', p.sub);
-    el.innerHTML = `<div class="gl-back" data-close></div><div class="gl-panel"><header class="gl-head"><div><p class="m">${esc(p.kind)} · ${esc(p.year)}</p><h3>${esc(p.sub)}</h3></div><button type="button" class="gl-x" data-close aria-label="Đóng">${ic('x', 's20')}</button></header><div class="gl-body" tabindex="-1">${body}</div></div>`;
-    document.body.appendChild(el); galleryEl = el; document.documentElement.classList.add('lock-scroll');
-    el.addEventListener('click', e => { if (e.target.closest('[data-close]')) closeGallery(); });
-    requestAnimationFrame(() => { el.classList.add('open'); $('.gl-x', el).focus(); });
-  }
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeGallery(); });
 
   function ctaInner(label) {
     const ch = '<svg viewBox="0 0 20 28" fill="currentColor" aria-hidden="true"><circle cx="5" cy="5" r="2"/><circle cx="10.5" cy="9.5" r="2"/><circle cx="16" cy="14" r="2"/><circle cx="10.5" cy="18.5" r="2"/><circle cx="5" cy="23" r="2"/></svg>';
@@ -497,7 +475,7 @@
 
   function renderGrid(list) {
     return `<div class="frame"><div class="grid-view">${list.map(p => `<div class="g-card-wrap reveal"><div class="g-card" data-tilt>
-      <a class="g-open" href="work/project/${p.slug}"><div class="g-thumb"><span class="idx">${String(S.projects.indexOf(p) + 1).padStart(2, '0')}</span><div class="backdrop" style="position:absolute;inset:0;background:${p.bd}"></div><div style="position:absolute;inset:12% 10% 0;overflow:hidden;border-radius:12px 12px 0 0;box-shadow:0 20px 40px -10px rgb(0 0 0/.5)">${mock(p)}</div></div>
+      <a class="g-open" href="work/project/${p.slug}"><div class="g-thumb"><span class="idx">${String(S.projects.indexOf(p) + 1).padStart(2, '0')}</span><div class="backdrop" style="--bd:${p.bd}"></div><div class="p-video${p.wf || p.clipBg ? ' full' : ''}">${reel(p, true)}</div></div>
       <span class="g-text"><span class="row"><span>${esc(p.short)}</span><small>${esc(p.year)}</small></span><p>${esc(p.sub)}</p></span></a>
       <div class="g-foot"><ul>${p.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul><a href="work/project/${p.slug}">Xem dự án ${ic('arrow-up-right')}</a></div></div></div>`).join('')}</div></div>`;
   }
@@ -507,7 +485,7 @@
     return `<div class="frame"><div class="deck-view">
       <div class="deck" id="deck" tabindex="0" role="region" aria-label="Bộ thẻ dự án. Phím mũi tên để chuyển, Enter để lật thẻ trên cùng.">
         ${list.map((p, i) => `<div class="slot" data-i="${i}"><div class="d-card"><div class="d-flip">
-          <div class="d-face d-front"><div class="d-in"><div class="shot" style="--bd:${p.bd}">${mock(p)}</div><div class="cap"><span class="k">${String(i + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}</span><span class="t">${esc(p.short)}<small>${esc(p.year)}</small></span></div></div><div class="d-bar"><span>Mặt trước · chạm để lật</span><span class="d-flipbtn">${ic('flip', 's14')}Lật</span></div></div>
+          <div class="d-face d-front"><div class="d-in"><div class="shot" style="--bd:${p.bd}"><div class="p-video${p.wf || p.clipBg ? ' full' : ''}">${reel(p, true)}</div></div><div class="cap"><span class="k">${String(i + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}</span><span class="t">${esc(p.short)}<small>${esc(p.year)}</small></span></div></div><div class="d-bar"><span>Mặt trước · chạm để lật</span><span class="d-flipbtn">${ic('flip', 's14')}Lật</span></div></div>
           <div class="d-face d-back"><div class="d-in"><span class="eb">${esc(p.sub)} · ${esc(p.year)}</span><h4>${esc(p.short)}</h4><ul class="tg">${p.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul><p class="lead">${esc(p.lead)}</p><p class="qt">${esc(p.extra)}</p><ul class="fts">${p.feats.map(f => `<li>${ic(f[0])}<span>${esc(f[1].replace(/\.$/, ''))}</span></li>`).join('')}</ul><div class="ft"><span>${esc(p.role)}</span><a class="vp" href="work/project/${p.slug}">Xem dự án ${ic('arrow-up-right')}</a></div></div><div class="d-bar"><span>Mặt sau · chạm để lật</span><span class="d-flipbtn">${ic('flip', 's14')}Lật</span></div></div>
           </div><span class="d-shade"></span></div></div>`).join('')}
       </div>
@@ -526,24 +504,27 @@
       s.classList.toggle('top', d === 0); $('.d-shade', s).style.opacity = d === 0 ? 0 : Math.min(.3, d * .1);
       const c = $('.d-card', s); if (d !== 0) c.classList.remove('flipped');
     });
-    dots.forEach(() => { }); const paintDots = () => dots.forEach((d, i) => d.classList.toggle('on', i === top));
-    layout(); paintDots();
+    const paintDots = () => dots.forEach((d, i) => d.classList.toggle('on', i === top));
+    // only the front of the top card plays
+    const play = () => (reelIOs.get(wrapper) || []).forEach(o => o.play(!!o.el.closest('.slot.top .d-card:not(.flipped)')));
+    const flip = c => { c.classList.toggle('flipped'); play(); };
+    layout(); paintDots(); play();
     const go = async (dir) => {
       if (busy || n < 2) return; busy = true;
       const cur = slots[top], card = $('.d-card', cur);
       if (dir > 0) { card.style.transition = 'transform .45s cubic-bezier(.4,0,.2,1), opacity .35s'; card.style.transform = `translateX(${innerWidth < 600 ? 380 : 520}px) rotate(14deg)`; card.style.opacity = 0; await sleep(380); card.style.transition = 'none'; card.style.transform = ''; card.style.opacity = ''; top = (top + 1) % n; }
       else { top = (top - 1 + n) % n; const c2 = $('.d-card', slots[top]); c2.style.transition = 'none'; c2.style.transform = 'translateX(-420px) rotate(-12deg)'; c2.style.opacity = 0; layout(); void c2.offsetWidth; c2.style.transition = 'transform .5s cubic-bezier(.2,.8,.2,1), opacity .3s'; c2.style.transform = ''; c2.style.opacity = ''; await sleep(450); c2.style.transition = ''; }
-      layout(); paintDots(); busy = false;
+      layout(); paintDots(); play(); busy = false;
     };
     $('#deckNext').onclick = () => go(1); $('#deckPrev').onclick = () => go(-1);
-    deck.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); if (e.key === 'Enter') $('.d-card', slots[top]).classList.toggle('flipped'); });
+    deck.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); if (e.key === 'Enter') flip($('.d-card', slots[top])); });
     // drag top card
     let sx = 0, sy = 0, dx = 0, moved = false, dragging = false, card = null, t0 = 0;
     deck.addEventListener('pointerdown', e => { const s = e.target.closest('.slot.top'); if (!s || busy || e.target.closest('a')) return; card = $('.d-card', s); dragging = true; moved = false; sx = e.clientX; sy = e.clientY; dx = 0; t0 = performance.now(); card.style.transition = 'none'; deck.setPointerCapture(e.pointerId); });
     deck.addEventListener('pointermove', e => { if (!dragging) return; dx = e.clientX - sx; if (Math.abs(dx) > 6) moved = true; card.style.transform = `translate(${dx}px, ${(e.clientY - sy) * .2}px) rotate(${dx * .06}deg)`; });
     const end = e => { if (!dragging) return; dragging = false; const v = dx / Math.max(1, performance.now() - t0);
-      if (!moved) { card.style.transition = ''; card.style.transform = ''; if (!e.target.closest || !e.target.closest('a')) card.classList.toggle('flipped'); return; }
-      if (Math.abs(dx) > 110 || Math.abs(v) > .6) { card.style.transition = 'transform .45s cubic-bezier(.4,0,.2,1), opacity .35s'; card.style.transform = `translate(${dx > 0 ? 560 : -560}px, 0) rotate(${dx > 0 ? 16 : -16}deg)`; card.style.opacity = 0; busy = true; setTimeout(() => { card.style.transition = 'none'; card.style.transform = ''; card.style.opacity = ''; top = (top + 1) % n; layout(); paintDots(); busy = false; }, 380); }
+      if (!moved) { card.style.transition = ''; card.style.transform = ''; if (!e.target.closest || !e.target.closest('a')) flip(card); return; }
+      if (Math.abs(dx) > 110 || Math.abs(v) > .6) { card.style.transition = 'transform .45s cubic-bezier(.4,0,.2,1), opacity .35s'; card.style.transform = `translate(${dx > 0 ? 560 : -560}px, 0) rotate(${dx > 0 ? 16 : -16}deg)`; card.style.opacity = 0; busy = true; setTimeout(() => { card.style.transition = 'none'; card.style.transform = ''; card.style.opacity = ''; top = (top + 1) % n; layout(); paintDots(); play(); busy = false; }, 380); }
       else { card.style.transition = 'transform .5s cubic-bezier(.2,.8,.2,1)'; card.style.transform = ''; } };
     deck.addEventListener('pointerup', end); deck.addEventListener('pointercancel', end);
   }
@@ -563,11 +544,9 @@
     if (animate) { wrapper.style.opacity = 0; await sleep(220); if (tok !== renderToken) return; }
     stopReels(wrapper);
     wrapper.innerHTML = state.layout === 'showcase' ? renderShowcase(list) : state.layout === 'grid' ? renderGrid(list) : renderDeck(list);
+    bindReveal(wrapper); initReels(wrapper);
     if (state.layout === 'deck') initDeck(list.length);
     if (state.layout === 'grid') initTilt();
-    bindReveal(wrapper); initReels(wrapper);
-    $$('[data-open]', wrapper).forEach(a => a.addEventListener('click', e => { e.preventDefault(); const slug = a.dataset.open; setLayout('showcase', true); setTimeout(() => goProject(slug), 100); }));
-    $$('[data-more]', wrapper).forEach(a => a.addEventListener('click', e => { e.preventDefault(); openGallery(a.dataset.more, a); }));
     wrapper.style.opacity = 1;
     placeThumbs();
     stickToolbar();
@@ -806,7 +785,8 @@
   /* ------------------------------------------------------------------ animated illustration (hover) */
   (function illust() {
     const wrap = $('#illust, #avatar.illust-wrap'); if (!wrap) return;
-    fetch('assets/illust.svg?v=' + Date.now()).then(r => r.text()).then(t => {
+    const src = $('img', wrap); // same address as the <img>, so the browser reuses the file it already has
+    fetch(src ? src.src : 'assets/illust.svg').then(r => r.text()).then(t => {
       const doc = new DOMParser().parseFromString(t, 'image/svg+xml'), svg = document.importNode(doc.documentElement, true);
       wrap.replaceChildren(svg); init(svg);
     }).catch(() => { });

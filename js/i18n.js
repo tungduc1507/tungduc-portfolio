@@ -20,8 +20,6 @@
     'Đóng': 'Close', 'Gửi': 'Send', 'Thêm': 'Add', 'Nhập câu hỏi…': 'Type a question…', 'Nhập câu hỏi': 'Type a question',
     'Minh họa người ngồi làm việc bên bàn': 'Illustration of a designer working at a desk',
     'Từng làm việc cùng': 'Worked on products at', 'Từng làm việc tại': 'Worked on products at', 'Tổng': 'Total',
-    'Portfolio của Trần Tùng Đức, Product Designer: các dự án fintech và AI, dự án cá nhân, công cụ và quá trình làm việc.': 'Portfolio of Tran Tung Duc, Senior Product Designer: fintech, healthcare and AI projects, personal projects, tools and how I work.',
-    'Trần Tùng Đức — Portfolio': 'Tran Tung Duc — Portfolio',
     // main.js
     'Thiết kế được bảo mật': 'Design kept private', 'Đóng': 'Close', 'Thiết kế của dự án này được giữ kín theo thỏa thuận bảo mật, nên tôi không đăng hình ảnh. Tôi có thể kể về bài toán, quy trình và cách làm khi trao đổi trực tiếp.': 'The design of this project is kept private under a confidentiality agreement, so I do not publish images. I am happy to talk about the problem, the process and the approach in person.', 'Xem thêm': 'Learn more', 'Năm: ': 'Year: ', 'Vai trò: ': 'Role: ', 'Hiển thị ': 'Showing ', ' trong ': ' of ', ' dự án': ' projects',
     'Mặt trước · chạm để lật': 'Front · tap to flip', 'Mặt sau · chạm để lật': 'Back · tap to flip', 'Lật': 'Flip', 'Vuốt thẻ trên cùng sang bên, hoặc chạm để lật.': 'Throw the top card aside, or tap it to flip.',
@@ -62,9 +60,6 @@
     for (const c of root.childNodes) fix(c);
   };
   const run = () => {
-    document.title = tr(document.title);
-    const m = document.querySelector('meta[name=description]'); if (m) m.content = tr(m.content);
-    const og = document.querySelector('meta[property="og:title"]'); if (og) og.content = tr(og.content);
     // data-en: ghi đè nguyên văn bản (nút/nhãn cần câu khác bảng chung)
     document.querySelectorAll('[data-en]').forEach(el => { const n = [...el.childNodes].find(x => x.nodeType === 3 && x.data.trim()); if (n) n.data = el.dataset.en + (/\s$/.test(n.data) ? ' ' : ''); el.dataset.enDone = 1; });
     fix(document.body);

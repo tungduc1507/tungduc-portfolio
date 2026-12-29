@@ -1,5 +1,5 @@
-/* Thanh trên cùng chung cho các dự án cá nhân (Moonlight Vigil, Sky Planner, Component Library).
-   Bố cục: [thanh điều hướng biểu tượng] [EN | VI, trên điện thoại thì xuống góc dưới] [nút đổi giao diện tròn] [nút Về portfolio có quả cầu].
+/* Thanh trên cùng chung cho mọi trang con (dự án, dự án cá nhân, Component Library, 404), cùng bố cục với trang chủ:
+   menu và nút CV ở giữa, EN | VI với nút sáng tối ở góc phải. Điện thoại: nút 3 gạch và nút CV bên trái, sáng tối bên phải, EN | VI ở góc dưới.
    - Ngôn ngữ (localStorage "lang"): mặc định EN; bấm EN/VI thì tải lại trang, trừ trang có window.LAB_LIVE (đang phát nhạc)
      thì đổi chữ tại chỗ rồi báo bằng sự kiện "lablang".
    - Giao diện (localStorage "theme"): mặc định tối; đổi sáng tối bằng vòng tròn lan ra từ nút, giống trang chủ.
@@ -28,20 +28,22 @@
 
   var css = ':where(html:not(.dark)){--pnav-bg:rgb(255 255 255/.72);--pnav-ring:rgb(0 0 0/.1);--pnav-fg:#404040;--pnav-hi:#0a0a0a;--pnav-on:rgb(0 0 0/.08);--pnav-hover:rgb(0 0 0/.05)}' +
     '.pnav,.lang,.pround{background:var(--pnav-bg,rgb(30 30 30/.72));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 0 0 1px var(--pnav-ring,rgb(255 255 255/.1)),0 10px 40px -10px rgb(0 0 0/.5)}' +
-    '.pnav{display:flex;gap:4px;padding:5px;height:54px;border-radius:999px}' +
+    '.pnav{display:flex;gap:4px;padding:4px;height:52px;border-radius:999px}' +
     '.pnav a{display:flex;align-items:center;height:44px;padding:0 13px;border-radius:999px;color:var(--pnav-fg,#d4d4d4);text-decoration:none;font:400 14px/20px "TikTok Sans",ui-sans-serif,system-ui,sans-serif;white-space:nowrap;transition:background .2s,color .2s}' +
     '.pnav a:hover{color:var(--pnav-hi,#fff)}' +
     '.pnav a:focus-visible,.pround:focus-visible,.lang button:focus-visible{outline:2px solid var(--pnav-hi,#fff);outline-offset:-2px}' +
     '.pnav svg,.pround svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}' +
     '.pnav .pl{max-width:0;opacity:0;overflow:hidden;margin-left:0;transition:max-width .35s cubic-bezier(.32,.72,0,1),opacity .2s,margin-left .35s cubic-bezier(.32,.72,0,1)}' +
     '.pnav.open .pl{max-width:170px;opacity:1;margin-left:8px}' +
-    '.pround{display:grid;place-items:center;width:54px;height:54px;border:0;border-radius:50%;color:var(--pnav-fg,#d4d4d4);cursor:pointer;transition:color .2s,transform .2s}.pround:hover{color:var(--pnav-hi,#fff)}.pround:active{transform:scale(.94)}' +
+    '.pround{display:grid;place-items:center;position:fixed;top:24px;right:24px;width:52px;height:52px;border:0;border-radius:50%;color:var(--pnav-fg,#d4d4d4);cursor:pointer;transition:color .2s,transform .2s}.pround:hover{color:var(--pnav-hi,#fff)}.pround:active{transform:scale(.94)}' +
     '.pround .moon{display:none}html:not(.dark) .pround .sun{display:none}html:not(.dark) .pround .moon{display:block}' +
-    '.lang{position:relative;display:flex;height:54px;padding:5px;border-radius:999px}' +
-    '.lang .th{position:absolute;top:5px;left:5px;width:44px;height:44px;border-radius:50%;background:var(--pnav-on,rgb(255 255 255/.14));transition:transform .45s cubic-bezier(.32,.72,0,1);pointer-events:none}' +
+    '.lang{position:fixed;top:24px;right:84px;display:flex;height:52px;padding:4px;border-radius:999px}' +
+    '.lang .th{position:absolute;top:4px;left:4px;width:44px;height:44px;border-radius:50%;background:var(--pnav-on,rgb(255 255 255/.14));transition:transform .45s cubic-bezier(.32,.72,0,1);pointer-events:none}' +
     '.lang[data-l=vi] .th{transform:translateX(44px)}' +
     '.lang button{position:relative;width:44px;height:44px;border:0;border-radius:50%;background:transparent;font:500 13px "TikTok Sans",sans-serif;color:var(--pnav-fg,#a1a1a1);cursor:pointer;transition:color .2s}.lang button.on,.lang button:hover{color:var(--pnav-hi,#fafafa)}' +
-    /* nút Về portfolio: quả cầu chấm mở rộng thành mũi tên khi rê, như nút CV ở trang chủ */
+    /* chừa chỗ cho cụm EN | VI và sáng tối ở góc phải; trang có cột bên trái (256px) thì cần màn rộng hơn mới cân hai bên */
+    '@media(min-width:701px){.bar{box-sizing:border-box;padding:0 184px 0 16px}}@media(min-width:1200px){.bar:not(.has-side){padding:0 190px}}@media(min-width:1440px){.bar.has-side{padding:0 190px}}' +
+    /* nút CV: quả cầu chấm mở rộng thành mũi tên khi rê, như trang chủ */
     '.pcta{--c-bg:#e5e5e5;--c-fg:#171717;--o-bg:#262626;--o-fg:#fafafa;position:relative;display:inline-flex;align-items:center;overflow:hidden;flex:none;background:var(--c-bg);color:var(--c-fg);padding:6px;height:52px;border-radius:9999px;text-decoration:none;user-select:none;box-shadow:0 10px 40px -10px rgb(0 0 0/.3);transition:transform .3s cubic-bezier(0,0,.2,1)}' +
     'html:not(.dark) .pcta{--c-bg:#171717;--c-fg:#fafafa;--o-bg:#f5f5f5;--o-fg:#171717}' +
     '.pcta:active{transform:scale(.97)}.pcta:focus-visible{outline:2px solid var(--pnav-hi,#fff);outline-offset:2px}' +
@@ -78,15 +80,14 @@
     '::view-transition-group(root){animation-duration:0s}@keyframes theme-reveal{0%{--theme-reveal:0px}to{--theme-reveal:var(--theme-reveal-end,150vmax)}}' +
     /* điện thoại: thanh điều hướng thu vào nút 3 gạch, bấm mới xổ danh sách, giống trang chủ */
     '.pburger{display:none}' +
-    '@media(max-width:700px){.bar{gap:8px;padding:0 8px}.pwrap{margin-right:auto}' +
-    '.pburger{display:grid;place-items:center;flex:none;width:54px;height:54px;padding:0;border:0;border-radius:50%;background:var(--pnav-bg,rgb(30 30 30/.72));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 0 0 1px var(--pnav-ring,rgb(255 255 255/.1)),0 10px 40px -10px rgb(0 0 0/.5);color:var(--pnav-hi,#fff);cursor:pointer}.pburger:focus-visible{outline:2px solid var(--pnav-hi,#fff);outline-offset:-2px}' +
+    '@media(max-width:700px){.bar{gap:8px;padding:0 80px 0 8px;justify-content:flex-start}' +
+    '.pburger{display:grid;place-items:center;flex:none;width:52px;height:52px;padding:0;border:0;border-radius:50%;background:var(--pnav-bg,rgb(30 30 30/.72));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 0 0 1px var(--pnav-ring,rgb(255 255 255/.1)),0 10px 40px -10px rgb(0 0 0/.5);color:var(--pnav-hi,#fff);cursor:pointer}.pburger:focus-visible{outline:2px solid var(--pnav-hi,#fff);outline-offset:-2px}' +
     '.pburger svg{grid-area:1/1;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:opacity .2s,transform .3s cubic-bezier(.32,.72,0,1)}.pburger .x{opacity:0;transform:rotate(-60deg) scale(.7)}.pwrap.nav-on .pburger .x{opacity:1;transform:none}.pwrap.nav-on .pburger .b{opacity:0;transform:rotate(60deg) scale(.7)}' +
     '.pnav{position:absolute;top:calc(100% + 10px);left:0;flex-direction:column;gap:0;width:min(calc(100vw - 16px),320px);height:auto;padding:8px;border-radius:26px;background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 0 0 1px rgb(0 0 0/.06),0 24px 60px -20px rgb(0 0 0/.3);opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-8px) scale(.97);transform-origin:top left;transition:opacity .2s,transform .3s cubic-bezier(.32,.72,0,1),visibility 0s .3s}html.dark .pnav{background:#171717;box-shadow:0 0 0 1px rgb(255 255 255/.1),0 24px 60px -20px rgb(0 0 0/.8)}' +
     '.pwrap.nav-on .pnav{opacity:1;visibility:visible;pointer-events:auto;transform:none;transition-delay:0s}' +
-    '.pnav a{height:54px;padding:0 16px;gap:16px;border-radius:18px;font-size:17px}.pnav svg{width:22px;height:22px}.pnav .pl,.pnav.open .pl{max-width:none;margin:0;opacity:1}.pnav .pl .chev{display:none}.pnav a.on{color:var(--pnav-hi,#fff)}.pnav a.on::after{content:"";width:8px;height:8px;margin-left:auto;border-radius:50%;background:currentColor}' +
-    '.pcta{width:52px}.pcta .lbl,.pcta .arrows{display:none}.pcta .orb{width:40px!important}.pcta:hover .dots,.pcta:focus-visible .dots{opacity:1}}' +
+    '.pnav a{height:54px;padding:0 16px;gap:16px;border-radius:18px;font-size:17px}.pnav svg{width:22px;height:22px}.pnav .pl,.pnav.open .pl{max-width:none;margin:0;opacity:1}.pnav .pl .chev{display:none}.pnav a.on{color:var(--pnav-hi,#fff)}.pnav a.on::after{content:"";width:8px;height:8px;margin-left:auto;border-radius:50%;background:currentColor}}' +
     /* điện thoại: EN | VI nằm ở góc dưới bên phải như trang chủ; thông báo nhỏ của trang nhích lên trên nút */
-    '@media(max-width:700px){.lang{position:fixed;right:14px;bottom:14px}.toast,.toasts{bottom:84px}}' +
+    '@media(max-width:700px){.lang{top:auto;right:14px;bottom:14px}.toast,.toasts{bottom:84px}}' +
     '@media(prefers-reduced-motion:reduce){.pnav,.pwrap.nav-on .pnav,.pburger svg,.pnav .pl,.pcta .orb{transition:none}}';
 
   /* làm mờ dần ở mép trên và dưới màn hình khi cuộn, giống trang chính: nhiều lớp backdrop-filter xếp chồng, mỗi lớp phủ một dải */
@@ -113,8 +114,8 @@
   /* phim ngắn của EMR Vinmec trong ô xem trước: chỉ tải khi rê tới dự án đó */
   function needReel(cb) {
     if (window.EMRReel) return cb();
-    if (!document.querySelector('link[href*="emr-wf.css"]')) { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/css/emr-wf.css?v=1799108000'; document.head.appendChild(l); }
-    var s = document.createElement('script'); s.src = '/js/emr-reel.js?v=1799135000'; s.onload = cb; document.head.appendChild(s);
+    if (!document.querySelector('link[href*="emr-wf.css"]')) { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/css/emr-wf.css?v=1799300000'; document.head.appendChild(l); }
+    var s = document.createElement('script'); s.src = '/js/emr-reel.js?v=1799300000'; s.onload = cb; document.head.appendChild(s);
   }
   function initMenus(pw, nav) {
     var links = {}; nav.querySelectorAll('a').forEach(function (a) { var id = a.getAttribute('href').split('#')[1]; if (id === 'work' || id === 'experiments') links[id] = a; });
@@ -169,11 +170,9 @@
     ['nav.nav', 'a.cta', '#theme', '.round'].forEach(function (q) { bar.querySelectorAll(q).forEach(function (n) { n.remove(); }); });
     var nav = document.createElement('nav'); nav.className = 'pnav'; nav.setAttribute('aria-label', 'Portfolio');
     nav.innerHTML = ITEMS.map(function (i) { return '<a href="/#' + i[0] + '"' + (i[0] === ACTIVE ? ' class="on" aria-current="page"' : '') + ' aria-label="' + nm(i) + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + i[2] + '</svg><span class="pl" aria-hidden="true">' + nm(i) + '</span></a>'; }).join('');
-    var t = 0, wide = function () { return innerWidth >= 960; }, open = function (on) { clearTimeout(t); if (on && innerWidth > 700) nav.classList.add('open'); else t = setTimeout(function () { if (!wide()) nav.classList.remove('open'); }, 240); };
-    nav.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' && innerWidth > 700) open(true); });
-    nav.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') open(false); });
-    nav.addEventListener('focusin', function () { if (innerWidth > 700) open(true); });
-    nav.addEventListener('focusout', function (e) { if (!nav.contains(e.relatedTarget)) open(false); });
+    var side = !!document.getElementById('side'); bar.classList.toggle('has-side', side);
+    /* chữ trong menu: màn rộng thì hiện sẵn, hẹp hơn chỉ còn biểu tượng để không chạm cụm EN | VI */
+    var wide = function () { return innerWidth - (side && innerWidth > 900 ? 256 : 0) >= 1000; };
     var pw = document.createElement('div'); pw.className = 'pwrap'; bar.insertBefore(pw, bar.firstChild); pw.appendChild(nav);
     /* nút 3 gạch cho điện thoại */
     var bg = document.createElement('button'), y0 = 0; bg.type = 'button'; bg.className = 'pburger'; bg.setAttribute('aria-label', 'Menu'); bg.setAttribute('aria-expanded', 'false'); bg.setAttribute('aria-controls', 'pnav'); nav.id = 'pnav';
@@ -185,9 +184,7 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && pw.classList.contains('nav-on')) { menu(false); bg.focus(); } });
     addEventListener('scroll', function () { if (pw.classList.contains('nav-on') && Math.abs(scrollY - y0) > 60) menu(false); }, { passive: true });
     var redo = initMenus(pw, nav);
-    /* like the reference, the nav rests fully open (labels visible) on wide screens; narrow screens keep icons only */
-    if (wide()) nav.classList.add('open');
-    addEventListener('resize', function () { nav.classList.toggle('open', wide() || (innerWidth > 700 && nav.matches(':hover'))); });
+    var fit = function () { nav.classList.toggle('open', wide()); }; fit(); addEventListener('resize', fit);
     /* EN | VI */
     var lg = bar.querySelector('.lang');
     if (!lg) {
@@ -204,7 +201,7 @@
       lang = l; LabI18n.set(l); mark(); redo();
       nav.querySelectorAll('a').forEach(function (a, k) { var n = nm(ITEMS[k]); a.setAttribute('aria-label', n); a.querySelector('.pl').firstChild.nodeValue = n; });
       lg.setAttribute('aria-label', T('Đổi ngôn ngữ', 'Switch language')); tb.setAttribute('aria-label', T('Đổi giao diện sáng tối', 'Switch light / dark theme'));
-      cta.href = cvOf(); cta.querySelector('.lbl').textContent = T('CV của tôi', 'My Resume'); cta.querySelector('.sr-only').textContent = T(' (PDF, mở trong tab mới)', ' (PDF, opens in a new tab)');
+      cta.href = cvOf(); footCv(); cta.querySelector('.lbl').textContent = T('CV của tôi', 'My Resume'); cta.querySelector('.sr-only').textContent = T(' (PDF, mở trong tab mới)', ' (PDF, opens in a new tab)');
       window.dispatchEvent(new CustomEvent('lablang', { detail: l }));
     }
     /* nút đổi giao diện */
@@ -222,11 +219,12 @@
       var vt = document.startViewTransition(apply); vt.finished.finally(function () { root.classList.remove('theme-reveal'); });
     };
     bar.appendChild(tb);
-    /* Về portfolio */
+    /* nút CV, đứng ngay sau menu như trang chủ; link CV ở chân trang (data-cv) đi theo cùng ngôn ngữ */
     function cvOf() { return '/assets/cv/TranTungDuc-CV-' + (lang === 'en' ? 'EN' : 'VI') + '.pdf'; }
     var cta = document.createElement('a'); cta.className = 'pcta'; cta.href = cvOf(); cta.target = '_blank'; cta.rel = 'noopener noreferrer';
     cta.innerHTML = '<span class="orb"><span class="dots">' + CH + '</span><span class="arrows" aria-hidden="true">' + ('<span>' + CH + '</span>').repeat(5) + '</span></span><span class="lbl">' + T('CV của tôi', 'My Resume') + '</span><span class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">' + T(' (PDF, mở trong tab mới)', ' (PDF, opens in a new tab)') + '</span>';
-    bar.appendChild(cta);
+    bar.insertBefore(cta, pw.nextSibling); footCv();
+    function footCv() { document.querySelectorAll('a[data-cv]').forEach(function (a) { a.href = cvOf(); }); }
     window.dispatchEvent(new CustomEvent('labtheme', { detail: theme }));
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();

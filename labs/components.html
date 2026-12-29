@@ -2,17 +2,26 @@
 <html lang="vi" data-theme="dark">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Component Library · Thư viện thành phần</title>
-<meta name="description" content="Thư viện thành phần cho giao diện AI: hộp nhập có viền phát sáng chạy quanh, tin nhắn, kế hoạch và x">
+<!-- search and share tags -->
+<title data-vi="Component Library cho giao diện AI · Tùng Đức">Component Library for AI Interfaces · Tung Duc</title>
+<meta name="description" content="Live components for AI interfaces: prompt input, agent activity, messages, animated backgrounds and text effects, with preview, usage and source code." data-vi="Thư viện thành phần cho giao diện AI: ô nhập, hoạt động của agent, tin nhắn, nền chuyển động và hiệu ứng chữ, có xem trước, cách dùng và mã nguồn.">
+<meta name="author" content="Trần Tùng Đức">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://tungduc.cv/labs/components">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Component Library · Trần Tùng Đức">
-<meta property="og:description" content="Thư viện thành phần cho giao diện AI: hộp nhập có viền phát sáng chạy quanh, tin nhắn, kế hoạch, nền chuyển động, kèm giao diện sáng tối.">
+<meta property="og:site_name" content="Trần Tùng Đức">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:title" content="Component Library for AI Interfaces · Tung Duc">
+<meta property="og:description" content="Live components for AI interfaces: prompt input, agent activity, messages, animated backgrounds and text effects, with preview, usage and source code.">
 <meta property="og:url" content="https://tungduc.cv/labs/components">
 <meta property="og:image" content="https://tungduc.cv/assets/og/components.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Component Library preview">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://tungduc.cv/labs/components">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CreativeWork","url":"https://tungduc.cv/labs/components","name":"Component Library for AI Interfaces","description":"Live components for AI interfaces: prompt input, agent activity, messages, animated backgrounds and text effects, with preview, usage and source code.","image":"https://tungduc.cv/assets/og/components.jpg","inLanguage":["en","vi"],"author":{"@type":"Person","@id":"https://tungduc.cv/#person","name":"Trần Tùng Đức","url":"https://tungduc.cv/"}}]}</script>
+<!-- /search and share tags -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=TikTok+Sans:opsz,wght@12..36,300..900&display=swap" rel="stylesheet">
 <style>
@@ -31,10 +40,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}a{colo
 .nav a,.round{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:var(--mut);transition:background .2s,color .2s}
 .nav a:hover,.round:hover{background:color-mix(in srgb,var(--fg) 10%,transparent);color:var(--fg)}
 .round{width:54px;height:54px;background:color-mix(in srgb,var(--pill) 80%,transparent);box-shadow:0 0 0 1px var(--bd);backdrop-filter:blur(18px)}
-.lang{position:relative;display:flex;height:54px;padding:5px;border-radius:999px;background:color-mix(in srgb,var(--pill) 80%,transparent);backdrop-filter:blur(18px);box-shadow:0 0 0 1px var(--bd)}
-.lang .th{position:absolute;top:5px;left:5px;width:44px;height:44px;border-radius:50%;background:color-mix(in srgb,var(--fg) 14%,transparent);transition:transform .45s cubic-bezier(.32,.72,0,1);pointer-events:none}
-.lang[data-l=vi] .th{transform:translateX(44px)}
-.lang button{position:relative;width:44px;height:44px;border-radius:50%;font-size:13px;font-weight:500;color:var(--mut);transition:color .2s}.lang button.on,.lang button:hover{color:var(--fg)}
 /* Card */
 .cdw{width:100%;display:grid;place-items:center;padding:0 24px 64px}
 .cdg{display:grid;grid-template-columns:repeat(2,minmax(0,262px));gap:12px;width:100%;max-width:536px}
@@ -71,6 +76,8 @@ html[data-theme=dark] .pb2{background:repeating-linear-gradient(90deg,#3a3a40 0 
 /* nội dung */
 main{margin-left:256px;padding:112px 48px 160px;min-width:0}
 article{max-width:828px;min-width:0}
+.lib-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;max-width:828px;margin-top:96px;padding-top:24px;border-top:1px solid var(--bd);font-size:14px;line-height:20px;color:var(--mut)}
+.lib-foot nav{display:flex;flex-wrap:wrap;gap:4px 20px}.lib-foot a{display:inline-flex;align-items:center;min-height:32px;color:inherit;transition:color .2s}.lib-foot a:hover{color:var(--fg)}
 .crumb{display:flex;align-items:center;gap:8px;font-size:14px;line-height:20px;color:var(--mut)}.crumb b{font-weight:400;color:var(--fg)}.crumb svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2}
 h1{margin-top:12px;font-size:36px;line-height:40px;font-weight:600;letter-spacing:-.32px}
 .desc{margin-top:12px;max-width:672px;font-size:16px;line-height:28px;color:var(--mut)}
@@ -202,16 +209,14 @@ td.st{font-family:inherit!important;white-space:nowrap}td.st.ok{color:var(--ok)}
 .pi canvas{position:absolute;left:14px;right:14px;bottom:-3px;width:calc(100% - 28px);height:14px;pointer-events:none;opacity:0;transition:opacity .3s}.pi.voice canvas{opacity:1}
 .pi .menu{bottom:calc(100% - 52px);left:12px}.pi .menu.m2{left:56px}
 </style>
-<script src="ds-i18n.js"></script>
-<script src="lab-nav.js?v=1799108000"></script>
+<script src="ds-i18n.js?v=2"></script>
+<script src="lab-nav.js?v=1799300000"></script>
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg?v=2">
 <link rel="icon" type="image/png" sizes="180x180" href="../assets/favicon-180.png?v=2">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 </head>
 <body>
 <div class="bar">
-  
-  <div class="lang" id="lang" data-l="en" role="group" aria-label="Đổi ngôn ngữ"><span class="th"></span><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="vi" lang="vi">VI</button></div>
 </div>
 <div class="side-bg" id="sideBg"></div>
 <aside class="side" id="side" aria-label="Components">
@@ -222,6 +227,7 @@ td.st{font-family:inherit!important;white-space:nowrap}td.st.ok{color:var(--ok)}
 <main>
   <div class="side-bar"><button type="button" class="side-toggle" id="sideToggle" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span id="sideBtnLbl">Components</span></button><span class="side-cur" id="sideCur"></span></div>
   <article id="art"></article>
+  <footer class="lib-foot" id="libFoot"></footer>
 </main>
 <div class="toasts" id="toasts"></div>
 <div class="dlg" id="dlg" role="dialog" aria-modal="true"><div><h4>Xoá bản nháp?</h4><p>Hành động này không thể hoàn tác. Bản nháp sẽ biến mất khỏi mọi thiết bị.</p><div class="r"><button class="btn g" data-x>Huỷ</button><button class="btn d" data-x data-ok>Xoá</button></div></div></div>
@@ -276,7 +282,6 @@ function hl(src) { return esc(src).replace(/(\/\*[\s\S]*?\*\/|\/\/[^\n]*)|("[^"\
 const copyIc = '<svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';
 const codeBlock = (src, plain) => `<div class="code"><pre>${plain ? esc(src) : hl(src)}</pre><button class="cp" aria-label="Sao chép mã">${copyIc}</button></div>`;
 function toast(t, tone = 'ok') { const e = document.createElement('div'); e.className = 'toast'; e.innerHTML = `<span style="color:${tone === 'ok' ? 'var(--ok)' : 'var(--des)'}">●</span>${t}`; $('#toasts').append(e); setTimeout(() => { e.classList.add('out'); setTimeout(() => e.remove(), 300); }, 2600); }
-(() => { const L = $('#lang'), cur = window.DS_LANG || 'vi'; L.dataset.l = cur; $$('button', L).forEach(b => { b.classList.toggle('on', b.dataset.lang === cur); b.onclick = () => { if (b.dataset.lang === cur) return; try { localStorage.setItem('lang', b.dataset.lang); } catch (e) { } location.reload(); }; }); })();
 addEventListener('message', e => { if (e.data && e.data.dsTheme) { document.documentElement.dataset.theme = e.data.dsTheme; document.documentElement.classList.toggle('dark', e.data.dsTheme === 'dark'); try { localStorage.setItem('theme', e.data.dsTheme); } catch (x) { } frames.forEach(f => f.contentWindow && f.contentWindow !== e.source && f.contentWindow.postMessage({ theme: e.data.dsTheme }, '*')); } });
 addEventListener('labtheme', e => frames.forEach(f => f.contentWindow && f.contentWindow.postMessage({ theme: e.detail }, '*')));
 const PI_CSS = $('#pi-css').textContent.trim(), PI_JS = $('#pi-js').textContent.trim(); (0, eval)(PI_JS);
@@ -585,12 +590,12 @@ add({ id: "reveal-image", group: "Media & Cards", title: "Reveal Image", desc: "
 add({ id: "inline-video", group: "Media & Cards", title: "Inline Video", desc: "Một clip lặp, tắt tiếng, không tải gì cho tới khi gần màn hình và chỉ chạy khi đang trong tầm nhìn. Với chế độ giảm chuyển động thì không tự chạy và hiện nút điều khiển.",
   preview(box) { frame(box, 'parts.html?c=video'); },
   usage: { html: "<video class=\"inline-video\" muted loop playsinline preload=\"none\"\n       poster=\"phono.jpg\" data-src=\"phono.mp4\"></video>\n<script>initReels(document);<\/script>", react: "<InlineVideo src=\"/phono.mp4\" poster=\"/phono.jpg\" label=\"Máy nghe đĩa 3D\" />" },
-  codeSrc: () => snip("../js/main.js", "function initReels(root)", "/* gallery:", "js/main.js · initReels"),
+  codeSrc: () => snip("../js/main.js", "function initReels(root)", "function ctaInner(label)", "js/main.js · initReels"),
   props: [["src", "string", "—", "Clip.", "Có"], ["poster", "string", "—", "Một ảnh tĩnh hiện cho tới khi chạy.", "Có"], ["label", "string", "—", "Clip thể hiện gì, cho trình đọc màn hình.", "Một phần"], ["load", "boolean", "—", "Khi nào được bắt đầu tải. Bỏ trống thì tự quyết khi gần màn hình; đặt nó cho clip trong một vùng cuộn riêng.", "Chưa"], ["className", "string", "—", "Class cho phần tử gốc.", "Chưa"]] });
 add({ id: "project-showcase", group: "Media & Cards", title: "Project Showcase", desc: "Một dự án trong khung: tiêu đề kèm thẻ; một thẻ sân khấu với clip hoặc ảnh của sản phẩm và một câu lệnh mẫu; một bản tóm tắt với vai trò, kết quả và liên kết Xem thêm; và các thẻ điểm nhấn nâng lên khi rê.",
   preview(box) { frame(box, 'parts.html?c=showcase'); },
   usage: { html: "<article id=\"work-atx\">\n  <div class=\"frame\">…<header class=\"project-head\">…</header></div>\n  <div class=\"frame project-body\">…<div class=\"p-grid\">…</div><ul class=\"feat\">…</ul></div>\n</article>", react: "<ProjectShowcase showcase={atx} />" },
-  codeSrc: () => snip("../js/main.js", "function renderShowcase(list)", "/* \"video\" of the chosen screens", "js/main.js · renderShowcase"),
+  codeSrc: () => snip("../js/main.js", "function renderShowcase(list)", "/* moving cover of a project", "js/main.js · renderShowcase"),
   props: [["showcase", "Showcase", "—", "id, các dòng tiêu đề, thẻ, media ({ kind: \"video\", src, poster } | { kind: \"image\", src } | { kind: \"none\" }), backdrop, prompt, product, market, year, summary, role, outcome, href và highlights ({ icon, title, body }).", "Một phần"]] });
 add({ id: "hover-accordion", group: "Media & Cards", title: "Hover Accordion", desc: "Một danh sách mỗi lần mở một hàng: chỉ vào, focus hoặc chạm một hàng thì mở nó, chi tiết trượt ra bên dưới trong khi các hàng khác đóng. Mỗi hàng là một nút cho biết nó đang mở hay đóng.",
   preview(box) { frame(box, 'parts.html?c=accordion'); },
@@ -613,7 +618,7 @@ add({ id: "following-avatar", group: "Feedback & Overlays", title: "Following Av
   codeSrc: () => snip("../js/main.js", "/* ------------------------------------------------------------------ animated illustration (hover) */", "// in-page anchors", "js/main.js · illustration"),
   props: [["label", "string", "—", "Tên truy cập của chân dung.", "Có"], ["range", "number", "—", "Con trỏ phải cách tâm bao xa, pixel, để gương mặt quay hết cỡ.", "Một phần"], ["className", "string", "—", "Class cho phần tử gốc.", "Chưa"]] });
 
-/* thứ tự trong thanh bên đúng như Design System mẫu */
+/* thứ tự trong thanh bên */
 const REF = ["gioi-thieu", "cai-dat", "prompt-input", "agent-activity", "message", "todo-list", "message-scroller", "image-generation", "chat-alert", "chat-widget", "weather-sky", "aurora", "light-rays", "precipitation", "particles", "network-graph", "ascii-art", "progressive-blur", "vapor-text", "text-scramble", "scramble-link", "morph-in-text", "handwritten-quote", "hold-action-button", "metallic-link", "expanding-arrow-button", "theme-toggle", "button", "field", "toggle", "tabs", "floating-nav", "expandable-action-bar", "section-rail", "footer", "agent-view", "cylinder-carousel", "infinite-masonry", "card", "reveal-image", "inline-video", "project-showcase", "hover-accordion", "frame-rule", "accordion", "consent-card", "following-avatar", "toast", "dialog"];
 D.sort((a, b) => { const ia = REF.indexOf(a.id), ib = REF.indexOf(b.id); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib); });
 
@@ -627,10 +632,11 @@ function buildNav(filter = '') {
   mark();
 }
 const mark = () => $$('#navs a').forEach(a => a.classList.toggle('on', a.dataset.id === cur));
+const PAGE_TITLE = document.title;
 let cur = 'gioi-thieu', view = 'preview', fw = 'html';
 const chev = '<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>';
 function render() {
-  const d = D.find(x => x.id === cur) || D[0]; cur = d.id; mark(); document.title = d.title + ' · Component Library';
+  const d = D.find(x => x.id === cur) || D[0]; cur = d.id; mark(); document.title = d.id === D[0].id ? PAGE_TITLE : d.title + ' · Component Library';
   let h = `<div class="crumb">${d.group}${chev}<b>${d.title}</b></div><h1>${d.title}</h1><p class="desc">${d.desc}</p>`;
   if (d.text !== undefined) {
     if (d.id === 'cai-dat') h += `<div class="stack"><section><div class="steps"><div class="step"><span class="n">1</span><div><h4>Sao chép hai tệp</h4><p>Mỗi thành phần gồm một tệp CSS và một tệp JavaScript. Mở tab Code của thành phần để lấy.</p>${codeBlock('prompt-input.css\nprompt-input.js', true)}</div></div><div class="step"><span class="n">2</span><div><h4>Nhúng vào trang</h4><p>Thêm vào thẻ head và trước thẻ đóng body.</p>${codeBlock('<link rel="stylesheet" href="prompt-input.css">\n<script src="prompt-input.js"><\/script>')}</div></div><div class="step"><span class="n">3</span><div><h4>Khởi tạo</h4><p>Gọi hàm của thành phần với phần tử muốn gắn vào.</p>${codeBlock("PromptInput(document.getElementById('agent'), { models: ['Nhanh', 'Sâu'] });")}</div></div></div></section></div>`;
@@ -655,6 +661,9 @@ $('#sideBg') && ($('#sideBg').onclick = () => setSide(false));
 $('#side') && $('#side').addEventListener('click', e => { if (e.target.closest('a')) setSide(false); });
 function route() { cur = (location.hash.match(/^#\/([\w-]+)/) || [])[1] || 'gioi-thieu'; view = 'preview'; render(); const d = D.find(x => x.id === cur) || D[0]; if ($('#sideCur')) $('#sideCur').textContent = d.title; setSide(false); scrollTo(0, 0); }
 addEventListener('hashchange', route); buildNav(); route();
+/* chân trang: cùng các mục với trang chủ */
+(() => { const en = window.DS_LANG === 'en', T = (vi, e) => en ? e : vi, out = ' target="_blank" rel="noopener noreferrer"';
+  $('#libFoot').innerHTML = `<nav aria-label="${T('Chân trang', 'Footer')}">${[['/#home', T('Trang chủ', 'Home')], ['/#work', T('Dự án', 'Work')], ['/#about', T('Giới thiệu', 'About')], ['/#stack', T('Công cụ', 'Tools')], ['mailto:trantungduc2000@gmail.com', 'Email'], ['https://www.linkedin.com/in/tungduc/', 'LinkedIn', out], [`/assets/cv/TranTungDuc-CV-${en ? 'EN' : 'VI'}.pdf`, T('CV của tôi', 'My Resume'), out]].map(([h, t, x = '']) => `<a href="${h}"${x}>${t}</a>`).join('')}</nav><p>${T('Thiết kế và code bởi Tùng Đức', 'Designed and built by Tung Duc')}</p>`; })();
 $('#q').oninput = e => buildNav(e.target.value);
 addEventListener('keydown', e => { if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') { e.preventDefault(); $('#q').focus(); } if (e.key === 'Escape') { $('#dlg').classList.remove('open'); setSide(false); } });
 $('#dlg').onclick = e => { if (e.target.id === 'dlg' || e.target.dataset.x !== undefined) { $('#dlg').classList.remove('open'); if (e.target.dataset.ok !== undefined) toast('Đã xoá bản nháp'); } };

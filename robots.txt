@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /chat-worker/
+
+Sitemap: https://tungduc.cv/sitemap.xml

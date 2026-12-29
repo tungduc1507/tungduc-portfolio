@@ -16,7 +16,9 @@
   query.delete('p'); query.delete('v');
   const clean = url(slug, vs && vs.some(x => x.id === (path[1] || new URLSearchParams(location.search).get('v'))) ? vcur.id : '');
   if (location.pathname !== clean || location.search) history.replaceState(history.state, '', clean + (String(query) ? '?' + query : '') + location.hash);
-  document.title = `${p.short} · ${S.name}`;
+  /* tiêu đề nằm sẵn trong từng tệp HTML; link kiểu cũ (?p=) dùng chung một tệp nên phải viết lại */
+  const canon = document.querySelector('link[rel=canonical]');
+  if (canon && new URL(canon.href).pathname !== clean) { canon.href = 'https://tungduc.cv' + clean; document.title = `${p.short} · ${S.fullName}`; }
   const IMG = '/assets/projects/';
   const next = S.projects[(idx + 1) % S.projects.length];
 

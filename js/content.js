@@ -50,7 +50,7 @@
         short: "ATX Trading", sub: L("ATX Trading App & Web", "ATX Trading App & Web"), kind: L("Fintech / Trading", "Fintech / Trading"), year: "2024–26",
         prompt: L("Mua, bán và nạp rút trong vài bước.", "Buy, sell, deposit and withdraw in a few steps."),
         lead: L("Thiết kế UI/UX app và web ATX Trading (hơn 2 triệu người dùng): từ Journey Map và Service Blueprint đến Design System và bàn giao cho dev.", "Designed the UI/UX of the ATX Trading app and web (2M+ users): from Journey Maps and Service Blueprints to the Design System and dev handoff."),
-        role: L("Product Designer (ATX Trading · Finpath AI)", "Product Designer (ATX Trading · Finpath AI)"),
+        role: L("Product Designer", "Product Designer"),
         extra: L("Retention +35%, CSAT 4.8/5. Design System và microcopy giảm 30% thời gian dev; tổng hợp phản hồi người dùng cải thiện NPS 15%.", "Retention +35%, CSAT 4.8/5. The Design System and microcopy cut dev time by 30%; synthesising user feedback lifted NPS by 15%."),
         feats: [
           ["workflow", L("Journey Map và Service Blueprint.", "Journey Maps and Service Blueprints."), L("Lập hành trình người dùng và quy trình phía sau làm nền cho thiết kế app và web.", "Mapped the user journey and the process behind it as the base for the app and web design.")],
@@ -58,7 +58,7 @@
           ["activity", L("Dữ liệu hành vi cùng PM.", "Behavioural data with PM."), L("Phân tích dữ liệu hành vi cùng PM, giảm 20% thời gian xử lý SLA chăm sóc khách hàng.", "Analysed behavioural data with the PM, cutting customer-service SLA processing time by 20%.")],
           ["check", L("UAT bằng checklist.", "UAT with checklists."), L("Kiểm thử chấp nhận bằng checklist nhất quán, dễ dùng.", "User acceptance testing with consistent, usable checklists.")],
         ],
-        bd: "linear-gradient(160deg,#5b47d6 0%,#32298a 36%,#17133a 70%,#0a0a12 100%)", mock: { t: L("Giao dịch trong vài bước", "Trade in a few steps"), cls: "dk", acc: "#e5e5e5" },
+        bd: "linear-gradient(160deg,#5b47d6 0%,#32298a 36%,#17133a 70%,#0a0a12 100%)",
       },
       {
         slug: "finpath-ai", cover: "fp-web-chart", video: "finpath", shots: [["fp-web-chart", "web", L("Biểu đồ và danh sách theo dõi — tối ưu mật độ dữ liệu để quét mã nhanh trên web", "Chart and watchlist — high-density layout tuned for fast ticker scanning on web")], ["fp-web-ai", "web", L("Finpath AI Insight cạnh biểu đồ — đọc tín hiệu AI và ra quyết định không cần chuyển tab", "Finpath AI Insight beside the chart — act on AI signals without leaving the chart")], ["fp-app-dark", "app", L("Tổng quan thị trường — gom nhóm chỉ số, dòng tiền và xu hướng trong một màn hình", "Market overview — indices, cash flow and market trend in one scannable view")], ["fp-app-long", "app", L("Chỉ số cơ bản cổ phiếu — trực quan hóa báo cáo tài chính để nhà đầu tư dễ so sánh", "Stock fundamentals — visualised financial metrics for quick side-by-side review")]], cats: ["ai", "fintech", "ds"], tags: ["#AI", "#Fintech", "#DesignSystem"],
@@ -74,7 +74,7 @@
           ["shapes", L("Design System và microcopy.", "Design System and microcopy."), L("Cho app và web (~200 nghìn người dùng), tăng 36% adoption tính năng mới.", "For app and web (~200K users), lifting new-feature adoption by 36%.")],
           ["workflow", L("Công cụ vận hành nội bộ.", "Internal operations tool."), L("UX flow và Customer Journey xử lý khiếu nại cùng Ops: giảm 25% onboarding, giảm 30% tác vụ thủ công.", "UX flow and the complaint-handling Customer Journey with Ops: onboarding down 25%, manual tasks down 30%.")],
         ],
-        bd: "linear-gradient(160deg,#2f6bff 0%,#1a3fa6 36%,#0c1a4c 70%,#07080f 100%)", mock: { t: L("Hỏi Finpath AI", "Ask Finpath AI"), cls: "dk", acc: "#e5e5e5" },
+        bd: "linear-gradient(160deg,#2f6bff 0%,#1a3fa6 36%,#0c1a4c 70%,#07080f 100%)",
       },
       {
         slug: "vcbs-trading-web", cover: "vcbs-order", video: "vcbs", shots: [["vcbs-order", "web", L("Bảng giá nâng cao — tích hợp 3 bước giá và đặt lệnh trực tiếp giúp tăng 29% tỷ lệ khớp lệnh", "Advanced board — 3 price levels with inline ordering, lifting order success by 29%")], ["vcbs-basic", "web", L("Bảng giá chế độ cơ bản — phân cấp màu sắc và độ tương phản giúp quét giá nhanh hơn", "Basic price board — clearer colour hierarchy and contrast for faster scanning")], ["vcbs-heat", "web", L("Bản đồ nhiệt và hướng dẫn nhanh — giúp nhà đầu tư nắm dòng tiền toàn thị trường và làm quen công cụ", "Heat map and quick-tools tour — market-wide sector view with guided onboarding")]], cats: ["fintech"], tags: ["#Fintech", "#Web"],
@@ -90,10 +90,10 @@
           ["shapes", L("Design System.", "Design System."), L("Xây Design System cho toàn bộ web giao dịch.", "Built the Design System for the whole trading web.")],
           ["check", L("Làm việc onsite.", "Working onsite."), L("Bàn giao file thiết kế final cho dev ngay tại đội dự án.", "Handed final design files to dev from within the project team.")],
         ],
-        bd: "linear-gradient(160deg,#25a862 0%,#12663a 36%,#0a2c1b 70%,#070a08 100%)", mock: { t: L("Bảng giá chứng khoán", "Securities price board"), cls: "", acc: "#111" },
+        bd: "linear-gradient(160deg,#25a862 0%,#12663a 36%,#0a2c1b 70%,#070a08 100%)",
       },
       {
-        slug: "emr-vinmec", locked: true, wf: true, cats: ["health"], tags: ["#Healthcare", "#Enterprise"],
+        slug: "emr-vinmec", locked: true, wf: true, cats: ["health"], tags: ["#Healthcare", "#Dashboard"],
         title: [L("EMR Vinmec. Bệnh án điện tử,", "EMR Vinmec. An electronic medical record,"), L("từ tìm người bệnh đến trả kết quả.", "from finding a patient to returning results.")],
         short: "EMR Vinmec", sub: L("Hệ thống Bệnh án điện tử", "Electronic Medical Record system"), kind: L("Healthcare / Internal system", "Healthcare / Internal system"), year: "2023",
         note: L("Thiết kế UI chính được bảo mật", "Main UI design is confidential"),
@@ -107,10 +107,10 @@
           ["shapes", L("Design System dùng chung.", "A shared Design System."), L("Design Tokens, Inputs, Cards, Dialog, Toast… thống nhất trải nghiệm, dev dùng lại được giữa các phân hệ.", "Design Tokens, Inputs, Cards, Dialog, Toast… for a consistent experience that developers can reuse across modules.")],
           ["check", L("UI QA sau bàn giao.", "UI QA after handoff."), L("Thiết lập quy trình kiểm thử giao diện để kiểm soát luồng thao tác và giao diện trước khi vận hành nội bộ.", "Set up a UI QA process to verify flows and interface before internal rollout.")],
         ],
-        bd: "linear-gradient(160deg,#6f7683 0%,#3b404c 36%,#1c1f26 70%,#0a0b0d 100%)", mock: { t: L("Bệnh án điện tử", "Electronic medical record"), cls: "", acc: "#111" },
+        bd: "linear-gradient(160deg,#6f7683 0%,#3b404c 36%,#1c1f26 70%,#0a0b0d 100%)",
       },
       {
-        slug: "medlatec-web", cats: ["health"], tags: ["#Healthcare", "#Web"], cover: "med-hero", video: "medlatec",
+        slug: "medlatec-web", cats: ["health"], tags: ["#Healthcare", "#Web"], cover: "med-hero", video: "medlatec", clipBg: true,
         shots: [["med-hero", "web", L("Trang chủ và menu dịch vụ: bốn dịch vụ mở ngay trên thanh điều hướng", "Home page and services menu: four services open right from the navigation")], ["med-booking", "web", L("Đặt lịch thăm khám: chọn khu vực, cơ sở rồi đến chuyên khoa và bác sĩ", "Booking a visit: area and facility first, then specialty and doctor")], ["med-home", "web", L("Toàn bộ trang chủ: lưới hiển thị và Design System đồng bộ từ 1280px đến 1920px", "Full home page: one grid and Design System from 1280px to 1920px")]],
         title: [L("Medlatec. Web hệ thống y tế,", "Medlatec. A healthcare system website,"), L("từ đặt lịch đến tra cứu.", "from booking to lookup.")],
         short: "Medlatec", sub: L("Medlatec, website hệ thống y tế", "Medlatec healthcare system website"), kind: L("Healthcare / Web", "Healthcare / Web"), year: "2022",
@@ -124,7 +124,7 @@
           ["search", L("Dựa trên nghiên cứu và kiểm thử.", "Research and testing."), L("Phỏng vấn người dùng và stakeholder, Persona, Empathy Map, khảo sát UI và Usability Testing trước khi bàn giao.", "User and stakeholder interviews, Persona, Empathy Map, UI survey and usability testing before handoff.")],
           ["shapes", L("Xây dựng Design System.", "Building the Design System."), L("Thư viện chuẩn: Design Tokens, Button, Card, Field, Dialog, Toast… giúp phối hợp nhanh với đội phát triển.", "A standard library: Design Tokens, Button, Card, Field, Dialog, Toast… for faster work with developers.")],
         ],
-        bd: "linear-gradient(160deg,#2f95e6 0%,#186ba8 36%,#0c3558 70%,#07101a 100%)", mock: { t: L("Đặt lịch khám", "Book a visit"), cls: "", acc: "#111" },
+        bd: "linear-gradient(160deg,#2f95e6 0%,#186ba8 36%,#0c3558 70%,#07101a 100%)",
       },
     ],
 
@@ -211,4 +211,6 @@
   window.STR = STR[lang];
   window.SITE = pick(DATA);
   document.documentElement.lang = lang;
+  // tiêu đề và mô tả tiếng Anh nằm sẵn trong HTML (cho Google và ứng dụng chat); xem bản tiếng Việt thì lấy từ data-vi
+  if (lang === 'vi') document.querySelectorAll('title[data-vi], meta[data-vi]').forEach(e => { if (e.tagName === 'TITLE') document.title = e.dataset.vi; else e.content = e.dataset.vi; });
 })();

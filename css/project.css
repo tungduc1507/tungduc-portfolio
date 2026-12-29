@@ -131,7 +131,7 @@ html:not(.dark) .metal-btn{--sec:#f5f5f5}
 @media(max-width:1000px){.phases{grid-template-columns:1fr 1fr}}@media(max-width:520px){.phases{grid-template-columns:1fr}}
 .all-wrap{display:flex;justify-content:center;margin-top:48px}
 @media(prefers-reduced-motion:reduce){.metal-btn .m-grad{animation:none}}
-/* ===== Hệ chữ thống nhất (theo bản mẫu): một họ chữ, hai độ đậm, sáu cỡ ===== */
+/* ===== Hệ chữ thống nhất: một họ chữ, hai độ đậm, sáu cỡ ===== */
 :root{--f-xs:12px;--f-sm:14px;--f-md:16px;--f-lg:18px;--f-xl:24px;--f-2xl:32px;--trk:-.04em}
 main,main *{font-family:"TikTok Sans",ui-sans-serif,system-ui,sans-serif!important;letter-spacing:var(--trk)!important;text-transform:none!important}
 main :where(h1,h2,h3,h4,b,strong,th){font-weight:500}
@@ -291,7 +291,7 @@ html.dark .sc{background:#4a515c}
 /* ===== viền máy mảnh lại ===== */
 .fr2 .dev.phone{border:.3cqw solid #0d0d11!important;border-radius:12%/5.6%!important;box-shadow:0 0 0 .1cqw #34343d,0 2.2cqw 5.5cqw rgb(0 0 0/.3)!important}
 .fr2 .dev.phone::after{top:1.4%;width:25%;height:2.4%}
-/* ===== khung máy theo mẫu: gần như không viền, chỉ có đường kẻ mảnh và bóng ===== */
+/* ===== khung máy: gần như không viền, chỉ có đường kẻ mảnh và bóng ===== */
 .fr2 .dev.phone{border:0!important;border-radius:11%/5.2%!important;background:#000;box-shadow:0 0 0 1px rgb(255 255 255/.16),0 2.4cqw 6cqw rgb(0 0 0/.3)!important}
 .fr2.center .dev.phone{box-shadow:0 0 0 1px rgb(0 0 0/.08),0 2.6cqw 6.5cqw rgb(40 30 90/.22)!important}
 .fr2 .dev.phone::after{display:none}
@@ -386,7 +386,7 @@ html.dark .sc{background:#4a515c}
 .fr2.duo .ph{right:3.5cqw}
 .fr2.duo .ph{width:43cqw;right:6cqw}
 .lab{white-space:nowrap}
-/* ===== bảng web sáng/tối: bố cục theo mẫu (hai bảng xoay ngược chiều), nền mới ===== */
+/* ===== bảng web sáng/tối: hai bảng xoay ngược chiều trên nền riêng ===== */
 .sc{aspect-ratio:2000/1530;perspective:2400px;background:radial-gradient(60% 55% at 12% 8%,rgb(110 80 255/.55),transparent 70%),radial-gradient(50% 50% at 92% 14%,rgb(255 90 155/.28),transparent 70%),radial-gradient(60% 55% at 85% 100%,rgb(40 220 200/.30),transparent 70%),radial-gradient(40% 40% at 10% 95%,rgb(80 130 255/.25),transparent 70%),#0b0d24}
 html:not(.dark) .sc{background:radial-gradient(60% 55% at 12% 8%,rgb(150 130 255/.6),transparent 70%),radial-gradient(50% 50% at 92% 14%,rgb(255 150 190/.5),transparent 70%),radial-gradient(60% 55% at 85% 100%,rgb(110 235 215/.55),transparent 70%),#e9e8f7}
 .sc .bd1{left:5.3cqw;top:21cqw;width:48cqw}
@@ -566,7 +566,7 @@ main .scene figcaption,main .scene2 figcaption,main .show figcaption,main .nocap
 .deck .dk-bars i.done::after{transform:none}
 .deck .dk-bars i.on::after{animation:dkP var(--d,4s) linear forwards}
 @keyframes dkP{to{transform:scaleX(1)}}
-/* cảnh chốt sáng: biểu tượng gọn như bản mẫu, câu chốt, hashtag */
+/* cảnh chốt sáng: biểu tượng gọn, câu chốt, hashtag */
 .deck .dk-fin{position:absolute;inset:0;z-index:8;background:#f3f3f5;opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s linear .5s;display:grid;place-content:center;justify-items:center;text-align:center}
 .deck.fin .dk-fin{opacity:1;visibility:visible;transition:opacity .5s}
 .deck .dk-logo{display:block;width:11cqw;height:11cqw;margin:0 auto;border-radius:22%;filter:drop-shadow(0 1.4cqw 2.8cqw rgb(85 55 215/.28));transform:rotate(-10deg) scale(.62);opacity:0;transition:transform .85s cubic-bezier(.3,1.35,.4,1),opacity .4s}

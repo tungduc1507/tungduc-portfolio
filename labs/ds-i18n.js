@@ -6,6 +6,8 @@
   try { var s = localStorage.getItem('lang'); if (s === 'en' || s === 'vi') lang = s; } catch (e) { }
   window.DS_LANG = lang;
   document.documentElement.lang = lang;
+  /* tiêu đề và mô tả: HTML để sẵn tiếng Anh, bản tiếng Việt ở data-vi */
+  if (lang === 'vi') document.querySelectorAll('title[data-vi],meta[data-vi]').forEach(function (e) { if (e.tagName === 'TITLE') document.title = e.dataset.vi; else e.content = e.dataset.vi; });
 
   var EN = {
     /* khung trang */

@@ -10,9 +10,9 @@
   var lang = 'en';
   try { var s = localStorage.getItem('lang'); if (s === 'en' || s === 'vi') lang = s; } catch (e) { }
   window.LANG = lang;
-  document.documentElement.lang = lang;
+  document.documentElement.lang = lang; head();
   window.T = function (vi, en) { return lang === 'en' ? en : vi; };
-  var EN = {}, SRC = new WeakMap(), named = null, started = false, SKIP = 'script,style,[translate=no]', ATTRS = ['aria-label', 'title', 'placeholder', 'alt'];
+  var EN = {}, SRC = new WeakMap(), started = false, SKIP = 'script,style,[translate=no]', ATTRS = ['aria-label', 'title', 'placeholder', 'alt'];
 
   function tr(s) { if (lang !== 'en' || !s) return s; var t = s.trim(), h = EN[t]; return h === undefined ? s : s.replace(t, h); }
   window.tr = tr;
@@ -25,24 +25,23 @@
     var w = document.createTreeWalker(root, NodeFilter.SHOW_ALL, null), n;
     while ((n = w.nextNode())) { if (n.nodeType === 3) text(n); else if (n.nodeType === 1) attrs(n); }
   }
-  function title() { var t = tr(document.title); if (t !== document.title) { named = [document.title, t]; document.title = t; } }
+  /* tiêu đề và mô tả: HTML để sẵn tiếng Anh, bản tiếng Việt ở data-vi */
+  function head() { document.querySelectorAll('title[data-vi],meta[data-vi]').forEach(function (e) { var t = e.tagName === 'TITLE'; if (!e.dataset.en) e.dataset.en = t ? document.title : e.content; var v = lang === 'vi' ? e.dataset.vi : e.dataset.en; if (t) document.title = v; else e.content = v; }); }
   function back() {   // trả chữ gốc, trừ chỗ đã bị viết đè bằng chữ khác từ lúc dịch
     var w = document.createTreeWalker(document.body, NodeFilter.SHOW_ALL, null), n = document.body;
     do { var r = SRC.get(n); if (!r) continue; if (n.nodeType === 3) { if (n.nodeValue === r[1]) n.nodeValue = r[0]; } else for (var k in r) if (n.getAttribute(k) === r[k][1]) n.setAttribute(k, r[k][0]); } while ((n = w.nextNode()));
-    if (named && document.title === named[1]) document.title = named[0];
   }
   function apply() {
     if (lang !== 'en') return;
-    if (document.body) { walk(document.body); title(); }
+    if (document.body) { walk(document.body); }
     if (started || !document.body) return; started = true;
     new MutationObserver(function (list) {
       list.forEach(function (m) { if (m.type === 'characterData') text(m.target); else if (m.type === 'attributes') attrs(m.target); else m.addedNodes.forEach(walk); });
-      title();
     }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS });
   }
   window.LabI18n = {
     add: function (d) { for (var k in d) EN[k] = d[k]; apply(); },
-    set: function (l) { if (l === lang) return; lang = window.LANG = l; document.documentElement.lang = l; if (l === 'en') apply(); else back(); }
+    set: function (l) { if (l === lang) return; lang = window.LANG = l; document.documentElement.lang = l; head(); if (l === 'en') apply(); else back(); }
   };
 
   /* nút EN | VI nằm ở lab-nav.js */

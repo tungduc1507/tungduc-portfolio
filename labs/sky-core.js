@@ -25,7 +25,7 @@
       goldAM: [first(cross(S, -4, 1)), first(cross(S, 6, 1))], goldPM: [first(cross(S, 6, -1)), first(cross(S, -4, -1))],
       blueAM: [first(cross(S, -8, 1)), first(cross(S, -4, 1))], bluePM: [first(cross(S, -4, -1)), first(cross(S, -8, -1))],
       astroEnd: first(cross(S, -18, 1)), astroStart: first(cross(S, -18, -1)) };
-    const noon = new Date(t0 + 12 * 3600e3), L = moonLit(new Date(t0 + 21 * 3600e3)); ev.illum = L.frac; ev.phase = L.phase;
+    const L = moonLit(new Date(t0 + 21 * 3600e3)); ev.illum = L.frac; ev.phase = L.phase;
     // phút không trăng trong đêm thiên văn (trước bình minh thiên văn + sau hoàng hôn thiên văn)
     let free = 0, total = 0; for (let i = 0; i < N; i++) if (S[i] < -18) { total++; if (M[i] < 0) free++; }
     ev.nightMin = total * 4; ev.moonFreeMin = free * 4; return ev;

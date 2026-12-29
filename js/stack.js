@@ -40,7 +40,7 @@
   function stackList(ul) {
     ul.classList.add('tiles');
     ul.innerHTML = LOGOS.map(([n, f, h, w, fl]) => `<li class="group" title="${n}" aria-label="${n}"><span class="lg" style="width:${w}px;height:${h}px"${fl ? ` data-f="${fl}"` : ''}><img loading="lazy" decoding="async" class="mono" src="assets/logos/${f}.svg" alt="${n}" draggable="false"><img loading="lazy" decoding="async" class="col" src="assets/logos/${f}.svg" alt="" aria-hidden="true" draggable="false"></span><span class="sr-only">${n}</span></li>`).join('');
-    // phones can't hover: light one logo at a time, like the reference
+    // phones can't hover: light one logo at a time
     const items = [...ul.children], mq = matchMedia('(max-width: 767px)'); let i = -1, vis = false;
     new IntersectionObserver(e => vis = e[0].isIntersecting).observe(ul);
     if (!reduce) setInterval(() => { if (!mq.matches || !vis || document.visibilityState !== 'visible') { if (i >= 0) { items[i].removeAttribute('data-lit'); i = -1; } return; } if (i >= 0) items[i].removeAttribute('data-lit'); i = (i + 1) % items.length; items[i].setAttribute('data-lit', ''); }, 900);

@@ -1,4 +1,4 @@
-/* Thanh trên cùng chung cho các dự án cá nhân (Tung Duc's Lab, Sky Planner, Component Library).
+/* Thanh trên cùng chung cho các dự án cá nhân (Moonlight Vigil, Sky Planner, Component Library).
    Bố cục: [thanh điều hướng biểu tượng] [EN | VI] [nút đổi giao diện tròn] [nút Về portfolio có quả cầu].
    - Ngôn ngữ (localStorage "lang"): mặc định EN; bấm EN/VI thì tải lại trang, trừ trang có window.LAB_LIVE (đang phát nhạc)
      thì đổi chữ tại chỗ rồi báo bằng sự kiện "lablang".

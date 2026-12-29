@@ -1,4 +1,4 @@
-/* Song ngữ VI/EN cho các trang trong "Tung Duc's Lab".
+/* Song ngữ VI/EN cho các trang dự án cá nhân.
    - Ngôn ngữ lưu chung với site (localStorage "lang"), mặc định EN; nút EN | VI nằm ở lab-nav.js.
    - Chữ gốc viết bằng tiếng Việt. Gọi LabI18n.add({ "chữ Việt": "English" }) để khai báo bản dịch:
      mọi đoạn chữ hoặc nhãn (aria-label, title, placeholder) khớp đúng một khoá sẽ được thay khi chọn EN.

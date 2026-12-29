@@ -602,10 +602,8 @@
 
   /* ------------------------------------------------------------------ experiments */
   (function experiments() {
-    const vis = k => k === 'turn' ? `<div class="exp-media"><div class="ex-turn"><div class="txt">Thử nghiệm cùng AI.</div><div class="deck3d"><div class="plate"></div><div class="vinyl"></div></div></div></div>`
-      : k === 'orb' ? `<div class="exp-media"><div class="ex-orb"><canvas data-orb></canvas></div></div>`
-        : `<div class="exp-media"><div class="ex-assess"><em>Game pixel-art</em><div class="box"><i></i><i></i><b></b></div></div></div>`;
-    const clip = e => e.video ? `<div class="exp-media"><video class="inline-video" muted loop playsinline preload="none" poster="assets/exp/${e.video}.jpg" data-src="assets/exp/${e.video}${MP4}" aria-label="${esc(e.t)}"></video></div>` : vis(e.kind);
+    const orb = '<div class="exp-media"><div class="ex-orb"><canvas data-orb></canvas></div></div>';   // thẻ chưa có video thì hiện quả cầu chấm
+    const clip = e => e.video ? `<div class="exp-media"><video class="inline-video" muted loop playsinline preload="none" poster="assets/exp/${e.video}.jpg" data-src="assets/exp/${e.video}${MP4}" aria-label="${esc(e.t)}"></video></div>` : orb;
     $('#expGrid').innerHTML = S.experiments.map(e => `<li>${clip(e)}<div class="exp-info"><h3>${esc(e.t)}</h3><p>${esc(e.d)}</p><a class="btn-soft" href="${e.href}" target="_blank" rel="noopener noreferrer">Xem thử<span class="sr-only"> (mở ${esc(e.t)} trong tab mới)</span></a></div></li>`).join('');
     const o = $('[data-orb]'); o && FX.sphere(o, { n: 300, dot: 1.4, speed: .35, tilt: .2, alpha: .9 });
     initReels($('#expGrid'));

@@ -13,7 +13,6 @@
 (function () {
   let lang = 'en'; try { const s = localStorage.getItem('lang'); if (s === 'en' || s === 'vi') lang = s; } catch (e) { }
   const L = (vi, en) => ({ __l: 1, vi, en });
-  const TODO = L('[điền vào]', '[to fill in]');
 
   const AI_SECTION = {
     id: 'ai', label: L('Quy trình AI', 'AI workflow'),

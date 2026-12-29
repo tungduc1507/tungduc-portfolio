@@ -7,6 +7,7 @@
 (function () {
   const D = {
     // nav + chung
+    'Minh họa: người ngồi làm việc bên bàn': 'Illustration: a person working at a desk',
     'Trang chủ': 'Home', 'Dự án.': 'Works.', 'Dự án nổi bật': 'Selected work', 'Dự án cá nhân': 'Personal projects', 'Dự án': 'Work', 'Thử nghiệm AI': 'AI Experiments', 'Thử nghiệm': 'Experiments',
     'Giới thiệu': 'About me', 'Công cụ': 'Tools', 'CV của tôi': 'My Resume', '(PDF, mở trong tab mới)': '(PDF, opens in a new tab)', '(mở trong tab mới)': '(opens in a new tab)',
     'Chuyển giao diện sáng/tối': 'Switch between light and dark mode', 'Đổi ngôn ngữ': 'Switch language', 'Các phần trong trang': 'Sections on this page',

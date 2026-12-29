@@ -19,7 +19,6 @@
   document.title = `${p.short} · ${S.name}`;
   const IMG = '/assets/projects/';
   const next = S.projects[(idx + 1) % S.projects.length];
-  const wrapN = (v) => esc(v);
 
   /* media đầu trang: video dự án, hoặc ảnh đầu tiên, hoặc ghi chú riêng tư cho dự án nội bộ */
   let media;

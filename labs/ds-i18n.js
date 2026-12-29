@@ -43,6 +43,12 @@
     'Nhập yêu cầu cho trợ lý…': 'Ask the assistant…', 'Yêu cầu': 'Prompt', 'Thêm': 'Add', 'Chế độ giọng nói': 'Voice mode', 'Gửi': 'Send',
     /* Agent Activity */
     'Một dòng hoạt động cho các bước phía sau câu trả lời, dẫn đầu bởi quả cầu chấm chuyển động khi trợ lý đang làm việc, rồi gập thành dòng tóm tắt khi xong.': 'An activity line for the steps behind an answer, led by a moving dotted orb while the assistant works, then folding into a summary line when done.',
+    'Nhanh': 'Fast', 'Cân bằng': 'Balanced', 'Suy luận sâu': 'Deep reasoning', 'Đính kèm tệp': 'Attach a file', 'Thêm hình ảnh': 'Add an image', 'Tìm trên web': 'Search the web', 'Đang nghe…': 'Listening…',
+    'Đang gửi': 'Sending', 'Đã gửi thành công': 'Sent', 'Email hợp lệ ✓': 'Valid email ✓', 'Email chưa đúng định dạng.': 'This email address is not valid.',
+    'Đã lưu thay đổi': 'Changes saved', 'Không lưu được, thử lại nhé': 'Could not save. Please try again', 'Đã xoá bản nháp': 'Draft deleted', 'Đã sao chép mã': 'Code copied',
+    'Đọc câu hỏi': 'Reading the question', 'Tìm trong nội dung site': 'Searching the site content', 'Soạn câu trả lời': 'Writing the answer', 'Liên hệ': 'Contact',
+    'Đang đọc mã nguồn thật của site…': 'Reading the real source of this site…', '/* không tìm thấy đoạn mã */': '/* source snippet not found */',
+    'Dự án nổi bật: ATX Trading, Finpath AI, VCBS Trading Web, EMR Vinmec, Medlatec.': 'Featured projects: ATX Trading, Finpath AI, VCBS Trading Web, EMR Vinmec, Medlatec.',
     'Đang xử lý…': 'Working…', 'Chạy lại': 'Replay', 'Các mục theo trình tự: step, text, search, tool hoặc trace.': 'Entries in order: step, text, search, tool or trace.',
     'Pha chạy. Đang chạy thì orb chuyển động.': 'Run phase. The orb moves while running.', 'Cỡ quả cầu.': 'Orb size.', 'Hiện thời gian đã chạy.': 'Show elapsed time.', 'Dòng tóm tắt khi xong.': 'Summary line when finished.',
     'Gập danh sách bước khi hoàn tất.': 'Collapse the step list when finished.', 'Chiều cao hiển thị trước khi cuộn.': 'Visible height before scrolling.', 'Mở lại danh sách bước sau khi xong.': 'Reopen the step list after finishing.',
@@ -294,7 +300,11 @@
     var hit = EN[t];
     if (hit === undefined && t.indexOf(' · ') > 0) { hit = t.split(' · ').map(function (p) { return EN[p] !== undefined ? EN[p] : p; }).join(' · '); if (hit === t) hit = undefined; }
     if (hit === undefined) { var m = /^(\d+)\s+(Có|Một phần|Chưa)$/.exec(t); if (m) hit = m[1] + ' ' + EN[m[2]]; }
-    return hit === undefined ? s : s.replace(t, hit);
+    /* câu ghép có số hoặc chữ người dùng gõ */
+    if (hit === undefined) { var g = /^Đã gửi \((.+?)\): ([\s\S]*)$/.exec(t); if (g) hit = 'Sent (' + (EN[g[1]] || g[1]) + '): ' + g[2]; }
+    if (hit === undefined) { var x = /^Đã xử lý trong (.+)$/.exec(t); if (x) hit = 'Done in ' + x[1]; }
+    if (hit === undefined) { var c = /^Tin nhắn số (\d+)\. Cuộn lên để thử viên thuốc quay lại\.$/.exec(t); if (c) hit = 'Message ' + c[1] + (EN['Tin nhắn số 1. Cuộn lên để thử viên thuốc quay lại.'] || '').replace(/^Message 1/, ''); }
+    return hit === undefined ? s : s.replace(t, function () { return hit; });
   }
   window.dsT = tr;
   if (lang !== 'en') return;

@@ -8,19 +8,50 @@
   document.documentElement.lang = lang;
   /* tiêu đề và mô tả: HTML để sẵn tiếng Anh, bản tiếng Việt ở data-vi */
   if (lang === 'vi') document.querySelectorAll('title[data-vi],meta[data-vi]').forEach(function (e) { if (e.tagName === 'TITLE') document.title = e.dataset.vi; else e.content = e.dataset.vi; });
-
   var EN = {
+    /* khớp với trang thật: ô nhập có tuyết, quả cầu kính, nút và thanh chọn của site */
+    'một ô nhập có tuyết rơi và đọng trên mép, hàng tin nhắn dẫn đầu bởi quả cầu kính có dải sáng chạy bên trong, rồi lan sang các nền biểu cảm như thời tiết, cực quang, mưa và tuyết, và vài hiệu ứng chữ.': 'an input with snow that falls and settles on its edge, message rows led by a glass orb with a ribbon of light inside, then on to expressive backgrounds such as weather, aurora, rain and snow, and a few text effects.',
+    'Tab Code của mỗi trang đọc thẳng từ các tệp CSS và JavaScript của site, nên những gì bạn thấy ở đây chính là những gì đang chạy ở trang chủ. Riêng Todo List, Image Generation, Text Scramble, Field, Toggle, Accordion, Toast, Dialog, Card và Consent Card chỉ có trong thư viện.': 'The Code tab of each page reads straight from the site’s CSS and JavaScript files, so what you see here is exactly what runs on the home page. Todo List, Image Generation, Text Scramble, Field, Toggle, Accordion, Toast, Dialog, Card and Consent Card exist only in this library.',
+    'Đặt phần tử vào trang': 'Place the element',
+    'Mã tự tìm phần tử theo class khi trang tải xong. Thành phần nào cần gọi hàm thì có ví dụ ở tab Usage.': 'The script finds elements by class once the page has loaded. If a component needs a function call, the Usage tab shows an example.',
+    'Ô nhập câu hỏi bằng kính mờ có tuyết rơi: bông tuyết đọng dần thành lớp trên mép ô, băng kết ở các góc, và tuyết dạt theo con trỏ. Đang dùng ở phần Giới thiệu và trong khung chat.': 'A frosted-glass prompt field with falling snow: flakes settle into a drift along the top edge, frost grows in the corners, and the snow drifts with the pointer. Used in the About section and in the chat panel.',
+    'Gắn vào thẻ form. Mã tìm mọi form có class này khi trang tải xong rồi vẽ tuyết và băng.': 'Goes on the form tag. The script finds every form with this class once the page has loaded, then draws the snow and frost.',
+    'Nút dấu cộng. Trên site, nút này mở khung chat hoặc hiện lại các câu hỏi gợi ý.': 'The plus button. On the site it opens the chat panel or brings back the suggested questions.',
+    'Nút gửi. Thêm class ready để sáng lên khi ô đã có chữ.': 'The send button. Add the ready class to light it up once the field has text.',
+    'Đổi màu ô, tuyết và băng theo giao diện sáng hoặc tối.': 'Switches the field, snow and frost between the light and dark palettes.',
+    'Khi người xem bật giảm chuyển động, tuyết không rơi.': 'When the visitor asks for reduced motion, the snow does not fall.',
+    'Các nút cơ bản của site: nút viên thuốc nền mềm, nút tròn trong ô nhập, nút gửi sáng lên khi có chữ, và nút kính nổi trên nền trang. Nhấn xuống đều thu nhẹ.': 'The site’s basic buttons: a soft pill, the round button in the prompt field, a send button that lights up once there is text, and a glass button floating over the page. All of them shrink slightly when pressed.',
+    'Nút viên thuốc cao 44px, dùng cho Xem thử ở phần Thử nghiệm AI.': 'A 44px pill, used for Give it a try in AI Experiments.',
+    'Nút tròn viền mảnh, dùng trong ô nhập.': 'A round button with a thin border, used in the prompt field.',
+    'Nút kính nổi: đổi giao diện, mở menu trên điện thoại và mở khung chat.': 'A floating glass button: switches the theme, opens the menu on phones and opens the chat panel.',
+    'Thanh chọn dạng viên thuốc: mỗi mục có biểu tượng, nhãn và số lượng, viên sáng trượt mượt sang mục được chọn. Đang dùng để lọc và đổi bố cục ở phần Dự án.': 'A pill-shaped selector: each item has an icon, a label and a count, and a bright thumb glides to the selected one. Used to filter projects and switch the layout in the Work section.',
+    'Đánh dấu mục đang chọn.': 'Marks the selected item.',
+    'Nhãn của mục. Trên màn hình hẹp chỉ mục đang chọn hiện nhãn.': 'The item’s label. On narrow screens only the selected item shows it.',
+    'Số lượng cạnh nhãn, ẩn trên điện thoại.': 'The count beside the label, hidden on phones.',
+    'Dòng báo trợ lý đang làm việc: quả cầu kính chạy nhanh hơn, các bước hiện dần bên cạnh. Khi có câu trả lời, dòng này biến mất và nhường chỗ cho tin nhắn.': 'The row that says the assistant is working: the glass orb speeds up and the steps appear beside it one by one. When the answer arrives, the row goes away and the message takes its place.',
+    'Thêm một bước vào danh sách.': 'Adds a step to the list.',
+    'Gỡ dòng hoạt động khi câu trả lời tới.': 'Removes the activity row when the answer arrives.',
+    'Gỡ dòng hoạt động khi người dùng bấm dừng hoặc có lỗi.': 'Removes the activity row when the user presses stop or something fails.',
+    'Quả cầu chạy nhanh và sáng hơn khi trợ lý đang làm việc.': 'The orb runs faster and brighter while the assistant works.',
+    'Các dòng hội thoại trong khung chat: lượt của trợ lý mở đầu bằng quả cầu kính có dải sáng chạy bên trong, chữ đặt thẳng trên nền; lượt của người dùng là bong bóng nằm bên phải.': 'The conversation rows in the chat panel: assistant turns open with a glass orb that has a ribbon of light inside, with text set straight on the background; user turns are bubbles on the right.',
+    'Bầu trời luân phiên năm kiểu thời tiết: mưa gom thành vũng gợn sóng, tuyết chất thành đống, trời quang có mây trôi, nắng với tia sáng vàng, và cực quang đơn sắc. Chỉ vào để giữ cảnh, bấm để sang cảnh kế.': 'A sky that cycles through five kinds of weather: rain gathering into rippling puddles, snow piling into drifts, clear sky with drifting clouds, sun with golden rays, and a monochrome aurora. Point to hold a scene, click for the next.',
+    'Những chấm trôi chậm qua khung, mỗi chấm tự mờ hiện theo nhịp riêng, cả đám nghiêng theo con trỏ và chấm gần dịch nhiều hơn. Đang nằm sau sơ đồ kỹ năng ở phần Công cụ.': 'Dots drifting slowly across the frame, each fading in and out at its own pace; the whole field leans with the pointer and nearer dots move more. It sits behind the skills map in the Tools section.',
+    'Di con trỏ: các chấm nghiêng theo nó.': 'Move the pointer: the dots lean with it.',
+    'Khung chứa một canvas. Số chấm tính theo diện tích khung, từ 120 đến 520.': 'A frame holding one canvas. The number of dots follows its area, from 120 to 520.',
+    'Chấm trắng trên nền tối, chấm đen trên nền sáng.': 'White dots on dark, black dots on light.',
+    'Khi người xem bật giảm chuyển động, các chấm đứng yên.': 'When the visitor asks for reduced motion, the dots stay still.',
+    'Kế hoạch có thể gập của trợ lý, nằm trong thẻ kính mờ cùng kiểu với ô nhập: quả cầu kính dẫn đầu khi việc đang chạy, và các dấu đơn sắc biến từ vòng chấm sang cung tiến độ rồi thành dấu tích.': 'A collapsible plan for the assistant, in a frosted card that matches the prompt field: a glass orb leads while work runs, and the monochrome marks turn from a dotted ring into a progress arc, then a tick.',
+    'Minh hoạ người ngồi làm việc bên bàn. Chỉ vào thì hình cử động, mỗi lớp nghiêng theo con trỏ một khoảng khác nhau nên có chiều sâu. Trên điện thoại, chạm để xem. Một SVG, đứng yên khi con trỏ rời đi.': 'An illustration of a person working at a desk. Point at it and it comes to life, each layer leaning with the pointer by a different amount for depth. On phones, tap to see it. One SVG that rests when the pointer leaves.',
+    'Con trỏ phải cách tâm bao xa, pixel, để các lớp nghiêng hết cỡ.': 'How far from the centre, in pixels, the pointer must be for the layers to lean fully.',
     /* khung trang */
-    '← Về portfolio': '← Back to portfolio', 'Trang chủ': 'Home', 'Dự án': 'Projects', 'Dự án cá nhân': 'Personal projects', 'Về tôi': 'About me', 'Giới thiệu': 'Introduction', 'Công cụ': 'Tools',
+    '← Về portfolio': '← Back to portfolio', '← Thử nghiệm AI': '← AI Experiments', 'ban@congty.com': 'you@company.com', 'Trang chủ': 'Home', 'Dự án': 'Projects', 'Dự án cá nhân': 'Personal projects', 'Về tôi': 'About me', 'Giới thiệu': 'Introduction', 'Công cụ': 'Tools',
     'Đổi giao diện sáng tối': 'Switch light / dark theme', 'Đổi ngôn ngữ': 'Switch language', 'Tìm thành phần': 'Search components',
     'Bắt đầu': 'Get Started', 'Cài đặt': 'Installation', 'Cơ bản': 'Basics',
     'Chế độ xem': 'View', 'Xem trước trực tiếp': 'Live preview', 'Sao chép mã': 'Copy code', 'Đã chép': 'Copied',
     /* Giới thiệu */
     'Thư viện thành phần dùng cho giao diện AI và các hiệu ứng biểu cảm, rút ra từ chính portfolio này. Mỗi thành phần có bản xem trước chạy thật, cách dùng, bảng thuộc tính và mã nguồn đang chạy trên site.': 'A component library for AI interfaces and expressive effects, extracted from this very portfolio. Every component has a live preview, usage, a props table and the source code running on the site.',
     'Bắt đầu từ giao diện của trợ lý AI:': 'Start with the AI assistant interface:',
-    'một ô nhập trong vòng kim loại lỏng uốn theo con trỏ, hàng tin nhắn dẫn đầu bởi quả cầu chấm, rồi lan sang các nền biểu cảm như thời tiết, cực quang, mưa và tuyết, và vài hiệu ứng chữ.': 'an input inside a liquid-metal ring that bends toward the pointer, message rows led by a dotted orb, then on to expressive backgrounds such as weather, aurora, rain and snow, and a few text effects.',
     'Mã nguồn là mã thật.': 'The source is the real source.',
-    'Tab Code của mỗi trang đọc thẳng từ các tệp js/fx.js, js/main.js và js/stack.js của site, nên những gì bạn thấy ở đây chính là những gì đang chạy ở trang chủ.': 'The Code tab of each page reads straight from the site’s js/fx.js, js/main.js and js/stack.js files, so what you see here is exactly what runs on the home page.',
     'Cột "Trên site"': 'The “On site” column',
     'trong bảng thuộc tính cho biết thuộc tính nào site đã hỗ trợ (Có), hỗ trợ một phần, hay chưa có, so với chuẩn của thư viện.': 'in each props table shows which props the site already supports (Yes), supports partly, or does not have yet, compared with the library standard.',
     'Bên trong có gì': 'What’s inside',
@@ -28,24 +59,18 @@
     'Ba bước để đưa một thành phần vào trang của bạn, không cần bước build.': 'Three steps to bring a component into your page, no build step needed.',
     'Sao chép hai tệp': 'Copy two files', 'Mỗi thành phần gồm một tệp CSS và một tệp JavaScript. Mở tab Code của thành phần để lấy.': 'Each component is one CSS file and one JavaScript file. Open the component’s Code tab to get them.',
     'Nhúng vào trang': 'Add to the page', 'Thêm vào thẻ head và trước thẻ đóng body.': 'Add to the head and just before the closing body tag.',
-    'Khởi tạo': 'Initialise', 'Gọi hàm của thành phần với phần tử muốn gắn vào.': 'Call the component’s function with the element to attach it to.',
     /* khung chung của trang thành phần */
     'Các bước cho HTML thuần.': 'Steps for plain HTML.', 'Sao chép mã nguồn': 'Copy the source', 'Lấy CSS và JavaScript ở tab Code, lưu thành tệp trong dự án của bạn.': 'Take the CSS and JavaScript from the Code tab and save them as files in your project.',
     'Thêm thẻ link và script như trong trang Cài đặt.': 'Add the link and script tags as shown on the Installation page.', 'Dùng': 'Use', 'Xem ví dụ ở tab Usage, mọi tuỳ chọn nằm trong bảng bên dưới.': 'See the example in the Usage tab; every option is in the table below.',
     'Thuộc tính': 'Props', 'Tên': 'Name', 'Kiểu': 'Type', 'Mặc định': 'Default', 'Mô tả': 'Description', 'Trên site': 'On site', '✓ Có': '✓ Yes', '◐ Một phần': '◐ Partial', '○ Chưa': '○ Not yet', 'Có': 'Yes', 'Một phần': 'Partial', 'Chưa': 'Not yet',
     /* Prompt Input */
-    'Ô nhập yêu cầu tự giãn nằm trong một vòng kim loại lỏng uốn theo con trỏ, kèm chế độ giọng nói làm sáng một tia dọc mép dưới theo âm thanh.': 'An auto-growing prompt field inside a liquid-metal ring that bends toward the pointer, with a voice mode that lights a beam along the bottom edge in time with the sound.',
-    'Enter để gửi · Shift + Enter xuống dòng': 'Enter to send · Shift + Enter for a new line',
     'Nội dung ô nhập khi bạn điều khiển hoặc giá trị ban đầu.': 'Field value when controlled, or its initial value.', 'Gọi mỗi lần chỉnh sửa.': 'Called on every edit.',
-    'Gọi với nội dung đã cắt khoảng trắng khi bấm Enter hoặc nút gửi.': 'Called with the trimmed text on Enter or the send button.', 'Các lựa chọn trong menu mô hình. Ẩn nếu rỗng.': 'Options in the model menu. Hidden when empty.',
-    'Các mục trong menu dấu cộng. Ẩn nếu rỗng.': 'Items in the plus menu. Hidden when empty.', 'Đổi nút gửi thành nút dừng. Đi kèm onStop.': 'Turns the send button into a stop button. Pair with onStop.',
-    'Chế độ giọng nói khi điều khiển hoặc ban đầu.': 'Voice mode when controlled, or its initial value.', 'Gọi khi nút micro đổi chế độ.': 'Called when the mic button changes mode.',
-    'Tự điều khiển tia sáng từ 0 đến 1 thay vì micro.': 'Drive the beam from 0 to 1 yourself instead of the mic.', 'Bảng màu của tia giọng nói.': 'Palette of the voice beam.', 'Ẩn nút micro.': 'Hide the mic button.',
-    'Cường độ vòng quanh ô nhập, từ 0 đến 1.': 'Intensity of the ring around the field, from 0 to 1.', 'Giới hạn của ô nhập tự giãn.': 'Limits of the auto-growing field.',
-    'Nhập yêu cầu cho trợ lý…': 'Ask the assistant…', 'Yêu cầu': 'Prompt', 'Thêm': 'Add', 'Chế độ giọng nói': 'Voice mode', 'Gửi': 'Send',
+    'Gọi với nội dung đã cắt khoảng trắng khi bấm Enter hoặc nút gửi.': 'Called with the trimmed text on Enter or the send button.', 
+     'Đổi nút gửi thành nút dừng. Đi kèm onStop.': 'Turns the send button into a stop button. Pair with onStop.',
+     'Giới hạn của ô nhập tự giãn.': 'Limits of the auto-growing field.',
+     'Yêu cầu': 'Prompt', 'Thêm': 'Add', 'Gửi': 'Send',
     /* Agent Activity */
-    'Một dòng hoạt động cho các bước phía sau câu trả lời, dẫn đầu bởi quả cầu chấm chuyển động khi trợ lý đang làm việc, rồi gập thành dòng tóm tắt khi xong.': 'An activity line for the steps behind an answer, led by a moving dotted orb while the assistant works, then folding into a summary line when done.',
-    'Nhanh': 'Fast', 'Cân bằng': 'Balanced', 'Suy luận sâu': 'Deep reasoning', 'Đính kèm tệp': 'Attach a file', 'Thêm hình ảnh': 'Add an image', 'Tìm trên web': 'Search the web', 'Đang nghe…': 'Listening…',
+          'Đang nghe…': 'Listening…',
     'Đang gửi': 'Sending', 'Đã gửi thành công': 'Sent', 'Email hợp lệ ✓': 'Valid email ✓', 'Email chưa đúng định dạng.': 'This email address is not valid.',
     'Đã lưu thay đổi': 'Changes saved', 'Không lưu được, thử lại nhé': 'Could not save. Please try again', 'Đã xoá bản nháp': 'Draft deleted', 'Đã sao chép mã': 'Code copied',
     'Đọc câu hỏi': 'Reading the question', 'Tìm trong nội dung site': 'Searching the site content', 'Soạn câu trả lời': 'Writing the answer', 'Liên hệ': 'Contact',
@@ -55,18 +80,16 @@
     'Pha chạy. Đang chạy thì orb chuyển động.': 'Run phase. The orb moves while running.', 'Cỡ quả cầu.': 'Orb size.', 'Hiện thời gian đã chạy.': 'Show elapsed time.', 'Dòng tóm tắt khi xong.': 'Summary line when finished.',
     'Gập danh sách bước khi hoàn tất.': 'Collapse the step list when finished.', 'Chiều cao hiển thị trước khi cuộn.': 'Visible height before scrolling.', 'Mở lại danh sách bước sau khi xong.': 'Reopen the step list after finishing.',
     /* Message */
-    'Các dòng hội thoại cùng ngôn ngữ với ô nhập: lượt của trợ lý mở đầu bằng quả cầu chấm, lượt của người dùng nằm bên phải.': 'Conversation rows in the same language as the input: assistant turns open with a dotted orb, user turns sit on the right.',
     'Chào bạn, tôi trả lời dựa trên nội dung có trên site này.': 'Hi, I answer from what is on this site.', 'Cho tôi xem dự án': 'Show me your projects', 'Dự án nổi bật:': 'Featured projects:',
     'Người gửi. Quyết định bên trái hay phải và có quả cầu hay không.': 'Sender. Decides left or right, and whether there is an orb.', 'Nội dung tin nhắn.': 'Message content.',
     'Chỉ cho trợ lý. Streaming thì orb chuyển động, complete thì nghỉ.': 'Assistant only. The orb moves while streaming and rests when complete.', 'Kiểu chuyển động của orb khi streaming.': 'Orb motion style while streaming.',
-    'Chỉ cho người dùng. Thêm vòng kim loại lỏng.': 'User only. Adds the liquid-metal ring.', 'Tên, giờ và nút hành động quanh bong bóng.': 'Name, time and action buttons around the bubble.',
+     'Tên, giờ và nút hành động quanh bong bóng.': 'Name, time and action buttons around the bubble.',
     'Thay avatar mặc định.': 'Replace the default avatar.', 'Hiệu ứng hiện lên khi dòng mới xuất hiện.': 'Entrance effect when a new row appears.',
     /* Todo List */
-    'Kế hoạch có thể gập của trợ lý, nằm trong vòng kim loại lỏng: quả cầu chấm dẫn đầu khi việc đang chạy, và các dấu đơn sắc biến từ vòng chấm sang cung tiến độ rồi thành dấu tích.': 'A collapsible plan for the assistant inside a liquid-metal ring: a dotted orb leads while work runs, and the monochrome marks turn from a dotted ring into a progress arc, then a tick.',
     'Kế hoạch triển khai': 'Implementation plan', 'Kiểm tra luồng dữ liệu hiện tại': 'Review the current data flow', 'Cập nhật cấu trúc phản hồi': 'Update the response structure',
     'Bổ sung kiểm thử cho trường hợp biên': 'Add tests for edge cases', 'Chạy kiểm tra và chuẩn bị kết quả': 'Run checks and prepare the result', '↻ Chạy lại': '↻ Replay',
     'Các việc có id, title, status, kèm progress (0–100) và detail nếu cần.': 'Tasks with id, title and status, plus progress (0–100) and detail if needed.', 'Tiêu đề cạnh quả cầu.': 'Title beside the orb.',
-    'Bọc thẻ trong vòng kim loại lỏng. Chỉ chạy khi có việc đang làm.': 'Wrap the card in the liquid-metal ring. Only animates while a task is running.', 'Trạng thái mở khi điều khiển hoặc ban đầu.': 'Open state when controlled, or initially.',
+     'Trạng thái mở khi điều khiển hoặc ban đầu.': 'Open state when controlled, or initially.',
     'Gọi khi mở hoặc gập danh sách.': 'Called when the list opens or collapses.', 'Gập danh sách khi mọi việc xong.': 'Collapse the list when every task is done.',
     /* Message Scroller */
     'Bảng hội thoại biết người đọc đang ở đâu: bám theo mép dưới khi trợ lý đang trả lời, buông ra khi người đọc cuộn đi, và hiện một viên thuốc có quả cầu để quay lại.': 'A conversation panel that knows where the reader is: it sticks to the bottom while the assistant replies, lets go when the reader scrolls away, and shows a pill with an orb to jump back.',
@@ -75,7 +98,7 @@
     'Tin nhắn số 5. Cuộn lên để thử viên thuốc quay lại.': 'Message 5. Scroll up to try the jump pill.', 'Tin nhắn số 6. Cuộn lên để thử viên thuốc quay lại.': 'Message 6. Scroll up to try the jump pill.',
     'Tin mới nhất': 'Latest message', 'Thêm tin nhắn': 'Add message', 'Đánh dấu đang streaming. Viên thuốc hiện orb và nhãn streaming.': 'Mark as streaming. The pill shows the orb and the streaming label.',
     'Thêm thanh nhỏ để nhảy giữa các tin.': 'Add a small rail to jump between messages.', 'Nhãn viên thuốc khi không streaming.': 'Pill label when not streaming.', 'Nhãn khi đang streaming.': 'Label while streaming.',
-    'Bọc viên thuốc bằng vòng kim loại lỏng.': 'Wrap the pill in the liquid-metal ring.', 'Làm mờ mép trên và dưới.': 'Fade the top and bottom edges.',
+     'Làm mờ mép trên và dưới.': 'Fade the top and bottom edges.',
     'Giữ nội dung mới ở mép dưới khi người đọc đang ở gần cuối.': 'Keep new content at the bottom while the reader is near the end.', 'Khoảng cách tới cuối mà vẫn tính là đang theo.': 'Distance from the bottom that still counts as following.',
     'Cuộn mượt khi theo và khi quay lại.': 'Smooth scrolling when following and when jumping back.', 'Báo khi người đọc rời hoặc quay lại mép dưới.': 'Fires when the reader leaves or returns to the bottom.', 'Nhãn truy cập cho vùng cuộn.': 'Accessible label for the scroll region.',
     /* Image Generation */
@@ -98,7 +121,6 @@
     'Dòng dưới ô nhập, ví dụ ai viết câu trả lời.': 'Line under the input, for example who writes the answers.', 'Độ dài tối đa của câu hỏi.': 'Maximum length of a question.', 'Mở khi bạn tự điều khiển.': 'Open state when you control it.',
     'Gọi khi mở hoặc đóng.': 'Called on open or close.', 'Cố định ở góc màn hình hoặc đặt trong khung có position.': 'Fixed to the screen corner, or placed inside a positioned container.',
     /* Weather Sky */
-    'Bầu trời luân phiên năm kiểu thời tiết: cực quang đơn sắc, mưa gom thành vũng gợn sóng, tuyết chất thành đống, trời quang có mây trôi, và nắng với tia sáng vàng. Chỉ vào để giữ cảnh, bấm để sang cảnh kế.': 'A sky that cycles through five kinds of weather: monochrome aurora, rain gathering into rippling puddles, snow piling into drifts, clear sky with drifting clouds, and sun with golden rays. Point to hold a scene, click for the next.',
     'Chỉ vào bầu trời để giữ cảnh. Bấm để sang cảnh kế.': 'Point at the sky to hold it. Click it for the next weather.', 'Tự động': 'Auto', 'Cực quang': 'Aurora', 'Mưa': 'Rain', 'Tuyết': 'Snow', 'Mây': 'Clouds', 'Nắng': 'Sun',
     'Các cảnh sẽ lần lượt chạy.': 'Scenes that run in turn.', 'Hiện đúng cảnh này và dừng vòng lặp.': 'Show exactly this scene and stop the loop.', 'Cảnh bắt đầu khi không điều khiển.': 'Scene to start with when uncontrolled.',
     'Gọi mỗi khi đổi cảnh (sự kiện scenechange).': 'Called on every scene change (scenechange event).', 'Mỗi cảnh giữ bao lâu, tính bằng mili giây.': 'How long each scene lasts, in milliseconds.', 'Một cảnh mờ sang cảnh kế mất bao lâu.': 'How long one scene takes to fade into the next.',
@@ -119,20 +141,12 @@
     'Đưa con trỏ vào để cầm ô; quét dọc vũng nước để tạo sóng.': 'Move the pointer to hold an umbrella; sweep it along the puddle to make waves.', 'Thứ rơi xuống.': 'What falls.',
     'Rơi khi true; khi chuyển false vẫn rơi thêm một lúc để mờ dần rồi dừng.': 'Falls while true; when set to false it keeps falling a little longer to fade out, then stops.', 'Bảng màu. Theo class dark trên thẻ html nếu không đặt.': 'Palette. Follows the dark class on the html tag if unset.',
     /* Particles */
-    'Những chấm trôi chậm qua khung, mỗi chấm tự mờ hiện theo nhịp riêng, cả đám dịch ra xa con trỏ và chấm gần dịch nhiều hơn. Một canvas, đọc con trỏ mà không dựng lại.': 'Dots drifting slowly across the frame, each fading in and out at its own pace; the whole field shifts away from the pointer and nearer dots move more. One canvas that reads the pointer without re-rendering.',
-    'Di con trỏ: các chấm nghiêng ra xa nó.': 'Move the pointer: the dots lean away from it.', 'Thưa': 'Sparse', 'Dày': 'Dense', 'Số chấm.': 'Number of dots.', 'Màu hex của chấm. Dùng màu mực của trang.': 'Hex colour of the dots. Use the page’s ink colour.',
+       'Số chấm.': 'Number of dots.', 'Màu hex của chấm. Dùng màu mực của trang.': 'Hex colour of the dots. Use the page’s ink colour.',
     'Cỡ chấm.': 'Dot size.', 'Chấm ít bám theo con trỏ cỡ nào; càng cao càng yên.': 'How little the dots follow the pointer; higher is calmer.', 'Chấm ổn định lại chậm cỡ nào sau khi con trỏ di chuyển.': 'How slowly the dots settle after the pointer moves.',
     'Trôi đều theo chiều ngang hoặc dọc.': 'Steady drift horizontally or vertically.', 'Đổi giá trị để rải lại các chấm.': 'Change the value to scatter the dots again.',
     /* Network Graph */
     'Các nhóm mục dưới dạng mạng lưới trên một quả cầu xoay chậm: mỗi nhóm là một trục, các mục quanh nó, mục thuộc nhiều nhóm được nối tới từng nhóm. Kéo để xoay, chỉ vào một nút để sáng các liên kết; hạt trôi phía sau.': 'Groups of items as a network on a slowly turning sphere: each group is a hub with its items around it, and an item in several groups connects to each. Drag to turn it, point at a node to light its links; particles drift behind.',
     'Kéo để xoay; chỉ vào một nút để sáng các liên kết.': 'Drag to turn it; point at a node to light its links.', 'Các trục và mục của chúng. Mục có tên ở nhiều nhóm là một nút duy nhất, nối tới từng nhóm.': 'The hubs and their items. An item named in several groups is a single node connected to each group.', 'Hạt trôi phía sau mạng lưới.': 'Particles drifting behind the network.',
-    /* ASCII Art */
-    'Một hình bất kỳ vẽ lại bằng ký tự ASCII sống: lộ ra từ một điểm như một đầu sóng, sáng lên dưới con trỏ và nhấp nháy nhẹ. Không phụ thuộc thư viện.': 'Any image redrawn as living ASCII characters: revealed from a point like a wavefront, lighting up under the pointer and flickering softly. No library dependencies.',
-    'Thô': 'Coarse', 'Mịn': 'Fine', 'Chạy lại hiệu ứng': 'Replay reveal',
-    'Địa chỉ ảnh (PNG nền trong suốt cho kết quả tốt nhất) hoặc hàm trả về thứ vẽ được.': 'Image URL (a transparent PNG works best) or a function returning something drawable.', 'Màu của ký tự.': 'Colour of the characters.',
-    'Màu đầu sóng lộ hình và vùng sáng dưới con trỏ.': 'Colour of the reveal wavefront and the glow under the pointer.', 'Cỡ một ký tự theo pixel. Nhỏ hơn giữ nhiều chi tiết hơn.': 'Size of one character in pixels. Smaller keeps more detail.', 'Các ký tự từ tối đến sáng.': 'Characters from dark to light.',
-    'Cách ảnh vừa khung.': 'How the image fits the frame.', 'Căn ảnh trong khung.': 'Align the image in the frame.', 'Phóng to thu nhỏ ảnh trong khung.': 'Zoom the image within the frame.', 'Hiệu ứng lộ hình kéo dài bao lâu, mili giây.': 'How long the reveal lasts, in milliseconds.',
-    'Chờ bao lâu rồi mới lộ.': 'How long to wait before revealing.', 'Điểm bắt đầu lộ hình, từ 0 đến 1.': 'Where the reveal starts, from 0 to 1.', 'Vùng sáng dưới con trỏ với tới bao xa.': 'How far the glow under the pointer reaches.', 'Tần suất ký tự nhấp nháy.': 'How often characters flicker.',
     /* Progressive Blur */
     'Nội dung trôi qua mép sẽ mềm dần vào lớp mờ tăng về phía cạnh, từ các lớp backdrop-filter xếp chồng, mỗi lớp phủ một dải. Cố định theo màn hình cho cả trang, hoặc nằm trong một khung cuộn bất kỳ.': 'Content passing an edge softens into a blur that grows toward the edge, built from stacked backdrop-filter layers that each cover a strip. Fixed to the screen for a whole page, or inside any scroll container.',
     'Cả hai mép': 'Both edges', 'Mép trên': 'Top', 'Mép dưới': 'Bottom', 'Mép nào mờ dần.': 'Which edge fades.', 'Độ sâu của dải, tính bằng pixel.': 'Depth of the band, in pixels.', 'Nhân độ mờ của mọi lớp.': 'Multiplies the blur of every layer.',
@@ -150,9 +164,8 @@
     'Một liên kết có nhãn xáo vào chỗ mỗi lần được chỉ vào hoặc focus. Nó là một thẻ a bình thường, nhận mọi thuộc tính của thẻ a. Đang dùng ở các liên kết chân trang của site.': 'A link whose label scrambles into place each time it is pointed at or focused. It is a normal a tag and accepts every a attribute. Used on the site’s footer links.',
     'Di chuột hoặc Tab vào từng liên kết': 'Hover or Tab onto each link', 'Liên kết dẫn đi đâu.': 'Where the link goes.', 'Chữ của liên kết sẽ xáo.': 'The link text that will scramble.', 'Mở ở thẻ mới, cho liên kết ra ngoài site.': 'Opens in a new tab, for links leaving the site.', 'Mọi thuộc tính khác của thẻ a, kể cả className.': 'Every other a attribute, including className.',
     /* Button */
-    'Nút bấm bốn kiểu, ba cỡ, có trạng thái tải và vô hiệu. Nhấn xuống thu nhẹ, focus hiện viền rõ.': 'Buttons in four styles and three sizes, with loading and disabled states. They shrink slightly when pressed and show a clear ring on focus.',
     'Chính': 'Primary', 'Phụ': 'Secondary', 'Viền': 'Outline', 'Trơn': 'Ghost', 'Nhỏ': 'Small', 'Vừa': 'Medium', 'Lớn': 'Large', 'Gửi đi': 'Submit', 'Vô hiệu': 'Disabled',
-    'Kiểu nút: chính, phụ, viền, trơn, nguy hiểm.': 'Button style: primary, secondary, outline, ghost, danger.', 'Cỡ nhỏ (34px) hoặc lớn (52px). Mặc định 44px.': 'Small (34px) or large (52px). Default is 44px.', 'Làm mờ và chặn mọi thao tác.': 'Dims it and blocks all interaction.', 'Thêm vòng quay vào nội dung nút khi đang xử lý.': 'Adds a spinner to the button content while working.',
+      'Làm mờ và chặn mọi thao tác.': 'Dims it and blocks all interaction.', 'Thêm vòng quay vào nội dung nút khi đang xử lý.': 'Adds a spinner to the button content while working.',
     /* Field */
     'Ô nhập có nhãn, gợi ý và thông báo lỗi cập nhật ngay khi gõ.': 'An input with a label, hint and error message that update as you type.', 'Tôi chỉ dùng để trả lời bạn.': 'I only use this to reply to you.', 'Nhãn phía trên ô nhập.': 'Label above the input.', 'Dòng gợi ý nhỏ bên dưới.': 'Small hint line below.',
     'Thông báo lỗi. Có giá trị thì viền và dòng gợi ý đổi sang màu đỏ.': 'Error message. When set, the border and hint line turn red.',
@@ -160,7 +173,7 @@
     'Công tắc bật tắt, ô chọn và nút chọn một, cùng một ngôn ngữ chuyển động.': 'A switch, a checkbox and a radio button, all in one motion language.', 'Nhớ tôi': 'Remember me', 'Nhận bản tin': 'Get the newsletter', 'Hằng tháng': 'Monthly', 'Hằng năm': 'Yearly',
     'Trạng thái của công tắc. Đổi giá trị này là đủ để chạy chuyển động.': 'State of the switch. Changing this value is enough to run the motion.', 'Trạng thái của ô chọn hoặc nút chọn một.': 'State of the checkbox or radio.', 'Thông báo': 'Notifications', 'Chế độ tối': 'Dark mode',
     /* Segmented Tabs */
-    'Thanh tab dạng viên thuốc, viên sáng trượt mượt sang tab được chọn.': 'A pill-shaped tab bar with a bright thumb that glides to the selected tab.', 'Tổng quan': 'Overview', 'Hoạt động': 'Activity', 'Đánh dấu tab đang chọn.': 'Marks the selected tab.', 'Viên sáng trượt phía sau, đặt width và translateX bằng JavaScript.': 'The bright thumb sliding behind; width and translateX are set with JavaScript.',
+     'Tổng quan': 'Overview', 'Hoạt động': 'Activity', 'Đánh dấu tab đang chọn.': 'Marks the selected tab.', 'Viên sáng trượt phía sau, đặt width và translateX bằng JavaScript.': 'The bright thumb sliding behind; width and translateX are set with JavaScript.',
     /* Accordion */
     'Danh sách câu hỏi mở một mục, đóng các mục còn lại, chiều cao chuyển động bằng CSS grid.': 'A list of questions that opens one item and closes the rest, with the height animated through CSS grid.', 'Có dùng chung với dev không?': 'Can it be shared with developers?',
     'Có. Token được đặt tên giống nhau giữa Figma và CSS.': 'Yes. Tokens are named the same in Figma and CSS.', 'Có hỗ trợ giao diện tối không?': 'Does it support dark mode?', 'Có, đổi bằng nút ở góc trên cùng trang này.': 'Yes, switch it with the button at the top of this page.',
@@ -218,10 +231,9 @@
     "Một thanh dọc các vạch ở mép trái trang, mỗi phần một vạch. Vạch của phần đang đọc sáng lên; chỉ vào một vạch thì hiện tên phần, bấm thì nhảy tới đó. Xây trên Preview Rail, cũng được xuất ra, cho các thanh có xem trước phong phú hơn.": "A vertical rail of ticks at the left edge of the page, one per section. The tick for the section being read lights up; pointing at a tick names its section and clicking jumps there. Built on Preview Rail, which is exported too, for rails with richer previews.",
     "Một vạch cho mỗi phần, theo id của phần tử trên trang.": "One tick per section, by the id of its element on the page.",
     "Cố định ở mép trái màn hình, chỉ hiện khi còn chỗ bên cạnh một cột 1280px; hoặc đặt trong khung có position.": "Fixed to the screen’s left edge, shown only where there is room beside a 1280px column; or placed in a positioned container.",
-    "Chân trang: một câu trích tự viết bằng chữ viết tay, một hình minh hoạ như đôi bàn tay ASCII, các cột liên kết có nhãn xáo khi rê, dòng ghi công và một chữ khổng lồ mờ có phần đuôi chạy ra khỏi trang.": "A page footer: a quote that writes itself in handwriting, a piece of art such as the ASCII hands, columns of links whose labels scramble on hover, a credit line and an oversized faint wordmark whose descenders run off the page.",
+    "Chân trang: một câu trích tự viết bằng chữ viết tay, các cột liên kết có nhãn xáo khi rê, dòng ghi công và một chữ khổng lồ mờ có phần đuôi chạy ra khỏi trang.": "A page footer: a quote that writes itself in handwriting, columns of links whose labels scramble on hover, a credit line and an oversized faint wordmark whose descenders run off the page.",
     "Các cột liên kết.": "The link columns.",
     "Câu trích viết tay ở trên cùng. Xuống dòng trong chữ được giữ nguyên.": "A handwritten quote at the top. A line break in the text is kept.",
-    "Thứ gì đó giữa câu trích và các liên kết, như hai bàn tay ASCII Art.": "Something between the quote and the links, such as two ASCII Art hands.",
     "Dấu hiệu ở đầu hàng liên kết.": "The mark at the start of the link row.",
     "Dòng nhỏ dưới các liên kết, có chỗ cho nút như Agent View.": "The small line under the links, with room for buttons such as Agent View.",
     "Một chữ khổng lồ, mờ, dọc phía dưới.": "An oversized, faint word along the bottom.",
@@ -283,7 +295,6 @@
     "Nút từ chối.": "The decline button.",
     "Nơi câu trả lời được nhớ trong localStorage.": "Where the answer is remembered in localStorage.",
     "Cố định ở góc màn hình, hoặc đặt trong khung có position.": "Fixed to the screen’s corner, or placed in a positioned container.",
-    "Một chân dung minh hoạ có gương mặt quay theo con trỏ, mỗi lớp trượt một khoảng khác nhau tạo chiều sâu, và thỉnh thoảng chớp mắt. Một SVG, làm mượt theo thời gian thay vì từng khung hình.": "An illustrated portrait whose face turns to follow the pointer, each layer sliding a different distance for depth, and blinks now and then. One SVG, eased in time rather than per frame.",
     "Tên truy cập của chân dung.": "The portrait’s accessible name.",
     "Con trỏ phải cách tâm bao xa, pixel, để gương mặt quay hết cỡ.": "How far the pointer must be from the centre, in pixels, for the face to turn fully.",
     'Thẻ chia thành các phần (đầu, tiêu đề, mô tả, hành động, nội dung, chân), có viền hoặc nền mờ, hai cỡ. Thẻ tương tác có phản hồi khi rê và nhấn, có thể được chọn, với một điều khiển bên trong kéo giãn ra phủ cả thẻ. Promo Card là thẻ làm sẵn cho một ưu đãi: biểu ngữ kim loại xước, tiêu đề, giá và một liên kết kim loại, cả sáng lẫn tối.': 'A card in parts (header, title, description, action, content, footer), outlined or muted, at two sizes. Interactive cards give hover and press feedback and can be selected, with one control inside stretched over the whole card. Promo Card is a ready-made one for an offer: a brushed-metal banner, a title, a price and a Metallic Link, in light and dark.',
@@ -294,7 +305,6 @@
     'Đánh dấu thẻ chọn được là đã chọn.': 'Marks a selectable card as chosen.', 'Gắn vào điều khiển duy nhất của thẻ để vùng bấm phủ cả thẻ.': 'Spread onto the card’s one control to stretch its hit area over the whole card.',
     'Thẻ ưu đãi: tên và nhãn trên biểu ngữ, tiêu đề, mô tả, ghi chú như giá, và lời kêu gọi dưới dạng Metallic Link.': 'The offer card: a name and tag in the banner, a title, a description, a note such as a price, and the call to action as a Metallic Link.'
   };
-
   function tr(s) {
     if (lang !== 'en' || !s) return s;
     var t = s.trim();
@@ -310,7 +320,6 @@
   }
   window.dsT = tr;
   if (lang !== 'en') return;
-
   var SKIP = 'pre,script,style,iframe,textarea';
   var ATTRS = ['placeholder', 'aria-label', 'title', 'alt'];
   function text(n) { var p = n.parentElement; if (!p || p.closest(SKIP)) return; var v = tr(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; }

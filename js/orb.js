@@ -54,7 +54,7 @@
     ctx.fillStyle = g; ctx.fillRect(0, 0, S, S);
     g = ctx.createRadialGradient(S * .36, S * .2, 0, S * .36, S * .2, S * .42);
     g.addColorStop(0, 'rgba(255,255,255,.55)'); g.addColorStop(1, 'rgba(255,255,255,0)');
-    ctx.save(); ctx.translate(S * .36, S * .2); ctx.scale(1, .55); ctx.translate(-S * .36, -S * .2); ctx.fillStyle = g; ctx.fillRect(0, 0, S, S); ctx.restore();
+    ctx.save(); ctx.translate(S * .36, S * .2); ctx.scale(1, .55); ctx.translate(-S * .36, -S * .2); ctx.fillStyle = g; ctx.fillRect(-S, -S, S * 3, S * 3); ctx.restore();
     g = ctx.createRadialGradient(r, S * 1.02, 0, r, S * 1.02, S * .5);
     g.addColorStop(0, 'rgba(110,165,255,.35)'); g.addColorStop(1, 'rgba(110,165,255,0)');
     ctx.fillStyle = g; ctx.fillRect(0, 0, S, S);

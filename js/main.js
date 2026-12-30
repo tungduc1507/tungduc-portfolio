@@ -175,10 +175,10 @@
     const filled = {}; let menuReel = null;                       // phim ngắn đang chạy trong ô xem trước
     const T = {
       menuWork: () => ({ label: STR.mm.work, foot: `${S.projects.length} ${STR.mm.cases}`, more: STR.mm.all, href: '#work',
-        items: S.projects.map(p => ({ icon: p.feats[0][0], t: p.short, d: `${p.sub} · ${p.year}`, href: `work/project/${p.slug}`, year: p.year, text: `${p.title[0]} ${p.title[1]}`, left: p.sub,
+        items: S.projects.map(p => ({ icon: p.icon || p.feats[0][0], t: p.short, d: `${p.sub} · ${p.year}`, href: `work/project/${p.slug}`, year: p.year, text: `${p.title[0]} ${p.title[1]}`, left: p.sub,
           img: p.locked ? '' : `assets/projects/${p.cover}.jpg`, wf: p.wf, lockBd: p.locked ? p.bd : '', vid: p.video ? `assets/projects/video/${p.video}-m.mp4` : '' })) }),
       menuExp: () => ({ label: STR.mm.exp, foot: STR.mm.expFoot, more: STR.mm.expMore, href: '#experiments',
-        items: S.experiments.map((e, i) => ({ icon: ['cpu', 'sparkles'][i % 2], t: e.t, d: e.href === '#' ? STR.mm.soon : e.href.replace(/^https?:\/\//, ''), year: STR.mm.live, href: e.href === '#' ? '#experiments' : e.href, text: e.d, left: e.href === '#' ? STR.mm.soon : e.href.replace(/^https?:\/\//, ''),
+        items: S.experiments.map((e, i) => ({ icon: /moonlight/.test(e.href) ? 'moon' : ['cpu', 'sparkles'][i % 2], t: e.t, d: e.href === '#' ? STR.mm.soon : e.href.replace(/^https?:\/\//, ''), year: STR.mm.live, href: e.href === '#' ? '#experiments' : e.href, text: e.d, left: e.href === '#' ? STR.mm.soon : e.href.replace(/^https?:\/\//, ''),
           img: `assets/exp/${e.video}.jpg`, vid: e.video ? `assets/exp/${e.video}-m.mp4` : '' })) }),
     };
     const fill = id => {
@@ -192,13 +192,23 @@
       });
       $('.mm-foot a', m).addEventListener('click', () => closeAll());
     };
-    // mobile: burger opens a dropdown; Work / Experiments just scroll to their section
+    // điện thoại: nút 3 gạch mở danh sách; Dự án / Thử nghiệm xổ ra ngay trong danh sách, mỗi lúc một mục
+    const subs = {};
+    const setSub = id => $$('[data-menu]').forEach(b => {
+      const k = b.dataset.menu, on = k === id;
+      if (on && !subs[k]) {
+        const el = subs[k] = document.createElement('div'); el.className = 'nav-sub'; el.id = k + 'Sub'; b.setAttribute('aria-controls', el.id);
+        el.innerHTML = `<ul>${T[k]().items.map(i => `<li><a href="${esc(i.href)}"><span class="mm-ic">${ic(i.icon)}</span><span class="mm-tx"><b>${esc(i.t)}</b><small>${esc(i.d)}</small></span></a></li>`).join('')}</ul>`;
+        b.after(el); el.offsetHeight;                              // chốt chiều cao 0 trước khi xổ
+      }
+      subs[k] && subs[k].classList.toggle('open', on); b.classList.toggle('sub-open', on); b.setAttribute('aria-expanded', String(on));
+    });
     let navY = 0; const navWrap = $('#navWrap'), burger = $('#navBurger'), isMob = () => matchMedia('(max-width:639px)').matches;
-    const setNav = on => { if (on) navY = scrollY; navWrap.classList.toggle('open', on); burger.setAttribute('aria-expanded', String(on)); };
+    const setNav = on => { if (on) navY = scrollY; navWrap.classList.toggle('open', on); burger.setAttribute('aria-expanded', String(on)); if (!on) setTimeout(() => navWrap.classList.contains('open') || isMob() && setSub(''), 300); };
     burger.addEventListener('click', e => { e.stopPropagation(); setNav(!navWrap.classList.contains('open')); });
     document.addEventListener('click', e => { if (isMob() && !e.target.closest('#navWrap')) setNav(false); });
-    list.addEventListener('click', e => { if (isMob() && e.target.closest('.nav-item')) setNav(false); });
-    $$('[data-menu]').forEach(b => b.addEventListener('click', e => { if (!isMob()) return; e.stopImmediatePropagation(); goTo(document.getElementById(b.dataset.sec)); setNav(false); }, true));
+    list.addEventListener('click', e => { if (isMob() && e.target.closest('.nav-item, .nav-sub a')) setNav(false); });
+    $$('[data-menu]').forEach(b => b.addEventListener('click', e => { if (!isMob()) return; e.stopImmediatePropagation(); setSub(b.classList.contains('sub-open') ? '' : b.dataset.menu); }, true));
     addEventListener('scroll', () => { if (isMob() && navWrap.classList.contains('open') && Math.abs(scrollY - navY) > 60) setNav(false); }, { passive: true });
     const closeAll = () => { Object.values(menus).forEach(m => { m.classList.remove('open'); $$('video', m).forEach(v => v.pause()); }); menuReel && menuReel.play(false); $$('[data-menu]').forEach(b => { b.setAttribute('aria-expanded', 'false'); b.classList.remove('menu-open'); }); };
     $$('[data-menu]').forEach(b => b.addEventListener('click', e => {
@@ -389,8 +399,16 @@
     const wall = $('#wall'); buildWall(wall);
     // cả phần này gói trong 1 màn hình: tiêu đề đứng yên, thẻ trôi trong khung theo nhịp cuộn trang, hết thẻ mới nhả ra
     const pin = $('#showPin'), stick = $('.show-stick', pin), panel = $('.wall-panel', pin);
-    let run = 0;
-    const slide = () => { wall.style.transform = run ? `translate3d(0,${-Math.min(run, Math.max(0, -pin.getBoundingClientRect().top)).toFixed(1)}px,0)` : ''; };
+    let run = 0, drift = null, ran = 0;
+    // trình duyệt tự kéo thẻ theo nhịp cuộn (ViewTimeline) nên không khựng khi trang đang bận; trình duyệt cũ thì dùng slide()
+    const pull = () => {
+      if (!window.ViewTimeline) return false;
+      if (drift && ran === run) return true;
+      if (drift) drift.cancel(); drift = null; ran = run; wall.style.transform = '';
+      if (!run) return true;
+      try { drift = wall.animate({ transform: ['translate3d(0,0,0)', `translate3d(0,${-run}px,0)`] }, { timeline: new ViewTimeline({ subject: pin, axis: 'block' }), rangeStart: 'contain 0%', rangeEnd: `contain ${run}px`, fill: 'both' }); return true; } catch (e) { return false; }
+    };
+    const slide = () => { if (pull()) return; wall.style.transform = run ? `translate3d(0,${-Math.min(run, Math.max(0, -pin.getBoundingClientRect().top)).toFixed(1)}px,0)` : ''; };
     const measure = () => {
       const flow = innerHeight < 520; pin.classList.toggle('flow', flow);      // điện thoại xoay ngang: quá thấp, để trôi bình thường
       const cs = getComputedStyle(panel);
@@ -437,7 +455,7 @@
     }).join('');
   }
   /* each clip comes in two sizes: 1280 px, and 720 px (-m) for phones, data saver and the small menu previews */
-  const MP4 = innerWidth < 760 || (navigator.connection && navigator.connection.saveData) ? '-m.mp4' : '.mp4';
+  const SAVE = navigator.connection && navigator.connection.saveData, MP4 = innerWidth < 760 || SAVE ? '-m.mp4' : '.mp4';
   /* moving cover of a project, the same clip in all three layouts; "small" cards (grid, deck) take the 720 px file */
   function reel(p, small) {
     if (p.wf) return EMRReel.html();      // dự án không công khai giao diện: phim ngắn dựng từ wireframe vẽ lại
@@ -603,7 +621,8 @@
   /* ------------------------------------------------------------------ experiments */
   (function experiments() {
     const orb = '<div class="exp-media"><div class="ex-orb"><canvas data-orb></canvas></div></div>';   // thẻ chưa có video thì hiện quả cầu chấm
-    const clip = e => e.video ? `<div class="exp-media"><video class="inline-video" muted loop playsinline preload="none" poster="assets/exp/${e.video}.jpg" data-src="assets/exp/${e.video}${MP4}" aria-label="${esc(e.t)}"></video></div>` : orb;
+    // ba clip này rộng hết màn hình: điện thoại cũng dùng bản 1280, bản 720 bị vỡ nét
+    const clip = e => e.video ? `<div class="exp-media"><video class="inline-video" muted loop playsinline preload="none" poster="assets/exp/${e.video}.jpg" data-src="assets/exp/${e.video}${SAVE ? '-m.mp4' : '.mp4'}" aria-label="${esc(e.t)}"></video></div>` : orb;
     $('#expGrid').innerHTML = S.experiments.map(e => `<li>${clip(e)}<div class="exp-info"><h3>${esc(e.t)}</h3><p>${esc(e.d)}</p><a class="btn-soft" href="${e.href}" target="_blank" rel="noopener noreferrer">Xem thử<span class="sr-only"> (mở ${esc(e.t)} trong tab mới)</span></a></div></li>`).join('');
     const o = $('[data-orb]'); o && FX.sphere(o, { n: 300, dot: 1.4, speed: .35, tilt: .2, alpha: .9 });
     initReels($('#expGrid'));
@@ -675,7 +694,7 @@
   (function chat() {
     const panel = $('#chatPanel'), fab = $('#chatFab'), log = $('#chatLog'), form = $('#chatForm'), input = $('#chatInput'), chips = document.createElement('ul'), plus = $('#chatPlus'), sendBtn = $('#chatSend'); chips.className = 'chips';
     const C = S.chat, MAX = 500; let busy = false, ctl = null, following = true;
-    // Message: assistant turns lead with a dotted thought orb, user turns sit on the right. Chat Alert replaces an answer that did not come.
+    // Message: assistant turns lead with the glass orb (js/orb.js), user turns sit on the right. Chat Alert replaces an answer that did not come.
     const bubble = (who, text) => { const r = document.createElement('div'); r.className = 'row ' + who; r.innerHTML = (who === 'bot' ? '<span class="orb" aria-hidden="true"></span>' : '') + '<div class="msg ' + who + '"></div>'; r.lastChild.textContent = text || ''; log.append(r); follow(); return r; };
     const say = (t, who) => bubble(who, t);
     const alertRow = (title, text) => { const r = document.createElement('div'); r.className = 'row bot'; r.innerHTML = '<span class="orb" aria-hidden="true"></span><div class="alert" role="status"><b></b><span></span></div>'; $('b', r).textContent = title; $('span:last-child', r).textContent = text; log.append(r); follow(); return r; };

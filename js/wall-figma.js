@@ -10,6 +10,9 @@
   const $ = (r, s) => r.querySelector(s);
   const mkT = () => { const a = []; return { at: (f, ms) => a.push(setTimeout(f, ms)), every: (f, ms) => { const i = setInterval(f, ms); a.push(i); return i; }, stop() { a.forEach(x => { clearTimeout(x); clearInterval(x); }); a.length = 0; } }; };
   const type = (el, s, T, sp = 38, done) => { el.textContent = ''; let i = 0; const id = T.every(() => { el.textContent = s.slice(0, ++i); if (i >= s.length) { clearInterval(id); done && done(); } }, sp); };
+  // đang cuộn thì các thẻ vẽ lại liên tục (biểu đồ, bảng giá) nghỉ tay, dừng cuộn là chạy tiếp
+  let moved = 0; addEventListener('scroll', () => { moved = performance.now(); }, { passive: true });
+  const busy = () => performance.now() - moved < 140;
   const rnd = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const ic = {
     up: '<svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><path d="m4 10 4-4 4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -23,7 +26,7 @@
 
   const CARDS = [
     /* 1. Màn hình app ATX, cuộn dọc */
-    { span: 2, h: 470, m: 475, html: () => `<div class="wx-phone"><div class="wx-phone-in">${th('/assets/projects/atx-app-home.jpg', '/assets/projects/atx-app-home-light.png?v=1797323097', t('Trang chủ app ATX', 'ATX app home'))}</div></div>`,
+    { span: 2, h: 470, m: 475, keep: true, html: () => `<div class="wx-phone"><div class="wx-phone-in">${th('/assets/projects/atx-app-home.jpg', '/assets/projects/atx-app-home-light.png?v=1797323097', t('Trang chủ app ATX', 'ATX app home'))}</div></div>`,
       run(r, T) { const im = $(r, 'img'), go = () => { const d = im.offsetHeight - im.parentNode.offsetHeight; if (d > 0 && !reduce) im.animate([{ transform: 'translateY(0)' }, { transform: `translateY(${-d}px)` }], { duration: 8000, delay: 400, iterations: Infinity, direction: 'alternate', easing: 'cubic-bezier(.45,0,.25,1)' }); }; im.complete ? go() : im.onload = go; } },
     /* 2. Phiếu lệnh ATX */
     { span: 2, h: 470, m: 412, loop: 7500, html: () => `<div class="wx-card wx-ord"><div class="wx-hd"><b>BTCUSDT <i>Perp</i></b><span class="wx-pill">${t('Ký quỹ chéo', 'Cross')}</span></div><div class="wx-seg"><span class="on up" data-s="l">${t('Mua / Long', 'Long')}</span><span data-s="s">${t('Bán / Short', 'Short')}</span></div><label class="wx-f"><em>${t('Giá', 'Price')}</em><b>67,420.5</b><small>USDT</small></label><label class="wx-f"><em>${t('Khối lượng', 'Size')}</em><b data-sz></b><small>BTC</small></label><div class="wx-lev"><em>${t('Đòn bẩy', 'Leverage')}</em><div class="wx-track"><i data-lv></i></div><b data-lvn>10x</b></div><button class="wx-cta" data-go>${t('Mở lệnh Long', 'Open Long')}</button><div class="wx-fill" data-fill><span class="wx-dot up"></span><div><b>${t('Lệnh đã khớp', 'Order filled')}</b><small>Long BTCUSDT · 0.25 @ 67,420.5</small></div></div></div>`,
@@ -33,7 +36,7 @@
       run(r, T) { r.querySelectorAll('[data-n]').forEach((el, k) => { const n = +el.dataset.n, d = el.dataset.n.includes('.') ? 1 : 0; let s = 0; T.at(() => { const id = T.every(() => { s += 1 / 36; const v = Math.min(1, 1 - Math.pow(1 - s, 3)) * n; el.textContent = el.dataset.p + v.toFixed(d) + el.dataset.u; if (s >= 1) { clearInterval(id); el.textContent = el.dataset.p + n.toFixed(d) + el.dataset.u; } }, 25); r.querySelectorAll('[data-w]')[k].style.width = el.parentNode.querySelector('[data-w]').dataset.w + '%'; }, k * 200); }); } },
     /* 4. Bảng giá VCBS */
     { span: 3, h: 470, m: 425, loop: 11000, html: () => `<div class="wx-card wx-board"><div class="wx-hd"><b>${t('Bảng giá', 'Price board')} · HOSE</b><span class="wx-pill live"><i></i>LIVE</span></div><div class="wx-row wx-th"><span>${t('Mã', 'Sym')}</span><span>${t('Giá', 'Price')}</span><span>+/-</span><span>${t('KL', 'Vol')}</span></div>${[['VCB', 94.2, 1.1], ['FPT', 128.5, 2.3], ['HPG', 26.1, -0.4], ['VNM', 66.8, 0.6], ['MWG', 61.3, -1.2], ['SSI', 33.7, 0.9]].map(([s, p, c]) => `<div class="wx-row" data-r><b>${s}</b><span data-p="${p}">${p.toFixed(1)}</span><span class="${c >= 0 ? 'up' : 'dn'}" data-c="${c}">${c >= 0 ? '+' : ''}${c.toFixed(1)}%</span><span class="mut" data-v>${(1.2 + c * .3).toFixed(1)}M</span></div>`).join('')}<div class="wx-match" data-m><span class="wx-dot up"></span>${t('Mua 100 VCB @ 94.3 · đã khớp', 'Buy 100 VCB @ 94.3 · matched')}</div></div>`,
-      run(r, T) { const rows = [...r.querySelectorAll('[data-r]')]; T.every(() => { const row = rows[Math.floor(Math.random() * rows.length)], pe = $(row, '[data-p]'), ce = $(row, '[data-c]'), d = (Math.random() - .48) * .4, np = Math.max(1, +pe.dataset.p + d); pe.dataset.p = np; pe.textContent = np.toFixed(1); const nc = +ce.dataset.c + d / np * 100; ce.dataset.c = nc; ce.textContent = (nc >= 0 ? '+' : '') + nc.toFixed(1) + '%'; ce.className = nc >= 0 ? 'up' : 'dn'; row.classList.remove('fu', 'fd'); void row.offsetWidth; row.classList.add(d >= 0 ? 'fu' : 'fd'); }, 380); T.at(() => $(r, '[data-m]').classList.add('show'), 2600); } },
+      run(r, T) { const rows = [...r.querySelectorAll('[data-r]')]; T.every(() => { if (busy()) return; const row = rows[Math.floor(Math.random() * rows.length)], pe = $(row, '[data-p]'), ce = $(row, '[data-c]'), d = (Math.random() - .48) * .4, np = Math.max(1, +pe.dataset.p + d); pe.dataset.p = np; pe.textContent = np.toFixed(1); const nc = +ce.dataset.c + d / np * 100; ce.dataset.c = nc; ce.textContent = (nc >= 0 ? '+' : '') + nc.toFixed(1) + '%'; ce.className = nc >= 0 ? 'up' : 'dn'; row.classList.remove('fu', 'fd'); void row.offsetWidth; row.classList.add(d >= 0 ? 'fu' : 'fd'); }, 380); T.at(() => $(r, '[data-m]').classList.add('show'), 2600); } },
     /* 5. Biểu đồ nến kiểu Binance / TradingView: thống kê 24h, khung thời gian, MA, khối lượng, đường giá cuối, chạy trực tiếp */
     { span: 3, h: 470, m: 572, html: () => `<div class="wx-card wx-chart"><div class="wx-hd"><div class="wx-pair"><b>BTC/USDT</b><small>Bitcoin · ${t('Hợp đồng vĩnh cửu', 'Perpetual')}</small></div><div class="wx-px"><b data-px>102,646</b><small data-pc>+2.40%</small></div></div><div class="wx-stats"><div><small>${t('Cao 24h', '24h High')}</small><b data-hi>103,820</b></div><div><small>${t('Thấp 24h', '24h Low')}</small><b data-lo>99,410</b></div><div><small>${t('KL 24h (BTC)', '24h Vol (BTC)')}</small><b>38,214</b></div><div><small>${t('Tài trợ', 'Funding')}</small><b class="up">0.0100%</b></div></div><div class="wx-tfs" data-tfs>${['15m', '1H', '4H', '1D', '1W'].map((k, i) => `<button type="button"${i === 3 ? ' class="on"' : ''}>${k}</button>`).join('')}<span class="wx-ma"><i style="--c:#f0b90b"></i>MA7 <i style="--c:#8b5cf6"></i>MA25</span></div><div class="wx-plot"><svg viewBox="0 0 336 100" preserveAspectRatio="none" class="wx-cs"></svg><div class="wx-ax" data-ax></div><div class="wx-lp" data-lp><span data-lpv></span></div></div><div class="wx-xl"><span>09:00</span><span>12:00</span><span>15:00</span><span>18:00</span><span>21:00</span></div></div>`,
       run(r, T) {
@@ -57,7 +60,7 @@
           $(r, '[data-hi]').textContent = pr(mx); $(r, '[data-lo]').textContent = pr(mn); px.textContent = pr(last); px.className = up ? 'up' : 'dn'; const d = (last - base) / base * 100; pc.textContent = (d >= 0 ? '+' : '') + d.toFixed(2) + '%'; pc.className = d >= 0 ? 'up' : 'dn';
         };
         gen(); draw(); let n = 0;
-        T.every(() => { const k = c[c.length - 1]; k[3] += (R() - .47) * vol * .5; k[1] = Math.max(k[1], k[3]); k[2] = Math.min(k[2], k[3]); k[4] += R() * 3; if (++n % 6 === 0) { p = k[3]; c.push(mk()); c.shift(); base = c[0][0]; } draw(); }, 140);
+        T.every(() => { if (busy()) return; const k = c[c.length - 1]; k[3] += (R() - .47) * vol * .5; k[1] = Math.max(k[1], k[3]); k[2] = Math.min(k[2], k[3]); k[4] += R() * 3; if (++n % 6 === 0) { p = k[3]; c.push(mk()); c.shift(); base = c[0][0]; } draw(); }, 140);
         r.querySelectorAll('[data-tfs] button').forEach((b, i) => b.addEventListener('click', () => { r.querySelectorAll('[data-tfs] button').forEach(x => x.classList.toggle('on', x === b)); vol = [1.4, 2.2, 3, 3.6, 5][i]; lo = hi = 0; gen(); draw(); }));
       } },
     /* 6. Finpath AI: hội thoại đầy đủ, thẻ số liệu, nguồn, gợi ý và ô nhập */
@@ -70,7 +73,7 @@
     { span: 2, h: 400, m: 324, loop: 6000, html: () => `<div class="wx-card wx-bk"><div class="wx-hd"><b>${t('Đặt lịch lấy mẫu', 'Book a sample visit')}</b><span class="wx-pill">Medlatec</span></div><div class="wx-chips">${[t('Xét nghiệm máu', 'Blood test'), t('Tổng quát', 'Check-up'), t('Siêu âm', 'Ultrasound')].map(s => `<span data-sv>${s}</span>`).join('')}</div><div class="wx-slots">${['08:00', '08:30', '09:00', '09:30', '10:00', '10:30'].map(s => `<span data-sl>${s}</span>`).join('')}</div><div class="wx-ok" data-ok><span class="wx-chk on">${ic.ok}</span><div><b>${t('Đã đặt lịch', 'Booked')}</b><small>${t('T7, 09:30 · lấy mẫu tận nơi', 'Sat, 09:30 · at-home sampling')}</small></div></div></div>`,
       run(r, T) { const sv = r.querySelectorAll('[data-sv]'), sl = r.querySelectorAll('[data-sl]'); cursor(r, T, sv[0], 300, () => sv[0].classList.add('on')); cursor(r, T, sl[3], 1900, () => { sl[3].classList.add('on'); T.at(() => $(r, '[data-ok]').classList.add('show'), 350); }); } },
     /* 9. Màn hình web Finpath */
-    { span: 3, h: 400, m: 343, html: () => `<div class="wx-browser"><div class="wx-bar2"><i></i><i></i><i></i><span>finpath.vn</span></div><div class="wx-bw">${th('/assets/projects/fp-web-chart.jpg', '/assets/projects/fp-web-light.jpg', t('Web Finpath: biểu đồ và danh sách theo dõi', 'Finpath web: chart and watchlist'))}</div></div>`,
+    { span: 3, h: 400, m: 343, keep: true, html: () => `<div class="wx-browser"><div class="wx-bar2"><i></i><i></i><i></i><span>finpath.vn</span></div><div class="wx-bw">${th('/assets/projects/fp-web-chart.jpg', '/assets/projects/fp-web-light.jpg', t('Web Finpath: biểu đồ và danh sách theo dõi', 'Finpath web: chart and watchlist'))}</div></div>`,
       run(r, T) { const im = $(r, 'img'); if (!reduce) im.animate([{ transform: 'scale(1) translate(0,0)' }, { transform: 'scale(1.35) translate(-9%,-8%)' }], { duration: 7000, delay: 300, iterations: Infinity, direction: 'alternate', easing: 'cubic-bezier(.45,0,.2,1)' }); } },
     /* 10. Design System: bảng token chạy trực tiếp, chọn màu là cả bộ component đổi theo */
     { span: 3, h: 400, m: 331, html: () => `<div class="wx-card wx-ds"><div class="wx-hd"><div><b>Design System</b><small>${t('Token và thành phần', 'Tokens & components')}</small></div><span class="wx-pill">v2.0</span></div>
@@ -93,7 +96,7 @@
       } }
   ];
 
-  let io, ro;
+  let io, ro, near;
   /* Điện thoại và máy tính bảng: thẻ giữ khổ thiết kế rộng MW, cao c.m rồi thu nhỏ cả thẻ, xếp 2 hoặc 3 cột, thẻ sau vào cột đang ngắn nhất. */
   const MW = 300, GAP = 10, phone = matchMedia('(max-width: 959px)');
   function fit(wall, items) {
@@ -113,8 +116,12 @@
       const el = document.createElement('div'); el.className = 'wx'; el.style.setProperty('--span', c.span); el.style.setProperty('--h', c.h + 'px'); el.style.setProperty('--m', c.m + 'px'); el._i = i;
       el.innerHTML = `<div class="wx-body"></div>`;
       const body = $(el, '.wx-body'), T = mkT();
-      const play = () => { T.stop(); body.innerHTML = c.html(); c.run(body, T); if (c.loop) T.at(play, c.loop); };
-      el._play = play; el._stop = () => T.stop(); wall.append(el); return el;
+      const play = () => { T.stop(); body.innerHTML = c.html(); el._made = dk(); c.run(body, T); if (c.loop) T.at(play, c.loop); };
+      const film = go => body.getAnimations({ subtree: true }).forEach(x => x[go]());
+      // thẻ ảnh (keep): ra khỏi màn hình thì dừng, quay lại thì chạy tiếp, không dựng lại nên ảnh không nháy
+      el._play = play; el._fill = () => { if (el._made === undefined) { body.innerHTML = c.html(); el._made = dk(); el._bare = true; } };
+      el._enter = () => { if (!c.keep || el._made !== dk() || el._bare) { el._bare = false; if (c.keep && el._made === dk()) c.run(body, T); else play(); } else film('play'); };
+      el._stop = () => { T.stop(); if (c.keep) film('pause'); }; wall.append(el); return el;
     });
     if (ro) ro.disconnect();
     let w = 0; ro = new ResizeObserver(() => { if (wall.clientWidth !== w) { w = wall.clientWidth; fit(wall, items); } }); ro.observe(wall); fit(wall, items);
@@ -122,11 +129,14 @@
     io = new IntersectionObserver(es => es.forEach(e => {
       const el = e.target;
       if (!e.isIntersecting) { el._stop(); el._on = false; return; }
-      if (el._on) return; el._on = true; el._play();
+      if (el._on) return; el._on = true; el._enter();
       if (el._seen) return; el._seen = true; el.classList.add('in');
-      if (!reduce) el.animate([{ opacity: 0, transform: 'translateY(36px) scale(.96)', filter: 'blur(10px)' }, { opacity: 1, transform: 'translateY(-4px) scale(1.005)', filter: 'blur(0)', offset: .75 }, { opacity: 1, transform: 'none', filter: 'blur(0)' }], { duration: 900, delay: (el._i % 3) * 110, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' });
-    }), { threshold: .12 });
+      if (!reduce && phone.matches) el.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' });      // điện thoại: hiện nhanh, không làm nhoè cho nhẹ máy
+      else if (!reduce) el.animate([{ opacity: 0, transform: 'translateY(36px) scale(.96)', filter: 'blur(10px)' }, { opacity: 1, transform: 'translateY(-4px) scale(1.005)', filter: 'blur(0)', offset: .75 }, { opacity: 1, transform: 'none', filter: 'blur(0)' }], { duration: 900, delay: (el._i % 3) * 110, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' });
+    }), { threshold: .04 });
     items.forEach(el => io.observe(el));
+    // gần tới phần này thì dựng sẵn nội dung các thẻ, lướt nhanh không gặp ô trống
+    if (near) near.disconnect(); near = new IntersectionObserver(es => { if (es[0].isIntersecting) { near.disconnect(); items.forEach(el => el._fill()); } }, { rootMargin: '900px 0px' }); near.observe(wall);
     if (!wall._thm) { wall._thm = new MutationObserver(() => items.forEach(el => { if (el._on && el.querySelector('[data-dk]')) el._play(); })); wall._thm.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] }); }
   }
 

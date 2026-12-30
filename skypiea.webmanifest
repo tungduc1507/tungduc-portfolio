@@ -1,0 +1,13 @@
+{
+  "name": "Skypiea",
+  "short_name": "Skypiea",
+  "start_url": "/skypiea",
+  "scope": "/skypiea",
+  "display": "standalone",
+  "background_color": "#0a0a0a",
+  "theme_color": "#0a0a0a",
+  "icons": [
+    { "src": "/assets/sky/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/sky/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

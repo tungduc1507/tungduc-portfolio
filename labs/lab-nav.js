@@ -137,7 +137,7 @@
         items.forEach(function (i) { i.go = up + 'work/' + i.go; });
       } else {
         label = M.exp; foot = M.expFoot; more = M.expMore; href = up + '#experiments';
-        items = S.experiments.map(function (e, k) { var u = e.href === '#' ? M.soon : e.href.replace(/^https?:\/\//, ''); return { icon: /moonlight/.test(e.href) ? 'moon' : ['cpu', 'sparkles'][k % 2], t: e.t, d: u, go: e.href === '#' ? '' : (/^https?:/.test(e.href) ? e.href : up + e.href), year: M.live, text: e.d, left: u, img: up + 'assets/exp/' + e.video + '.jpg', vid: e.video ? up + 'assets/exp/' + e.video + '-m.mp4' : '' }; });
+        items = S.experiments.map(function (e, k) { return { icon: /moonlight/.test(e.href) ? 'moon' : ['cpu', 'sparkles'][k % 2], t: e.t, d: e.href === '#' ? M.soon : e.sub + ' · ' + e.year, go: e.href === '#' ? '' : (/^https?:/.test(e.href) ? e.href : up + e.href), year: e.year, text: e.d, left: e.sub, img: up + 'assets/exp/' + e.video + '.jpg', vid: e.video ? up + 'assets/exp/' + e.video + '-m.mp4' : '' }; });
       }
       return { items: items, label: label, foot: foot, more: more, href: href };
     }

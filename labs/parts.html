@@ -147,7 +147,7 @@ const late = src => new Promise(r => { const s = document.createElement('script'
     const A = '../assets/'; let menuReel = null;
     const data = {
       menuWork: () => ({ label: STR.mm.work, foot: `${S.projects.length} ${STR.mm.cases}`, more: STR.mm.all, items: S.projects.map(p => ({ icon: p.icon || p.feats[0][0], t: p.short, d: `${p.sub} · ${p.year}`, year: p.year, text: `${p.title[0]} ${p.title[1]}`, left: p.sub, img: p.locked ? '' : `${A}projects/${p.cover}.jpg`, wf: p.wf, lockBd: p.locked ? p.bd : '', vid: p.video ? `${A}projects/video/${p.video}-m.mp4` : '' })) }),
-      menuExp: () => ({ label: STR.mm.exp, foot: STR.mm.expFoot, more: STR.mm.expMore, items: S.experiments.map((e, i) => ({ icon: /moonlight/.test(e.href) ? 'moon' : ['cpu', 'sparkles'][i % 2], t: e.t, d: e.href, year: STR.mm.live, text: e.d, left: e.href, img: `${A}exp/${e.video}.jpg`, vid: e.video ? `${A}exp/${e.video}-m.mp4` : '' })) }),
+      menuExp: () => ({ label: STR.mm.exp, foot: STR.mm.expFoot, more: STR.mm.expMore, items: S.experiments.map((e, i) => ({ icon: /moonlight/.test(e.href) ? 'moon' : ['cpu', 'sparkles'][i % 2], t: e.t, d: `${e.sub} · ${e.year}`, year: e.year, text: e.d, left: e.sub, img: `${A}exp/${e.video}.jpg`, vid: e.video ? `${A}exp/${e.video}-m.mp4` : '' })) }),
     };
     const fill = id => {
       if (filled[id]) return; filled[id] = 1; const d = data[id](), m = menus[id];

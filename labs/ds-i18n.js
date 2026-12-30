@@ -49,7 +49,8 @@
     'Bắt đầu': 'Get Started', 'Cài đặt': 'Installation', 'Cơ bản': 'Basics',
     'Chế độ xem': 'View', 'Xem trước trực tiếp': 'Live preview', 'Sao chép mã': 'Copy code', 'Đã chép': 'Copied',
     /* Giới thiệu */
-    'Thư viện thành phần dùng cho giao diện AI và các hiệu ứng biểu cảm, rút ra từ chính portfolio này. Mỗi thành phần có bản xem trước chạy thật, cách dùng, bảng thuộc tính và mã nguồn đang chạy trên site.': 'A component library for AI interfaces and expressive effects, extracted from this very portfolio. Every component has a live preview, usage, a props table and the source code running on the site.',
+    'Design System. Thành phần cho giao diện AI và hiệu ứng biểu cảm.': 'Design System. Components for AI interfaces and expressive effects.',
+    'Rút ra từ chính portfolio này. Mỗi thành phần có bản xem trước chạy thật, cách dùng, bảng thuộc tính và mã nguồn đang chạy trên site.': 'Extracted from this very portfolio. Every component has a live preview, usage, a props table and the source code running on the site.',
     'Bắt đầu từ giao diện của trợ lý AI:': 'Start with the AI assistant interface:',
     'Mã nguồn là mã thật.': 'The source is the real source.',
     'Cột "Trên site"': 'The “On site” column',

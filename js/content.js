@@ -129,9 +129,9 @@
     ],
 
     experiments: [
-      { t: "Moonlight Vigil.", d: L("Beethoven dựng 3D bằng Blender, ngồi giữa đêm tuyết chơi trọn Sonata Ánh trăng: bấm để phát, kéo để xoay quanh ông và cây đàn, hoặc dán link nhạc bạn thích.", "Beethoven, modelled in 3D with Blender, sits on a snowy night and plays the full Moonlight Sonata: tap to play, drag to turn him and the piano around, or paste a link to a song you love."), href: "moonlight/beethoven", video: "beethoven" },
-      { t: L("Component Library", "Component Library"), d: L("Thư viện thành phần cho giao diện AI: hộp nhập có viền phát sáng chạy quanh, tin nhắn, kế hoạch, nền chuyển động, kèm giao diện sáng tối.", "A component library for AI interfaces: a prompt input with a glowing border that rides around it, messages, plans, animated backgrounds, in light and dark."), href: "labs/components", video: "comps" },
-      { t: L("Săn ảnh trời", "Sky photo planner"), d: L("Ứng dụng nhỏ cho người chụp phong cảnh và thiên văn: tính giờ vàng, giờ xanh, trăng và điểm săn sao theo nơi và ngày.", "A small app for landscape and astro photographers: golden hour, blue hour, the moon and a stargazing score for any place and date."), href: "labs/sky", video: "sky" },
+      { t: "Moonlight Vigil.", sub: L("Beethoven 3D chơi Sonata Ánh trăng", "Beethoven plays Moonlight Sonata in 3D"), year: "2026", d: L("Beethoven dựng 3D bằng Blender, ngồi giữa đêm tuyết chơi trọn Sonata Ánh trăng: bấm để phát, kéo để xoay quanh ông và cây đàn, hoặc dán link nhạc bạn thích.", "Beethoven, modelled in 3D with Blender, sits on a snowy night and plays the full Moonlight Sonata: tap to play, drag to turn him and the piano around, or paste a link to a song you love."), href: "moonlightvigil", video: "beethoven" },
+      { t: L("Design System", "Design System"), sub: L("Component Library cho giao diện AI", "Component Library for AI interfaces"), year: "2026", d: L("Design System cho giao diện AI: hộp nhập có viền phát sáng chạy quanh, tin nhắn, kế hoạch, nền chuyển động, kèm giao diện sáng tối.", "A design system for AI interfaces: a prompt input with a glowing border that rides around it, messages, plans, animated backgrounds, in light and dark."), href: "designsystem", video: "comps" },
+      { t: "Skypiea", sub: L("Giờ vàng, giờ xanh và điểm săn sao", "Golden hour, blue hour and stargazing"), year: "2026", d: L("Ứng dụng nhỏ cho người chụp phong cảnh và thiên văn: tính giờ vàng, giờ xanh, trăng và điểm săn sao theo nơi và ngày.", "A small app for landscape and astro photographers: golden hour, blue hour, the moon and a stargazing score for any place and date."), href: "skypiea", video: "sky" },
     ],
 
     about: {
@@ -186,14 +186,14 @@
     vi: {
       work: "Dự án nổi bật: ", workTail: ". Hỏi tên dự án để biết thêm.", role: "Vai trò: ", contact: (e) => `Bạn có thể gửi email tới ${e}, nhắn qua LinkedIn, hoặc bấm nút CV của tôi ở đầu trang để mở CV.`,
       fallback: "Tôi chỉ trả lời dựa trên nội dung có trên site này. Bạn thử hỏi về dự án, công cụ, quá trình làm việc hoặc cách liên hệ nhé.", at: "tại",
-      mm: { work: "CÁC DỰ ÁN", cases: "dự án", all: "Xem tất cả", exp: "THỬ NGHIỆM AI", expFoot: "Làm với sự hỗ trợ của AI", expMore: "Xem tại đây", soon: "Sắp có link", live: "Dự án cá nhân" },
+      mm: { work: "CÁC DỰ ÁN", cases: "dự án", all: "Xem tất cả", exp: "THỬ NGHIỆM AI", expFoot: "Làm với sự hỗ trợ của AI", expMore: "Xem tại đây", soon: "Sắp có link" },
       h: { work: "Dự án", exp: "Thử nghiệm AI", about: "Giới thiệu", journey: "Hành trình", stack: "Công cụ", contact: "Liên hệ" },
       re: { work: /dự án|du an|project|làm gì|xem/, stack: /công cụ|cong cu|kỹ năng|stack|figma|dùng/, contact: /liên hệ|lien he|email|gọi|đặt lịch|thuê|contact/, journey: /hành trình|kinh nghiệm|quá trình|đi làm|capi|finpath|học/, who: /bạn là ai|giới thiệu|ai/ },
     },
     en: {
       work: "Selected work: ", workTail: ". Ask about any of them for details.", role: "Role: ", contact: (e) => `You can email ${e}, find me on LinkedIn, or open My Resume at the top of the page.`,
       fallback: "I can only answer from what is on this site. Try asking about the work, the tools, how I work or how to get in touch.", at: "at",
-      mm: { work: "CASE STUDIES", cases: "case studies", all: "Browse all works", exp: "AI EXPERIMENTS", expFoot: "Built with AI assistance", expMore: "See them here", soon: "Link coming soon", live: "Personal project" },
+      mm: { work: "CASE STUDIES", cases: "case studies", all: "Browse all works", exp: "AI EXPERIMENTS", expFoot: "Built with AI assistance", expMore: "See them here", soon: "Link coming soon" },
       h: { work: "Work", exp: "AI Experiments", about: "About me", journey: "Journey", stack: "Tools", contact: "Contact" },
       re: { work: /work|project|case|portfolio|what do you do|show/, stack: /tool|skill|stack|figma|use/, contact: /contact|reach|email|call|book|hire|talk/, journey: /journey|career|experience|background|study|education|capi|finpath/, who: /who|about|you/ },
     },

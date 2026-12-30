@@ -178,7 +178,7 @@
         items: S.projects.map(p => ({ icon: p.icon || p.feats[0][0], t: p.short, d: `${p.sub} · ${p.year}`, href: `work/project/${p.slug}`, year: p.year, text: `${p.title[0]} ${p.title[1]}`, left: p.sub,
           img: p.locked ? '' : `assets/projects/${p.cover}.jpg`, wf: p.wf, lockBd: p.locked ? p.bd : '', vid: p.video ? `assets/projects/video/${p.video}-m.mp4` : '' })) }),
       menuExp: () => ({ label: STR.mm.exp, foot: STR.mm.expFoot, more: STR.mm.expMore, href: '#experiments',
-        items: S.experiments.map((e, i) => ({ icon: /moonlight/.test(e.href) ? 'moon' : ['cpu', 'sparkles'][i % 2], t: e.t, d: e.href === '#' ? STR.mm.soon : e.href.replace(/^https?:\/\//, ''), year: STR.mm.live, href: e.href === '#' ? '#experiments' : e.href, text: e.d, left: e.href === '#' ? STR.mm.soon : e.href.replace(/^https?:\/\//, ''),
+        items: S.experiments.map((e, i) => ({ icon: /moonlight/.test(e.href) ? 'moon' : ['cpu', 'sparkles'][i % 2], t: e.t, d: e.href === '#' ? STR.mm.soon : `${e.sub} · ${e.year}`, year: e.year, href: e.href === '#' ? '#experiments' : e.href, text: e.d, left: e.sub,
           img: `assets/exp/${e.video}.jpg`, vid: e.video ? `assets/exp/${e.video}-m.mp4` : '' })) }),
     };
     const fill = id => {

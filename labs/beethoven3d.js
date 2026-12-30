@@ -175,7 +175,7 @@ function wires(m) {
 }
 
 // canvas trải khắp nền trang; pad là khung nhận thao tác, cũng là chỗ cây đàn nằm: máy quay tính theo pad rồi nới tầm nhìn ra hết canvas
-export async function createBeethoven(canvas, { base = '../assets/lab/beethoven/', small = false, pad = canvas, day = false, onframe, onnear } = {}) {
+export async function createBeethoven(canvas, { base = new URL('../assets/lab/beethoven/', import.meta.url).href, small = false, pad = canvas, day = false, onframe, onnear } = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); let cap = Math.min(2, devicePixelRatio || 1), dpr = cap;
   renderer.setPixelRatio(dpr); renderer.toneMapping = THREE.CustomToneMapping; renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false;
   const scene = new THREE.Scene();

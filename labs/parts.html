@@ -85,7 +85,7 @@ const late = src => new Promise(r => { const s = document.createElement('script'
   const tpl = s => document.importNode(doc.querySelector(s), true);
   const P = {};
 
-  /* ---------- Nhóm chat: đúng markup, CSS, quả cầu (js/orb.js) và ô nhập có tuyết (js/winter-prompt.js) của trang chủ ---------- */
+  /* ---------- Nhóm chat: đúng markup, CSS, quả cầu (js/orb.js) và ô nhập bốn mùa (js/season-prompt.js) của trang chủ ---------- */
   const C0 = S.chat, WORK = () => STR.work + S.projects.map(p => `${p.short} (${p.year})`).join(', ') + STR.workTail;
   const bubble = (log, who, text) => { const r = document.createElement('div'); r.className = 'row ' + who; r.innerHTML = (who === 'bot' ? '<span class="orb" aria-hidden="true"></span>' : '') + '<div class="msg ' + who + '"></div>'; r.lastChild.textContent = text || ''; log.append(r); return r; };
   const alertRow = (log, title, text) => { const r = document.createElement('div'); r.className = 'row bot'; r.innerHTML = '<span class="orb" aria-hidden="true"></span><div class="alert" role="status"><b></b><span></span></div>'; $('b', r).textContent = title; $('span:last-child', r).textContent = text; log.append(r); return r; };
@@ -94,9 +94,9 @@ const late = src => new Promise(r => { const s = document.createElement('script'
   const composer = (form, send) => { const ta = $('textarea', form), b = $('.round-btn.solid', form); ta.addEventListener('input', () => b.classList.toggle('ready', !!ta.value.trim())); ta.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); } }); form.onsubmit = e => { e.preventDefault(); const v = ta.value.trim(); ta.value = ''; b.classList.remove('ready'); if (v) send(v); }; };
 
   P.prompt = async () => {
-    const w = document.createElement('div'); w.className = 'chat-block ask'; w.append(tpl('.chat-block .in')); st.append(w); const tip = T('Tuyết rơi, đọng dần trên mép ô và dạt theo con trỏ. Enter để gửi, Shift + Enter để xuống dòng.', 'Snow falls, settles on the top edge and drifts with the pointer. Enter sends, Shift + Enter adds a line.');
+    const w = document.createElement('div'); w.className = 'chat-block ask'; w.append(tpl('.chat-block .in')); st.append(w); const tip = T('Bấm nút trong ô để đổi mùa, rồi đưa con trỏ qua cảnh. Enter để gửi, Shift + Enter để xuống dòng.', 'Change the season with the button in the box, then move the pointer over the scene. Enter sends, Shift + Enter adds a line.');
     let t = 0; composer($('form', w), v => { hint(T('Đã gửi: ', 'Sent: ') + (v.length > 60 ? v.slice(0, 60) + '…' : v)); clearTimeout(t); t = setTimeout(() => hint(tip), 2600); });
-    hint(tip); await late('../js/winter-prompt.js');
+    hint(tip); await late('../js/season-prompt.js');
   };
   P.message = () => { const log = solo(); bubble(log, 'bot', C0.greeting); bubble(log, 'me', C0.chips[1]); type(bubble(log, 'bot', ''), WORK()); };
   P.activity = () => {
@@ -117,7 +117,7 @@ const late = src => new Promise(r => { const s = document.createElement('script'
     const reply = () => T(`Tin nhắn số ${++n}. Cuộn lên rồi thêm tin để thấy viên thuốc quay lại.`, `Message ${++n}. Scroll up, then add one to see the pill that takes you back.`);
     for (let i = 0; i < 4; i++) { bubble(log, 'me', C0.chips[i]); bubble(log, 'bot', reply()); }
     const add = () => { bubble(log, 'bot', reply()); follow(); }; $('#chatPlus', panel).onclick = add; composer($('form', panel), v => { following = true; bubble(log, 'me', v); follow(); setTimeout(add, 500); });
-    $('#chatClose', panel).onclick = () => { }; await late('../js/winter-prompt.js'); log.scrollTop = log.scrollHeight;
+    $('#chatClose', panel).onclick = () => { }; await late('../js/season-prompt.js'); log.scrollTop = log.scrollHeight;
   };
 
   P.buttons = () => {

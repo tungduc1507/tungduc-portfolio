@@ -645,8 +645,8 @@ html:not(.dark) .gauge .disc { background: #ececec; }
 .chat-block { min-height: 0; padding: 72px 0 48px; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; }
 .chat-block .in { display: flex; width: 100%; max-width: 672px; flex-direction: column; gap: 16px; position: relative; }
 
-/* Antigravity Winter Snowfall & Frosted Glass prompt box */
-.winter-fx {
+/* Ô hỏi bốn mùa: màu gốc là mùa Đông, ba mùa kia ghi đè ngay bên dưới (js/season-prompt.js) */
+.season-fx {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -662,7 +662,7 @@ html:not(.dark) .gauge .disc { background: #ececec; }
     inset 0 -1px 0 rgb(130 170 225 / .12);
   transition: border-color .25s ease, box-shadow .25s ease;
 }
-.dark .winter-fx {
+.dark .season-fx {
   border-color: rgb(214 232 255 / .24);
   background: linear-gradient(180deg, #16181e 0%, #101217 100%);
   box-shadow:
@@ -671,21 +671,21 @@ html:not(.dark) .gauge .disc { background: #ececec; }
     inset 0 1px 0 rgb(255 255 255 / .2),
     inset 0 -1px 0 rgb(185 218 255 / .08);
 }
-.winter-fx:focus-within {
+.season-fx:focus-within {
   border-color: rgb(95 145 220 / .55);
   box-shadow:
     0 20px 48px -24px rgb(24 52 98 / .24),
     0 0 32px -10px rgb(120 170 240 / .32),
     inset 0 1px 0 rgb(255 255 255 / .95);
 }
-.dark .winter-fx:focus-within {
+.dark .season-fx:focus-within {
   border-color: rgb(224 240 255 / .4);
   box-shadow:
     0 24px 56px -24px rgb(0 0 0 / .9),
     0 0 42px -12px rgb(195 225 255 / .24),
     inset 0 1px 0 rgb(255 255 255 / .26);
 }
-.winter-frost-wrap {
+.season-wrap {
   position: absolute;
   inset: 0;
   border-radius: 21px;
@@ -693,29 +693,29 @@ html:not(.dark) .gauge .disc { background: #ececec; }
   pointer-events: none;
   z-index: 0;
 }
-.winter-frost {
+.season-in {
   display: block;
   width: 100%;
   height: 100%;
   max-width: none;
 }
-.winter-sky {
+.season-sky {
   position: absolute;
   pointer-events: none;
   z-index: 3;
   max-width: none !important;
   max-height: none !important;
 }
-.winter-fx textarea,
-.winter-fx .chat-tools {
+.season-fx textarea,
+.season-fx .chat-tools {
   position: relative;
   z-index: 2;
 }
-.winter-fx textarea { width: 100%; resize: none; height: 44px; font-size: 15px; line-height: 22px; color: var(--foreground); letter-spacing: -.01em; border: 0; outline: 0; background: transparent; padding: 0; box-shadow: none; }
-.winter-fx textarea:focus, .winter-fx textarea:focus-visible { outline: 0; border: 0; box-shadow: none; }
-.winter-fx textarea::placeholder { color: color-mix(in srgb, var(--foreground) 46%, transparent); opacity: 1; }
-.winter-fx .chat-tools { margin-top: 12px; }
-.winter-fx .round-btn {
+.season-fx textarea { width: 100%; resize: none; height: 44px; font-size: 15px; line-height: 22px; color: var(--foreground); letter-spacing: -.01em; border: 0; outline: 0; background: transparent; padding: 0; box-shadow: none; }
+.season-fx textarea:focus, .season-fx textarea:focus-visible { outline: 0; border: 0; box-shadow: none; }
+.season-fx textarea::placeholder { color: color-mix(in srgb, var(--foreground) 46%, transparent); opacity: 1; }
+.season-fx .chat-tools { margin-top: 12px; }
+.season-fx .round-btn {
   width: 34px;
   height: 34px;
   border: 1px solid rgb(90 130 185 / .26);
@@ -723,16 +723,16 @@ html:not(.dark) .gauge .disc { background: #ececec; }
   color: #1e293b;
   transition: background-color .2s, color .2s, border-color .2s, transform .2s, box-shadow .2s;
 }
-.winter-fx .round-btn .i { width: 15px; height: 15px; stroke-width: 2.1; }
-.winter-fx .round-btn:hover { background: rgb(110 150 205 / .22); color: #0a0a0a; border-color: rgb(90 130 185 / .42); }
-.dark .winter-fx .round-btn {
+.season-fx .round-btn .i { width: 15px; height: 15px; stroke-width: 2.1; }
+.season-fx .round-btn:hover { background: rgb(110 150 205 / .22); color: #0a0a0a; border-color: rgb(90 130 185 / .42); }
+.dark .season-fx .round-btn {
   border-color: rgb(225 240 255 / .22);
   background: rgb(255 255 255 / .10);
   color: #eef5ff;
   box-shadow: inset 0 1px 0 rgb(255 255 255 / .14);
 }
-.dark .winter-fx .round-btn:hover { background: rgb(255 255 255 / .18); color: #fff; border-color: rgb(225 240 255 / .38); }
-.winter-fx .round-btn.solid {
+.dark .season-fx .round-btn:hover { background: rgb(255 255 255 / .18); color: #fff; border-color: rgb(225 240 255 / .38); }
+.season-fx .round-btn.solid {
   position: relative;
   opacity: 1;
   background: #172030;
@@ -740,26 +740,55 @@ html:not(.dark) .gauge .disc { background: #ececec; }
   border: 1px solid rgb(23 32 48 / .9);
   box-shadow: 0 4px 14px -4px rgb(15 30 60 / .35);
 }
-.dark .winter-fx .round-btn.solid {
+.dark .season-fx .round-btn.solid {
   background: linear-gradient(180deg, #f4f8ff 0%, #dce8f8 100%);
   color: #0c1018;
   border: 1px solid rgb(255 255 255 / .88);
   box-shadow: 0 0 18px -4px rgb(205 228 255 / .42), inset 0 1px 0 #fff;
 }
-.winter-fx .round-btn.solid:hover { transform: translateY(-1px); }
-.winter-fx .round-btn.solid.ready {
+.season-fx .round-btn.solid:hover { transform: translateY(-1px); }
+.season-fx .round-btn.solid.ready {
   background: #0b1220;
   color: #ffffff;
   border-color: #0b1220;
   box-shadow: 0 6px 20px -4px rgb(15 35 80 / .5);
 }
-.dark .winter-fx .round-btn.solid.ready {
+.dark .season-fx .round-btn.solid.ready {
   background: linear-gradient(180deg, #ffffff 0%, #eaf3ff 100%);
   color: #080b12;
   border-color: #ffffff;
   box-shadow: 0 0 24px -2px rgb(215 236 255 / .68), inset 0 1px 0 #fff;
 }
-.winter-fx .round-btn.solid:active { transform: scale(.94); }
+.season-fx .round-btn.solid:active { transform: scale(.94); }
+/* màu theo mùa: viền, nền, quầng sáng và nút tròn */
+.season-fx[data-season="spring"] { --s-line: 110 150 70; --s-tint: 120 165 70; background: linear-gradient(180deg, #fcfef8 0%, #f4f9ec 100%); }
+.season-fx[data-season="summer"] { --s-line: 60 150 176; --s-tint: 60 160 188; background: linear-gradient(180deg, #f0fafc 0%, #e6f5f8 100%); }
+.season-fx[data-season="autumn"] { --s-line: 196 122 62; --s-tint: 206 126 60; background: linear-gradient(180deg, #fffcf8 0%, #fcf4ea 100%); }
+.dark .season-fx[data-season="spring"] { --s-line: 190 214 150; --s-tint: 170 205 120; background: linear-gradient(180deg, #161a14 0%, #10130f 100%); }
+.dark .season-fx[data-season="summer"] { --s-line: 150 212 224; --s-tint: 120 200 216; background: linear-gradient(180deg, #111c21 0%, #0d1418 100%); }
+.dark .season-fx[data-season="autumn"] { --s-line: 232 176 130; --s-tint: 226 140 80; background: linear-gradient(180deg, #1c1613 0%, #14100e 100%); }
+.season-fx[data-season]:not([data-season="winter"]) { border-color: rgb(var(--s-line) / .34); box-shadow: 0 18px 44px -24px rgb(0 0 0 / .2), 0 0 28px -10px rgb(var(--s-tint) / .26), inset 0 1px 0 rgb(255 255 255 / .8); }
+.dark .season-fx[data-season]:not([data-season="winter"]) { border-color: rgb(var(--s-line) / .24); box-shadow: 0 24px 56px -26px rgb(0 0 0 / .85), 0 0 36px -14px rgb(var(--s-tint) / .2), inset 0 1px 0 rgb(255 255 255 / .14); }
+.season-fx[data-season]:not([data-season="winter"]):focus-within { border-color: rgb(var(--s-line) / .58); }
+.dark .season-fx[data-season]:not([data-season="winter"]):focus-within { border-color: rgb(var(--s-line) / .42); }
+.season-fx[data-season]:not([data-season="winter"]) .round-btn:not(.solid) { border-color: rgb(var(--s-line) / .3); background: rgb(var(--s-tint) / .12); color: var(--foreground); }
+.season-fx[data-season]:not([data-season="winter"]) .round-btn.solid { background: var(--foreground); color: var(--background); border-color: transparent; box-shadow: 0 4px 14px -4px rgb(0 0 0 / .35); }
+.season-in, .season-sky { transition: opacity .18s ease; } .season-in.off, .season-sky.off { opacity: 0; }
+/* nút đổi mùa trong ô */
+.chat-left { display: flex; align-items: center; gap: 8px; }
+.season-pick { position: relative; }
+.season-fx .chat-tools:has(.season-menu.open) { z-index: 4; }
+.season-btn { display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 11px; border-radius: 999px; font-size: 13px; line-height: 18px; color: var(--fg-70); white-space: nowrap; transition: background-color .2s, color .2s; }
+.season-btn:hover, .season-btn[aria-expanded="true"] { background: var(--fg-6); color: var(--foreground); }
+.i.s15 { width: 15px; height: 15px; } .i.s12 { width: 12px; height: 12px; }
+.season-menu { position: absolute; left: 0; top: calc(100% + 8px); min-width: 168px; padding: 6px; border-radius: 18px; background: var(--background); border: 1px solid var(--fg-10); box-shadow: 0 24px 60px -20px rgb(0 0 0 / .35); opacity: 0; transform: translateY(-6px) scale(.97); transform-origin: top left; pointer-events: none; transition: opacity .2s, transform .25s var(--ease-out); }
+.dark .season-menu { background: #171717; }
+.season-menu.up { top: auto; bottom: calc(100% + 8px); transform: translateY(6px) scale(.97); transform-origin: bottom left; }
+.season-menu.open { opacity: 1; transform: none; pointer-events: auto; }
+.season-menu button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 10px; border-radius: 12px; font-size: 14px; line-height: 20px; text-align: left; color: var(--fg-70); }
+.season-menu button:hover, .season-menu button:focus-visible, .season-menu button[aria-checked="true"] { background: var(--fg-6); color: var(--foreground); }
+.season-menu .tick { margin-left: auto; opacity: 0; } .season-menu [aria-checked="true"] .tick { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .season-in, .season-sky, .season-menu { transition: none; } }
 .chat-tools { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; }
 .round-btn { display: grid; width: 32px; height: 32px; place-items: center; border-radius: 50%; border: 1px solid var(--fg-10); color: var(--foreground); transition: background-color .2s, transform .2s; }
 .round-btn:hover { background: var(--fg-6); } .round-btn:active { transform: scale(.92); }
@@ -1248,8 +1277,8 @@ html:not(.dark) article.has-amb.in .amb { opacity: .28; }
 .chips button { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 9999px; border: 1px solid var(--fg-10); background: transparent; color: var(--foreground); font-size: 14px; line-height: 20px; letter-spacing: -.02em; text-align: left; transition: background-color .2s; }
 .chips button:hover { background: var(--fg-6); color: var(--foreground); }
 .chat-dock { padding: 0 12px 12px; margin-top: 14px; }
-.chat-dock .winter-fx { padding: 14px 16px 12px; }
-.chat-dock .winter-fx textarea { height: 40px; font-size: 15px; }
+.chat-dock .season-fx { padding: 14px 16px 12px; }
+.chat-dock .season-fx textarea { height: 40px; font-size: 15px; }
 .chat-dock .chat-note { margin-top: 8px; }
 .chat-panel .jump { bottom: 150px; }
 .chat-fab .i { transition: transform .3s var(--ease-out); }

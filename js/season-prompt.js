@@ -124,13 +124,29 @@
       T.limbs.forEach(b => part(b, true)); c.save(); c.translate(X, Y); const g = out(E.age / .7); c.scale(1, g); c.drawImage(T.im, T.im.ox, T.im.oy, T.im.w, T.im.h); c.restore(); T.limbs.forEach(b => part(b, false));
     }
 
+    /* chim én nhìn nghiêng, đầu hướng +x: lưng xanh đen, bụng kem, họng đỏ gạch, đuôi chẻ đôi; f: độ xoè của cánh (1 xoè hết, 0 khép ngang thân) */
+    function bird(c, f, dark) {
+      const wing = dark ? '#5f76b0' : '#26345c', far = dark ? '#465a90' : '#435586', back = dark ? '#748bc4' : '#1f2c50', belly = dark ? '#f3ece0' : '#f4ead9', red = '#c2512f', edge = dark ? 'rgba(214,226,255,.4)' : 'rgba(160,180,226,.55)';
+      const liem = (x, y, k, g, col) => {   // cánh lưỡi liềm: gập ở khuỷu rồi vuốt nhọn về sau
+        const s = Math.abs(g), d = g < 0 ? 1 : -1, X = (a, b) => x + a * k - (1 - s) * b * 5, Y = b => y + d * b * 21 * k * (.12 + .88 * s);
+        c.beginPath(); c.moveTo(X(4.6, 0), y); c.bezierCurveTo(X(6.6, .2), Y(.24), X(5.6, .4), Y(.46), X(2.2, .55), Y(.6)); c.bezierCurveTo(X(-1.4, .7), Y(.76), X(-6.4, .9), Y(.92), X(-12, 1), Y(1)); c.bezierCurveTo(X(-7.8, .8), Y(.76), X(-5.2, .6), Y(.54), X(-4.6, .35), Y(.34)); c.bezierCurveTo(X(-4.2, .2), Y(.2), X(-4.4, .1), Y(.1), X(-4.8, 0), y); c.closePath(); c.fillStyle = col; c.fill();
+        c.strokeStyle = edge; c.lineWidth = .55; c.beginPath(); c.moveTo(X(3.6, .1), Y(.12)); c.bezierCurveTo(X(4.4, .3), Y(.34), X(2.4, .5), Y(.52), X(-3.4, .8), Y(.8)); c.stroke();
+      };
+      liem(2.6, .4, .88, -f, far);
+      // đuôi chẻ đôi, hai lông ngoài dài và mảnh
+      c.fillStyle = back; c.beginPath(); c.moveTo(-3.6, -1.9); c.bezierCurveTo(-9, -1.8, -16, -3.2, -23.5, -5.6); c.bezierCurveTo(-17, -2.6, -13, -.9, -10.6, .2); c.bezierCurveTo(-13.4, .9, -17, 2, -22, 4.2); c.bezierCurveTo(-15.6, 2.9, -9.6, 1.8, -3.6, 1); c.closePath(); c.fill();
+      // thân: lưng xanh đen, bụng kem, họng đỏ gạch
+      c.beginPath(); c.moveTo(13.6, -.5); c.bezierCurveTo(11.8, -1.5, 11.6, -3.5, 8.6, -3.6); c.bezierCurveTo(4.4, -3.8, -1.6, -3, -7.4, -.6); c.bezierCurveTo(-2.4, 2.6, 4.2, 3.7, 8.6, 2.5); c.bezierCurveTo(10.8, 1.9, 11.6, .5, 13.6, -.5); c.closePath(); c.fillStyle = belly; c.fill(); c.save(); c.clip();
+      c.fillStyle = red; c.beginPath(); c.ellipse(10, 1.3, 2.9, 2, -.35, 0, TAU); c.fill();
+      c.fillStyle = back; c.beginPath(); c.moveTo(15, -.4); c.bezierCurveTo(11.4, .1, 9.6, .4, 7.6, 1.5); c.bezierCurveTo(6.8, 1.9, 6.2, .9, 5.4, .2); c.bezierCurveTo(1, .4, -4, .3, -9, .6); c.lineTo(-9, -6); c.lineTo(15, -6); c.closePath(); c.fill(); c.restore();
+      c.fillStyle = dark ? '#10131c' : '#f4ead9'; c.beginPath(); c.arc(10.4, -1.5, .5, 0, TAU); c.fill();
+      liem(1.2, -.6, 1, f, wing);
+    }
     function swallow(b, dt, now) {
-      const c = sky, p = E.ptr; if (!b.on) { b.wait -= dt; if (b.wait > 0 || !dt) return; b.on = true; b.dir = b.i ? birds[0].dir : Math.random() < .5 ? 1 : -1; b.x = b.dir > 0 ? -10 - b.i * 22 : E.sw + 10 + b.i * 22; b.y = b.i ? birds[0].y + 13 * E.k + 4 : E.T * (.2 + Math.random() * .3); b.y0 = b.y; b.v = 74 + Math.random() * 12; b.vy = 0; }
-      if (dt) { let to = Math.sin(now * 1.1 + b.ph) * 15 + (b.y0 - b.y) * .8; if (p.on) { const d = Math.hypot(b.x - p.x, b.y - p.y); if (d < 60) to += (b.y < p.y ? -1 : 1) * (1 - d / 60) * 150; } b.vy += (to - b.vy) * Math.min(1, 3.4 * dt); b.x += b.dir * b.v * (E.k < 1 ? .7 : 1) * dt; b.y = clamp(b.y + b.vy * dt, 8, E.T - 22); if (b.x < -46 || b.x > E.sw + 46) { b.on = false; b.wait = b.i ? birds[0].wait + .3 : 6 + Math.random() * 6; return; } }
-      const a = clamp(Math.min(b.x, E.sw - b.x) / 46, 0, 1) * (E.dark() ? .85 : .9); if (a <= 0) return; const beat = Math.sin(now * .9 + b.ph) > -.25 ? .62 + .38 * Math.sin(now * 17 + b.ph) : .94, z = (E.k < 1 ? .62 : .86) * (b.i ? .88 : 1);   // vỗ một đợt rồi lượn
-      c.save(); c.globalAlpha = a; c.translate(b.x, b.y); c.scale(b.dir * z, z); c.rotate(Math.atan2(b.vy, b.v)); c.fillStyle = E.dark() ? '#c3cee2' : '#33405c';
-      c.beginPath(); c.moveTo(7.4, .2); c.quadraticCurveTo(4.4, -2, -2, -1.2); c.lineTo(-10, -2.8); c.quadraticCurveTo(-6, -.4, -5, 0); c.quadraticCurveTo(-6, .5, -10, 2.4); c.lineTo(-2, 1.4); c.quadraticCurveTo(4.4, 2.2, 7.4, .2); c.fill();
-      for (const [q, m] of [[-1, 1], [1, .7]]) { const f = q * beat * m; c.beginPath(); c.moveTo(3.8, q * .6); c.bezierCurveTo(3, 5 * f, -1, 9.4 * f, -7, 11.6 * f); c.bezierCurveTo(-3.8, 7.4 * f, -2.2, 3.2 * f, -1.6, q * .8); c.closePath(); c.fill(); } c.restore();
+      const c = sky, p = E.ptr; if (!b.on) { b.wait -= dt; if (b.wait > 0 || !dt) return; b.on = true; b.dir = b.i ? birds[0].dir : Math.random() < .5 ? 1 : -1; b.x = b.dir > 0 ? -10 - b.i * 34 : E.sw + 10 + b.i * 34; b.y = b.i ? birds[0].y + 20 * E.k + 4 : E.T * (.2 + Math.random() * .3); b.y0 = b.y; b.v = 74 + Math.random() * 12; b.vy = 0; }
+      if (dt) { let to = Math.sin(now * 1.1 + b.ph) * 15 + (b.y0 - b.y) * .8; if (p.on) { const d = Math.hypot(b.x - p.x, b.y - p.y); if (d < 60) to += (b.y < p.y ? -1 : 1) * (1 - d / 60) * 150; } b.vy += (to - b.vy) * Math.min(1, 3.4 * dt); b.x += b.dir * b.v * (E.k < 1 ? .7 : 1) * dt; b.y = clamp(b.y + b.vy * dt, 8, E.T - 22); if (b.x < -60 || b.x > E.sw + 60) { b.on = false; b.wait = b.i ? birds[0].wait + .3 : 6 + Math.random() * 6; return; } }
+      const a = clamp(Math.min(b.x, E.sw - b.x) / 46, 0, 1) * (E.dark() ? .85 : .9); if (a <= 0) return; const beat = Math.sin(now * .9 + b.ph) > -.25 ? .62 + .36 * Math.sin(now * 15 + b.ph) : .9, z = (E.k < 1 ? .5 : .76) * (b.i ? .84 : 1);   // vỗ một đợt rồi lượn
+      c.save(); c.globalAlpha = a; c.translate(b.x, b.y); c.scale(b.dir * z, z); c.rotate(Math.atan2(b.vy, b.v) * .8); bird(c, beat, E.dark()); c.restore();
     }
 
     return {

@@ -121,7 +121,7 @@
   function needReel(cb) {
     if (window.EMRReel) return cb();
     if (!document.querySelector('link[href*="emr-wf.css"]')) { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/css/emr-wf.css?v=1799300000'; document.head.appendChild(l); }
-    var s = document.createElement('script'); s.src = '/js/emr-reel.js?v=1800000000'; s.onload = cb; document.head.appendChild(s);
+    var s = document.createElement('script'); s.src = '/js/emr-reel.js?v=1800100000'; s.onload = cb; document.head.appendChild(s);
   }
   function initMenus(pw, nav) {
     var links = {}; nav.querySelectorAll('a').forEach(function (a) { var id = a.getAttribute('href').split('#')[1]; if (id === 'work' || id === 'experiments') links[id] = a; });
@@ -195,7 +195,7 @@
     mountEdges();
     ['nav.nav', 'a.cta', '#theme', '.round'].forEach(function (q) { bar.querySelectorAll(q).forEach(function (n) { n.remove(); }); });
     var nav = document.createElement('nav'); nav.className = 'pnav'; nav.setAttribute('aria-label', 'Portfolio');
-    nav.innerHTML = ITEMS.map(function (i) { return '<a href="/#' + i[0] + '"' + (i[0] === ACTIVE ? ' class="on" aria-current="page"' : '') + ' aria-label="' + nm(i) + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + i[2] + '</svg><span class="pl" aria-hidden="true">' + nm(i) + '</span></a>'; }).join('');
+    nav.innerHTML = ITEMS.map(function (i) { return '<a href="/' + (i[0] === 'home' ? '' : '#' + i[0]) + '"' + (i[0] === ACTIVE ? ' class="on" aria-current="page"' : '') + ' aria-label="' + nm(i) + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + i[2] + '</svg><span class="pl" aria-hidden="true">' + nm(i) + '</span></a>'; }).join('');
     var side = !!document.getElementById('side'); bar.classList.toggle('has-side', side);
     /* chữ trong menu: màn rộng thì hiện sẵn, hẹp hơn chỉ còn biểu tượng để không chạm cụm EN | VI */
     var wide = function () { return innerWidth - (side && innerWidth > 900 ? 256 : 0) >= 1000; };

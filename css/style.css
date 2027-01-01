@@ -95,12 +95,15 @@ h1, h2, h3, h4 { font-weight: inherit; font-size: inherit; }
 .site-loader {
   position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px;
   background: var(--background); color: var(--foreground);
-  transition: transform .5s cubic-bezier(.76, 0, .24, 1);
+  transition: transform .35s cubic-bezier(.76, 0, .24, 1);
   animation: site-loader-failsafe 0s linear 8s forwards;
 }
 .site-loader.leaving { transform: translateY(-100%); pointer-events: none; }
+.no-intro .site-loader { display: none; }
+.landing body > * { visibility: hidden; }
+.opening { scroll-behavior: auto; }
 .loader-kb { width: min(240px, 64vw); aspect-ratio: 1021 / 1028; }
-.cm-stage { position: relative; width: 100%; height: 100%; animation: cm-wipe .9s cubic-bezier(.3, .7, .2, 1) both; }
+.cm-stage { position: relative; width: 100%; height: 100%; animation: cm-wipe .63s cubic-bezier(.3, .7, .2, 1) both; }
 .cm-line { position: absolute; inset: 0; display: block; -webkit-mask: var(--m) center / 100% 100% no-repeat; mask: var(--m) center / 100% 100% no-repeat; background: color-mix(in srgb, var(--kb-hi) calc(26% + var(--fl, 0) * 74%), var(--kb-edge)); }
 .cm-lit { position: absolute; inset: 0; } .cm-hi { background: var(--kb-hi); }
 @keyframes cm-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(-2% -2% -2% -2%); } }
@@ -110,7 +113,7 @@ h1, h2, h3, h4 { font-weight: inherit; font-size: inherit; }
 .lb-track i { display: block; height: 100%; transform-origin: left; transform: scaleX(0); background: var(--foreground); }
 .lb-row { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 12px; line-height: 16px; letter-spacing: 0; color: var(--muted-foreground); }
 .lb-row b { font-weight: 400; font-variant-numeric: tabular-nums; }
-@media (prefers-reduced-motion: reduce) { .site-loader { transition: opacity .3s; } .site-loader.leaving { transform: none; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .site-loader { transition: opacity .2s; } .site-loader.leaving { transform: none; opacity: 0; } }
 @keyframes site-loader-failsafe { to { visibility: hidden; } }
 :root { --kb-hi: #232327; --kb-edge: #a4a4ac; }
 .dark { --kb-hi: #d0d6e0; --kb-edge: #5b5d64; }
@@ -1074,11 +1077,11 @@ html:not(.dark) #heroBg:not([data-glr]) .wx-rays { background: radial-gradient(1
 .wx-seg { display: grid; grid-template-columns: 1fr 1fr; background: var(--fg-6); border-radius: 12px; padding: 3px; font-size: 12px; text-align: center; } .wx-seg span { padding: 7px; border-radius: 9px; color: var(--muted-foreground); } .wx-seg .on { background: var(--card); color: var(--up); font-weight: 600; }
 .wx-f { display: flex; align-items: center; gap: 8px; border: 1px solid var(--border); border-radius: 12px; padding: 9px 12px; } .wx-f em { font-style: normal; color: var(--muted-foreground); font-size: 12px; flex: 1; } .wx-f b { font-weight: 600; font-variant-numeric: tabular-nums; min-width: 40px; text-align: right; } .wx-f small { width: 34px; }
 .wx-f [data-sz]::after { content: ''; display: inline-block; width: 1px; height: 13px; background: currentColor; vertical-align: -2px; margin-left: 1px; animation: wxpulse .9s infinite; }
-.wx-lev { display: flex; align-items: center; gap: 10px; font-size: 12px; } .wx-lev em { font-style: normal; color: var(--muted-foreground); } .wx-track { flex: 1; height: 5px; border-radius: 9px; background: var(--fg-10); overflow: hidden; } .wx-track i { display: block; height: 100%; background: var(--foreground); border-radius: 9px; transition: width .6s var(--ease-out); } .wx-lev b { width: 30px; text-align: right; }
+.wx-lev { display: flex; align-items: center; gap: 10px; font-size: 12px; } .wx-lev em { font-style: normal; color: var(--muted-foreground); } .wx-track { flex: 1; height: 5px; border-radius: 9px; background: var(--fg-10); overflow: hidden; } .wx-track i { display: block; height: 100%; background: var(--foreground); border-radius: 9px; transform: translateX(-70%); transition: transform .6s var(--ease-out); } .wx-lev b { width: 30px; text-align: right; }
 .wx-cta { height: 42px; border-radius: 12px; background: var(--primary); color: var(--primary-foreground); font: 600 13px/1 inherit; border: 0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: transform .2s var(--ease-out), background .3s; } .wx-cta.press { transform: scale(.95); } .wx-cta.done { background: var(--up); color: #fff; }
 .wx-fill { display: flex; gap: 10px; align-items: center; border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; opacity: 0; transform: translateY(8px); transition: all .5s var(--ease-out); } .wx-fill.show { opacity: 1; transform: none; } .wx-fill b { font-size: 12.5px; display: block; }
 /* kpi */
-.wx-k { display: grid; grid-template-columns: 1fr auto; gap: 6px 10px; align-items: end; padding-top: 6px; } .wx-k b { font-size: 13px; display: block; } .wx-k strong { font-size: 22px; font-weight: 600; letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .wx-bar { grid-column: 1 / -1; height: 5px; border-radius: 9px; background: var(--fg-6); overflow: hidden; } .wx-bar i { display: block; height: 100%; width: 0; background: var(--foreground); border-radius: 9px; transition: width 1.4s var(--ease-out); }
+.wx-k { display: grid; grid-template-columns: 1fr auto; gap: 6px 10px; align-items: end; padding-top: 6px; } .wx-k b { font-size: 13px; display: block; } .wx-k strong { font-size: 22px; font-weight: 600; letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .wx-bar { grid-column: 1 / -1; height: 5px; border-radius: 9px; background: var(--fg-6); overflow: hidden; } .wx-bar i { display: block; height: 100%; background: var(--foreground); border-radius: 9px; transform: translateX(-100%); transition: transform 1.4s var(--ease-out); }
 /* board */
 .wx-row { display: grid; grid-template-columns: 1fr 1.1fr 1fr .9fr; padding: 7px 8px; border-radius: 8px; font-variant-numeric: tabular-nums; font-size: 12.5px; } .wx-row b { font-weight: 600; } .wx-th { color: var(--muted-foreground); font-size: 11px; padding-top: 2px; } .wx-row:not(.wx-th) { border-top: 1px solid var(--fg-4); }
 .wx-row.fu { animation: wxfu 1s ease-out; } .wx-row.fd { animation: wxfd 1s ease-out; } @keyframes wxfu { from { background: color-mix(in srgb, var(--up) 28%, transparent); } } @keyframes wxfd { from { background: color-mix(in srgb, var(--dn) 28%, transparent); } }

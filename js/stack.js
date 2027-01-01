@@ -6,6 +6,9 @@
   const $ = (s, r = document) => r.querySelector(s);
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // điện thoại đang lướt: lưới kỹ năng (xoay rất chậm) đứng yên, nhường sức máy cho việc cuộn
+  const touch = matchMedia('(max-width: 959px)'); let moved = -1e9; addEventListener('scroll', () => { moved = performance.now(); }, { passive: true });
+  const swiping = () => touch.matches && performance.now() - moved < 150;
 
   /* ---------------------------------------------------------------- logos
      Vector files from the Figma frame (assets/logos/*.svg). Every one sits in a 32px-high cell, but the box is
@@ -124,7 +127,7 @@
     }
     const frame = now => {
       raf = 0; const dt = last ? Math.min(now - last, 64) : 0; last = now;
-      const spin = !reduce && !inside && !drag; if (spin) { yaw += 1e-4 * dt; dirty = true; }
+      const spin = !reduce && !inside && !drag; if (spin && !swiping()) { yaw += 1e-4 * dt; dirty = true; }
       if (dirty) { paint(); dirty = false; }
       if (vis && (spin || drag)) raf = requestAnimationFrame(frame); else last = 0;
     };

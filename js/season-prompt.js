@@ -738,7 +738,7 @@
     let g = null, tat = false, hoi = false; const gan = () => { E.form.classList.add('co-3d'); g.on(); g.resize(); E.lai(); };
     return {
       top: 40, bottom: 16, get gl() { return !!g; },
-      near() { if (hoi || g) return; hoi = true; if (E.bien) { g = E.bien; gan(); return; } bien().then(m => { if (tat) return; g = E.bien = m.dung(E, E.form, reduce, vi); if (g) gan(); }).catch(() => { hoi = false; }); },
+      near() { if (hoi || g) return; hoi = true; if (E.bien) { g = E.bien; gan(); return; } bien().then(m => E.dang || (E.dang = m.dung(E, E.form, reduce, vi))).then(v => { E.bien = v; if (tat) return; g = v; if (g) gan(); }).catch(() => { hoi = false; E.dang = null; }); },
       off() { tat = true; E.form.classList.remove('co-3d'); if (g) g.off(); },
       resize() { if (g) g.resize(); }, send() { if (g) g.send(); },
       inside(dt, now) {

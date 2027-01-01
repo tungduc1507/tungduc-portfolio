@@ -30,7 +30,7 @@
         <span class="sf-logo" aria-hidden="true"><svg viewBox="15 15 50 50"><path fill="currentColor" fill-rule="evenodd" d="M40 15a25 25 0 1 0 0 50a25 25 0 1 0 0-50ZM43.4 17.1a19.5 19.5 0 1 1 0 39a19.5 19.5 0 1 1 0-39Z"/></svg></span>
         <div class="sf-cols">
           <nav aria-label="Menu"><p>Menu</p><ul>
-            <li><a href="${root}#home">${T('Trang chủ', 'Home')}</a></li><li><a href="${root}#work">${T('Dự án', 'Work')}</a></li><li><a href="${root}#about">${T('Giới thiệu', 'About')}</a></li><li><a href="${root}#stack">${T('Công cụ', 'Tools')}</a></li></ul></nav>
+            <li><a href="${root}">${T('Trang chủ', 'Home')}</a></li><li><a href="${root}#work">${T('Dự án', 'Work')}</a></li><li><a href="${root}#about">${T('Giới thiệu', 'About')}</a></li><li><a href="${root}#stack">${T('Công cụ', 'Tools')}</a></li></ul></nav>
           <nav aria-label="${T('Liên hệ', 'Contact')}"><p>${T('Liên hệ', 'Contact')}</p><ul>
             <li><a href="mailto:${esc(S.email || '')}">Email</a></li><li><a href="${esc(S.linkedin || '#')}" target="_blank" rel="noopener noreferrer">LinkedIn</a></li><li><a href="${root}assets/cv/TranTungDuc-CV-${en() ? 'EN' : 'VI'}.pdf" target="_blank" rel="noopener noreferrer">${T('CV của tôi', 'My Resume')}</a></li></ul></nav>
         </div>

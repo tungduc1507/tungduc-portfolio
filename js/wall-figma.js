@@ -9,10 +9,14 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (r, s) => r.querySelector(s);
   const mkT = () => { const a = []; return { at: (f, ms) => a.push(setTimeout(f, ms)), every: (f, ms) => { const i = setInterval(f, ms); a.push(i); return i; }, stop() { a.forEach(x => { clearTimeout(x); clearInterval(x); }); a.length = 0; } }; };
-  const type = (el, s, T, sp = 38, done) => { el.textContent = ''; let i = 0; const id = T.every(() => { if (phone.matches && performance.now() - moved < 150) return; el.textContent = s.slice(0, ++i); if (i >= s.length) { clearInterval(id); done && done(); } }, sp); };
+  const type = (el, s, T, sp = 38, done) => { el.textContent = ''; let i = 0; const id = T.every(() => { if (hold()) return; el.textContent = s.slice(0, ++i); if (i >= s.length) { clearInterval(id); done && done(); } }, sp); };
   // đang cuộn thì các thẻ vẽ lại liên tục (biểu đồ, bảng giá) nghỉ tay, dừng cuộn là chạy tiếp
-  let moved = 0; addEventListener('scroll', () => { moved = performance.now(); }, { passive: true });
+  let moved = 0, top = 0, v = 0;      // v: tốc độ lướt, điểm ảnh mỗi mili giây
+  addEventListener('scroll', () => { const n = performance.now(), y = scrollY, d = n - moved; v = d > 150 ? 0 : v * .6 + Math.abs(y - top) / Math.max(8, d) * .4; moved = n; top = y; }, { passive: true });
   const busy = () => performance.now() - moved < 140;
+  const hold = () => phone.matches && performance.now() - moved < 150;      // điện thoại đang lướt: chữ gõ và lượt diễn lại chờ trang đứng
+  const fast = () => hold() && v > .6;      // trang đang lao nhanh: thẻ mới hiện và số đếm chờ, trang vừa chậm lại là chạy, không để người xem thấy số 0
+  const bar = (el, pc) => { el.style.transform = `translateX(${pc - 100}%)`; };      // thanh dài ra bằng cách trượt, không đổi bề rộng, nên không phải xếp lại trang mỗi khung hình
   const rnd = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const ic = {
     up: '<svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><path d="m4 10 4-4 4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -30,10 +34,10 @@
       run(r, T) { const im = $(r, 'img'), go = () => { const d = im.offsetHeight - im.parentNode.offsetHeight; if (d > 0 && !reduce) im.animate([{ transform: 'translateY(0)' }, { transform: `translateY(${-d}px)` }], { duration: 8000, delay: 400, iterations: Infinity, direction: 'alternate', easing: 'cubic-bezier(.45,0,.25,1)' }); }; im.complete ? go() : im.onload = go; } },
     /* 2. Phiếu lệnh ATX */
     { span: 2, h: 470, m: 412, loop: 7500, say: true, html: () => `<div class="wx-card wx-ord"><div class="wx-hd"><b>BTCUSDT <i>Perp</i></b><span class="wx-pill">${t('Ký quỹ chéo', 'Cross')}</span></div><div class="wx-seg"><span class="on up" data-s="l">${t('Mua / Long', 'Long')}</span><span data-s="s">${t('Bán / Short', 'Short')}</span></div><label class="wx-f"><em>${t('Giá', 'Price')}</em><b>67,420.5</b><small>USDT</small></label><label class="wx-f"><em>${t('Khối lượng', 'Size')}</em><b data-sz></b><small>BTC</small></label><div class="wx-lev"><em>${t('Đòn bẩy', 'Leverage')}</em><div class="wx-track"><i data-lv></i></div><b data-lvn>10x</b></div><button class="wx-cta" data-go>${t('Mở lệnh Long', 'Open Long')}</button><div class="wx-fill" data-fill><span class="wx-dot up"></span><div><b>${t('Lệnh đã khớp', 'Order filled')}</b><small>Long BTCUSDT · 0.25 @ 67,420.5</small></div></div></div>`,
-      run(r, T) { const sz = $(r, '[data-sz]'), lv = $(r, '[data-lv]'), ln = $(r, '[data-lvn]'), go = $(r, '[data-go]'), fl = $(r, '[data-fill]'); lv.style.width = '30%'; type(sz, '0.25', T, 160); T.at(() => { lv.style.width = '55%'; ln.textContent = '20x'; }, 1300); cursor(r, T, go, 1900, () => { go.classList.add('press'); T.at(() => { go.classList.remove('press'); go.classList.add('done'); go.innerHTML = ic.ok + ' ' + t('Đã gửi', 'Sent'); fl.classList.add('show'); }, 220); }); } },
+      run(r, T) { const sz = $(r, '[data-sz]'), lv = $(r, '[data-lv]'), ln = $(r, '[data-lvn]'), go = $(r, '[data-go]'), fl = $(r, '[data-fill]'); bar(lv, 30); type(sz, '0.25', T, 160); T.at(() => { bar(lv, 55); ln.textContent = '20x'; }, 1300); cursor(r, T, go, 1900, () => { go.classList.add('press'); T.at(() => { go.classList.remove('press'); go.classList.add('done'); go.innerHTML = ic.ok + ' ' + t('Đã gửi', 'Sent'); fl.classList.add('show'); }, 220); }); } },
     /* 3. Chỉ số kết quả */
     { span: 2, h: 470, m: 384, loop: 6500, html: () => `<div class="wx-card wx-kpi"><div class="wx-hd"><b>${t('Kết quả sản phẩm', 'Product impact')}</b><span class="wx-pill">2024–26</span></div>${[['Retention', 'ATX Trading', 35, '+', '%', 35], ['CSAT', 'ATX Trading', 4.8, '', '/5', 96], ['NPS', 'ATX Trading', 15, '+', '', 15], ['Adoption', 'Finpath AI', 36, '+', '%', 36]].map(([a, b, n, p, u, w]) => `<div class="wx-k"><div><b>${a}</b><small>${b}</small></div><strong data-n="${n}" data-p="${p}" data-u="${u}">${p}0${u}</strong><div class="wx-bar"><i data-w="${w}"></i></div></div>`).join('')}</div>`,
-      run(r, T) { r.querySelectorAll('[data-n]').forEach((el, k) => { const n = +el.dataset.n, d = el.dataset.n.includes('.') ? 1 : 0; let s = 0; T.at(() => { const id = T.every(() => { s += 1 / 36; const v = Math.min(1, 1 - Math.pow(1 - s, 3)) * n; el.textContent = el.dataset.p + v.toFixed(d) + el.dataset.u; if (s >= 1) { clearInterval(id); el.textContent = el.dataset.p + n.toFixed(d) + el.dataset.u; } }, 25); r.querySelectorAll('[data-w]')[k].style.width = el.parentNode.querySelector('[data-w]').dataset.w + '%'; }, k * 200); }); } },
+      run(r, T) { r.querySelectorAll('[data-n]').forEach((el, k) => { const n = +el.dataset.n, d = el.dataset.n.includes('.') ? 1 : 0; let s = 0; T.at(() => { const id = T.every(() => { if (fast()) return; s += 1 / 36; const v = Math.min(1, 1 - Math.pow(1 - s, 3)) * n; el.textContent = el.dataset.p + v.toFixed(d) + el.dataset.u; if (s >= 1) { clearInterval(id); el.textContent = el.dataset.p + n.toFixed(d) + el.dataset.u; } }, 25); const w = r.querySelectorAll('[data-w]')[k]; bar(w, w.dataset.w); }, k * 200); }); } },
     /* 4. Bảng giá VCBS */
     { span: 3, h: 470, m: 425, loop: 11000, html: () => `<div class="wx-card wx-board"><div class="wx-hd"><b>${t('Bảng giá', 'Price board')} · HOSE</b><span class="wx-pill live"><i></i>LIVE</span></div><div class="wx-row wx-th"><span>${t('Mã', 'Sym')}</span><span>${t('Giá', 'Price')}</span><span>+/-</span><span>${t('KL', 'Vol')}</span></div>${[['VCB', 94.2, 1.1], ['FPT', 128.5, 2.3], ['HPG', 26.1, -0.4], ['VNM', 66.8, 0.6], ['MWG', 61.3, -1.2], ['SSI', 33.7, 0.9]].map(([s, p, c]) => `<div class="wx-row" data-r><b>${s}</b><span data-p="${p}">${p.toFixed(1)}</span><span class="${c >= 0 ? 'up' : 'dn'}" data-c="${c}">${c >= 0 ? '+' : ''}${c.toFixed(1)}%</span><span class="mut" data-v>${(1.2 + c * .3).toFixed(1)}M</span></div>`).join('')}<div class="wx-match" data-m><span class="wx-dot up"></span>${t('Mua 100 VCB @ 94.3 · đã khớp', 'Buy 100 VCB @ 94.3 · matched')}</div></div>`,
       run(r, T) { const rows = [...r.querySelectorAll('[data-r]')]; T.every(() => { if (busy()) return; const row = rows[Math.floor(Math.random() * rows.length)], pe = $(row, '[data-p]'), ce = $(row, '[data-c]'), d = (Math.random() - .48) * .4, np = Math.max(1, +pe.dataset.p + d); pe.dataset.p = np; pe.textContent = np.toFixed(1); const nc = +ce.dataset.c + d / np * 100; ce.dataset.c = nc; ce.textContent = (nc >= 0 ? '+' : '') + nc.toFixed(1) + '%'; ce.className = nc >= 0 ? 'up' : 'dn'; row.classList.remove('fu', 'fd'); void row.offsetWidth; row.classList.add(d >= 0 ? 'fu' : 'fd'); }, 380); T.at(() => $(r, '[data-m]').classList.add('show'), 2600); } },
@@ -54,7 +58,8 @@
           const path = n => c.map((k, i) => `${i ? 'L' : 'M'}${i * w + w / 2} ${y(ma(n, i))}`).join(' ');
           g += `<path d="${path(7)}" class="ma" style="stroke:#f0b90b"/><path d="${path(25)}" class="ma" style="stroke:#8b5cf6"/>`;
           svg.innerHTML = g;
-          const last = c[c.length - 1][3], up = last >= c[c.length - 1][0], pr = v => Math.round(v * 1026.46).toLocaleString('en-US');
+          const last = c[c.length - 1][3], up = last >= c[c.length - 1][0], pr = v => String(Math.round(v * 1026.46)).replace(/\B(?=(\d{3})+$)/g, ',');      // tự chấm phẩy: toLocaleString lần đầu làm khựng trang trên điện thoại
+
           ax.innerHTML = [0, 1, 2, 3, 4].map(i => `<span style="top:${4 + i * 17}%">${pr(hi - (hi - lo) * i / 4)}</span>`).join('');
           lp.style.top = y(last) + '%'; lp.className = 'wx-lp ' + (up ? 'up' : 'dn'); lpv.textContent = pr(last);
           $(r, '[data-hi]').textContent = pr(mx); $(r, '[data-lo]').textContent = pr(mn); px.textContent = pr(last); px.className = up ? 'up' : 'dn'; const d = (last - base) / base * 100; pc.textContent = (d >= 0 ? '+' : '') + d.toFixed(2) + '%'; pc.className = d >= 0 ? 'up' : 'dn';
@@ -116,29 +121,35 @@
       const el = document.createElement('div'); el.className = 'wx'; el.style.setProperty('--span', c.span); el.style.setProperty('--h', c.h + 'px'); el.style.setProperty('--m', c.m + 'px'); el._i = i;
       el.innerHTML = `<div class="wx-body"></div>`;
       const body = $(el, '.wx-body'), T = mkT();
-      const play = () => { T.stop(); body.innerHTML = c.html(); el._made = dk(); c.run(body, T); if (c.loop) T.at(play, c.loop); };
+      const again = () => hold() ? T.at(again, 200) : play();
+      const run = () => { c.run(body, T); if (c.loop) T.at(again, c.loop); };
+      const play = () => { T.stop(); body.innerHTML = c.html(); el._made = dk(); run(); };
       const film = go => body.getAnimations({ subtree: true }).forEach(x => x[go]());
       // thẻ ảnh (keep): ra khỏi màn hình thì dừng, quay lại thì chạy tiếp, không dựng lại nên ảnh không nháy
-      el._play = play; el._fill = () => { if (el._made === undefined) { body.innerHTML = c.html(); el._made = dk(); el._bare = true; } };
-      el._enter = () => { if (!c.keep || el._made !== dk() || el._bare) { el._bare = false; if (c.keep && el._made === dk()) c.run(body, T); else play(); } else film('play'); };
+      el._play = () => { clearTimeout(el._wait); el._bare = false; play(); };
+      el._set = () => { if (!c.keep && !el._bare || el._made !== dk()) { T.stop(); body.innerHTML = c.html(); el._made = dk(); el._bare = true; } };      // dựng thẻ ở trạng thái đầu, chưa diễn
+      el._fill = () => { if (el._made === undefined) el._set(); };
+      el._enter = () => { if (!c.keep || el._made !== dk() || el._bare) { const ready = el._bare && el._made === dk(); el._bare = false; if (ready || c.keep && el._made === dk()) run(); else play(); } else film('play'); };
       el._stop = () => { T.stop(); if (c.keep) film('pause'); }; wall.append(el); if (window.Lang) Lang.box(body, () => el._made === undefined ? '' : c.html()); return el;
     });
     if (window.Lang) Lang.on(() => items.forEach(el => { if (el._on && CARDS[el._i].say) el._play(); }));      // đổi ngôn ngữ: chữ trong thẻ đổi tại chỗ; thẻ nào tự gõ chữ (say) thì diễn lại từ đầu bằng tiếng mới
     if (ro) ro.disconnect();
     let w = 0; ro = new ResizeObserver(() => { if (wall.clientWidth !== w) { w = wall.clientWidth; fit(wall, items); } }); ro.observe(wall); fit(wall, items);
+    // điện thoại đang lao nhanh: thẻ hiện sẵn nội dung nhưng đứng yên, trang chậm lại mới diễn, nên lướt qua đây không bị khựng
+    const start = el => { clearTimeout(el._wait); if (!el._on) return; if (fast()) { el._set(); el._wait = setTimeout(() => start(el), 60); } else el._enter(); };
     if (io) io.disconnect();
     io = new IntersectionObserver(es => es.forEach(e => {
       const el = e.target;
       el.classList.toggle('off', !e.isIntersecting);
-      if (!e.isIntersecting) { el._stop(); el._on = false; return; }
-      if (el._on) return; el._on = true; el._enter();
+      if (!e.isIntersecting) { clearTimeout(el._wait); el._stop(); el._on = false; return; }
+      if (el._on) return; el._on = true; start(el);
       if (el._seen) return; el._seen = true; el.classList.add('in');
       if (!reduce && phone.matches) el.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' });      // điện thoại: hiện nhanh, không làm nhoè cho nhẹ máy
       else if (!reduce) el.animate([{ opacity: 0, transform: 'translateY(36px) scale(.96)', filter: 'blur(10px)' }, { opacity: 1, transform: 'translateY(-4px) scale(1.005)', filter: 'blur(0)', offset: .75 }, { opacity: 1, transform: 'none', filter: 'blur(0)' }], { duration: 900, delay: (el._i % 3) * 110, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' });
     }), { threshold: .04 });
     items.forEach(el => io.observe(el));
     // gần tới phần này thì dựng sẵn nội dung các thẻ, lướt nhanh không gặp ô trống. Lúc mới mở trang thì chờ màn hình đầu hiện xong đã, không tranh đường truyền với nó
-    if (near) near.disconnect(); near = new IntersectionObserver(es => { if (es[0].isIntersecting) { near.disconnect(); const fill = () => items.forEach(el => el.isConnected && el._fill()); document.getElementById('loader') && !document.body.classList.contains('loaded') ? document.addEventListener('site:ready', () => setTimeout(fill, 300), { once: true }) : fill(); } }, { rootMargin: '900px 0px' }); near.observe(wall);
+    if (near) near.disconnect(); near = new IntersectionObserver(es => { if (es[0].isIntersecting) { near.disconnect(); let k = 0; const fill = () => { const el = items[k++]; if (!el) return; if (el.isConnected) el._fill(); phone.matches ? requestAnimationFrame(fill) : fill(); };      /* điện thoại: mỗi khung hình dựng một thẻ, không dồn cả mười thẻ vào một lúc */ document.getElementById('loader') && !document.body.classList.contains('loaded') ? document.addEventListener('site:ready', () => setTimeout(fill, 300), { once: true }) : fill(); } }, { rootMargin: '900px 0px' }); near.observe(wall);
     if (!wall._thm) { wall._thm = new MutationObserver(() => items.forEach(el => { if (el._on && el.querySelector('[data-dk]')) el._play(); })); wall._thm.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] }); }
   }
 

@@ -76,12 +76,18 @@
 
   const loader = (function () {
     const root = $('#loader');
+    // nhảy từ trang khác về (index.html gắn no-intro): bỏ hẳn màn mở đầu
+    if (document.documentElement.classList.contains('no-intro')) {
+      root.remove(); document.body.classList.add('loaded'); window.releaseLoader = () => { };
+      const fire = () => document.dispatchEvent(new Event('site:ready'));
+      return void (document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fire, { once: true }) : setTimeout(fire, 0));
+    }
     const kb = buildCamera($('#loaderKb')), fill = $('#loaderFill'), num = $('#loaderNum');
-    // ready = DOM parsed + the headline font loaded (capped at 1.4s so a slow network can't hold the page)
+    // ready = DOM parsed + the headline font loaded (capped at 1s so a slow network can't hold the page)
     const dcl = document.readyState === 'loading' ? new Promise(r => document.addEventListener('DOMContentLoaded', r, { once: true })) : Promise.resolve();
-    const font = document.fonts ? Promise.race([document.fonts.load('600 42px "TikTok Sans"').catch(() => { }), new Promise(r => setTimeout(r, 1400))]) : Promise.resolve();
+    const font = document.fonts ? Promise.race([document.fonts.load('600 42px "TikTok Sans"').catch(() => { }), new Promise(r => setTimeout(r, 1000))]) : Promise.resolve();
     const HOLD = new URLSearchParams(location.search).has('holdloader');
-    const MIN_MS = +(new URLSearchParams(location.search).get('loadms') || 1000);   // minimum time the loader stays up (ms); ?loadms=N overrides it for testing   // ?holdloader keeps the loader up so it can be inspected
+    const MIN_MS = +(new URLSearchParams(location.search).get('loadms') || 700);   // minimum time the loader stays up (ms); ?loadms=N overrides it for testing   // ?holdloader keeps the loader up so it can be inspected
     window.releaseLoader = () => leave();
     let ready = false, r = 0, raf = 0, gone = false; const t0 = performance.now(); let lastT = t0;
     Promise.all([dcl, font]).then(() => { ready = true; });
@@ -90,12 +96,12 @@
       if (gone) return; gone = true; cancelAnimationFrame(raf); kb.stop();
       fill.style.transform = 'scaleX(1)'; num.textContent = '100'; root.classList.add('leaving'); document.documentElement.style.overflow = '';
       document.body.classList.add('loaded'); document.dispatchEvent(new Event('site:ready'));
-      setTimeout(() => root.remove(), reduce ? 320 : 520);
+      setTimeout(() => root.remove(), reduce ? 220 : 370);
     };
     const tick = now => {
       const s = now - t0, dt = Math.min(.1, (now - lastT) / 1000); lastT = now;
       const go = ready && s >= MIN_MS * .45, target = go ? 100 : Math.min(90, s / (MIN_MS * .45) * 90);
-      r += (target - r) * (1 - Math.exp(-9 * dt));                       // time-based, so the loader takes the same time at any frame rate
+      r += (target - r) * (1 - Math.exp(-13 * dt));                      // time-based, so the loader takes the same time at any frame rate
       if (go && (r > 99.4 || s >= MIN_MS) && !HOLD) return leave();
       fill.style.transform = `scaleX(${(r / 100).toFixed(4)})`; num.textContent = String(Math.round(r)).padStart(3, '0');
       raf = requestAnimationFrame(tick);
@@ -123,14 +129,14 @@
   /* ------------------------------------------------------------------ scroll to a section */
   // các thẻ phía trên dựng dần khi lướt qua nên trang cao thêm giữa chừng: thấy đích dời đi thì nhắm lại; người dùng tự cuộn thì thôi
   let aim = 0;
-  function goTo(el) {
+  function goTo(el, now) {                                         // now: tới ngay, không trượt
     if (!el) return;
-    const id = ++aim, spot = () => el.getBoundingClientRect().top + scrollY, t0 = performance.now();
+    const behavior = now ? 'instant' : 'smooth', id = ++aim, spot = () => el.getBoundingClientRect().top + scrollY, t0 = performance.now();
     let y = spot(), last = scrollY, still = 0, at = t0;
-    el.scrollIntoView({ behavior: 'smooth' });
-    requestAnimationFrame(function watch(now) {
-      if (id !== aim || now - t0 > 5000) return;
-      if (Math.abs(spot() - y) > 1) { if (now - at > 100) { y = spot(); at = now; still = 0; el.scrollIntoView({ behavior: 'smooth' }); } }
+    el.scrollIntoView({ behavior });
+    requestAnimationFrame(function watch(t) {
+      if (id !== aim || t - t0 > 5000) return;
+      if (Math.abs(spot() - y) > 1) { if (now || t - at > 100) { y = spot(); at = t; still = 0; el.scrollIntoView({ behavior }); } }
       else { still = scrollY === last ? still + 1 : 0; if (still > 40) return; }
       last = scrollY; requestAnimationFrame(watch);
     });
@@ -274,10 +280,11 @@
     const G = 'ABCDEFGHJKLMNPQRSTUVWXYZ0123456789#%&@$?/';
     const rescramble = () => { if (reduce || settling) return; $$('.ch', slot).forEach((c, k) => { const t = c.dataset.t || (c.dataset.t = c.textContent); if (t.trim() === '') return; c.textContent = G[Math.floor(Math.random() * G.length)]; setTimeout(() => { c.textContent = t; }, 140 + k * 22 + Math.random() * 140); }); };
     h1.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { pointing = true; rescramble(); } }); h1.addEventListener('pointerleave', () => pointing = false);
+    let onView = true; new IntersectionObserver(e => onView = e[e.length - 1].isIntersecting).observe(h1);      // chức danh ra khỏi màn hình thì đứng yên, không dựng lại chữ trong lúc người xem lướt ở dưới
     const cycle = async () => {
       if (document.hidden) { timer = setTimeout(cycle, 600); return; }
       const n = build(S.titles[idx], 'vapor-in'); mode = ['vapor-in', performance.now(), 26];
-      settling = true; await sleep(n * 26 + 750); settling = false; await sleep(2600); while (pointing) await sleep(120); settling = true;
+      settling = true; await sleep(n * 26 + 750); settling = false; await sleep(2600); while (pointing || !onView) await sleep(120); settling = true;
       const m = $$('.ch', slot); m.forEach((c, k) => { c.classList.remove('vapor-in'); c.classList.add('vapor-out'); c.style.animationDelay = (k * 18) + 'ms'; }); mode = ['vapor-out', performance.now(), 18];
       await sleep(m.length * 18 + 620);
       idx = (idx + 1) % S.titles.length; cycle();
@@ -299,8 +306,9 @@
     btn.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') up(); });
 
     // avatar follows cursor + blinks
-    const av = $('#avatar');
+    const av = $('#avatar'); let avOn = true; new IntersectionObserver(e => avOn = e[0].isIntersecting).observe(av);      // ra khỏi màn hình thì thôi nhìn theo, khỏi đo lại trang
     window.addEventListener('pointermove', e => {
+      if (!avOn) return;
       const r = av.getBoundingClientRect(); const cx = r.left + r.width / 2, cy = r.top + r.height * .45;
       av.style.setProperty('--look', clamp((e.clientX - cx) / (innerWidth * .4), -1, 1).toFixed(3));
       av.style.setProperty('--lookY', clamp((e.clientY - cy) / (innerHeight * .4), -1, 1).toFixed(3));
@@ -338,7 +346,7 @@
         advance();
       }, { passive: true });
     }
-    addEventListener('pointermove', e => bg.style.setProperty('--tilt', ((e.clientX / innerWidth - .5) * -5).toFixed(2)), { passive: true });
+    addEventListener('pointermove', e => { if (heroOn) bg.style.setProperty('--tilt', ((e.clientX / innerWidth - .5) * -5).toFixed(2)); }, { passive: true });
     // WebGL contexts are scarce (browsers cap them across ALL open tabs), so: the aurora asks for one now, the sun rays
     // ask only when their scene is about to start, and both retry a few times if the browser says no.
     // wait: điện thoại chỉ cần cực quang ở cảnh cuối, nên đợi tới gần cảnh đó mới dựng, khỏi nặng lúc mở trang
@@ -361,16 +369,17 @@
     // x grows faster than d (sampled every half item), scale is linear in |d|, y bows downwards like a smile turned upside down
     const XS = [0, 73, 146, 232, 330, 445, 620, 826, 1000];
     const cr = (t, a) => { const i = Math.min(a.length - 2, Math.max(0, Math.floor(t))), f = t - i, p0 = a[Math.max(0, i - 1)], p1 = a[i], p2 = a[i + 1], p3 = a[Math.min(a.length - 1, i + 2)]; return p1 + .5 * f * (p2 - p0 + f * (2 * p0 - 5 * p1 + 4 * p2 - p3 + f * (3 * (p1 - p2) + p3 - p0))); };
-    let p = 0, v = 0, drag = false, lx = 0, u = 1, pu = 0;
+    let p = 0, v = 0, drag = false, lx = 0, u = 1, pu = 0, cw = car.clientWidth; const top = els.map(() => null);
+    new ResizeObserver(() => { const w = car.clientWidth; if (w !== cw) { cw = w; render(); } }).observe(car);      // bề rộng chỉ đo lại khi đổi cỡ, không đo mỗi khung hình
     const render = () => {
-      u = car.clientWidth / 1198; const size = 209 * u, sized = u === pu; pu = u; if (!sized) car.style.height = Math.round(310 * u) + 'px';
+      u = cw / 1198; const size = 209 * u, sized = u === pu; pu = u; if (!sized) car.style.height = Math.round(310 * u) + 'px';
       els.forEach((el, i) => {
         let d = ((i - p) % n + n) % n; if (d > n / 2) d -= n;
         const a = Math.abs(d), s = .55 + .15 * Math.min(a, 4.2);
         const x = Math.sign(d) * cr(Math.min(8, a * 2), XS) * u, y = (36.5 - 1.37 * Math.pow(a, 3.7)) * u;
         if (!sized) el.style.width = el.style.height = size.toFixed(2) + 'px', el.style.margin = `${(-size / 2).toFixed(2)}px 0 0 ${(-size / 2).toFixed(2)}px`;
         el.style.transform = `translateX(${x.toFixed(2)}px) translateY(${y.toFixed(2)}px) scale(${s.toFixed(4)})`;
-        el.style.zIndex = Math.round(s * 100); el.style.visibility = a > 3.35 ? 'hidden' : 'visible';
+        const z = a > 3.35 ? '' : String(Math.round(s * 100)); if (z !== top[i]) { top[i] = z; if (z) el.style.zIndex = z; el.style.visibility = z ? 'visible' : 'hidden'; }
       });
     };
     let last = performance.now(), vis = true, hov = false, raf = 0;
@@ -600,9 +609,9 @@
   new ResizeObserver(placeThumbs).observe(filterSeg); document.fonts && document.fonts.ready.then(placeThumbs);
 
   // sticky toolbar in grid/deck mode
-  const tbWrap = $('#toolbarWrap'); let tbSpacer = null;
+  const tbWrap = $('#toolbarWrap'), small = matchMedia('(max-width: 639px)'); let tbSpacer = null;
   function stickToolbar() {
-    if (state.layout === 'showcase' && !tbWrap.classList.contains('fixed')) return;
+    if ((state.layout === 'showcase' || small.matches) && !tbWrap.classList.contains('fixed')) return;      // điện thoại không dính thanh này, nên khỏi đo trang mỗi lần cuộn
     const work = $('#work'), head = tbWrap.closest('.work-head');
     const wr = work.getBoundingClientRect(), hr = (tbSpacer || tbWrap).getBoundingClientRect();
     const want = innerWidth >= 640 && state.layout !== 'showcase' && hr.top < 24 && wr.bottom > 200;   // điện thoại: không dính, vì trùng chỗ nút menu
@@ -870,16 +879,21 @@
     }
   })();
 
+  const bare = location.pathname + location.search;                // về Home thì link không có #home
   // in-page anchors: use smooth scroll with header offset handled by scroll-margin
   document.addEventListener('click', e => {
-    const a = e.target.closest('a[href^="#"]'); if (!a || a.dataset.open || a.dataset.more || a.dataset.go) return;
-    const id = a.getAttribute('href').slice(1); if (!id) return; const t = document.getElementById(id);
-    if (t) { e.preventDefault(); goTo(t); history.replaceState(null, '', '#' + id); }
+    const a = e.target.closest('a[href^="#"], a[href="/"]'); if (!a || a.dataset.open || a.dataset.more || a.dataset.go || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    const home = a.getAttribute('href') === '/', id = home ? 'home' : a.getAttribute('href').slice(1); if (!id) return; const t = document.getElementById(id);
+    if (t) { e.preventDefault(); goTo(t); history.replaceState(null, '', home ? bare : '#' + id); }
   });
-  // vào thẳng một mục từ trang khác (vd ../#about); tải lại trang thì để trình duyệt giữ chỗ đang xem
+  // vào thẳng một mục từ trang khác (vd /#about): hiện luôn ở đó, không trượt từ đầu trang xuống; tải lại trang thì để trình duyệt giữ chỗ đang xem
   const nav0 = performance.getEntriesByType('navigation')[0];
-  if (location.hash.length > 1 && nav0 && nav0.type === 'navigate') {
-    const land = () => goTo(document.getElementById(location.hash.slice(1)));
-    document.readyState === 'complete' ? land() : addEventListener('load', land, { once: true });
+  if (location.hash === '#home') history.replaceState(null, '', bare);
+  else if (location.hash.length > 1 && nav0 && nav0.type === 'navigate') {
+    const land = () => { goTo(document.getElementById(location.hash.slice(1)), true); return aim; }, at = land();
+    document.readyState === 'complete' || addEventListener('load', () => { if (at === aim) land(); }, { once: true });      // ảnh, phông tải xong thì nhắm lại, trừ khi người xem đã tự cuộn
   }
+  const shown = () => root.classList.remove('landing'), settled = () => setTimeout(() => root.classList.remove('opening'), 400);
+  nav0 && nav0.type === 'back_forward' ? requestAnimationFrame(() => requestAnimationFrame(shown)) : shown();      // Back: chờ trình duyệt đặt lại chỗ cũ
+  document.readyState === 'complete' ? settled() : addEventListener('load', settled, { once: true });
 })();

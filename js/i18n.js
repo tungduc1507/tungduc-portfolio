@@ -17,7 +17,7 @@
     'Giữ chuột': 'Keep holding', 'Xem dự án': 'View project', 'Hành trình': 'Journey', 'Liên hệ': 'Contact', 'Lọc dự án': 'Filter works', 'Kiểu hiển thị': 'Layout',
     'Sơ đồ tương tác các kỹ năng': 'Interactive map of skills', 'Thiết kế và code bởi': 'Designed and built by', 'Xem dưới dạng AI agent': 'View as AI agent',
     'Trang này dưới dạng Markdown, cách một AI agent đọc nó.': 'This page as plain Markdown, the way an AI agent reads it.', 'Sao chép Markdown': 'Copy Markdown',
-    'Đóng': 'Close', 'Gửi': 'Send', 'Thêm': 'Add', 'Nhập câu hỏi…': 'Type a question…', 'Nhập câu hỏi': 'Type a question',
+    'Đóng': 'Close', 'Gửi': 'Send', 'Thêm': 'Add', 'Cuộc trò chuyện': 'Conversation', 'Câu hỏi gợi ý': 'Suggested questions', 'Nhập câu hỏi…': 'Type a question…', 'Nhập câu hỏi': 'Type a question',
     'Minh họa người ngồi làm việc bên bàn': 'Illustration of a designer working at a desk',
     'Từng làm việc cùng': 'Worked on products at', 'Từng làm việc tại': 'Worked on products at', 'Tổng': 'Total',
     // main.js
@@ -51,7 +51,7 @@
 
   const ATTRS = ['aria-label', 'placeholder', 'alt', 'title'];
   // khung chat giữ nguyên chữ: câu hỏi và câu trả lời là của người dùng và trợ lý, không phải chữ giao diện
-  const inChat = n => { const e = n.nodeType === 1 ? n : n.parentElement; return !!(e && e.closest('#chatLog')); };
+  const inChat = n => { const e = n.nodeType === 1 ? n : n.parentElement; return !!(e && e.closest('#chatLog, #askLog')); };
   const fix = root => {
     if (inChat(root)) return;
     if (root.nodeType === 3) { const t = tr(root.data); if (t !== root.data) root.data = t; return; }

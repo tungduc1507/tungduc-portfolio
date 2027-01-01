@@ -693,21 +693,28 @@
   /* ------------------------------------------------------------------ chat */
   (function chat() {
     const panel = $('#chatPanel'), fab = $('#chatFab'), log = $('#chatLog'), form = $('#chatForm'), input = $('#chatInput'), chips = document.createElement('ul'), plus = $('#chatPlus'), sendBtn = $('#chatSend'); chips.className = 'chips';
-    const C = S.chat, MAX = 500; let busy = false, ctl = null, following = true;
+    const C = S.chat, MAX = 500; let busy = false, ctl = null;
+    // Một cuộc trò chuyện, hai chỗ xem: khung nổi ở góc và khung chính ở mục Hỏi tôi. Tin nào cũng hiện ở cả hai; hỏi ở đâu thì trả lời ngay tại đó
+    const af = $('#askForm'), ai = $('#askInput'), askBox = $('#askBox'), views = [{ root: panel, log, form, input, on: () => panel.classList.contains('open') }, { root: askBox, log: $('#askLog'), form: af, input: ai, on: () => !askBox.hidden }];
+    const each = make => views.map(v => { const r = make(v); v.log.append(r); v.follow(); return r; });
     // Message: assistant turns lead with the glass orb (js/orb.js), user turns sit on the right. Chat Alert replaces an answer that did not come.
-    const bubble = (who, text) => { const r = document.createElement('div'); r.className = 'row ' + who; r.innerHTML = (who === 'bot' ? '<span class="orb" aria-hidden="true"></span>' : '') + '<div class="msg ' + who + '"></div>'; r.lastChild.textContent = text || ''; log.append(r); follow(); return r; };
-    const say = (t, who) => bubble(who, t);
-    const alertRow = (title, text) => { const r = document.createElement('div'); r.className = 'row bot'; r.innerHTML = '<span class="orb" aria-hidden="true"></span><div class="alert" role="status"><b></b><span></span></div>'; $('b', r).textContent = title; $('span:last-child', r).textContent = text; log.append(r); follow(); return r; };
+    const row = (who, text) => { const r = document.createElement('div'); r.className = 'row ' + who; r.innerHTML = (who === 'bot' ? '<span class="orb" aria-hidden="true"></span>' : '') + '<div class="msg ' + who + '"></div>'; r.lastChild.textContent = text || ''; return r; };
+    const bubble = (who, text) => { const rows = each(() => row(who, text)); return { write: t => { rows.forEach(r => { r.lastChild.textContent = t; }); follow(); }, live: on => rows.forEach(r => { const o = $('.orb', r); o && o.classList.toggle('live', on); }) }; };
+    const alertRow = (title, text) => each(() => { const r = document.createElement('div'); r.className = 'row bot'; r.innerHTML = '<span class="orb" aria-hidden="true"></span><div class="alert" role="status"><b></b><span></span></div>'; $('b', r).textContent = title; $('span:last-child', r).textContent = text; return r; });
     // Message Scroller: follow the live edge while the reader is near it, let go when they scroll away, offer a pill to come back
-    const jump = document.createElement('button'); jump.type = 'button'; jump.className = 'jump'; jump.innerHTML = '<span class="orb live" aria-hidden="true"></span><span></span>'; jump.lastChild.textContent = C.jump; panel.append(jump);
-    const atEnd = () => log.scrollHeight - log.scrollTop - log.clientHeight < 56;
-    const follow = () => { if (following) log.scrollTo({ top: log.scrollHeight, behavior: reduce ? 'auto' : 'smooth' }); else jump.classList.add('show'); };
-    log.addEventListener('scroll', () => { following = atEnd(); if (following) jump.classList.remove('show'); }, { passive: true });
-    jump.onclick = () => { following = true; jump.classList.remove('show'); log.scrollTo({ top: log.scrollHeight, behavior: 'smooth' }); };
+    views.forEach(v => {
+      const jump = document.createElement('button'), end = how => v.log.scrollTo({ top: v.log.scrollHeight, behavior: reduce ? 'instant' : how || 'smooth' }); jump.type = 'button'; jump.className = 'jump'; jump.innerHTML = '<span class="orb live" aria-hidden="true"></span><span></span>'; jump.lastChild.textContent = C.jump; v.root.append(jump);
+      let following = true, last = 0; v.follow = () => { if (!v.on()) return; if (following) end(); else jump.classList.add('show'); };
+      v.toEnd = how => { following = true; jump.classList.remove('show'); end(how); };
+      v.log.addEventListener('scroll', () => { const t = v.log.scrollTop; if (v.log.scrollHeight - t - v.log.clientHeight < 56) following = true; else if (t < last - 1) following = false; last = t; if (following) jump.classList.remove('show'); }, { passive: true });
+      new ResizeObserver(() => { if (v.on() && following) end('instant'); }).observe(v.log);   // đổi cảnh thì phần chữ cao thấp khác nhau, vẫn giữ dòng cuối trong tầm nhìn
+      jump.onclick = () => v.toEnd();
+    });
+    const follow = () => views.forEach(v => v.follow());
     // Agent Activity: the steps behind an answer, led by an orb that moves while the work is in flight
-    const activity = () => { const r = document.createElement('div'); r.className = 'row bot'; r.innerHTML = '<span class="orb live" aria-hidden="true"></span><div class="activity" role="status"><p></p><ul></ul></div>'; $('p', r).textContent = C.working + '…'; log.append(r); follow(); const ul = $('ul', r), t0 = performance.now();
-      return { step: t => { const li = document.createElement('li'); li.textContent = t; ul.append(li); follow(); }, end: () => r.remove(), drop: () => r.remove() }; };
-    const setBusy = on => { busy = on; form.classList.toggle('busy', on); const b = $('.round-btn.solid', form); b.setAttribute('aria-label', on ? C.stop : 'Send'); b.innerHTML = on ? '<svg class="i s14" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5" fill="currentColor" stroke="none"/></svg>' : '<svg class="i s14"><use href="#i-arrow-up"/></svg>'; };
+    const activity = () => { const rows = each(() => { const r = document.createElement('div'); r.className = 'row bot'; r.innerHTML = '<span class="orb live" aria-hidden="true"></span><div class="activity" role="status"><p></p><ul></ul></div>'; $('p', r).textContent = C.working + '…'; return r; });
+      const end = () => rows.forEach(r => r.remove()); return { step: t => { rows.forEach(r => { const li = document.createElement('li'); li.textContent = t; $('ul', r).append(li); }); follow(); }, end, drop: end }; };
+    const setBusy = on => { busy = on; views.forEach(v => { v.form.classList.toggle('busy', on); const b = $('.round-btn.solid', v.form); v.label = v.label || b.getAttribute('aria-label'); b.setAttribute('aria-label', on ? C.stop : v.label); b.innerHTML = on ? '<svg class="i s14" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5" fill="currentColor" stroke="none"/></svg>' : '<svg class="i s14"><use href="#i-arrow-up"/></svg>'; }); };
     const answer = q => {
       q = q.toLowerCase(); const R = STR.re;
       const hit = S.projects.find(p => q.includes(p.short.toLowerCase().split(' ')[0]));
@@ -737,47 +744,67 @@
       if (!out.trim()) throw new Error('empty'); return out;
     };
     const viaApi = async (text, me, act) => {
-      let row = null, box = null, started = false;
+      let b = null, last = '';
       try {
-        const out = await stream(text, me, o => { if (!started) { started = true; act.end(); row = bubble('bot', ''); box = row.lastChild; $('.orb', row).classList.add('live'); } box.textContent = o.trimStart(); follow(); });
-        box.textContent = box.textContent.trim(); $('.orb', row).classList.remove('live'); hist.push({ role: 'user', content: text }, { role: 'assistant', content: out }); while (hist.length > 8) hist.shift(); return 'ok';
+        const out = await stream(text, me, o => { if (!b) { act.end(); b = bubble('bot', ''); b.live(true); } b.write(last = o.trimStart()); });
+        b.write(out.trim()); b.live(false); hist.push({ role: 'user', content: text }, { role: 'assistant', content: out }); while (hist.length > 8) hist.shift(); return 'ok';
       } catch (e) {
-        if (me.stop || e.name === 'AbortError') { if (started) { $('.orb', row).classList.remove('live'); box.textContent += ' …'; } else act.drop(); return 'stopped'; }
-        if (started) { $('.orb', row).classList.remove('live'); return 'ok'; }
+        if (me.stop || e.name === 'AbortError') { if (b) { b.live(false); b.write(last + ' …'); } else act.drop(); return 'stopped'; }
+        if (b) { b.live(false); return 'ok'; }
         return 'fail';
       }
     };
-    const ask = async text => {
-      text = text.trim(); if (!text || busy) return; if (text.length > MAX) { open(true); alertRow(C.alertTitle, C.tooLong); return; }
-      open(true); chips.hidden = true; following = true; say(text, 'me'); ctl = { stop: false }; const me = ctl; setBusy(true); const act = activity();
+    const ask = async (text, main) => {
+      text = text.trim(); if (!text || busy) return; main ? unfold(true) : open(true); if (text.length > MAX) { alertRow(C.alertTitle, C.tooLong); return; }
+      chips.hidden = true; if (!main && af.getBoundingClientRect().top > innerHeight) unfold(false); views.forEach(v => v.on() && v.toEnd()); bubble('me', text); ctl = { stop: false }; const me = ctl; setBusy(true); const act = activity();
       try {
         if (S.chatApi) { const r = await viaApi(text, me, act); if (r !== 'fail') return; }
         for (const st of C.steps) { await sleep(260 + Math.random() * 200); if (me.stop) break; act.step(st); }
         if (me.stop) { act.drop(); return; }
         await sleep(200); act.end(); const ans = answer(text);
         if (ans === STR.fallback) { alertRow(C.alertTitle, ans); return; }
-        const row = bubble('bot', ''), box = row.lastChild, words = ans.split(' '); $('.orb', row).classList.add('live');
-        for (let i = 0; i < words.length; i++) { if (me.stop) { box.textContent += ' …'; break; } box.textContent += (i ? ' ' : '') + words[i]; follow(); await sleep(reduce ? 0 : 24 + Math.random() * 30); }
-        $('.orb', row).classList.remove('live');
+        const b = bubble('bot', ''), words = ans.split(' '); b.live(true);
+        for (let i = 0; i < words.length; i++) { if (me.stop) { b.write(words.slice(0, i).join(' ') + ' …'); break; } b.write(words.slice(0, i + 1).join(' ')); await sleep(reduce ? 0 : 24 + Math.random() * 30); }
+        b.live(false);
       } catch (e) { act.drop(); alertRow(C.alertTitle, C.error); }
       finally { setBusy(false); if (panel.classList.contains('open')) input.focus({ preventScroll: true }); }
     };
-    const open = on => { panel.classList.toggle('open', on); fab.setAttribute('aria-expanded', on); $('use', fab).setAttribute('href', on ? '#i-x' : '#i-message'); if (on && !log.children.length) { say(S.chat.greeting, 'bot'); log.append(chips); } if (on) setTimeout(() => input.focus({ preventScroll: true }), 300); };
+    let hello = false; const open = on => { panel.classList.toggle('open', on); fab.setAttribute('aria-expanded', on); $('use', fab).setAttribute('href', on ? '#i-x' : '#i-message'); askBox.firstElementChild.setAttribute('aria-live', on ? 'off' : 'polite'); if (on && !hello) { hello = true; log.prepend(row('bot', C.greeting)); if (log.children.length < 2) log.append(chips); } if (on) views[0].toEnd('instant'); if (on) setTimeout(() => input.focus({ preventScroll: true }), 300); };
     chips.innerHTML = S.chat.chips.map(c => `<li><button type="button">${esc(c)}</button></li>`).join('');
     chips.addEventListener('click', e => { const b = e.target.closest('button'); b && ask(b.textContent); });
     fab.onclick = () => open(!panel.classList.contains('open')); $('#chatClose').onclick = () => open(false);
     input.maxLength = MAX; input.addEventListener('input', () => sendBtn.classList.toggle('ready', !!input.value.trim()));
     input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); } });
-    plus.onclick = () => { chips.hidden = false; log.append(chips); following = true; follow(); };
-    form.onsubmit = e => { e.preventDefault(); if (busy) { if (ctl) { ctl.stop = true; ctl.abort && ctl.abort(); } return; } const v = input.value; input.value = ''; sendBtn.classList.remove('ready'); ask(v); };
-    // About-section prompt box
-    const af = $('#askForm'), ai = $('#askInput'), send = $('#askSend');
-    ai.addEventListener('input', () => send.classList.toggle('ready', !!ai.value.trim()));
+    plus.onclick = () => { chips.hidden = false; log.append(chips); views[0].toEnd(); };
+    const halt = () => { if (ctl) { ctl.stop = true; ctl.abort && ctl.abort(); } };
+    form.onsubmit = e => { e.preventDefault(); if (busy) return halt(); const v = input.value; input.value = ''; sendBtn.classList.remove('ready'); ask(v); };
+    // Khung chính ở mục Hỏi tôi: gửi câu đầu tiên thì phần hội thoại mở ra ngay trên ô nhập. Trang cuộn bù từng khung hình nên ô nhập gần như đứng yên trên màn hình, chỉ nhích khi không đủ chỗ
+    const send = $('#askSend'), touch = matchMedia('(pointer: coarse)').matches; let hands = 0;
+    ['wheel', 'touchstart'].forEach(ev => addEventListener(ev, () => { hands = performance.now(); }, { passive: true }));
+    const unfold = smooth => {
+      const had = !askBox.hidden; if (had && !smooth) return; const r0 = af.getBoundingClientRect().top, y0 = scrollY, vh = document.documentElement.clientHeight; askBox.hidden = false; const H = askBox.offsetHeight, foot = af.offsetHeight + 32, top = 84, room = vh - top - H - 16 - foot, rest = room > 92 ? 80 : Math.max(12, room - 12);
+      const aim = Math.min(vh - foot - rest, Math.max(r0, top + 12 + H + 16)); if (had && Math.abs(aim - r0) < 2) return; if (!had) views[1].toEnd('instant'); if (!smooth) return;   // smooth = false: phần này đang nằm dưới màn hình, mở luôn cũng không ai thấy trang xê dịch
+      // trang chỉ sắp xếp lại một lần, sau đó phần phía trên và tin nhắn trượt bằng transform: điện thoại giữ được 60 hình/giây
+      const t0 = performance.now(), D = reduce ? 1 : 560, up = had ? 0 : H + 16, slide = (el, from) => el.animate([{ transform: `translateY(${up}px)`, ...from }, { transform: 'none' }], { duration: D, easing: 'cubic-bezier(.25,1,.5,1)' });
+      if (up && !reduce) { slide(views[1].log, { opacity: 0 }); const above = [$('#ask').firstElementChild]; for (let el = $('#ask').previousElementSibling; el && el.getBoundingClientRect().bottom > 0; el = el.previousElementSibling) above.push(el); above.forEach(el => slide(el)); }
+      const step = now => {
+        const p = Math.min(1, Math.max(0, (now - t0) / D)), k = 1 - Math.pow(1 - p, 4);
+        if (hands < t0) scrollTo({ top: y0 + up - (aim - r0) * k, behavior: 'instant' });
+        if (p < 1) requestAnimationFrame(step);
+      }; step(t0);
+    };
+    ai.maxLength = MAX; ai.addEventListener('input', () => send.classList.toggle('ready', !!ai.value.trim()));
     ai.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); af.requestSubmit(); } });
-    af.onsubmit = e => { e.preventDefault(); const v = ai.value; ai.value = ''; send.classList.remove('ready'); ask(v); };
-    $('[data-chip]', af).onclick = () => open(true);
+    ai.addEventListener('focus', () => { if (askBox.hidden && views[1].log.children.length) unfold(true); });
+    af.onsubmit = e => { e.preventDefault(); if (busy) return halt(); const v = ai.value; ai.value = ''; send.classList.remove('ready'); if (v.trim()) touch ? ai.blur() : ai.focus({ preventScroll: true }); ask(v, true); };   // điện thoại: hạ bàn phím để thấy câu trả lời
+    // nút cộng ở khung chính: danh sách câu hỏi gợi ý, cùng kiểu với danh sách đổi cảnh ngay cạnh
+    const more = $('[data-chip]', af), menu = document.createElement('div'); menu.className = 'season-menu'; menu.setAttribute('role', 'menu'); menu.setAttribute('aria-label', more.getAttribute('aria-label')); more.setAttribute('aria-haspopup', 'menu'); menu.innerHTML = C.chips.map(c => `<button type="button" role="menuitem">${esc(c)}</button>`).join(''); $('.chat-tools', af).append(menu);
+    const shown = () => menu.classList.contains('open'), list = (on, focus) => { if (on) { const r = more.getBoundingClientRect(), h = menu.offsetHeight + 24; menu.classList.toggle('up', innerHeight - r.bottom < h && r.top > innerHeight - r.bottom); } menu.classList.toggle('open', on); menu.inert = !on; more.setAttribute('aria-expanded', on); if (focus) (on ? menu.firstChild : more).focus({ preventScroll: true }); }; list(false);
+    more.onclick = e => list(!shown(), !e.detail); menu.addEventListener('click', e => { const b = e.target.closest('button'); if (!b || busy) return; list(false); ai.value = b.textContent; af.requestSubmit(); });
+    menu.addEventListener('keydown', e => { const it = [...menu.children], i = it.indexOf(document.activeElement), to = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: -1 }[e.key]; if (to != null) { e.preventDefault(); it.at(to % it.length).focus(); } if (e.key === 'Tab') list(false); });
+    addEventListener('keydown', e => { if (e.key === 'Escape' && shown()) { e.stopPropagation(); list(false, true); } }, true); document.addEventListener('pointerdown', e => { if (shown() && !menu.contains(e.target) && !more.contains(e.target)) list(false); });
     document.addEventListener('keydown', e => e.key === 'Escape' && panel.classList.contains('open') && open(false));
-    document.addEventListener('click', e => { if (panel.classList.contains('open') && !panel.contains(e.target) && !fab.contains(e.target) && !e.target.closest('#askForm')) open(false); });
+    document.addEventListener('click', e => { if (panel.classList.contains('open') && !panel.contains(e.target) && !fab.contains(e.target)) open(false); });
   })();
 
   /* ------------------------------------------------------------------ language switch (VI / EN) */

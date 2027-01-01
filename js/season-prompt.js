@@ -1,28 +1,31 @@
 /* ==========================================================================
-   Ô hỏi bốn mùa: form.season-fx
+   Ô hỏi có năm cảnh để chọn (bốn mùa và đại dương): form.season-fx
    - Xuân: cây đào trên mép ô, chạm vào cành thì cành rung, cánh hoa rụng, nụ nở; đôi én bay qua
    - Hạ:   vòm lá, đồng cỏ gợn theo gió, hướng dương, chuồn chuồn; giao diện tối có đom đóm
    - Thu:  lá phong rơi, dồn thành đống, quét con trỏ qua là lá bay
    - Đông: tuyết rơi, đọng trên mép ô, băng ở các góc; quét qua là gờ tuyết tung lên rồi đầy lại
-   Người xem đổi mùa bằng nút trong ô, lựa chọn nhớ ở localStorage 'season' và dùng chung cho mọi ô.
+   - Đại dương: khối nước 3D có sóng, đàn cá, cá voi sát thủ phóng lên rồi lặn xuống; gửi câu hỏi thì nước tối lại, con trỏ thành đèn rọi, mắt cá mở ra. Cảnh này nằm ở js/ocean.js
+   Người xem đổi cảnh bằng nút trong ô, lựa chọn nhớ ở localStorage 'season' và dùng chung cho mọi ô.
    Mỗi cảnh vẽ lên hai canvas: .season-in nằm trong ô (dưới chữ), .season-sky phủ quanh ô (không chặn chuột).
    Tự nghỉ khi ô ra khỏi màn hình, khung chat đóng, tab ẩn; tôn trọng prefers-reduced-motion.
    ========================================================================== */
 (function () {
   'use strict';
-  const KEY = 'season', ORDER = ['spring', 'summer', 'autumn', 'winter'], FIRST = 'winter';
+  const KEY = 'season', ORDER = ['spring', 'summer', 'autumn', 'winter', 'ocean'], FIRST = 'winter';
   const VI = (document.documentElement.lang || 'en').slice(0, 2) === 'vi';
-  const NAME = VI ? { spring: 'Mùa Xuân', summer: 'Mùa Hạ', autumn: 'Mùa Thu', winter: 'Mùa Đông', pick: 'Đổi mùa của ô chat' } : { spring: 'Spring', summer: 'Summer', autumn: 'Autumn', winter: 'Winter', pick: 'Change the season of the chat box' };
+  const NAME = VI ? { spring: 'Xuân', summer: 'Hạ', autumn: 'Thu', winter: 'Đông', ocean: 'Đại dương', pick: 'Đổi cảnh của ô chat' } : { spring: 'Spring', summer: 'Summer', autumn: 'Autumn', winter: 'Winter', ocean: 'Ocean', pick: 'Change the scene of the chat box' };
   const ICON = {
     spring: '<path d="M8.71 7.47C5.2 4.4 8.2 1.9 12 1.1C15.8 1.9 18.8 4.4 15.29 7.47C17.13 3.18 20.43 5.26 22.37 8.63C22.78 12.49 21.33 16.12 17.33 13.73C21.97 14.15 21.01 17.94 18.41 20.82C14.86 22.4 10.97 22.15 12 17.6C13.03 22.15 9.14 22.4 5.59 20.82C2.99 17.94 2.03 14.15 6.67 13.73C2.67 16.12 1.22 12.49 1.63 8.63C3.57 5.26 6.87 3.18 8.71 7.47Z"/><path d="M12 12L12 8.7M12 12L15.14 10.98M12 12L13.94 14.67M12 12L10.06 14.67M12 12L8.86 10.98"/>',
     summer: '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10ZM2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>',
     autumn: '<path d="M12 2.6L14.4 7.4L17 6L16.3 11L21.8 9.6L20.4 13L22.4 14.8L17.2 17.6L17.4 19.8L12 19L6.6 19.8L6.8 17.6L1.6 14.8L3.6 13L2.2 9.6L7.7 11L7 6L9.6 7.4Z"/><path d="M12 19L12 22.2"/>',
-    winter: '<path d="m10 20-1.25-2.5L6 18M10 4 8.75 6.5 6 6M14 20l1.25-2.5L18 18M14 4l1.25 2.5L18 6M17 21l-3-6h-4M17 3l-3 6 1.5 3M2 12h6.5L10 9M20 10l-1.5 2 1.5 2M22 12h-6.5L14 15M4 10l1.5 2L4 14M7 21l3-6-1.5-3M7 3l3 6h4"/>'
+    winter: '<path d="m10 20-1.25-2.5L6 18M10 4 8.75 6.5 6 6M14 20l1.25-2.5L18 18M14 4l1.25 2.5L18 6M17 21l-3-6h-4M17 3l-3 6 1.5 3M2 12h6.5L10 9M20 10l-1.5 2 1.5 2M22 12h-6.5L14 15M4 10l1.5 2L4 14M7 21l3-6-1.5-3M7 3l3 6h4"/>',
+    ocean: '<path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>'
   };
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const TAU = Math.PI * 2, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), mix = (a, b, t) => a + (b - a) * t, soft = t => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); }, out = t => 1 - Math.pow(1 - clamp(t, 0, 1), 3);
   const seed = n => { let a = n >>> 0; return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
   const RADIUS = 22;
+  const nhat = (h, k) => '#' + [1, 3, 5].map(i => Math.round(mix(parseInt(h.slice(i, i + 2), 16), 255, k)).toString(16).padStart(2, '0')).join('');   // pha thêm trắng: giao diện sáng dùng màu dịu hơn để không gắt trên nền trắng
   /* hình vẽ sẵn: vẽ một lần ở độ nét của màn hình, sau đó chỉ dán lại nên mỗi khung hình rất nhẹ */
   const sprite = (w, h, dpr, draw) => { const c = document.createElement('canvas'); c.width = Math.ceil(w * dpr); c.height = Math.ceil(h * dpr); const x = c.getContext('2d'); x.scale(dpr, dpr); draw(x); c.w = w; c.h = h; return c; };
 
@@ -51,20 +54,20 @@
     const TONE = [['#cf4a74', '#b03060', '#e487a6'], ['#ee7ba1', '#d44a7b', '#f9b9cd'], ['#f5a0bb', '#dc5e88', '#fdd9e4']];   // [giữa cánh, gốc cánh, đầu cánh]: đậm nằm sau, nhạt nằm trước
 
     function art() {
-      const d = E.dpr, dark = E.dark(), r = seed(18); A = { bark: dark ? ['#6d4c42', '#8f6a5b', '#b08a76'] : ['#4f352c', '#73503f', '#a27c66'] };
+      const d = E.dpr, dark = E.dark(), r = seed(18), T = dark ? TONE : TONE.map((t, i) => t.map((h, j) => nhat(h, [.32, .26, .2][i] + (j === 1 ? .06 : 0)))); A = { bark: dark ? ['#6d4c42', '#8f6a5b', '#b08a76'] : ['#745a50', '#957565', '#bb9a86'] };
       const petal = (x, L, w) => { x.beginPath(); x.moveTo(0, -.5); x.bezierCurveTo(-w * .8, -L * .26, -w * 1.2, -L * .84, -w * .22, -L * .98); x.quadraticCurveTo(0, -L * 1.06, w * .22, -L * .98); x.bezierCurveTo(w * 1.2, -L * .84, w * .8, -L * .26, 0, -.5); };
-      const fill = (x, t, L, w) => { const [a, b, e] = TONE[t], g = x.createLinearGradient(0, -1, 0, -L); g.addColorStop(0, b); g.addColorStop(.38, a); g.addColorStop(1, e); petal(x, L, w); x.fillStyle = g; x.fill(); x.strokeStyle = 'rgba(158,34,82,.34)'; x.lineWidth = .4; x.stroke(); };
+      const fill = (x, t, L, w) => { const [a, b, e] = T[t], g = x.createLinearGradient(0, -1, 0, -L); g.addColorStop(0, b); g.addColorStop(.38, a); g.addColorStop(1, e); petal(x, L, w); x.fillStyle = g; x.fill(); x.strokeStyle = dark ? 'rgba(158,34,82,.34)' : 'rgba(190,84,122,.30)'; x.lineWidth = .4; x.stroke(); };
       A.bloom = TONE.map((_, t) => [0, 1].map(dbl => sprite(24, 24, d, x => {
         x.translate(12, 12); const ring = (L, w, o) => { for (let i = 0; i < 5; i++) { x.save(); x.rotate(i / 5 * TAU + o + (r() - .5) * .12); fill(x, t, L * (.95 + r() * .09), w); x.restore(); } }; ring(10.6, 5.3, 0); if (dbl) ring(7.3, 4, TAU / 10);
-        for (let i = 0; i < 13; i++) { const a = i / 13 * TAU + r() * .3, q = 2.6 + r() * 2.7; x.strokeStyle = 'rgba(255,232,238,.85)'; x.lineWidth = .38; x.beginPath(); x.moveTo(0, 0); x.lineTo(Math.cos(a) * q, Math.sin(a) * q); x.stroke(); x.fillStyle = i % 4 ? '#f8d57c' : '#b22d55'; x.beginPath(); x.arc(Math.cos(a) * q, Math.sin(a) * q, .6, 0, TAU); x.fill(); }
-        x.fillStyle = '#a5244f'; x.beginPath(); x.arc(0, 0, 1.15, 0, TAU); x.fill();
+        for (let i = 0; i < 13; i++) { const a = i / 13 * TAU + r() * .3, q = 2.6 + r() * 2.7; x.strokeStyle = 'rgba(255,232,238,.85)'; x.lineWidth = .38; x.beginPath(); x.moveTo(0, 0); x.lineTo(Math.cos(a) * q, Math.sin(a) * q); x.stroke(); x.fillStyle = i % 4 ? '#f8d57c' : dark ? '#b22d55' : '#c9607f'; x.beginPath(); x.arc(Math.cos(a) * q, Math.sin(a) * q, .6, 0, TAU); x.fill(); }
+        x.fillStyle = dark ? '#a5244f' : '#c2587c'; x.beginPath(); x.arc(0, 0, 1.15, 0, TAU); x.fill();
       })));
-      const cup = x => { x.fillStyle = '#7f3a3c'; x.beginPath(); x.ellipse(0, -.4, 1.7, 1.9, 0, 0, TAU); x.fill(); };
+      const cup = x => { x.fillStyle = dark ? '#7f3a3c' : '#a4696a'; x.beginPath(); x.ellipse(0, -.4, 1.7, 1.9, 0, 0, TAU); x.fill(); };
       A.side = TONE.map((_, t) => sprite(20, 16, d, x => { x.translate(10, 14); for (const a of [-.95, .95, -.42, .42, 0]) { x.save(); x.rotate(a); fill(x, Math.abs(a) > .9 ? 0 : t, a ? 9.6 : 10.4, 4.6); x.restore(); } cup(x); }));
       A.bud = sprite(10, 12, d, x => { x.translate(5, 10); fill(x, 0, 7.6, 3.4); x.save(); x.rotate(.22); fill(x, 1, 6.6, 2); x.restore(); cup(x); });
-      A.leaf = ['#8fb457', '#6f9a48', '#a98a4e'].map(a => sprite(14, 6, d, x => { x.fillStyle = a; x.beginPath(); x.moveTo(0, 3); x.bezierCurveTo(4, -.4, 10, .4, 14, 3); x.bezierCurveTo(10, 5.6, 4, 6.4, 0, 3); x.fill(); x.strokeStyle = 'rgba(240,246,200,.5)'; x.lineWidth = .45; x.beginPath(); x.moveTo(.6, 3); x.lineTo(12.4, 3); x.stroke(); }));
+      A.leaf = ['#8fb457', '#6f9a48', '#a98a4e'].map(h => dark ? h : nhat(h, .2)).map(a => sprite(14, 6, d, x => { x.fillStyle = a; x.beginPath(); x.moveTo(0, 3); x.bezierCurveTo(4, -.4, 10, .4, 14, 3); x.bezierCurveTo(10, 5.6, 4, 6.4, 0, 3); x.fill(); x.strokeStyle = 'rgba(240,246,200,.5)'; x.lineWidth = .45; x.beginPath(); x.moveTo(.6, 3); x.lineTo(12.4, 3); x.stroke(); }));
       A.petal = TONE.map((_, t) => sprite(12, 12, d, x => { x.translate(6, 11); fill(x, t, 9.6, 4.6); }));
-      A.tuft = blades(d, dark ? ['#33502d', '#4c6f3b', '#6d9448'] : ['#5f8b48', '#7ea956', '#9cc56a'], 23, 22, 18, 6);
+      A.tuft = blades(d, dark ? ['#33502d', '#4c6f3b', '#6d9448'] : ['#86a774', '#9dbd80', '#b6d392'], 23, 22, 18, 6);
     }
 
     /* một cành: trục chính gấp khúc, nhánh con so le, hoa bám theo nhánh. Toạ độ riêng: gốc cành ở (0,0), cành chạy theo +x */
@@ -153,7 +156,7 @@
       top: 124,
       resize() { const id = [E.fw, E.dpr, E.dark(), E.k].join(); if (id === box) return; box = id; art(); plan(); },
       inside() {
-        const W = E.fw, H = E.fh, dark = E.dark(), r = seed(8), blob = (x, y, R, a) => { const g = inn.createRadialGradient(x, y, 0, x, y, R); g.addColorStop(0, dark ? `rgba(226,92,140,${a})` : `rgba(246,140,176,${a * 1.35})`); g.addColorStop(1, dark ? 'rgba(226,92,140,0)' : 'rgba(246,140,176,0)'); inn.fillStyle = g; inn.fillRect(x - R, y - R, R * 2, R * 2); };
+        const W = E.fw, H = E.fh, dark = E.dark(), r = seed(8), blob = (x, y, R, a) => { const g = inn.createRadialGradient(x, y, 0, x, y, R); g.addColorStop(0, dark ? `rgba(226,92,140,${a})` : `rgba(246,176,200,${a * 1.15})`); g.addColorStop(1, dark ? 'rgba(226,92,140,0)' : 'rgba(246,176,200,0)'); inn.fillStyle = g; inn.fillRect(x - R, y - R, R * 2, R * 2); };
         blob(W * .8, 0, Math.min(210, W * .42), .13); blob(W * .13, 0, Math.min(120, W * .26), .09); blob(W, H, Math.min(150, W * .32), .07);
         for (let i = 0; i < (W < 460 ? 9 : 16); i++) { const u = .62 + r() * .36, l = { t: (r() * 3) | 0, s: (.42 + r() * .3) * (E.k < 1 ? .8 : 1), a: r() * TAU, f: .5 + r() * .5 }; inn.globalAlpha = (dark ? .16 : .3) + r() * .16; paint(inn, l, u * W, 8 + r() * (H - 16)); } inn.globalAlpha = 1;
       },
@@ -188,8 +191,8 @@
     const x0 = RADIUS - 8, near = u => Math.min(1, Math.exp(-(((u - .17) / .13) ** 2)) + Math.exp(-(((u - .77) / .19) ** 2)));   // rậm ở hai bên, giữa thoáng
 
     function art() {
-      const d = E.dpr, dark = E.dark(), G = dark ? ['#17331d', '#24502a', '#367238', '#559a45', '#86c25a'] : ['#2c6a34', '#3f8a3d', '#5ba847', '#82c455', '#b7e07a'];
-      A = { G, bark: dark ? ['#4c3d30', '#6d5945', '#8d775c'] : ['#5b4634', '#83684c', '#ab8e69'] };
+      const d = E.dpr, dark = E.dark(), G = dark ? ['#17331d', '#24502a', '#367238', '#559a45', '#86c25a'] : ['#457c4d', '#5f9a5c', '#80b56c', '#a4cc83', '#cce4a6'];
+      A = { G, bark: dark ? ['#4c3d30', '#6d5945', '#8d775c'] : ['#7a6552', '#9a8067', '#bca283'] };
       A.clump = [0, 1, 2, 3].map(v => sprite(60, 54, d, x => {   // một đám lá: lá nhỏ xếp từ tối lên sáng, nắng từ trên xuống
         const r = seed(40 + v), L = []; x.translate(30, 28); x.fillStyle = G[0]; for (let i = 0; i < 11; i++) { const a = i / 11 * TAU; x.beginPath(); x.ellipse(Math.cos(a) * 12, Math.sin(a) * 10, 8.5, 8, 0, 0, TAU); x.fill(); } x.beginPath(); x.arc(0, 0, 13, 0, TAU); x.fill();
         for (let i = 0; i < 210; i++) { const a = r() * TAU, q = Math.sqrt(r()) * 22.5 * (1 + .1 * Math.sin(a * 5 + v)), y = Math.sin(a) * q * .9; L.push([Math.cos(a) * q * 1.08, y, (-Math.cos(a) * q * .3 - y * .95) / 23 + (r() - .5) * .75, a + (r() - .5) * 1.5, r()]); } L.sort((a, b) => a[2] - b[2]);
@@ -201,12 +204,12 @@
         for (let i = 3; i < 25; i++) { const t = i / 25, [a, b] = P(t), [e, f] = P(t + .02), h = Math.atan2(f - b, e - a), L = 9.6 * Math.sin(Math.min(1, t * 1.6 + .16) * Math.PI * .52) * (1 - t * .78); for (const q of [-1, 1]) { x.save(); x.translate(a, b); x.rotate(h + q * 1.12); x.fillStyle = G[q < 0 ? 3 : 2 - v * (i % 2)]; x.beginPath(); x.moveTo(0, -.9); x.quadraticCurveTo(L * .6, -1.5, L, 0); x.quadraticCurveTo(L * .5, 1.2, 0, .9); x.fill(); x.restore(); } }
       }));
       A.big = [0, 1].map(v => sprite(22, 18, d, x => { x.beginPath(); x.moveTo(0, 9); x.bezierCurveTo(1, 1, 10, -1.6, 22, 8); x.bezierCurveTo(13, 19, 2, 18, 0, 9); x.fillStyle = G[v + 2]; x.fill(); x.save(); x.clip(); x.fillStyle = G[v + 1]; x.beginPath(); x.moveTo(0, 9); x.quadraticCurveTo(10, 8, 22, 8); x.lineTo(22, 20); x.lineTo(0, 20); x.fill(); x.restore(); x.strokeStyle = 'rgba(230,250,190,.5)'; x.lineWidth = .5; x.beginPath(); x.moveTo(0, 9); x.quadraticCurveTo(10, 8, 21, 8.1); for (const t of [5, 9.5, 14]) { x.moveTo(t, 8.6); x.lineTo(t + 3.6, 4.2); x.moveTo(t, 8.6); x.lineTo(t + 3.2, 13.4); } x.stroke(); }));
-      A.sun = sprite(30, 30, d, x => { x.translate(15, 15); const r = seed(6); for (const [n, L, w, a, b, o] of [[15, 14, 2.9, '#e89a1c', '#f6b92c', .1], [15, 12.6, 2.6, '#f7b92b', '#ffdf62', .31]]) for (let i = 0; i < n; i++) { x.save(); x.rotate(i / n * TAU + o + (r() - .5) * .1); const l = L * (.92 + r() * .1), g = x.createLinearGradient(0, -4, 0, -l); g.addColorStop(0, a); g.addColorStop(1, b); x.fillStyle = g; x.beginPath(); x.moveTo(-1, -4); x.quadraticCurveTo(-w, -l * .66, 0, -l); x.quadraticCurveTo(w, -l * .66, 1, -4); x.fill(); x.restore(); }
+      A.sun = sprite(30, 30, d, x => { x.translate(15, 15); const r = seed(6); for (const [n, L, w, a, b, o] of [[15, 14, 2.9, '#e89a1c', '#f6b92c', .1], [15, 12.6, 2.6, '#f7b92b', '#ffdf62', .31]].map(p => dark ? p : [p[0], p[1], p[2], nhat(p[3], .26), nhat(p[4], .26), p[5]])) for (let i = 0; i < n; i++) { x.save(); x.rotate(i / n * TAU + o + (r() - .5) * .1); const l = L * (.92 + r() * .1), g = x.createLinearGradient(0, -4, 0, -l); g.addColorStop(0, a); g.addColorStop(1, b); x.fillStyle = g; x.beginPath(); x.moveTo(-1, -4); x.quadraticCurveTo(-w, -l * .66, 0, -l); x.quadraticCurveTo(w, -l * .66, 1, -4); x.fill(); x.restore(); }
         const g = x.createRadialGradient(-1, -1, .5, 0, 0, 6); g.addColorStop(0, '#6b4420'); g.addColorStop(.6, '#4a2c14'); g.addColorStop(1, '#7a4a18'); x.fillStyle = g; x.beginPath(); x.arc(0, 0, 5.9, 0, TAU); x.fill(); for (let i = 0; i < 46; i++) { const q = Math.sqrt(i / 46) * 5.4, a = i * 2.39996; x.fillStyle = i < 16 ? '#8fae4a' : i % 2 ? '#c98a34' : '#2f1b0c'; x.fillRect(Math.cos(a) * q - .3, Math.sin(a) * q - .3, .62, .62); } });
       const five = (a, b, m) => sprite(12, 12, d, x => { x.translate(6, 6); for (let i = 0; i < 5; i++) { x.save(); x.rotate(i / 5 * TAU); x.fillStyle = a; x.beginPath(); x.ellipse(0, -3, 2.3, 2.7, 0, 0, TAU); x.fill(); x.strokeStyle = b; x.lineWidth = .5; x.beginPath(); x.moveTo(0, -1); x.lineTo(0, -4.2); x.stroke(); x.restore(); } x.fillStyle = m; x.beginPath(); x.arc(0, 0, 1.4, 0, TAU); x.fill(); });
-      A.w = five('#ffffff', dark ? '#cfd9c0' : '#a9bd92', '#f2c244'); A.y = five('#ffd84a', '#e3a51f', '#c9801a'); A.b = five('#7ea6f0', '#4f79cc', '#fbe08a');
+      A.w = five('#ffffff', dark ? '#cfd9c0' : '#a9bd92', '#f2c244'); A.y = five(...['#ffd84a', '#e3a51f', '#c9801a'].map(h => dark ? h : nhat(h, .24))); A.b = five(...['#7ea6f0', '#4f79cc', '#fbe08a'].map(h => dark ? h : nhat(h, .24)));
       const glow = (rgb, n) => { const c = document.createElement('canvas'); c.width = c.height = n; const x = c.getContext('2d'), g = x.createRadialGradient(n / 2, n / 2, 0, n / 2, n / 2, n / 2); g.addColorStop(0, `rgba(${rgb},1)`); g.addColorStop(.45, `rgba(${rgb},.45)`); g.addColorStop(1, `rgba(${rgb},0)`); x.fillStyle = g; x.fillRect(0, 0, n, n); return c; };
-      A.spot = glow(dark ? '150,205,96' : '255,255,226', 48); A.fire = glow('214,255,120', 24);
+      A.spot = glow(dark ? '150,205,96' : '214,232,168', 48); A.fire = glow('214,255,120', 24);
       A.body = [['#e2452c', '#8f2418'], ['#2aa3b4', '#14606c']].map(([a, b]) => sprite(24, 6, d, x => { x.lineCap = 'round'; x.strokeStyle = a; x.lineWidth = 1.7; x.beginPath(); x.moveTo(1.2, 3); x.lineTo(15, 3); x.stroke(); x.strokeStyle = b; x.lineWidth = .5; for (let i = 3; i < 15; i += 2.4) { x.beginPath(); x.moveTo(i, 2.2); x.lineTo(i, 3.8); x.stroke(); } x.fillStyle = a; x.beginPath(); x.ellipse(17.4, 3, 3.1, 1.9, 0, 0, TAU); x.fill(); x.fillStyle = b; x.beginPath(); x.arc(21.4, 3, 1.75, 0, TAU); x.fill(); }));
     }
 
@@ -261,8 +264,8 @@
       top: 122,
       resize() { const id = [E.fw, E.dpr, E.dark(), E.k].join(); if (id === box) return; box = id; art(); plan(); },
       inside(dt, now) {   // nắng lọt qua tán lá, đốm sáng đung đưa theo cây
-        const c = inn, W = E.fw, H = E.fh, dark = E.dark(), g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, dark ? 'rgba(84,140,62,.22)' : 'rgba(120,190,84,.25)'); g.addColorStop(.6, dark ? 'rgba(60,110,56,.08)' : 'rgba(140,200,100,.12)'); g.addColorStop(1, dark ? 'rgba(60,110,56,.02)' : 'rgba(150,206,110,.06)'); c.fillStyle = g; c.fillRect(0, 0, W, H);
-        const q0 = out(E.age / 1.2); for (const s of spots) { const T = trees[s.l], a = (dark ? .15 : .74) * (.62 + .38 * Math.sin(now * .8 + s.ph)) * (1 - s.v * .5) * q0, w = s.w * (1 + .12 * Math.sin(now * .6 + s.ph)); c.globalAlpha = a; c.drawImage(A.spot, s.u * W - w / 2 + Math.sin(now * .7 + s.ph) * 4 + T.a * 60, s.v * H - w * s.q / 2 + Math.cos(now * .55 + s.ph) * 2, w, w * s.q); } c.globalAlpha = 1;
+        const c = inn, W = E.fw, H = E.fh, dark = E.dark(), g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, dark ? 'rgba(84,140,62,.22)' : 'rgba(166,206,140,.13)'); g.addColorStop(.6, dark ? 'rgba(60,110,56,.08)' : 'rgba(176,214,150,.04)'); g.addColorStop(1, dark ? 'rgba(60,110,56,.02)' : 'rgba(176,214,150,.05)'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+        const q0 = out(E.age / 1.2); for (const s of spots) { const T = trees[s.l], a = (dark ? .15 : .30) * (.62 + .38 * Math.sin(now * .8 + s.ph)) * (1 - s.v * .5) * q0, w = s.w * (1 + .12 * Math.sin(now * .6 + s.ph)); c.globalAlpha = a; c.drawImage(A.spot, s.u * W - w / 2 + Math.sin(now * .7 + s.ph) * 4 + T.a * 60, s.v * H - w * s.q / 2 + Math.cos(now * .55 + s.ph) * 2, w, w * s.q); } c.globalAlpha = 1;
       },
       frame(dt, now) {
         const c = sky, S = E.S, y0 = E.T + .8, p = E.ptr, dark = E.dark();
@@ -289,11 +292,12 @@
   /* ------------------------------------------------------------------ THU */
   SCENE.autumn = E => {
     const { sky, inn } = E; let A = null, box = '', bins = [], want = [], rest = [], fly = [], layer = null, dirty = true, step = 2.4, BW = 8;
-    const TONE = [['#f0703a', '#c94a26', '#ffb27a'], ['#e2542f', '#a9341f', '#ff9a72'], ['#f2a540', '#cf7a22', '#ffd890'], ['#f4c850', '#d79a2a', '#ffeaa0'], ['#b34a3a', '#7d2f2b', '#e08a70'], ['#93463e', '#642c2b', '#c57e6c']];
+    const TONE = [['#f0703a', '#c94a26', '#ffb27a'], ['#e2542f', '#a9341f', '#ff9a72'], ['#f2a540', '#cf7a22', '#ffd890'], ['#f4c850', '#d79a2a', '#ffeaa0'], ['#b34a3a', '#7d2f2b', '#e08a70'], ['#93463e', '#642c2b', '#c57e6c']],
+      SANG = [['#f2915f', '#d9704a', '#ffcba2'], ['#e98260', '#c96046', '#ffb999'], ['#f5bb69', '#de994b', '#ffe2ab'], ['#f6d57b', '#e4b456', '#fff1bf'], ['#cf7f66', '#ab5b48', '#edb09a'], ['#b5705c', '#925042', '#dca38f']];   // giao diện sáng: cùng những màu lá đó, dịu hơn
     const HALF = [[0, -10], [1.5, -6.2], [3.8, -7.6], [3.3, -4.2], [8.7, -5.2], [7.1, -2.3], [9.7, -.2], [5.2, 1.3], [5.8, 3.9], [1.7, 3.1], [.4, 4.2]];   // nửa lá phong, nửa kia soi gương
 
     function art() {
-      const d = E.dpr; A = TONE.map(([a, b, v]) => sprite(22, 22, d, x => {
+      const d = E.dpr; A = (E.dark() ? TONE : SANG).map(([a, b, v]) => sprite(22, 22, d, x => {
         x.translate(11, 11.6); const side = s => { x.beginPath(); HALF.forEach(([px, py], i) => i ? x.lineTo(px * s, py) : x.moveTo(px * s, py)); x.closePath(); };
         x.strokeStyle = b; x.lineWidth = .9; x.lineCap = 'round'; x.beginPath(); x.moveTo(0, 3.6); x.quadraticCurveTo(.3, 6.6, 1.5, 9.2); x.stroke();
         side(-1); x.fillStyle = a; x.fill(); side(1); x.fillStyle = b; x.fill(); x.save(); x.globalAlpha = .55; x.fillStyle = a; x.beginPath(); x.moveTo(0, 3); x.lineTo(8.7, -5.2); x.lineTo(3.3, -4.2); x.lineTo(1.5, -6.2); x.lineTo(0, -10); x.closePath(); x.fill(); x.fillStyle = b; x.beginPath(); x.moveTo(0, 3); x.lineTo(-9.7, -.2); x.lineTo(-5.2, 1.3); x.lineTo(-5.8, 3.9); x.closePath(); x.fill(); x.restore();
@@ -319,7 +323,7 @@
       top: 112,
       resize() { const id = [E.fw, E.dpr, E.dark(), E.k].join(); if (id === box) return; box = id; art(); pile(); if (!fly.length) fly = Array.from({ length: E.k < 1 ? 5 : E.fw < 460 ? 8 : 12 }, () => drop(true)); },
       inside() {
-        const W = E.fw, H = E.fh, dark = E.dark(), r = seed(3), blob = (x, y, R, a) => { const g = inn.createRadialGradient(x, y, 0, x, y, R); g.addColorStop(0, dark ? `rgba(206,104,44,${a})` : `rgba(240,150,70,${a * 1.25})`); g.addColorStop(1, dark ? 'rgba(206,104,44,0)' : 'rgba(240,150,70,0)'); inn.fillStyle = g; inn.fillRect(x - R, y - R, R * 2, R * 2); };
+        const W = E.fw, H = E.fh, dark = E.dark(), r = seed(3), blob = (x, y, R, a) => { const g = inn.createRadialGradient(x, y, 0, x, y, R); g.addColorStop(0, dark ? `rgba(206,104,44,${a})` : `rgba(244,194,146,${a * .95})`); g.addColorStop(1, dark ? 'rgba(206,104,44,0)' : 'rgba(244,194,146,0)'); inn.fillStyle = g; inn.fillRect(x - R, y - R, R * 2, R * 2); };
         blob(W, 0, Math.min(200, W * .4), .2); blob(W, H, Math.min(170, W * .36), .13); blob(0, H, Math.min(150, W * .32), .13); blob(W * .1, 0, 90, .09); for (let i = 0; i < 12; i++) { const s = r() < .35 ? r() * .16 : .74 + r() * .26; blob(s * W, r() * H, 8 + r() * 17, .035 + r() * .05); }
       },
       frame(dt, now) {
@@ -726,32 +730,52 @@
     };
   };
 
+  /* ------------------------------------------------------------------ ĐẠI DƯƠNG: cảnh 3D nằm riêng ở js/ocean.js, chỉ tải khi có người chọn và ô đã vào màn hình.
+     Trong lúc tải, hoặc khi máy không vẽ được 3D, ô là một khối nước phẳng có nắng và sóng nhẹ */
+  const SRC = document.currentScript && document.currentScript.src; let taiBien = null;
+  const bien = () => taiBien || (taiBien = new Promise((ok, no) => { const s = document.createElement('script'), u = new URL(SRC || 'js/season-prompt.js', location.href); s.src = new URL('ocean.js' + u.search, u).href; s.onload = () => ok(window.SeasonOcean); s.onerror = () => { taiBien = null; s.remove(); no(); }; document.head.append(s); }));   // số ?v= đi theo tệp này
+  SCENE.ocean = E => {
+    let g = null, tat = false, hoi = false; const gan = () => { E.form.classList.add('co-3d'); g.on(); g.resize(); E.lai(); };
+    return {
+      top: 40, bottom: 16, get gl() { return !!g; },
+      near() { if (hoi || g) return; hoi = true; if (E.bien) { g = E.bien; gan(); return; } bien().then(m => { if (tat) return; g = E.bien = m.dung(E, E.form, reduce, VI); if (g) gan(); }).catch(() => { hoi = false; }); },
+      off() { tat = true; E.form.classList.remove('co-3d'); if (g) g.off(); },
+      resize() { if (g) g.resize(); }, send() { if (g) g.send(); },
+      inside(dt, now) {
+        const c = E.inn, w = E.fw, h = E.fh, M = E.dark() ? ['#1c86a8', '#125a78', '#083650', '70,190,220', .26] : ['#c9eaf2', '#a9d9e6', '#7dbbd2', '240,252,255', .42]; let q = c.createLinearGradient(0, 0, 0, h); q.addColorStop(0, M[0]); q.addColorStop(.5, M[1]); q.addColorStop(1, M[2]); c.fillStyle = q; c.fillRect(0, 0, w, h);
+        for (let i = 0; i < 5; i++) { const x = w * (.08 + i * .22 + .03 * Math.sin(now * .2 + i * 2)), b = 34 + i * 17 % 40; q = c.createLinearGradient(x - b, 0, x + b, 0); q.addColorStop(0, `rgba(${M[3]},0)`); q.addColorStop(.5, `rgba(${M[3]},${M[4]})`); q.addColorStop(1, `rgba(${M[3]},0)`); c.save(); c.transform(1, 0, -.5, 1, h * .25, 0); c.fillStyle = q; c.fillRect(x - b, 0, b * 2, h); c.restore(); }
+      },
+      frame(dt, now) { if (g) { g.frame(dt, now); return; } const c = E.sky, w = E.fw, y = x => E.T - 7 - Math.sin(x * .02 + now) * 3 - Math.sin(x * .009 - now * .6) * 2.4; c.beginPath(); c.moveTo(E.S + 12, E.T + 5); for (let x = 22; x <= w - 22; x += 6) c.lineTo(E.S + x, y(x)); c.lineTo(E.S + w - 12, E.T + 5); c.closePath(); c.fillStyle = E.dark() ? 'rgba(52,112,136,.6)' : 'rgba(150,200,218,.7)'; c.fill(); }
+    };
+  };
+
   /* ------------------------------------------------------------------ gắn vào form */
   const all = []; let now = (() => { try { const s = localStorage.getItem(KEY); return ORDER.includes(s) ? s : FIRST; } catch (e) { return FIRST; } })();
-  const svg = (d, c) => `<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+  const svg = (d, c, y = 0) => `<svg class="i ${c}" viewBox="0 ${y} 24 24" aria-hidden="true">${d}</svg>`, MID = { spring: -.6, summer: -.5, autumn: .4 };   // MID: nét vẽ của mỗi icon nằm đúng giữa khung, đổi cảnh không bị nhấp nhô
   function choose(s, save) { if (!ORDER.includes(s) || s === now) return; now = s; if (save) try { localStorage.setItem(KEY, s); } catch (e) { } all.forEach(f => f(s)); }
   addEventListener('storage', e => { if (e.key === KEY && e.newValue) choose(e.newValue); });   // đổi ở thẻ khác hoặc khung xem trước thì ô ở đây đổi theo
 
   function init(form) {
     const wrap = document.createElement('div'), cin = document.createElement('canvas'), csky = document.createElement('canvas'); wrap.className = 'season-wrap'; cin.className = 'season-in'; csky.className = 'season-sky'; wrap.setAttribute('aria-hidden', 'true'); csky.setAttribute('aria-hidden', 'true'); wrap.append(cin); form.prepend(csky, wrap);
-    const E = { inn: cin.getContext('2d'), sky: csky.getContext('2d'), fw: 0, fh: 0, sw: 0, sh: 0, T: 92, S: 44, k: form.closest('.chat-dock') ? .52 : 1, dpr: 1, age: reduce ? 99 : 0, dark: () => document.documentElement.classList.contains('dark'), ptr: { on: false, x: 0, y: 0, vx: 0, vy: 0 }, tap: false }, p = E.ptr;
-    let scene = null, raf = 0, last = 0, vis = false, swap = 0, tapped = false, leave = 0, wasDark = E.dark(); const panel = form.closest('.chat-panel'), idle = () => panel && !panel.classList.contains('open');   // khung chat đóng thì cảnh ngủ
+    const E = { inn: cin.getContext('2d'), sky: csky.getContext('2d'), fw: 0, fh: 0, sw: 0, sh: 0, T: 92, S: 44, k: form.closest('.chat-dock') ? .52 : 1, dpr: 1, age: reduce ? 99 : 0, dark: () => document.documentElement.classList.contains('dark'), ptr: { on: false, x: 0, y: 0, vx: 0, vy: 0 }, tap: false, form, lai: () => { size(); wake(); } }, p = E.ptr;
+    let scene = null, raf = 0, last = 0, vis = false, swap = 0, tapped = false, leave = 0, wasDark = E.dark(); const panel = form.closest('.chat-panel'), hop = panel ? null : document.getElementById('chatPanel'), che = () => !!hop && innerWidth < 640 && hop.classList.contains('open'), idle = () => panel ? !panel.classList.contains('open') : che();   // khung chat đóng thì cảnh trong đó ngủ; trên điện thoại khung chat che ô ở trang thì ô ở trang ngủ
 
     function draw(dt) {
-      if (!E.fw || !scene) return; const t = performance.now() / 1000; E.age += dt; E.tap = dt > 0 && tapped; if (dt) tapped = false; const live = scene.inside.length > 0;   // cảnh có tham số (dt, now) thì phần trong ô cũng chuyển động, không thì chỉ vẽ lại khi đổi cỡ hay đổi sáng tối
+      if (!E.fw || !scene) return; const t = performance.now() / 1000; E.age += dt; E.tap = dt > 0 && tapped; if (dt) tapped = false; if (scene.gl) { scene.frame(dt, t); return; } const live = scene.inside.length > 0;   // cảnh có tham số (dt, now) thì phần trong ô cũng chuyển động, không thì chỉ vẽ lại khi đổi cỡ hay đổi sáng tối
       if (live || !dt) { E.inn.setTransform(E.dpr, 0, 0, E.dpr, 0, 0); E.inn.clearRect(0, 0, E.fw, E.fh); scene.inside(dt, t); }
       E.sky.setTransform(E.dpr, 0, 0, E.dpr, 0, 0); E.sky.clearRect(0, 0, E.sw, E.sh); scene.frame(dt, t); if (dt) { p.vx *= Math.exp(-9 * dt); p.vy *= Math.exp(-9 * dt); }
     }
     function size() {
       const w = form.offsetWidth, h = form.offsetHeight; if (!w || !h) return;   // cỡ bố cục, không bị ảnh hưởng khi khung chat phóng to thu nhỏ lúc mở
-      E.dpr = Math.min(devicePixelRatio || 1, 2); E.fw = w; E.fh = h; E.T = Math.round(scene.top * (E.k < 1 && now !== 'winter' ? .66 : 1)); E.sw = w + E.S * 2; E.sh = h + E.T + 16;
+      E.dpr = Math.min(devicePixelRatio || 1, 2); E.fw = w; E.fh = h; E.T = Math.round(scene.top * (E.k < 1 && now !== 'winter' ? .66 : 1)); E.sw = w + E.S * 2; E.sh = h + E.T + (scene.bottom || 16);
       Object.assign(csky.style, { width: E.sw + 'px', height: E.sh + 'px', left: -E.S + 'px', top: -E.T + 'px' }); cin.width = Math.round(w * E.dpr); cin.height = Math.round(h * E.dpr); csky.width = Math.round(E.sw * E.dpr); csky.height = Math.round(E.sh * E.dpr); scene.resize(); draw(0);
     }
     const run = () => vis && !reduce && !idle() && document.visibilityState === 'visible';
     function tick(t) { raf = 0; const dt = last ? Math.min((t - last) / 1000, .05) : .016; last = t; draw(dt); if (run()) raf = requestAnimationFrame(tick); else last = 0; }
     function wake() { if (raf) return; if (run()) { last = 0; raf = requestAnimationFrame(tick); } else draw(0); }
-    function show(s) { form.dataset.season = s; scene = SCENE[s](E); E.age = reduce ? 99 : 0; size(); wake(); }
-    all.push(s => { mark(s); clearTimeout(swap); csky.classList.add('off'); cin.classList.add('off'); swap = setTimeout(() => { show(s); csky.classList.remove('off'); cin.classList.remove('off'); }, reduce ? 0 : 180); });
+    const gan = () => { if (vis && !idle() && scene.near) scene.near(); };
+    function show(s) { if (scene && scene.off) scene.off(); form.dataset.season = s; scene = SCENE[s](E); E.age = reduce ? 99 : 0; size(); gan(); wake(); }
+    all.push(s => { mark(s); clearTimeout(swap); form.classList.add('doi'); csky.classList.add('off'); cin.classList.add('off'); swap = setTimeout(() => { show(s); form.classList.remove('doi'); csky.classList.remove('off'); cin.classList.remove('off'); }, reduce ? 0 : 180); });
 
     let lx = 0, ly = 0, lt = 0;
     const move = e => { if (!vis || idle()) return; const r = csky.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, t = performance.now(); if (x < 0 || x > E.sw || y < 0 || y > E.sh) { p.on = false; return; } if (p.on) { const d = Math.max(8, t - lt) / 1000; p.vx = mix(p.vx, clamp((x - lx) / d, -900, 900), .5); p.vy = mix(p.vy, clamp((y - ly) / d, -900, 900), .5); } p.on = true; p.x = lx = x; p.y = ly = y; lt = t; };
@@ -762,8 +786,8 @@
     let mark = () => { }; const tools = form.querySelector('.chat-tools'), plus = tools && tools.querySelector('.round-btn:not(.solid)');
     if (tools) {
       const left = document.createElement('div'), pick = document.createElement('div'), btn = document.createElement('button'), menu = document.createElement('div'); left.className = 'chat-left'; pick.className = 'season-pick'; btn.type = 'button'; btn.className = 'season-btn'; btn.setAttribute('aria-haspopup', 'menu'); menu.className = 'season-menu' + (panel ? ' up' : ''); menu.setAttribute('role', 'menu'); menu.setAttribute('aria-label', NAME.pick); menu.inert = true;
-      menu.innerHTML = ORDER.map(s => `<button type="button" role="menuitemradio" data-s="${s}">${svg(ICON[s], 's15')}<span>${NAME[s]}</span>${svg('<path d="M20 6 9 17l-5-5"/>', 's14 tick')}</button>`).join(''); const items = [...menu.children];
-      mark = s => { btn.innerHTML = svg(ICON[s], 's15') + `<span>${NAME[s]}</span>` + svg('<path d="m6 9 6 6 6-6"/>', 's12'); btn.setAttribute('aria-label', NAME.pick + ': ' + NAME[s]); items.forEach(b => b.setAttribute('aria-checked', b.dataset.s === s)); };
+      menu.innerHTML = ORDER.map(s => `<button type="button" role="menuitemradio" data-s="${s}">${svg(ICON[s], 's15', MID[s])}<span>${NAME[s]}</span>${svg('<path d="M20 6 9 17l-5-5"/>', 's14 tick')}</button>`).join(''); const items = [...menu.children];
+      mark = s => { btn.innerHTML = svg(ICON[s], 's14', MID[s]) + `<span>${NAME[s]}</span>` + svg('<path d="m6 9 6 6 6-6"/>', 's12'); btn.setAttribute('aria-label', NAME.pick + ': ' + NAME[s]); items.forEach(b => b.setAttribute('aria-checked', b.dataset.s === s)); };
       const isOpen = () => menu.classList.contains('open'), open = (on, focus) => { if (on && !panel) { menu.style.maxHeight = ''; const r = btn.getBoundingClientRect(), h = menu.offsetHeight + 12, up = r.top, down = innerHeight - r.bottom, over = down < h && up > down; menu.classList.toggle('up', over); if ((over ? up : down) < h) menu.style.maxHeight = Math.max(120, (over ? up : down) - 14) + 'px'; }   // mở về phía còn chỗ; khung quá thấp thì danh sách tự cuộn
         menu.classList.toggle('open', on); menu.inert = !on; btn.setAttribute('aria-expanded', on); if (on && focus) items[ORDER.indexOf(now)].focus(); if (!on && focus) btn.focus(); }; open(false);
       btn.onclick = e => open(!isOpen(), !e.detail); items.forEach(b => { b.onclick = e => { choose(b.dataset.s, true); open(false, !e.detail); }; });
@@ -772,12 +796,15 @@
       pick.append(btn, menu); if (plus) { plus.before(left); left.append(plus, pick); } else { left.append(pick); tools.prepend(left); }
     }
 
+    /* gửi câu hỏi: cảnh nào có phần riêng thì diễn (đại dương: tối xuống, đèn rọi, cá voi phóng lên) */
+    form.addEventListener('submit', () => { const q = form.querySelector('textarea, input'); if (reduce || !q || !q.value.trim() || form.classList.contains('busy')) return; setTimeout(() => { if (scene.send) scene.send(); }, 0); }, true); if (panel) { const nut = document.getElementById('chatFab'); nut && nut.addEventListener('pointerenter', () => scene.near && scene.near(), { passive: true }); }   // sắp mở khung nổi thì dựng sẵn cảnh 3D trong đó, để khung mở ra không khựng
+
     mark(now); show(now);
     new ResizeObserver(() => { if (form.offsetWidth !== E.fw || form.offsetHeight !== E.fh) size(); }).observe(form);
-    new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis) wake(); }, { rootMargin: '120px 0px' }).observe(form);
+    new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis) { gan(); wake(); } }, { rootMargin: '120px 0px' }).observe(form);
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') wake(); });
     new MutationObserver(() => { if (E.dark() !== wasDark) { wasDark = E.dark(); size(); } }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
-    if (panel) new MutationObserver(() => { if (!idle()) { size(); wake(); } }).observe(panel, { attributes: true, attributeFilter: ['class'] });
+    if (panel || hop) new MutationObserver(() => { if (!idle()) { gan(); if (panel) size(); wake(); } }).observe(panel || hop, { attributes: true, attributeFilter: ['class'] });
   }
   document.querySelectorAll('form.season-fx').forEach(init);
 })();

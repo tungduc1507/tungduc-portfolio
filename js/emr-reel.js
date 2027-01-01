@@ -47,7 +47,7 @@
     const move = (k, m) => tl($(k), m.map(([t, x, e]) => [t, { transform: x }, e]));
     const fade = (k, t0, t1, d = .3) => g(k).forEach(n => tl(n, t1 ? [[t0, { opacity: 0 }], [t0 + d, { opacity: 1 }], [t1, { opacity: 1 }], [t1 + d, { opacity: 0 }]] : [[t0, { opacity: 0 }], [t0 + d, { opacity: 1 }]]));
     const gone = (k, t, d = .3) => g(k).forEach(n => tl(n, [[t, { opacity: 1 }], [t + d, { opacity: 0 }]]));
-    const H = { opacity: 0, filter: 'blur(14px)', transform: 'translateY(8px)' }, S = { opacity: 1, filter: 'blur(0px)', transform: 'translateY(0px)' };
+    const H = { opacity: 0, filter: 'blur(14px)', transform: 'translateY(8px)' }, S = { opacity: 1, filter: 'none', transform: 'translateY(0px)' };
     const words = (k, t, step = .12) => $(k).querySelectorAll('.w').forEach((n, i) => tl(n, [[t + i * step, H, OUT], [t + i * step + .6, S]]));
     const press = (k, t) => tl($(k), [[t - .5, { opacity: 0, transform: 'scale(1.7)' }, OUT], [t - .15, { opacity: 1, transform: 'scale(1)' }, IO], [t, { opacity: 1, transform: 'scale(.72)' }, OUT], [t + .3, { opacity: 0, transform: 'scale(1.25)' }]]);
 

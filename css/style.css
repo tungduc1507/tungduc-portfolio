@@ -301,7 +301,7 @@ main { position: relative; isolation: isolate; }
 .hero-title .ch { display: inline-block; padding-block: .25em; margin-block: -.25em; }
 .vapor-in { animation: vapor-in .75s cubic-bezier(.22, 1, .36, 1) both; }
 .vapor-out { animation: vapor-out .6s cubic-bezier(.4, 0, 1, 1) both; }
-@keyframes vapor-in { 0% { opacity: 0; filter: blur(12px); transform: translate(var(--vapor-x, 0), .35em) scale(1.35); } 60% { opacity: .85; } to { opacity: 1; filter: blur(0); transform: none; } }
+@keyframes vapor-in { 0% { opacity: 0; filter: blur(12px); transform: translate(var(--vapor-x, 0), .35em) scale(1.35); } 60% { opacity: .85; } to { opacity: 1; filter: none; transform: none; } }
 @keyframes vapor-out { 0% { opacity: 1; filter: blur(0); transform: none; } to { opacity: 0; filter: blur(14px); transform: translate(var(--vapor-drift-x, .3em), var(--vapor-drift-y, -.6em)) scale(1.2); } }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 
@@ -382,7 +382,13 @@ html:not(.dark) .logo-disc { background: radial-gradient(120% 120% at 30% 20%, #
 .show-pin.flow .show-stick { position: static; height: auto; }
 .show-pin.flow .wall-panel { max-height: none; overflow: visible; }
 .morph-in .w { display: inline-block; opacity: 0; filter: blur(10px); transform: translateY(.3em); transition: opacity .8s var(--ease-out), filter .8s var(--ease-out), transform .9s var(--ease-out); transition-delay: calc(var(--i) * 22ms); }
-.morph-in.shown .w { opacity: 1; filter: blur(0); transform: none; }
+.morph-in.shown .w { opacity: 1; filter: none; transform: none; }   /* none chứ không phải blur(0): còn bộ lọc là máy còn phải ghép riêng từng chữ mãi */
+/* điện thoại: cả dòng cùng hiện ra từ mờ tới rõ, một lớp thay vì mỗi chữ một lớp, lướt qua không khựng */
+@media (max-width: 767px) {
+  .morph-in { opacity: 0; filter: blur(8px); transform: translateY(.3em); transition: opacity .7s var(--ease-out), filter .7s var(--ease-out), transform .8s var(--ease-out); }
+  .morph-in.shown { opacity: 1; filter: none; transform: none; }
+  .morph-in .w, .morph-in.shown .w { opacity: 1; filter: none; transform: none; transition: none; }
+}
 .wall-wrap { display: flex; justify-content: center; padding: 24px 10px; }
 .wall-in { width: 100%; max-width: 1024px; padding-top: 12px; }
 .wall-panel { width: 100%; overflow-y: auto; border-radius: 24px; border: 1px solid var(--fg-6); background: color-mix(in srgb, var(--secondary) 30%, transparent); padding: 12px; max-height: 800px; scrollbar-width: thin; scrollbar-color: var(--fg-15) transparent; overscroll-behavior: contain; }
@@ -950,7 +956,7 @@ dialog.agent-dialog[open] { display: flex; } dialog.agent-dialog::backdrop { bac
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
-  .morph-in .w, .reveal { opacity: 1; filter: none; transform: none; }
+  .morph-in, .morph-in .w, .reveal { opacity: 1; filter: none; transform: none; }
 }
 
 /* ---------- Language toggle ---------- */
@@ -1252,7 +1258,9 @@ article.has-amb { position: relative; scroll-margin-top: 90px; }
   background: radial-gradient(48% 62% at 12% 45%, var(--a1), transparent 78%), radial-gradient(46% 56% at 92% 88%, var(--a2), transparent 78%); }
 article.has-amb.in .amb { opacity: .42; }
 html:not(.dark) article.has-amb.in .amb { opacity: .28; }
-@media (max-width: 639px) { .amb { inset: -2% -2%; } article.has-amb.in .amb { opacity: .32; } }
+/* điện thoại: khối dự án và quầng sáng có sẵn, không mờ dần. Cho mờ dần thì máy phải dựng hai lớp cao cả nghìn pixel ngay lúc đang vuốt, mỗi dự án khựng một nhịp */
+@media (max-width: 767px) { .reveal { opacity: 1; transform: none; transition: none; } .amb { transition: none; background: radial-gradient(48% 62% at 12% 45%, var(--a1), transparent 78%), radial-gradient(46% 48% at 92% 62%, var(--a2), transparent 78%); } article.has-amb .amb { opacity: .42; } html:not(.dark) article.has-amb .amb { opacity: .28; } }
+@media (max-width: 639px) { .amb { inset: -2% -2%; } article.has-amb .amb, article.has-amb.in .amb { opacity: .32; } }
 @media (prefers-reduced-motion: reduce) { .amb { transition: none; } }
 
 /* Header at tablet / small laptop widths: keep icon-only nav below 960px so labels never clip or crowd My Resume, and centre the nav cleanly left of language + theme controls up to 1199px. */

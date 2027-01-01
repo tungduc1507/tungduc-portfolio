@@ -5,10 +5,13 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { makePlayer, plan, unpack } from './beethoven-play.js?v=8';
-import { makeSnow, dusted, SUN } from './beethoven-snow.js?v=5';
+import { makeSnow, dusted, SUN } from './beethoven-snow.js?v=6';
 
 const DRACO = 'https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/libs/draco/gltf/';
 const again = async (f, n = 3) => { for (let i = 1; ; i++) try { return await f(); } catch (e) { if (i >= n) throw e; await new Promise(r => setTimeout(r, 400 * i)); } };   // mạng chập chờn: thử tải lại
+// dựng mô hình là việc nặng: chia thành nhiều phần nhỏ, giữa hai phần trả máy lại cho trang. Trên điện thoại còn chờ tay ngừng vuốt, để lướt trang không bị khựng
+let cuon = -1e9; addEventListener('scroll', () => { cuon = performance.now(); }, { passive: true });
+const nhip = small => () => new Promise(r => { const k = () => small && performance.now() - cuon < 180 ? setTimeout(k, 60) : r(); setTimeout(k, 16); });
 const lin = (r, g, b) => new THREE.Color().setRGB(r, g, b, THREE.LinearSRGBColorSpace);
 // góc máy trùng với ảnh tĩnh beethoven-snow.webp để lúc mô hình hiện ra không bị nhảy hình
 const HOME = { pos: [-4.11, 1.42, 2.64], at: [.02, .95, .62] }, TALL = { pos: [-4.02, 1.42, 2.82], at: [.108, .95, .80] };   // TALL: màn hình dọc, đưa cả cây đàn vào giữa
@@ -177,11 +180,11 @@ function wires(m) {
 // canvas trải khắp nền trang; pad là khung nhận thao tác, cũng là chỗ cây đàn nằm: máy quay tính theo pad rồi nới tầm nhìn ra hết canvas
 export async function createBeethoven(canvas, { base = new URL('../assets/lab/beethoven/', import.meta.url).href, small = false, pad = canvas, day = false, onframe, onnear } = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); let cap = Math.min(2, devicePixelRatio || 1), dpr = cap;
-  renderer.setPixelRatio(dpr); renderer.toneMapping = THREE.CustomToneMapping; renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false;
-  const scene = new THREE.Scene();
+  renderer.setPixelRatio(dpr); renderer.toneMapping = THREE.CustomToneMapping; renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false; renderer.debug.checkShaderErrors = false;
+  const scene = new THREE.Scene(), yen = nhip(small);
   const big = !small && renderer.capabilities.maxTextureSize >= 4096, TL = new THREE.TextureLoader(), draco = new DRACOLoader().setDecoderPath(DRACO), gl = new GLTFLoader().setDRACOLoader(draco);
   const tx = async (f, srgb, flip = false) => { const t = await again(() => TL.loadAsync(base + f)); t.flipY = flip; t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); return t; };
-  const [gltf, hairBuf, tSkin, tEye, tWood, tWoodAO, tHand, tBump, snow] = await Promise.all([again(() => gl.loadAsync(base + 'model.glb')), again(() => fetch(base + 'hair.bin').then(r => { if (!r.ok) throw new Error('hair ' + r.status); return r.arrayBuffer(); })), tx('skin.webp', true), tx('eye.webp', true), tx(big ? 'wood.webp' : 'wood-2k.webp', true), tx('wood-ao.webp', false), tx(small ? 'hand-1k.webp' : 'hand.webp', true), tx(small ? 'hand-bump-1k.webp' : 'hand-bump.webp', false), again(() => makeSnow({ renderer, scene, gl, tx, base, small, tall: pad.clientWidth < pad.clientHeight }))]); draco.dispose();
+  const [gltf, hairBuf, tSkin, tEye, tWood, tWoodAO, tHand, tBump, snow] = await Promise.all([again(() => gl.loadAsync(base + 'model.glb')), again(() => fetch(base + 'hair.bin').then(r => { if (!r.ok) throw new Error('hair ' + r.status); return r.arrayBuffer(); })), tx('skin.webp', true), tx('eye.webp', true), tx(big ? 'wood.webp' : 'wood-2k.webp', true), tx('wood-ao.webp', false), tx(small ? 'hand-1k.webp' : 'hand.webp', true), tx(small ? 'hand-bump-1k.webp' : 'hand-bump.webp', false), again(() => makeSnow({ renderer, scene, gl, tx, base, small, yen, tall: pad.clientWidth < pad.clientHeight }))]); draco.dispose(); await yen();
 
   /* ---- vật liệu ---- */
   const S = THREE.MeshStandardMaterial, P = THREE.MeshPhysicalMaterial, D2 = THREE.DoubleSide, mats = {};
@@ -202,7 +205,7 @@ export async function createBeethoven(canvas, { base = new URL('../assets/lab/be
     o.material = mats[k] ||= (make[k] ? make[k](src) : withAO(new S({ color: src.color, roughness: b[3], metalness: b[4], side: D2 }))); if (/^Phím/.test(k) && !o.material.userData.soft) { o.material.userData.soft = true; soft(o.material, .012, .0, small ? 12 : 24); } o.material.name = k; o.castShadow = !/Lông|Mực|^Dây/.test(k); o.receiveShadow = true;
   });
   scene.add(gltf.scene);
-  const hair = makeHair(hairBuf, small ? 11000 : 24000); scene.add(hair.mesh);
+  await yen(); const hair = makeHair(hairBuf, small ? 11000 : 24000); scene.add(hair.mesh);
   const still = matchMedia('(prefers-reduced-motion: reduce)'); let player = null; try { player = makePlayer(gltf.scene, { mats, hair: hair.mesh, tips: TIPS, calm: still.matches }); } catch (e) { console.warn('3D', e); }   // thiếu xương thì vẫn xem được, chỉ không cử động
   const hair0 = hair.mesh.matrix.clone().invert();   // đốm tuyết trên tóc đi theo đầu
 
@@ -258,11 +261,15 @@ export async function createBeethoven(canvas, { base = new URL('../assets/lab/be
   // đổi giao diện: ảnh đã có sẵn thì đổi và vẽ ngay trong lúc gọi, để hiệu ứng chuyển sáng tối của trang chụp đúng cảnh mới
   const theme = d => { want = d; const p = snow.ready(d), go = () => { if (want !== d || sunny === d) return; dress(d); draw(); ask(); }; if (p.done) go(); else p.then(go).catch(e => console.warn('3D', e)); return p; };
   await again(() => snow.ready(day)); dress(day);
+  // trước khung hình đầu: nạp từng ảnh một lên card hình, rồi để card hình soạn vật liệu ở nền. Làm dồn vào khung đầu thì trang đứng hình một nhịp
+  const anh = new Set([tSkin, tEye, tWood, tWoodAO, tHand, tBump]); scene.traverse(o => { for (const u of Object.values(o.material?.uniforms || {})) if (u.value?.isTexture && u.value.image && !u.value.isRenderTargetTexture) anh.add(u.value); });
+  for (const t of anh) { try { await t.image.decode(); } catch (e) { } await yen(); renderer.initTexture(t); }
+  await yen(); try { await renderer.compileAsync(scene, cam); } catch (e) { console.warn('3D', e); } await yen();
   const turn = (az, pol) => { const s = new THREE.Spherical().setFromVector3(cam.position.clone().sub(ctl.target)); s.theta += az; s.phi = Math.max(.02, Math.min(Math.PI - .02, s.phi + pol)); cam.position.setFromSpherical(s).add(ctl.target); cam.lookAt(ctl.target); ask(); };
   const zoom = k => { const v = cam.position.clone().sub(ctl.target), r = Math.max(ctl.minDistance, Math.min(ctl.maxDistance, v.length() * k)); to({ pos: v.setLength(r).add(ctl.target).toArray(), at: ctl.target.toArray() }, 260); };
   const follow = el => { media = el; for (const e of ['play', 'playing', 'seeked', 'pause', 'ended']) el.addEventListener(e, ask); ask(); };
   const score = notes => { if (!player) return; const s = notes && notes.length ? plan(notes) : null; player.set(s); ask(); };   // notes: [[giây, [[phím, mạnh 0..1], ...]], ...]
   new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; if (seen) ask(); }).observe(canvas);   // cuộn khỏi màn hình thì thôi vẽ
   ctl.addEventListener('change', ask); ctl.addEventListener('start', () => { stir = true; ask(); }); still.addEventListener('change', ask); { const h = open(); cam.position.set(...h.pos); ctl.target.set(...h.at); } ctl.update(); resize(); { const ro = new ResizeObserver(resize); ro.observe(canvas); if (pad !== canvas) ro.observe(pad); } cancelAnimationFrame(raf); raf = 0; draw(); ask();
-  return { THREE, renderer, scene, cam, ctl, hair, mats, snow, theme, dress, LOOKS, preload: d => snow.ready(d), sunny: () => sunny, lights: { key, fill, front }, turn, zoom, home: () => to(open()), face: () => to(FACE), hands: () => to(HANDS), follow, score, unpack, player, draw, info: () => ({ tris: renderer.info.render.triangles, calls: renderer.info.render.calls, strands: hair.mesh.geometry.instanceCount, dpr }) };
+  return { THREE, yen, renderer, scene, cam, ctl, hair, mats, snow, theme, dress, LOOKS, preload: d => snow.ready(d), sunny: () => sunny, lights: { key, fill, front }, turn, zoom, home: () => to(open()), face: () => to(FACE), hands: () => to(HANDS), follow, score, unpack, player, draw, info: () => ({ tris: renderer.info.render.triangles, calls: renderer.info.render.calls, strands: hair.mesh.geometry.instanceCount, dpr }) };
 }

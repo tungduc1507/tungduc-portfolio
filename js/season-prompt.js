@@ -5,13 +5,13 @@
    - Thu:  lá phong rơi, dồn thành đống, quét con trỏ qua là lá bay
    - Đông: tuyết rơi, đọng trên mép ô, băng ở các góc; quét qua là gờ tuyết tung lên rồi đầy lại
    - Đại dương: khối nước 3D có sóng, đàn cá, cá voi sát thủ phóng lên rồi lặn xuống; gửi câu hỏi thì nước tối lại, con trỏ thành đèn rọi, mắt cá mở ra. Cảnh này nằm ở js/ocean.js
-   Người xem đổi cảnh bằng nút trong ô, lựa chọn nhớ ở localStorage 'season' và dùng chung cho mọi ô.
+   Mặc định là Đại dương. Người xem đổi cảnh bằng nút trong ô, lựa chọn nhớ ở localStorage 'season' và dùng chung cho mọi ô.
    Mỗi cảnh vẽ lên hai canvas: .season-in nằm trong ô (dưới chữ), .season-sky phủ quanh ô (không chặn chuột).
    Tự nghỉ khi ô ra khỏi màn hình, khung chat đóng, tab ẩn; tôn trọng prefers-reduced-motion.
    ========================================================================== */
 (function () {
   'use strict';
-  const KEY = 'season', ORDER = ['spring', 'summer', 'autumn', 'winter', 'ocean'], FIRST = 'winter';
+  const KEY = 'season', ORDER = ['spring', 'summer', 'autumn', 'winter', 'ocean'], FIRST = 'ocean';   // FIRST: cảnh của người chưa chọn gì
   const vi = () => (window.LANG || document.documentElement.lang || 'en').slice(0, 2) === 'vi';
   const NAME = () => vi() ? { spring: 'Xuân', summer: 'Hạ', autumn: 'Thu', winter: 'Đông', ocean: 'Đại dương', pick: 'Đổi cảnh của ô chat' } : { spring: 'Spring', summer: 'Summer', autumn: 'Autumn', winter: 'Winter', ocean: 'Ocean', pick: 'Change the scene of the chat box' };
   const ICON = {
@@ -730,7 +730,7 @@
     };
   };
 
-  /* ------------------------------------------------------------------ ĐẠI DƯƠNG: cảnh 3D nằm riêng ở js/ocean.js, chỉ tải khi có người chọn và ô đã vào màn hình.
+  /* ------------------------------------------------------------------ ĐẠI DƯƠNG: cảnh 3D nằm riêng ở js/ocean.js, chỉ tải khi ô sắp vào màn hình hoặc khung chat được mở.
      Trong lúc tải, hoặc khi máy không vẽ được 3D, ô là một khối nước phẳng có nắng và sóng nhẹ */
   const SRC = document.currentScript && document.currentScript.src; let taiBien = null;
   const bien = () => taiBien || (taiBien = new Promise((ok, no) => { const s = document.createElement('script'), u = new URL(SRC || 'js/season-prompt.js', location.href); s.src = new URL('ocean.js' + u.search, u).href; s.onload = () => ok(window.SeasonOcean); s.onerror = () => { taiBien = null; s.remove(); no(); }; document.head.append(s); }));   // số ?v= đi theo tệp này

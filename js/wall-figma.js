@@ -144,8 +144,8 @@
       if (!e.isIntersecting) { clearTimeout(el._wait); el._stop(); el._on = false; return; }
       if (el._on) return; el._on = true; start(el);
       if (el._seen) return; el._seen = true; el.classList.add('in');
-      if (!reduce && phone.matches) el.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' });      // điện thoại: hiện nhanh, không làm nhoè cho nhẹ máy
-      else if (!reduce) el.animate([{ opacity: 0, transform: 'translateY(36px) scale(.96)', filter: 'blur(10px)' }, { opacity: 1, transform: 'translateY(-4px) scale(1.005)', filter: 'blur(0)', offset: .75 }, { opacity: 1, transform: 'none', filter: 'blur(0)' }], { duration: 900, delay: (el._i % 3) * 110, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' });
+      // điện thoại: thẻ hiện sẵn, không mờ dần. Mờ dần bắt máy vẽ mỗi thẻ hai lần (tách ra rồi nhập lại), lướt qua đây bị giật từng nhịp
+      if (!reduce && !phone.matches) el.animate([{ opacity: 0, transform: 'translateY(36px) scale(.96)', filter: 'blur(10px)' }, { opacity: 1, transform: 'translateY(-4px) scale(1.005)', filter: 'blur(0)', offset: .75 }, { opacity: 1, transform: 'none', filter: 'blur(0)' }], { duration: 900, delay: (el._i % 3) * 110, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' });
     }), { threshold: .04 });
     items.forEach(el => io.observe(el));
     // gần tới phần này thì dựng sẵn nội dung các thẻ, lướt nhanh không gặp ô trống. Lúc mới mở trang thì chờ màn hình đầu hiện xong đã, không tranh đường truyền với nó

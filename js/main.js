@@ -686,7 +686,7 @@
     const parts = html.map((h, i) => h + (i === sentenceEnd ? '<br>' : ' ')).join('');
     q.style.setProperty('--cap-del', (t + 80) + 'ms');
     q.innerHTML = `<blockquote><p class="sr-only">“${esc(qt)}”</p><p aria-hidden="true">${parts}</p></blockquote><figcaption class="cap"><span class="rule2"></span><span class="who">${esc(S.quote.by)}</span></figcaption>`;
-    new IntersectionObserver((es, ob) => { if (es[0].isIntersecting) { q.classList.add('go'); ob.disconnect(); } }, { threshold: .1 }).observe(q);
+    new IntersectionObserver((es, ob) => { if (es[0].isIntersecting) { ob.disconnect(); calm(() => q.classList.add('go')); } }, { threshold: .1 }).observe(q);      // đợi trang đứng lại rồi mới viết: vừa vuốt vừa viết thì khựng
 
     // Scramble Link: footer labels scramble into place when pointed at or focused
     $$('.foot-cols a').forEach(FX.scrambleLink); Lang.on(() => $$('.foot-cols a').forEach(a => { delete a.dataset.label; }));

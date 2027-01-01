@@ -56,7 +56,7 @@ if (uSnowy > .5) { float up = smoothstep(.38, .98, normalize(vN0).y) * smoothste
 }
 
 const MOON = [.838, .077, -.545], MOON_TALL = [.800, .125, -.600];   // chỗ trăng trên trời, canh cho vừa khoảng trống giữa đầu ông và nắp đàn ở góc mở đầu
-export async function makeSnow({ renderer, scene, gl, tx, base, small, tall }) {
+export async function makeSnow({ renderer, scene, gl, tx, base, small, tall, yen }) {
   const [gltf, info] = await Promise.all([gl.loadAsync(base + 'scene.glb'), fetch(base + 'scene.json').then(r => { if (!r.ok) throw new Error('scene ' + r.status); return r.json(); })]);
 
   const moon = new V3(...(tall ? MOON_TALL : MOON)).normalize(), side = new V3().crossVectors(moon, new V3(0, 1, 0)).normalize(), up = new V3().crossVectors(side, moon), mid = new V3(0, .8, .5), from = n => new V3(...info.anh[n]).sub(mid), lamp = new V3(...info.den), M = {}; gltf.scene.updateMatrixWorld(true); gltf.scene.traverse(o => { if (o.isMesh) M[o.name.normalize('NFC').replace(/_/g, ' ')] = o; });
@@ -94,7 +94,7 @@ void main() {
 
   /* ---- đổi ngày đêm: ảnh của giao diện nào thì lúc cần mới tải ---- */
   const night = [sky, ridge, flecks, lantern, candle, flame, glow], got = {};
-  const ready = d => got[d] ||= (d ? Promise.all([tx(small ? 'snow-day-1k.webp' : 'snow-day.webp', true, false), tx(small || renderer.capabilities.maxTextureSize < 8192 ? 'sky-4k.webp' : 'sky.webp', false, true)]).then(([g, s]) => { s.wrapS = THREE.RepeatWrapping; s.generateMipmaps = false; s.minFilter = THREE.LinearFilter; s.anisotropy = 1; light.uniforms.t.value = g; blue.material.uniforms.tSky.value = s; }) : tx(small ? 'snow-1k.webp' : 'snow.webp', true, false).then(g => { dark.uniforms.t.value = g; })).then(() => { envOf(d); got[d].done = true; }).catch(e => { delete got[d]; throw e; });
+  const ready = d => got[d] ||= (d ? Promise.all([tx(small ? 'snow-day-1k.webp' : 'snow-day.webp', true, false), tx(small || renderer.capabilities.maxTextureSize < 8192 ? 'sky-4k.webp' : 'sky.webp', false, true)]).then(([g, s]) => { s.wrapS = THREE.RepeatWrapping; s.generateMipmaps = false; s.minFilter = THREE.LinearFilter; s.anisotropy = 1; light.uniforms.t.value = g; blue.material.uniforms.tSky.value = s; }) : tx(small ? 'snow-1k.webp' : 'snow.webp', true, false).then(g => { dark.uniforms.t.value = g; })).then(yen).then(() => { envOf(d); got[d].done = true; }).catch(e => { delete got[d]; throw e; });
   const look = d => { night.forEach(o => { o.visible = !d; }); blue.visible = d; ground.material = d ? light : dark; scene.environment = envOf(d); SNOWY.value = d ? 0 : 1; U.uDay.value = d ? 1 : 0; };
   return { moon, lamp, fire, from, flecks, ready, look, update(t, cam, target, h) {   // t: giây
     blue.position.copy(cam.position); blue.material.uniforms.uT.value = light.uniforms.uT.value = t;

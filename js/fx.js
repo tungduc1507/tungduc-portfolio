@@ -464,12 +464,13 @@ void main(){
   /** Characters scramble through random glyphs and resolve, left to right, into `text`. */
   function scramble(el, text, o = {}) {
     cancelAnimationFrame(el._scr || 0);
-    if (reduce) { el.textContent = text; return; }
+    const put = s => { const n = el.firstChild; n && n.nodeType === 3 && !n.nextSibling ? n.data = s : el.textContent = s; };      // ghi vào đúng nút chữ đang có, để bảng dịch còn nhận ra
+    if (reduce) { put(text); return; }
     const g = o.glyphs || GLYPHS, dur = o.duration || Math.min(1100, Math.max(450, text.length * 55)), t0 = performance.now();
     const step = now => {
       const p = Math.min(1, (now - t0) / dur), n = Math.floor(p * text.length); let out = '';
       for (let i = 0; i < text.length; i++) out += (i < n || text[i] === ' ') ? text[i] : g[Math.floor(Math.random() * g.length)];
-      el.textContent = p < 1 ? out : text;
+      put(p < 1 ? out : text);
       if (p < 1) el._scr = requestAnimationFrame(step); else el._scr = 0;
     };
     el._scr = requestAnimationFrame(step);

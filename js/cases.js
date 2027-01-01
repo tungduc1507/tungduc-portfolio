@@ -11,7 +11,6 @@
                   steps[[tiêu đề, mô tả]], stats[[số, nhãn]], shots (true = hiện màn hình dự án), note
    ========================================================================== */
 (function () {
-  let lang = 'en'; try { const s = localStorage.getItem('lang'); if (s === 'en' || s === 'vi') lang = s; } catch (e) { }
   const L = (vi, en) => ({ __l: 1, vi, en });
 
   const AI_SECTION = {
@@ -780,10 +779,5 @@
     }
   };
 
-  const pick = v => {
-    if (Array.isArray(v)) return v.map(pick);
-    if (v && typeof v === 'object') { if (v.__l) return v[lang]; const o = {}; for (const k in v) o[k] = pick(v[k]); return o; }
-    return v;
-  };
-  window.CASES = pick(CASES);
+  window.CASES = Lang.use(CASES);
 })();

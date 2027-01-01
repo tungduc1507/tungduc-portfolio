@@ -152,7 +152,7 @@ void main(){ float g=atan(vX.y,vX.x), sd=vB.y*40.; if(vB.z>1.5){ float r=length(
 
   /* ------------------------------------------------------------------ cảnh */
   let NHO = null, dien = 0;   // dien: tới mốc này ô kia đang diễn cảnh gửi câu hỏi, ô này không cho cá nhảy theo
-  function dung(E, form, reduce, VI) {
+  function dung(E, form, reduce, vi) {
     const cv = document.createElement('canvas'), gl = cv.getContext('webgl2', { alpha: true, antialias: true, depth: true, premultipliedAlpha: true, powerPreference: 'high-performance' }); if (!gl || !gl.getExtension) return null; cv.className = 'season-gl'; cv.setAttribute('aria-hidden', 'true');
     NHO = NHO || dungNho(); let CA = null;
     const panel = form.closest('.chat-panel'), DX = 4, MAXD = 2400, MAXB = 90, HAT = 80; let P = null, ok = false, w = 0, h = 0, S = 0, T = 0, sw = 0, sh = 0, dpr = 1, U = 1, n = 0, H = null, V = null, A = null, B = null, bang = null, L = 200, cao = 100, ds = 0, wCu = 0;
@@ -279,7 +279,7 @@ void main(){ float g=atan(vX.y,vX.x), sd=vB.y*40.; if(vB.z>1.5){ float r=length(
     }
 
     /* ---------------- nút tắt tiếng, con trỏ */
-    const nutT = document.createElement('button'); nutT.type = 'button'; nutT.className = 'season-snd'; const veNut = () => { const t = tieng.on ? (VI ? 'Tắt tiếng' : 'Mute') : (VI ? 'Bật tiếng' : 'Unmute'); nutT.setAttribute('aria-label', t); nutT.title = t; nutT.innerHTML = `<svg class="i s15" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4Z"/>${tieng.on ? '<path d="M15 9.2a4 4 0 0 1 0 5.6M17.8 6.4a8 8 0 0 1 0 11.2"/>' : '<path d="m16 9.5 5 5M21 9.5l-5 5"/>'}</svg>`; }; veNut(); nutT.onclick = () => tieng.dat(!tieng.on);
+    const nutT = document.createElement('button'); nutT.type = 'button'; nutT.className = 'season-snd'; const veNut = () => { const t = tieng.on ? (vi() ? 'Tắt tiếng' : 'Mute') : (vi() ? 'Bật tiếng' : 'Unmute'); nutT.setAttribute('aria-label', t); nutT.title = t; nutT.innerHTML = `<svg class="i s15" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4Z"/>${tieng.on ? '<path d="M15 9.2a4 4 0 0 1 0 5.6M17.8 6.4a8 8 0 0 1 0 11.2"/>' : '<path d="m16 9.5 5 5M21 9.5l-5 5"/>'}</svg>`; }; veNut(); window.Lang && Lang.on(veNut); nutT.onclick = () => tieng.dat(!tieng.on);
     const dau = e => { if (!cv.isConnected || !w) return null; const r = form.getBoundingClientRect(), t = r.width / w || 1; return [(e.clientX - r.left) / t, (e.clientY - r.top) / t]; };
     const di = e => { const q = dau(e); if (!q) return; let [x, y] = q; const t = performance.now(); if (giu && giu.arm) { x = clamp(x, 4, w - 4); y = clamp(y, 4, h - 4); } else if (x < -S || x > w + S || y < -T * .5 || y > h + 60) { ptr.on = false; return; } if (ptr.on) { const d = Math.max(8, t - ptr.lt) / 1000; ptr.vx = mix(ptr.vx, clamp((x - ptr.lx) / d, -1300, 1300), .5); ptr.vy = mix(ptr.vy, clamp((y - ptr.ly) / d, -1300, 1300), .5); } ptr.on = true; ptr.x = ptr.lx = x; ptr.y = ptr.ly = y; ptr.lt = t; };
     /* giữ rồi kéo: nước tối lại, tay cầm đèn rọi, mắt cá mở ra và nhìn theo; thả tay thì cá phóng lên. Bấm nhanh vẫn chỉ nổi bong bóng */

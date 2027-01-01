@@ -1,7 +1,7 @@
 /* Thanh trên cùng chung cho mọi trang con (dự án, dự án cá nhân, Component Library, 404), cùng bố cục với trang chủ:
    menu và nút CV ở giữa, EN | VI với nút sáng tối ở góc phải. Điện thoại: nút 3 gạch và nút CV bên trái, sáng tối bên phải, EN | VI ở góc dưới.
-   - Ngôn ngữ (localStorage "lang"): mặc định EN; bấm EN/VI thì tải lại trang, trừ trang có window.LAB_LIVE (đang phát nhạc)
-     thì đổi chữ tại chỗ rồi báo bằng sự kiện "lablang".
+   - Ngôn ngữ (localStorage "lang"): mặc định EN; bấm EN/VI thì đổi chữ ngay tại chỗ, không tải lại trang (xem Lang trong js/content.js),
+     rồi báo bằng sự kiện "lablang".
    - Giao diện (localStorage "theme"): mặc định tối; đổi sáng tối bằng vòng tròn lan ra từ nút, giống trang chủ.
      Trang nhận sự kiện "labtheme" nếu cần làm gì thêm. */
 (function () {
@@ -121,7 +121,7 @@
   function needReel(cb) {
     if (window.EMRReel) return cb();
     if (!document.querySelector('link[href*="emr-wf.css"]')) { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/css/emr-wf.css?v=1799300000'; document.head.appendChild(l); }
-    var s = document.createElement('script'); s.src = '/js/emr-reel.js?v=1799900000'; s.onload = cb; document.head.appendChild(s);
+    var s = document.createElement('script'); s.src = '/js/emr-reel.js?v=1800000000'; s.onload = cb; document.head.appendChild(s);
   }
   function initMenus(pw, nav) {
     var links = {}; nav.querySelectorAll('a').forEach(function (a) { var id = a.getAttribute('href').split('#')[1]; if (id === 'work' || id === 'experiments') links[id] = a; });
@@ -183,11 +183,11 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(); });
     document.addEventListener('pointerdown', function (e) { if (!pw.contains(e.target)) closeAll(); });
     /* content.js chưa có trên các trang lab: nạp để lấy danh sách dự án */
-    function fetchSite() { var sc = document.createElement('script'); sc.src = '/js/content.js'; document.head.appendChild(sc); }
+    function fetchSite() { var sc = document.createElement('script'); sc.src = '/js/content.js?v=1800000000'; document.head.appendChild(sc); }
     if (!window.SITE) fetchSite();
-    var redo = function () { closeAll(); sub(''); Object.keys(panels).forEach(function (k) { panels[k].remove(); }); panels = {}; Object.keys(subs).forEach(function (k) { subs[k].remove(); }); subs = {}; window.SITE = null; fetchSite(); };
+    var redo = function () { closeAll(); sub(''); Object.keys(panels).forEach(function (k) { panels[k].remove(); }); panels = {}; Object.keys(subs).forEach(function (k) { subs[k].remove(); }); subs = {}; };
     redo.fold = function () { if (small()) sub(''); };
-    return redo;   // đổi ngôn ngữ: nạp lại danh sách rồi dựng lại menu khi mở
+    return redo;   // đổi ngôn ngữ: bỏ menu cũ, lần mở sau dựng lại bằng tiếng mới
   }
   function mount() {
     var bar = document.querySelector('.bar'); if (!bar) return;
@@ -221,15 +221,18 @@
     var mark = function () { lg.dataset.l = lang; lg.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b.dataset.lang === lang); }); };
     mark();
     lg.querySelectorAll('button').forEach(function (b) {
-      b.onclick = function () { var l = b.dataset.lang; if (l === lang) return; try { localStorage.setItem('lang', l); } catch (e) { } if (window.LAB_LIVE && window.LabI18n && LabI18n.set) swap(l); else location.reload(); };
+      b.onclick = function () { swap(b.dataset.lang); };
     });
     function swap(l) {
-      lang = l; LabI18n.set(l); mark(); redo();
+      if (l === lang || (l !== 'en' && l !== 'vi')) return; lang = l; try { localStorage.setItem('lang', l); } catch (e) { }
+      if (window.Lang) Lang.set(l); else { if (window.LabI18n) LabI18n.set(l); root.lang = l; }
+      mark(); redo();
       nav.querySelectorAll(':scope>a').forEach(function (a, k) { var n = nm(ITEMS[k]); a.setAttribute('aria-label', n); a.querySelector('.pl').firstChild.nodeValue = n; });
       lg.setAttribute('aria-label', T('Đổi ngôn ngữ', 'Switch language')); tb.setAttribute('aria-label', T('Đổi giao diện sáng tối', 'Switch light / dark theme'));
       cta.href = cvOf(); footCv(); cta.querySelector('.lbl').textContent = T('CV của tôi', 'My Resume'); cta.querySelector('.sr-only').textContent = T(' (PDF, mở trong tab mới)', ' (PDF, opens in a new tab)');
       window.dispatchEvent(new CustomEvent('lablang', { detail: l }));
     }
+    addEventListener('pageshow', function (e) { if (e.persisted) try { swap(localStorage.getItem('lang') || 'en'); } catch (x) { } });   // quay lại bằng nút Back sau khi đã đổi ngôn ngữ ở trang khác
     /* nút đổi giao diện */
     var tb = document.createElement('button'); tb.type = 'button'; tb.className = 'pround'; tb.id = 'themeBtn'; tb.setAttribute('aria-label', T('Đổi giao diện sáng tối', 'Switch light / dark theme'));
     tb.innerHTML = '<svg class="sun" viewBox="0 0 24 24" aria-hidden="true">' + SUN + '</svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true">' + MOON + '</svg>';

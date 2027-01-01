@@ -18,7 +18,7 @@
   const box = (l, t, wd, h) => `style="left:${l}px;top:${t}px;width:${wd}px${h ? `;height:${h}px` : ''}"`;
   const ring = (k, l, t) => `<span class="er-r" data-k="${k}" style="left:${l}%;top:${t}%"></span>`;
 
-  const html = () => { const EN = en(), X = TXT[EN ? 'en' : 'vi']; return `<div class="er svg-slot" data-er role="img" aria-label="${X.aria}"><div class="er-st" aria-hidden="true">
+  const html = () => { const X = TXT[en() ? 'en' : 'vi']; return `<div class="er svg-slot" data-er role="img" aria-label="${X.aria}"><div class="er-st" aria-hidden="true">
     <div class="er-w" data-k="c" ${box(139, 37, 744, 570)}><div data-in="patients"></div>${ring('r1', 35, 30.65)}</div>
     <div class="er-c" data-k="d1" ${box(131, 165, 760)}><div data-in="find"></div>${ring('r2', 89.2, 50)}</div>
     <div class="er-c" data-k="d2" ${box(131, 275, 760)}><div data-in="patient"></div></div>
@@ -87,8 +87,8 @@
 
   /* mỗi hình chỉ tải một lần. Mỗi lần chèn đổi id riêng, để hai bản trên cùng trang không lấy nhầm dải màu của nhau */
   const kho = {}; let so = 0;
-  const get = async k => {
-    const u = SRC + k + (en() ? '' : '-vi') + '.svg' + V;
+  const get = async (k, l = en()) => {
+    const u = SRC + k + (l ? '' : '-vi') + '.svg' + V;
     if (!kho[u]) kho[u] = fetch(u).then(r => { if (!r.ok) throw new Error(k); return r.text(); });
     try { const s = await kho[u], n = 'k' + (++so); return s.replace(/( id="|url\(#)/g, '$1' + n); } catch (e) { kho[u] = null; throw e; }
   };
@@ -96,24 +96,32 @@
   let moved = -1e9; addEventListener('scroll', () => { moved = performance.now(); }, { passive: true });
   const pause = ms => new Promise(r => setTimeout(r, ms)), calm = async () => { const t = performance.now(); while (performance.now() - moved < 140 && performance.now() - t < 3000) await pause(60); };
   function init(el) {
-    const st = el.firstElementChild, still = matchMedia('(prefers-reduced-motion: reduce)').matches; let A = null, seen = false, dead = false, asked = false, hold = false;
+    let st = el.firstElementChild, ver = 0; const still = matchMedia('(prefers-reduced-motion: reduce)').matches; let A = null, seen = false, dead = false, asked = false, hold = false;
     const fit = () => { st.style.setProperty('--k', Math.min(el.clientWidth / 1022, el.clientHeight / 644) || .5); el.classList.toggle('sm', el.clientWidth < 440); }, ro = new ResizeObserver(fit); fit(); ro.observe(el);
     const go = () => { if (!A || still) return; const t = A[0].currentTime; A.forEach(a => { a.currentTime = t; seen && !hold && !document.hidden ? a.play() : a.pause(); }); };
     const load = async () => {
-      if (asked) return; asked = true;
+      if (asked) return; asked = true; const v = ver, stop = () => dead || v !== ver;
       try {
-        const [p, r] = await Promise.all([get('patients'), get('reel')]); if (dead) return; await calm();
-        const d = document.createElement('div'); d.innerHTML = r; await pause(0); if (dead) return; el.querySelector('[data-in="patients"]').innerHTML = p; await pause(20);
-        for (const s of d.querySelectorAll('[data-p]')) { if (dead) return; el.querySelector(`[data-in="${s.dataset.p}"]`).append(s); await pause(20); }
-        if (dead) return;
+        const [p, r] = await Promise.all([get('patients'), get('reel')]); if (stop()) return; await calm(); if (stop()) return;
+        const box = A ? blank() : st, d = document.createElement('div'); d.innerHTML = r; await pause(0); if (stop()) return; box.querySelector('[data-in="patients"]').innerHTML = p; await pause(20);
+        for (const s of d.querySelectorAll('[data-p]')) { if (stop()) return; box.querySelector(`[data-in="${s.dataset.p}"]`).append(s); await pause(20); }
+        if (stop()) return;
+        const t = A ? A[0].currentTime : 0; if (A) { A.forEach(a => a.cancel()); st.replaceWith(box); st = box; fit(); }
         A = timeline(el); el.er = t => A.forEach(a => { a.pause(); a.currentTime = t * 1000; });   // xem một khung hình: el.er(13.5)
-        if (still) el.er(0); else go();
-      } catch (e) { asked = false; el.classList.add('er-off'); }      // không tải được hình thì hiện tên dự án
+        if (still) el.er(0); else { A[0].currentTime = t; go(); }
+      } catch (e) { if (v !== ver) return; asked = false; el.classList.add('er-off'); }      // không tải được hình thì hiện tên dự án
     };
+    /* đổi ngôn ngữ: phim đang chạy thì dựng bản tiếng kia ở ngoài, xong mới thay vào đúng giây đang xem; chưa chạy thì thay chữ luôn */
+    const blank = () => { const t = document.createElement('template'); t.innerHTML = html(); return document.importNode(t.content.firstChild.firstElementChild, true); };
+    el._er = () => { const was = asked; ver++; asked = false; if (!A) { const n = blank(); st.replaceWith(n); st = n; fit(); } if (was) load(); };
     const near = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { near.disconnect(); load(); } }, { rootMargin: '600px 0px' }); near.observe(el);
     const io = new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; go(); }, { threshold: .3 }); io.observe(el);
     document.addEventListener('visibilitychange', go);
     return { play(on) { hold = !on; go(); }, disconnect() { dead = true; near.disconnect(); io.disconnect(); ro.disconnect(); document.removeEventListener('visibilitychange', go); A && A.forEach(a => a.cancel()); } };
   }
-  window.EMRReel = { html, init };
+  const relang = el => { el.setAttribute('aria-label', TXT[en() ? 'en' : 'vi'].aria); if (el._er) el._er(); else { const t = document.createElement('template'); t.innerHTML = html(); el.replaceChildren(...document.importNode(t.content.firstChild, true).childNodes); } };
+  /* chạm vào nút EN | VI là tải sẵn hình của tiếng kia, bấm xong có ngay */
+  const warm = e => { if (Object.keys(kho).length && e.target.closest && e.target.closest('[data-lang]')) ['patients', 'reel'].forEach(k => get(k, !en()).catch(() => { })); };
+  ['pointerover', 'pointerdown', 'focusin'].forEach(t => document.addEventListener(t, warm, { passive: true }));
+  window.EMRReel = { html, init, relang };
 })();

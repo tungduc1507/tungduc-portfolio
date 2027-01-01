@@ -144,6 +144,7 @@
     new IntersectionObserver(e => { vis = e[0].isIntersecting; if (vis) wake(); }).observe(canvas);
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') wake(); });
     new MutationObserver(() => { theme = readTheme(); wake(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    window.Lang && Lang.on(() => { groups.forEach(([name], i) => { nodes[hubIdx[i]].label = name; }); wake(); });
     resize(); wake();
   }
 

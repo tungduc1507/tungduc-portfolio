@@ -18,13 +18,15 @@
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const isDark = () => root.classList.contains('dark');
 
-  /* ------------------------------------------------------------------ static text */
-  $('#logosLabel').textContent = S.logosLabel;
-  $('#resumeCta').href = $('#fCv').href = S.resume.href; $('#resumeLabel').textContent = $('#fCv').textContent = S.resume.label;
-  $('#fMail').href = 'mailto:' + S.email; $('#fIn').href = S.linkedin;
-  $('#creditName').textContent = S.fullName; $('#giant').textContent = S.brand;
-  $('#aboutKick').textContent = S.about.kick; $('#aboutH').textContent = S.about.h;
-  $('#aboutP').innerHTML = S.about.p.map(p => `<p>${esc(p)}</p>`).join('');
+  /* ------------------------------------------------------------------ static text
+     Lang.html, Lang.on (js/content.js): chữ dựng từ nội dung đi qua hai hàm này thì bấm EN | VI là đổi ngay tại chỗ */
+  Lang.on(() => {
+    $('#logosLabel').textContent = S.logosLabel;
+    $('#resumeCta').href = $('#fCv').href = S.resume.href; $('#resumeLabel').textContent = $('#fCv').textContent = S.resume.label;
+    $('#creditName').textContent = S.fullName; $('#aboutKick').textContent = S.about.kick; $('#aboutH').textContent = S.about.h;
+  }, true);
+  $('#fMail').href = 'mailto:' + S.email; $('#fIn').href = S.linkedin; $('#giant').textContent = S.brand;
+  Lang.html($('#aboutP'), () => S.about.p.map(p => `<p>${esc(p)}</p>`).join(''));
 
   /* ------------------------------------------------------------------ progressive blur edges */
   (function edges() {
@@ -74,17 +76,6 @@
 
   const loader = (function () {
     const root = $('#loader');
-    let skip = false;
-    try { skip = sessionStorage.getItem('langSwitch') === '1'; } catch (e) { }
-    if (skip) {
-      root && root.remove();
-      document.documentElement.style.overflow = '';
-      document.body.classList.add('loaded');
-      window.releaseLoader = () => { };
-      const fire = () => document.dispatchEvent(new Event('site:ready'));
-      document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fire, { once: true }) : setTimeout(fire, 0);
-      return;
-    }
     const kb = buildCamera($('#loaderKb')), fill = $('#loaderFill'), num = $('#loaderNum');
     // ready = DOM parsed + the headline font loaded (capped at 1.4s so a slow network can't hold the page)
     const dcl = document.readyState === 'loading' ? new Promise(r => document.addEventListener('DOMContentLoaded', r, { once: true })) : Promise.resolve();
@@ -183,14 +174,15 @@
         items: S.experiments.map((e, i) => ({ icon: /moonlight/.test(e.href) ? 'moon' : ['cpu', 'sparkles'][i % 2], t: e.t, d: e.href === '#' ? STR.mm.soon : `${e.sub} · ${e.year}`, year: e.year, href: e.href === '#' ? '#experiments' : e.href, text: e.d, left: e.sub,
           img: `assets/exp/${e.video}.webp`, vid: e.video ? `assets/exp/${e.video}-m.mp4` : '' })) }),
     };
+    const at = {};                                                // dòng đang xem trước của từng menu
+    const prev = i => `<div class="mm-thumb">${i.wf ? EMRReel.html() : i.lockBd ? `<div class="mock locked" style="background:${i.lockBd}"><div class="lk-bars"><i></i><i></i><i></i><i></i></div><div class="lk-badge">${ic('lock', 's20')}<span>Thiết kế được bảo mật</span></div></div>` : i.vid ? `<img src="${i.img}" alt="" draggable="false"><video src="${i.vid}" poster="${i.img}" muted loop playsinline autoplay preload="auto" aria-hidden="true" tabindex="-1"></video>` : `<img src="${i.img}" alt="" decoding="async" draggable="false">`}</div><p class="mm-desc">${esc(i.text)}</p><p class="mm-meta"><span>${esc(i.left)}</span><span>${esc(i.year)}</span></p>`;
+    const page = id => { const d = T[id](); return `<div class="mm-body"><div class="mm-prev">${prev(d.items[at[id] || 0])}</div><div class="mm-list"><p class="mm-label">${esc(d.label)}</p><ul>${d.items.map((i, k) => `<li><a href="${esc(i.href || d.href)}" role="menuitem" data-k="${k}"><span class="mm-ic">${ic(i.icon)}</span><span class="mm-tx"><b>${esc(i.t)}</b><small>${esc(i.d)}</small></span></a></li>`).join('')}</ul></div></div>
+        <div class="mm-foot"><span>${esc(d.foot)}</span><a href="${d.href}">${esc(d.more)} →</a></div>`; };
     const fill = id => {
-      if (filled[id]) return; filled[id] = 1; const d = T[id](), m = menus[id];
-      const prev = i => `<div class="mm-thumb">${i.wf ? EMRReel.html() : i.lockBd ? `<div class="mock locked" style="background:${i.lockBd}"><div class="lk-bars"><i></i><i></i><i></i><i></i></div><div class="lk-badge">${ic('lock', 's20')}<span>Thiết kế được bảo mật</span></div></div>` : i.vid ? `<img src="${i.img}" alt="" draggable="false"><video src="${i.vid}" poster="${i.img}" muted loop playsinline autoplay preload="auto" aria-hidden="true" tabindex="-1"></video>` : `<img src="${i.img}" alt="" decoding="async" draggable="false">`}</div><p class="mm-desc">${esc(i.text)}</p><p class="mm-meta"><span>${esc(i.left)}</span><span>${esc(i.year)}</span></p>`;
-      m.innerHTML = `<div class="mm-body"><div class="mm-prev">${prev(d.items[0])}</div><div class="mm-list"><p class="mm-label">${esc(d.label)}</p><ul>${d.items.map((i, k) => `<li><a href="${esc(i.href || d.href)}" role="menuitem" data-k="${k}"><span class="mm-ic">${ic(i.icon)}</span><span class="mm-tx"><b>${esc(i.t)}</b><small>${esc(i.d)}</small></span></a></li>`).join('')}</ul></div></div>
-        <div class="mm-foot"><span>${esc(d.foot)}</span><a href="${d.href}">${esc(d.more)} →</a></div>`;
+      if (filled[id]) return; filled[id] = 1; const m = menus[id]; Lang.html(m, () => page(id));
       const pv = $('.mm-prev', m), reelOn = () => { const e = $('[data-er]', pv); menuReel && menuReel.disconnect(); menuReel = e && EMRReel.init(e); }; reelOn();
       $$('.mm-list a', m).forEach(a => {
-        a.addEventListener('mouseenter', () => { pv.innerHTML = prev(d.items[+a.dataset.k]); reelOn(); $$('.mm-list a', m).forEach(x => x.classList.toggle('on', x === a)); });
+        a.addEventListener('mouseenter', () => { pv.innerHTML = prev(T[id]().items[at[id] = +a.dataset.k]); reelOn(); $$('.mm-list a', m).forEach(x => x.classList.toggle('on', x === a)); });
       });
       $('.mm-foot a', m).addEventListener('click', () => closeAll());
     };
@@ -200,7 +192,7 @@
       const k = b.dataset.menu, on = k === id;
       if (on && !subs[k]) {
         const el = subs[k] = document.createElement('div'); el.className = 'nav-sub'; el.id = k + 'Sub'; b.setAttribute('aria-controls', el.id);
-        el.innerHTML = `<ul>${T[k]().items.map(i => `<li><a href="${esc(i.href)}"><span class="mm-ic">${ic(i.icon)}</span><span class="mm-tx"><b>${esc(i.t)}</b><small>${esc(i.d)}</small></span></a></li>`).join('')}</ul>`;
+        Lang.html(el, () => `<ul>${T[k]().items.map(i => `<li><a href="${esc(i.href)}"><span class="mm-ic">${ic(i.icon)}</span><span class="mm-tx"><b>${esc(i.t)}</b><small>${esc(i.d)}</small></span></a></li>`).join('')}</ul>`);
         b.after(el); el.offsetHeight;                              // chốt chiều cao 0 trước khi xổ
       }
       subs[k] && subs[k].classList.toggle('open', on); b.classList.toggle('sub-open', on); b.setAttribute('aria-expanded', String(on));
@@ -261,8 +253,7 @@
   (function hero() {
     // title rotation (per-letter vapor)
     const h1 = $('#heroTitle');
-    const all = S.titles.map(t => t.join(' ')).join(', ');
-    h1.innerHTML = `<span class="sr-only">${esc(all)}</span><span class="stack" aria-hidden="true">${S.titles.map(t => `<span class="slot ghost">${t.map(l => `<span class="line">${esc(l)}</span>`).join('')}</span>`).join('')}<span class="slot" id="titleSlot"></span></span>`;
+    Lang.html(h1, () => `<span class="sr-only">${esc(S.titles.map(t => t.join(' ')).join(', '))}</span><span class="stack" aria-hidden="true">${S.titles.map(t => `<span class="slot ghost">${t.map(l => `<span class="line">${esc(l)}</span>`).join('')}</span>`).join('')}<span class="slot" id="titleSlot"></span></span>`);
     const slot = $('#titleSlot');
     function build(parts, cls) {
       slot.innerHTML = ''; let i = 0;
@@ -279,20 +270,21 @@
       });
       return i;
     }
-    let idx = 0, timer, pointing = false, settling = true;
+    let idx = 0, timer, pointing = false, settling = true, mode = null;      // mode: chữ đang hiện dần hay tan dần, từ lúc nào, mỗi chữ cách nhau bao nhiêu
     const G = 'ABCDEFGHJKLMNPQRSTUVWXYZ0123456789#%&@$?/';
     const rescramble = () => { if (reduce || settling) return; $$('.ch', slot).forEach((c, k) => { const t = c.dataset.t || (c.dataset.t = c.textContent); if (t.trim() === '') return; c.textContent = G[Math.floor(Math.random() * G.length)]; setTimeout(() => { c.textContent = t; }, 140 + k * 22 + Math.random() * 140); }); };
     h1.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { pointing = true; rescramble(); } }); h1.addEventListener('pointerleave', () => pointing = false);
     const cycle = async () => {
       if (document.hidden) { timer = setTimeout(cycle, 600); return; }
-      const n = build(S.titles[idx], 'vapor-in');
+      const n = build(S.titles[idx], 'vapor-in'); mode = ['vapor-in', performance.now(), 26];
       settling = true; await sleep(n * 26 + 750); settling = false; await sleep(2600); while (pointing) await sleep(120); settling = true;
-      const m = $$('.ch', slot); m.forEach((c, k) => { c.classList.remove('vapor-in'); c.classList.add('vapor-out'); c.style.animationDelay = (k * 18) + 'ms'; });
+      const m = $$('.ch', slot); m.forEach((c, k) => { c.classList.remove('vapor-in'); c.classList.add('vapor-out'); c.style.animationDelay = (k * 18) + 'ms'; }); mode = ['vapor-out', performance.now(), 18];
       await sleep(m.length * 18 + 620);
       idx = (idx + 1) % S.titles.length; cycle();
     };
-    slot.innerHTML = S.titles[0].map(l => `<span class="line" style="opacity:0">${esc(l)}</span>`).join('');
-    document.addEventListener('site:ready', () => { reduce ? (slot.innerHTML = S.titles[0].map(l => `<span class="line">${esc(l)}</span>`).join('')) : setTimeout(cycle, 150); }, { once: true });
+    let shown = false; const plain = () => { slot.innerHTML = S.titles[0].map(l => `<span class="line"${shown ? '' : ' style="opacity:0"'}>${esc(l)}</span>`).join(''); }; plain();
+    document.addEventListener('site:ready', () => { reduce ? (shown = true, plain()) : setTimeout(cycle, 150); }, { once: true });
+    Lang.on(() => { if (!mode) return plain(); const [cls, t, gap] = mode; build(S.titles[idx], cls); $$('.ch', slot).forEach((c, k) => { c.style.animationDelay = (k * gap - (performance.now() - t)) + 'ms'; }); });      // đổi ngôn ngữ: chữ mới nối đúng nhịp đang chạy
 
     // hold-to-continue button
     const btn = $('#holdBtn'), liq = $('#holdLiquid');
@@ -317,7 +309,7 @@
 
     // accordion
     const ul = $('#heroList');
-    ul.innerHTML = S.intro.map((it, i) => `<li class="${i === 1 ? 'open' : ''}"><button type="button" aria-expanded="${i === 1}">${esc(it.q)}</button><div class="acc"><p><span>${esc(it.a)}</span></p></div></li>`).join('');
+    Lang.html(ul, () => S.intro.map((it, i) => `<li class="${i === 1 ? 'open' : ''}"><button type="button" aria-expanded="${i === 1}">${esc(it.q)}</button><div class="acc"><p><span>${esc(it.a)}</span></p></div></li>`).join(''));
     // rê chuột, bấm hoặc Tab tới mục nào thì mục đó mở; rời chuột ra vẫn giữ, nên luôn có đúng một mục mở
     const items = $$('li', ul), open = li => items.forEach(x => { x.classList.toggle('open', x === li); x.firstElementChild.setAttribute('aria-expanded', x === li); });
     items.forEach(li => { li.addEventListener('mouseenter', () => open(li)); ['focus', 'click'].forEach(e => li.firstElementChild.addEventListener(e, () => open(li))); });
@@ -399,7 +391,7 @@
   /* ------------------------------------------------------------------ showcase statement + wall */
   (function showcase() {
     const h = $('#showcaseLine');
-    h.innerHTML = `<span class="sr-only">${esc(S.showcaseLine)}</span><span aria-hidden="true">` + S.showcaseLine.split(' ').map((w, i) => `<span class="w" style="--i:${i}">${esc(w)}</span> `).join('') + '</span>';
+    Lang.html(h, () => `<span class="sr-only">${esc(S.showcaseLine)}</span><span aria-hidden="true">` + S.showcaseLine.split(' ').map((w, i) => `<span class="w" style="--i:${i}">${esc(w)}</span> `).join('') + '</span>');
     new IntersectionObserver((es, ob) => { if (es[0].isIntersecting) { h.classList.add('shown'); ob.disconnect(); } }, { threshold: .3 }).observe(h);
     const wall = $('#wall'); buildWall(wall);
     // cả phần này gói trong 1 màn hình: tiêu đề đứng yên, thẻ trôi trong khung theo nhịp cuộn trang, hết thẻ mới nhả ra
@@ -421,7 +413,7 @@
       pin.style.height = flow ? '' : stick.offsetHeight + run + 'px'; slide();
     };
     measure();      // đo ngay để chiều cao trang đúng trước khi khôi phục vị trí cuộn hay nhảy tới một mục
-    const ro = new ResizeObserver(measure); ro.observe(wall); ro.observe(stick); ro.observe(h);
+    const ro = new ResizeObserver(measure); ro.observe(wall); ro.observe(stick); ro.observe(h); Lang.fit(measure);
     addEventListener('scroll', slide, { passive: true });
   })();
 
@@ -571,7 +563,7 @@
     $('#workCount').textContent = `Hiển thị ${list.length} trong ${S.projects.length} dự án`;
     if (animate) { wrapper.style.opacity = 0; await sleep(220); if (tok !== renderToken) return; }
     stopReels(wrapper);
-    wrapper.innerHTML = state.layout === 'showcase' ? renderShowcase(list) : state.layout === 'grid' ? renderGrid(list) : renderDeck(list);
+    const draw = { showcase: renderShowcase, grid: renderGrid, deck: renderDeck }[state.layout]; Lang.html(wrapper, () => draw(list));
     bindReveal(wrapper); initReels(wrapper);
     if (state.layout === 'deck') initDeck(list.length);
     if (state.layout === 'grid') initTilt();
@@ -581,18 +573,15 @@
   }
 
   const filterSeg = $('#filterSeg'), layoutSeg = $('#layoutSeg');
-  const layouts = [
+  const layouts = () => [
     ['showcase', LANG === 'en' ? 'Showcase' : 'Trình bày', 'rows'],
     ['grid', LANG === 'en' ? 'Grid' : 'Lưới', 'grid'],
     ['deck', LANG === 'en' ? 'Deck' : 'Bộ thẻ', 'layers'],
   ];
   const count = id => id === 'all' ? S.projects.length : S.projects.filter(p => p.cats.includes(id)).length;
-  filterSeg.insertAdjacentHTML('beforeend', S.categories.map(c => {
-    const n = count(c.id);
-    const aria = LANG === 'en' ? `${c.label}, ${n} ${n === 1 ? 'project' : 'projects'}` : `${c.label}, ${n} dự án`;
-    return `<button type="button" role="radio" data-cat="${c.id}" aria-label="${aria}" aria-checked="false">${ic(c.icon)}<span class="lbl">${c.label}</span><span class="cnt">${n}</span></button>`;
-  }).join(''));
-  layoutSeg.insertAdjacentHTML('beforeend', layouts.map(([id, l, icn]) => `<button type="button" role="radio" data-layout="${id}" aria-label="${l}">${ic(icn)}<span class="lbl">${l}</span></button>`).join(''));
+  const catAria = (c, n = count(c.id)) => LANG === 'en' ? `${c.label}, ${n} ${n === 1 ? 'project' : 'projects'}` : `${c.label}, ${n} dự án`;
+  filterSeg.insertAdjacentHTML('beforeend', S.categories.map(c => `<button type="button" role="radio" data-cat="${c.id}" aria-label="${catAria(c)}" aria-checked="false">${ic(c.icon)}<span class="lbl">${c.label}</span><span class="cnt">${count(c.id)}</span></button>`).join(''));
+  layoutSeg.insertAdjacentHTML('beforeend', layouts().map(([id, l, icn]) => `<button type="button" role="radio" data-layout="${id}" aria-label="${l}">${ic(icn)}<span class="lbl">${l}</span></button>`).join(''));
   function placeThumbs() {
     [[filterSeg, '[data-cat]', state.cat, 'cat'], [layoutSeg, '[data-layout]', state.layout, 'layout']].forEach(([seg, sel, val, key]) => {
       const th = $('.thumb', seg);
@@ -603,6 +592,11 @@
   function setLayout(l, silent) { state.layout = l; placeThumbs(); renderWork(!silent); }
   filterSeg.addEventListener('click', e => { const b = e.target.closest('[data-cat]'); if (b && b.dataset.cat !== state.cat) setCat(b.dataset.cat); });
   layoutSeg.addEventListener('click', e => { const b = e.target.closest('[data-layout]'); if (b && b.dataset.layout !== state.layout) setLayout(b.dataset.layout); });
+  Lang.on(() => {
+    const say = (b, text, aria) => { $('.lbl', b).textContent = text; b.setAttribute('aria-label', aria); };
+    S.categories.forEach(c => say($(`[data-cat="${c.id}"]`, filterSeg), c.label, catAria(c))); layouts().forEach(([id, l]) => say($(`[data-layout="${id}"]`, layoutSeg), l, l));
+  });
+  Lang.fit(() => { const t = [filterSeg, layoutSeg].map(s => $('.thumb', s)); t.forEach(n => { n.style.transition = 'none'; }); placeThumbs(); requestAnimationFrame(() => t.forEach(n => { n.style.transition = ''; })); });
   new ResizeObserver(placeThumbs).observe(filterSeg); document.fonts && document.fonts.ready.then(placeThumbs);
 
   // sticky toolbar in grid/deck mode
@@ -634,7 +628,7 @@
     const orb = '<div class="exp-media"><div class="ex-orb"><canvas data-orb></canvas></div></div>';   // thẻ chưa có video thì hiện quả cầu chấm
     // ba clip này rộng hết màn hình: điện thoại cũng dùng bản 1280, bản 720 bị vỡ nét
     const clip = e => e.video ? `<div class="exp-media"><img class="inline-poster" loading="lazy" src="assets/exp/${e.video}.webp" alt="" decoding="async" draggable="false"><video class="inline-video" muted loop playsinline preload="none" data-src="assets/exp/${e.video}${SAVE ? '-m.mp4' : '.mp4'}" aria-label="${esc(e.t)}"></video></div>` : orb;
-    $('#expGrid').innerHTML = S.experiments.map(e => `<li>${clip(e)}<div class="exp-info"><h3>${esc(e.t)}</h3><p>${esc(e.d)}</p><a class="btn-soft" href="${e.href}" target="_blank" rel="noopener noreferrer">Xem thử<span class="sr-only"> (mở ${esc(e.t)} trong tab mới)</span></a></div></li>`).join('');
+    Lang.html($('#expGrid'), () => S.experiments.map(e => `<li>${clip(e)}<div class="exp-info"><h3>${esc(e.t)}</h3><p>${esc(e.d)}</p><a class="btn-soft" href="${e.href}" target="_blank" rel="noopener noreferrer">Xem thử<span class="sr-only"> (mở ${esc(e.t)} trong tab mới)</span></a></div></li>`).join(''));
     const o = $('[data-orb]'); o && FX.sphere(o, { n: 300, dot: 1.4, speed: .35, tilt: .2, alpha: .9 });
     initReels($('#expGrid'));
   })();
@@ -660,7 +654,7 @@
     };
     $('#photos').innerHTML = `<div class="col">${photo(0)}<div class="sq"></div></div>${photo(1)}<div class="col"><div class="sq"></div>${photo(2)}</div>`;
     document.querySelectorAll('#photos .photo').forEach(el => { const im = el.querySelector('img'); const go = () => fit(el); im.complete ? go() : im.addEventListener('load', go); new ResizeObserver(go).observe(el); });
-    $('#journeyList').innerHTML = S.journey.map(r => `<li class="j-row reveal"><span class="role">${esc(r[0])}</span><span class="when" style="grid-column:2;grid-row:1" data-when>${esc(r[3])}</span><span class="co">${esc(r[1])}</span><span class="loc">${esc(r[2])}</span><span class="when d">${esc(r[3])}</span></li>`).join('');
+    Lang.html($('#journeyList'), () => S.journey.map(r => `<li class="j-row reveal"><span class="role">${esc(r[0])}</span><span class="when" style="grid-column:2;grid-row:1" data-when>${esc(r[3])}</span><span class="co">${esc(r[1])}</span><span class="loc">${esc(r[2])}</span><span class="when d">${esc(r[3])}</span></li>`).join(''));
     // tidy mobile/desktop duplicates of year column
     const st = document.createElement('style'); st.textContent = `.j-row .when.d{display:none}.j-row .co,.j-row .loc{grid-column:1}@media(min-width:1024px){.j-row [data-when]{display:none}.j-row .when.d{display:block;grid-column:auto;text-align:right}.j-row .co,.j-row .loc{grid-column:auto}}`; document.head.append(st);
     bindReveal($('#journeyList'));
@@ -686,7 +680,7 @@
     new IntersectionObserver((es, ob) => { if (es[0].isIntersecting) { q.classList.add('go'); ob.disconnect(); } }, { threshold: .1 }).observe(q);
 
     // Scramble Link: footer labels scramble into place when pointed at or focused
-    $$('.foot-cols a').forEach(FX.scrambleLink);
+    $$('.foot-cols a').forEach(FX.scrambleLink); Lang.on(() => $$('.foot-cols a').forEach(a => { delete a.dataset.label; }));
 
     // giant brand word: full-bleed horizontal span cropped cleanly at the bottom edge
     const gi = $('#giant'); const fitG = () => { gi.style.fontSize = ''; gi.style.display = 'inline-block'; const base = parseFloat(getComputedStyle(gi).fontSize), w = gi.scrollWidth; gi.style.display = ''; if (w > 0) gi.style.fontSize = Math.min(base * innerWidth * .98 / w, innerWidth * .72) + 'px'; };
@@ -714,7 +708,7 @@
     const alertRow = (title, text) => each(() => { const r = document.createElement('div'); r.className = 'row bot'; r.innerHTML = '<span class="orb" aria-hidden="true"></span><div class="alert" role="status"><b></b><span></span></div>'; $('b', r).textContent = title; $('span:last-child', r).textContent = text; return r; });
     // Message Scroller: follow the live edge while the reader is near it, let go when they scroll away, offer a pill to come back
     views.forEach(v => {
-      const jump = document.createElement('button'), end = how => v.log.scrollTo({ top: v.log.scrollHeight, behavior: reduce ? 'instant' : how || 'smooth' }); jump.type = 'button'; jump.className = 'jump'; jump.innerHTML = '<span class="orb live" aria-hidden="true"></span><span></span>'; jump.lastChild.textContent = C.jump; v.root.append(jump);
+      const jump = document.createElement('button'), end = how => v.log.scrollTo({ top: v.log.scrollHeight, behavior: reduce ? 'instant' : how || 'smooth' }); jump.type = 'button'; jump.className = 'jump'; jump.innerHTML = '<span class="orb live" aria-hidden="true"></span><span></span>'; Lang.on(() => { jump.lastChild.textContent = C.jump; }, true); v.root.append(jump);
       let following = true, last = 0; v.follow = () => { if (!v.on()) return; if (following) end(); else jump.classList.add('show'); };
       v.toEnd = how => { following = true; jump.classList.remove('show'); end(how); };
       v.log.addEventListener('scroll', () => { const t = v.log.scrollTop; if (v.log.scrollHeight - t - v.log.clientHeight < 56) following = true; else if (t < last - 1) following = false; last = t; if (following) jump.classList.remove('show'); }, { passive: true });
@@ -725,7 +719,7 @@
     // Agent Activity: the steps behind an answer, led by an orb that moves while the work is in flight
     const activity = () => { const rows = each(() => { const r = document.createElement('div'); r.className = 'row bot'; r.innerHTML = '<span class="orb live" aria-hidden="true"></span><div class="activity" role="status"><p></p><ul></ul></div>'; $('p', r).textContent = C.working + '…'; return r; });
       const end = () => rows.forEach(r => r.remove()); return { step: t => { rows.forEach(r => { const li = document.createElement('li'); li.textContent = t; $('ul', r).append(li); }); follow(); }, end, drop: end }; };
-    const setBusy = on => { busy = on; views.forEach(v => { v.form.classList.toggle('busy', on); const b = $('.round-btn.solid', v.form); v.label = v.label || b.getAttribute('aria-label'); b.setAttribute('aria-label', on ? C.stop : v.label); b.innerHTML = on ? '<svg class="i s14" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5" fill="currentColor" stroke="none"/></svg>' : '<svg class="i s14"><use href="#i-arrow-up"/></svg>'; }); };
+    const setBusy = on => { busy = on; views.forEach(v => { v.form.classList.toggle('busy', on); const b = $('.round-btn.solid', v.form); b.setAttribute('aria-label', on ? C.stop : tr('Gửi')); b.innerHTML = on ? '<svg class="i s14" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5" fill="currentColor" stroke="none"/></svg>' : '<svg class="i s14"><use href="#i-arrow-up"/></svg>'; }); };
     const answer = q => {
       q = q.toLowerCase(); const R = STR.re;
       const hit = S.projects.find(p => q.includes(p.short.toLowerCase().split(' ')[0]));
@@ -780,8 +774,9 @@
       } catch (e) { act.drop(); alertRow(C.alertTitle, C.error); }
       finally { setBusy(false); if (panel.classList.contains('open')) input.focus({ preventScroll: true }); }
     };
-    let hello = false; const open = on => { panel.classList.toggle('open', on); fab.setAttribute('aria-expanded', on); $('use', fab).setAttribute('href', on ? '#i-x' : '#i-message'); askBox.firstElementChild.setAttribute('aria-live', on ? 'off' : 'polite'); if (on && !hello) { hello = true; log.prepend(row('bot', C.greeting)); if (log.children.length < 2) log.append(chips); } if (on) views[0].toEnd('instant'); if (on) setTimeout(() => input.focus({ preventScroll: true }), 300); };
-    chips.innerHTML = S.chat.chips.map(c => `<li><button type="button">${esc(c)}</button></li>`).join('');
+    Lang.on(() => { if (busy) views.forEach(v => $('.round-btn.solid', v.form).setAttribute('aria-label', C.stop)); });
+    let hello = null; const open = on => { panel.classList.toggle('open', on); fab.setAttribute('aria-expanded', on); $('use', fab).setAttribute('href', on ? '#i-x' : '#i-message'); askBox.firstElementChild.setAttribute('aria-live', on ? 'off' : 'polite'); if (on && !hello) { log.prepend(hello = row('bot', '')); Lang.on(() => { $('.msg', hello).textContent = C.greeting; }, true); if (log.children.length < 2) log.append(chips); } if (on) views[0].toEnd('instant'); if (on) setTimeout(() => input.focus({ preventScroll: true }), 300); };
+    Lang.html(chips, () => C.chips.map(c => `<li><button type="button">${esc(c)}</button></li>`).join(''));
     chips.addEventListener('click', e => { const b = e.target.closest('button'); b && ask(b.textContent); });
     fab.onclick = () => open(!panel.classList.contains('open')); $('#chatClose').onclick = () => open(false);
     input.maxLength = MAX; input.addEventListener('input', () => sendBtn.classList.toggle('ready', !!input.value.trim()));
@@ -809,13 +804,13 @@
     ai.addEventListener('focus', () => { if (askBox.hidden && views[1].log.children.length) unfold(true); });
     af.onsubmit = e => { e.preventDefault(); if (busy) return halt(); const v = ai.value; ai.value = ''; send.classList.remove('ready'); if (v.trim()) touch ? ai.blur() : ai.focus({ preventScroll: true }); ask(v, true); };   // điện thoại: hạ bàn phím để thấy câu trả lời
     // nút cộng ở khung chính: danh sách câu hỏi gợi ý, cùng kiểu với danh sách đổi cảnh ngay cạnh
-    const more = $('[data-chip]', af), menu = document.createElement('div'); menu.className = 'season-menu'; menu.setAttribute('role', 'menu'); menu.setAttribute('aria-label', more.getAttribute('aria-label')); more.setAttribute('aria-haspopup', 'menu'); menu.innerHTML = C.chips.map(c => `<button type="button" role="menuitem">${esc(c)}</button>`).join(''); $('.chat-tools', af).append(menu);
+    const more = $('[data-chip]', af), menu = document.createElement('div'); menu.className = 'season-menu'; menu.setAttribute('role', 'menu'); Lang.on(() => menu.setAttribute('aria-label', more.getAttribute('aria-label')), true); more.setAttribute('aria-haspopup', 'menu'); Lang.html(menu, () => C.chips.map(c => `<button type="button" role="menuitem">${esc(c)}</button>`).join('')); $('.chat-tools', af).append(menu);
     const shown = () => menu.classList.contains('open'), list = (on, focus) => { if (on) { const r = more.getBoundingClientRect(), h = menu.offsetHeight + 24; menu.classList.toggle('up', innerHeight - r.bottom < h && r.top > innerHeight - r.bottom); } menu.classList.toggle('open', on); menu.inert = !on; more.setAttribute('aria-expanded', on); if (focus) (on ? menu.firstChild : more).focus({ preventScroll: true }); }; list(false);
     more.onclick = e => list(!shown(), !e.detail); menu.addEventListener('click', e => { const b = e.target.closest('button'); if (!b || busy) return; list(false); ai.value = b.textContent; af.requestSubmit(); });
     menu.addEventListener('keydown', e => { const it = [...menu.children], i = it.indexOf(document.activeElement), to = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: -1 }[e.key]; if (to != null) { e.preventDefault(); it.at(to % it.length).focus(); } if (e.key === 'Tab') list(false); });
     addEventListener('keydown', e => { if (e.key === 'Escape' && shown()) { e.stopPropagation(); list(false, true); } }, true); document.addEventListener('pointerdown', e => { if (shown() && !menu.contains(e.target) && !more.contains(e.target)) list(false); });
     document.addEventListener('keydown', e => e.key === 'Escape' && panel.classList.contains('open') && open(false));
-    document.addEventListener('click', e => { if (panel.classList.contains('open') && !panel.contains(e.target) && !fab.contains(e.target)) open(false); });
+    document.addEventListener('click', e => { if (panel.classList.contains('open') && !panel.contains(e.target) && !fab.contains(e.target) && !e.target.closest('[data-lang]')) open(false); });
   })();
 
   /* ------------------------------------------------------------------ language switch (VI / EN) */
@@ -823,19 +818,7 @@
     const box = $('#langToggle'), th = $('.thumb', box), btns = $$('[data-lang]', box);
     const place = () => btns.forEach(b => { const on = b.dataset.lang === LANG; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); if (on) th.style.transform = `translateX(${b.offsetLeft - 4}px)`; });
     place(); document.fonts && document.fonts.ready.then(place);
-    btns.forEach(b => b.addEventListener('click', () => {
-      if (b.dataset.lang === LANG) return;
-      try { localStorage.setItem('lang', b.dataset.lang); sessionStorage.setItem('langSwitch', '1'); sessionStorage.setItem('langScroll', String(scrollY)); } catch (e) { }
-      th.style.transform = `translateX(${b.offsetLeft - 4}px)`;
-      document.body.style.transition = 'opacity .25s'; document.body.style.opacity = 0;
-      setTimeout(() => location.reload(), 260);
-    }));
-    if (sessionStorage.getItem('langSwitch')) {
-      const y = +sessionStorage.getItem('langScroll') || 0;
-      history.scrollRestoration = 'manual';
-      const go = () => scrollTo({ top: y, behavior: 'instant' });
-      document.addEventListener('site:ready', () => { go(); setTimeout(go, 150); setTimeout(go, 600); sessionStorage.clear(); }, { once: true });
-    }
+    Lang.fit(place); btns.forEach(b => b.addEventListener('click', () => Lang.set(b.dataset.lang)));
   })();
 
 

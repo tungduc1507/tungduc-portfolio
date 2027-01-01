@@ -204,13 +204,78 @@
   try { const s = localStorage.getItem("lang"); if (s === "en" || s === "vi") lang = s; } catch (e) { }
   const pick = v => {
     if (Array.isArray(v)) return v.map(pick);
-    if (v && typeof v === "object") { if (v.__l) return v[lang]; const o = {}; for (const k in v) o[k] = pick(v[k]); return o; }
+    if (v && typeof v === "object") { if (v.__l) return pick(v[lang]); const o = {}; for (const k in v) o[k] = pick(v[k]); return o; }
     return v;
   };
+  // tiêu đề và mô tả tiếng Anh nằm sẵn trong HTML (cho Google và ứng dụng chat); xem bản tiếng Việt thì lấy từ data-vi
+  const head = () => document.querySelectorAll('title[data-vi], meta[data-vi]').forEach(e => { const t = e.tagName === 'TITLE'; if (e.dataset.en == null) e.dataset.en = t ? document.title : e.content; const v = e.dataset[lang]; t ? document.title = v : e.content = v; });
   window.LANG = lang;
-  window.STR = STR[lang];
+  window.STR = { ...STR[lang] };
   window.SITE = pick(DATA);
   document.documentElement.lang = lang;
-  // tiêu đề và mô tả tiếng Anh nằm sẵn trong HTML (cho Google và ứng dụng chat); xem bản tiếng Việt thì lấy từ data-vi
-  if (lang === 'vi') document.querySelectorAll('title[data-vi], meta[data-vi]').forEach(e => { if (e.tagName === 'TITLE') document.title = e.dataset.vi; else e.content = e.dataset.vi; });
+  head();
+
+  /* ------------------------------------------------------------------ đổi ngôn ngữ ngay trên trang, không tải lại
+     - Lang.html(ô, () => html): dựng ô từ nội dung ở trên. Lúc đổi, khuôn được dựng bằng cả hai thứ tiếng rồi chỉ sửa đúng những chữ khác nhau,
+       nên video đang chạy, mục đang mở và hoạt ảnh đều giữ nguyên.
+     - Lang.on(f): chữ ghi riêng từng chỗ thì viết lại trong f; f chạy ngay một lần nếu thêm true.
+     - Lang.fit(f): việc phải đo kích thước (chỗ nút trượt, chiều cao khung ghim) thì để ở đây, chạy sau khi mọi chữ đã đổi.
+     - Lang.use(dữ liệu): chọn tiếng cho tệp nội dung khác (js/cases.js).
+     - Lang.set('vi' | 'en'): đổi. Chữ giao diện viết cứng trong HTML do js/i18n.js, labs/lab-i18n.js hoặc labs/ds-i18n.js đổi. */
+  const tree = h => { const t = document.createElement('template'); t.innerHTML = h; return t.content; };
+  let fresh = [], later = 0; const boxes = new Map(), calls = [], fits = [], files = [[window.SITE, DATA]];
+  // chép chữ của tiếng kia vào đúng đối tượng cũ, nên chỗ nào đang giữ SITE, CASES cũng thấy chữ mới
+  const sync = (a, b) => { if (Array.isArray(b)) a.length = b.length; for (const k in a) if (!(k in b)) delete a[k]; for (const k in b) { const x = a[k], y = b[k]; x && y && typeof x === 'object' && typeof y === 'object' ? sync(x, y) : a[k] = y; } };
+  const patch = (el, a, b) => {      // a, b: khuôn ở tiếng cũ và tiếng mới; el: phần đang hiện trên trang
+    if (a.isEqualNode(b)) return;
+    if (a.nodeType === 3) { el.data = b.data; return; }
+    if (a.nodeType === 1) {
+      if (a.hasAttribute('data-er')) { window.EMRReel && EMRReel.relang(el); return; }
+      for (const { name } of [...a.attributes, ...b.attributes]) { const v = b.getAttribute(name); if (a.getAttribute(name) !== v) v === null ? el.removeAttribute(name) : el.setAttribute(name, v); }
+    }
+    const A = [...a.childNodes], B = [...b.childNodes], E = [...el.childNodes];
+    if (A.length === B.length && A.every((n, i) => n.isEqualNode(B[i]))) return;
+    if (A.length === B.length && E.length === A.length && A.every((n, i) => n.nodeName === B[i].nodeName && n.nodeName === E[i].nodeName)) return A.forEach((n, i) => patch(E[i], n, B[i]));
+    el.replaceChildren(...document.importNode(b, true).childNodes); fresh.push(el);      // số từ khác nhau (chữ tách từng từ): thay cả cụm
+  };
+  const run = f => { try { f(lang); } catch (e) { setTimeout(() => { throw e; }); } };      // một chỗ lỗi thì các chỗ khác vẫn đổi
+  // chữ hai thứ tiếng dài ngắn khác nhau: giữ đúng chỗ đang đọc ở yên trên màn hình
+  const keep = f => {
+    const h = document.documentElement, spots = [];
+    if (scrollY > 4) for (const k of [.4, .3, .5, .2, .6]) {
+      const all = document.elementsFromPoint(innerWidth / 2, innerHeight * k).map(n => { for (let p = n; p && p !== document.body && p !== h; p = p.parentElement) { const s = getComputedStyle(p).position; if (s === 'fixed') return null; if (s === 'sticky') n = p.parentElement; } return n; }).filter(n => n && n !== document.body && n !== h);
+      const n = all.find(n => n.offsetHeight < innerHeight) || all[0]; for (let p = n; p && p !== document.body; p = p.parentElement) spots.push([p, p.getBoundingClientRect().top]); if (n && n.offsetHeight < innerHeight) break;
+    }
+    h.style.overflowAnchor = 'none'; f();
+    const s = spots.find(([n]) => n.isConnected), d = s ? s[0].getBoundingClientRect().top - s[1] : 0; if (Math.abs(d) > .5) scrollTo({ top: scrollY + d, behavior: 'instant' });
+    requestAnimationFrame(() => requestAnimationFrame(() => { h.style.overflowAnchor = ''; }));
+  };
+  window.Lang = {
+    html(el, f) { el.innerHTML = f(); boxes.set(el, f); },
+    box(el, f) { boxes.set(el, f); },      // ô đã dựng rồi, chỉ ghi nhớ khuôn
+    on(f, now) { calls.push(f); if (now) f(lang); },
+    fit(f) { fits.push(f); },
+    // thẻ <html lang> đổi là trình duyệt tính lại chữ của cả trang, chiếm gần hết thời gian đổi trên điện thoại; mắt không thấy gì nên để lúc máy rảnh ngay sau đó
+    mark() { clearTimeout(later); later = setTimeout(() => { const f = () => { if (document.documentElement.lang !== lang) document.documentElement.lang = lang; }; window.requestIdleCallback ? requestIdleCallback(f, { timeout: 1200 }) : f(); }, 250); },
+    use(data) { const o = pick(data); files.push([o, data]); return o; },
+    set(l) {
+      if (l === lang || (l !== 'en' && l !== 'vi')) return;
+      const words = window.LabI18n || window.UiI18n;
+      keep(() => {
+        const old = [...boxes].map(([el, f]) => [el, f, tree(f())]);
+        if (l === 'vi' && words) words.set(l);      // trả chữ gốc tiếng Việt trước, rồi mới thay chữ nội dung
+        lang = window.LANG = l; try { localStorage.setItem('lang', l); } catch (e) { }
+        files.forEach(([o, data]) => sync(o, pick(data))); Object.assign(window.STR, STR[l]); head();
+        old.forEach(([el, f, a]) => patch(el, a, tree(f())));
+        if (l === 'en' && words) words.set(l);
+        calls.forEach(run);
+        // cụm chữ vừa thay thì hiện luôn, không chạy lại hiệu ứng xuất hiện
+        if (fresh.length && document.getAnimations) document.getAnimations().forEach(x => { const t = x.effect && x.effect.target; if (t && fresh.some(n => n !== t && n.contains(t)) && x.effect.getComputedTiming().endTime !== Infinity) x.finish(); }); fresh = [];
+        fits.forEach(run);
+      });
+      Lang.mark();
+    },
+  };
+  // quay lại trang bằng nút Back mà trước đó đã đổi ngôn ngữ ở trang khác
+  addEventListener('pageshow', e => { if (e.persisted) try { Lang.set(localStorage.getItem('lang') || 'en'); } catch (x) { } });
 })();

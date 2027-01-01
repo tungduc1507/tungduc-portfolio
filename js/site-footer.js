@@ -1,6 +1,6 @@
 /* Footer for sub-pages (project / labs): same footer as the home page, self-contained. */
 (function () {
-  const S = window.SITE || {}, en = window.LANG === 'en', T = (vi, e) => (en ? e : vi);
+  const S = window.SITE || {}, en = () => window.LANG === 'en', T = (vi, e) => (en() ? e : vi);
   const root = '/';
   const css = `
 .sf{position:relative;z-index:1;background:var(--bg);overflow:clip;padding:40px 24px 0;margin-top:0;color:var(--fg)}@media(min-width:768px){.sf{padding:0 40px}}
@@ -23,7 +23,7 @@
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const q = S.quote || {};
   const f = document.createElement('footer'); f.className = 'sf';
-  f.innerHTML = `<div class="sf-in">
+  const page = () => `<div class="sf-in">
     ${q.text ? (() => { const qt = q.text.trim(), i = qt.search(/[.!?]\s/), a = i < 0 ? qt : qt.slice(0, i + 1), b = i < 0 ? '' : qt.slice(i + 2); return `<figure class="sf-quote"><blockquote><p>“\u2009${esc(a)}${b ? '<br>' + esc(b) : ''}”</p></blockquote><figcaption class="cap"><span class="rule2"></span><span>${esc(q.by)}</span></figcaption></figure>`; })() : ''}
     <div class="sf-bottom">
       <div class="sf-row">
@@ -32,13 +32,13 @@
           <nav aria-label="Menu"><p>Menu</p><ul>
             <li><a href="${root}#home">${T('Trang chủ', 'Home')}</a></li><li><a href="${root}#work">${T('Dự án', 'Work')}</a></li><li><a href="${root}#about">${T('Giới thiệu', 'About')}</a></li><li><a href="${root}#stack">${T('Công cụ', 'Tools')}</a></li></ul></nav>
           <nav aria-label="${T('Liên hệ', 'Contact')}"><p>${T('Liên hệ', 'Contact')}</p><ul>
-            <li><a href="mailto:${esc(S.email || '')}">Email</a></li><li><a href="${esc(S.linkedin || '#')}" target="_blank" rel="noopener noreferrer">LinkedIn</a></li><li><a href="${root}assets/cv/TranTungDuc-CV-${en ? 'EN' : 'VI'}.pdf" target="_blank" rel="noopener noreferrer">${T('CV của tôi', 'My Resume')}</a></li></ul></nav>
+            <li><a href="mailto:${esc(S.email || '')}">Email</a></li><li><a href="${esc(S.linkedin || '#')}" target="_blank" rel="noopener noreferrer">LinkedIn</a></li><li><a href="${root}assets/cv/TranTungDuc-CV-${en() ? 'EN' : 'VI'}.pdf" target="_blank" rel="noopener noreferrer">${T('CV của tôi', 'My Resume')}</a></li></ul></nav>
         </div>
       </div>
       <p class="sf-credit">${T('Thiết kế và code bởi', 'Designed and built by')} ${esc(S.fullName || 'Tung Duc')}</p>
       <p class="sf-giant" aria-hidden="true">${esc(S.brand || 'tungduc')}</p>
     </div></div>`;
-  document.body.append(f);
+  window.Lang ? Lang.html(f, page) : f.innerHTML = page(); document.body.append(f);
   const gi = f.querySelector('.sf-giant');
   if (gi) {
     const fitG = () => { gi.style.fontSize = ''; gi.style.display = 'inline-block'; const base = parseFloat(getComputedStyle(gi).fontSize), w = gi.scrollWidth; gi.style.display = ''; if (w > 0) gi.style.fontSize = Math.min(base * innerWidth * .98 / w, innerWidth * .72) + 'px'; };

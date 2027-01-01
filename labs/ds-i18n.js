@@ -320,11 +320,15 @@
     return hit === undefined ? s : s.replace(t, function () { return hit; });
   }
   window.dsT = tr;
-  if (lang !== 'en') return;
   var SKIP = 'pre,script,style,iframe,textarea';
-  var ATTRS = ['placeholder', 'aria-label', 'title', 'alt'];
-  function text(n) { var p = n.parentElement; if (!p || p.closest(SKIP)) return; var v = tr(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; }
-  function attrs(e) { for (var i = 0; i < ATTRS.length; i++) { var v = e.getAttribute && e.getAttribute(ATTRS[i]); if (v) { var t = tr(v); if (t !== v) e.setAttribute(ATTRS[i], t); } } }
+  var ATTRS = ['placeholder', 'aria-label', 'title', 'alt', 'data-h'];
+  var SRC = new WeakMap();   // chữ gốc của từng chỗ đã dịch, để đổi về tiếng Việt ngay mà không tải lại trang
+  function text(n) { var p = n.parentElement; if (!p || p.closest(SKIP)) return; var v = tr(n.nodeValue); if (v !== n.nodeValue) { SRC.set(n, [n.nodeValue, v]); n.nodeValue = v; } }
+  function attrs(e) { for (var i = 0; i < ATTRS.length; i++) { var v = e.getAttribute && e.getAttribute(ATTRS[i]); if (v) { var t = tr(v); if (t !== v) { var r = SRC.get(e) || {}; r[ATTRS[i]] = [v, t]; SRC.set(e, r); e.setAttribute(ATTRS[i], t); } } } }
+  function back() {
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, null), n = document.body;
+    do { var r = SRC.get(n); if (!r) continue; if (n.nodeType === 3) { if (n.nodeValue === r[1]) n.nodeValue = r[0]; } else for (var k in r) if (n.getAttribute(k) === r[k][1]) n.setAttribute(k, r[k][0]); } while ((n = w.nextNode()));
+  }
   function walk(root) {
     if (root.nodeType === 3) return text(root);
     if (root.nodeType !== 1) return;
@@ -334,9 +338,11 @@
     while ((n = w.nextNode())) { if (n.nodeType === 3) text(n); else if (n.nodeType === 1) attrs(n); }
   }
   function title() { var t = tr(document.title); if (t !== document.title) document.title = t; }
+  window.UiI18n = { set: function (l) { lang = window.DS_LANG = l; if (l === 'en') { walk(document.body); title(); } else back(); } };
   function start() {
-    walk(document.body); title();
+    if (lang === 'en') { walk(document.body); title(); }
     new MutationObserver(function (list) {
+      if (lang !== 'en') return;
       list.forEach(function (m) {
         if (m.type === 'characterData') text(m.target);
         else if (m.type === 'attributes') attrs(m.target);

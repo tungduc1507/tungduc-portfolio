@@ -46,24 +46,33 @@
   // text của riêng nút (data-en) ưu tiên hơn bảng
   const keys = Object.keys(D).sort((a, b) => b.length - a.length);
   const tr = s => { if (!s) return s; for (const k of keys) if (s.includes(k)) s = s.split(k).join(D[k]); return s; };
-  window.tr = LANG === 'en' ? tr : (s => s);
-  if (LANG !== 'en') return;
+  window.tr = s => LANG === 'en' ? tr(s) : s;
 
   const ATTRS = ['aria-label', 'placeholder', 'alt', 'title'];
   // khung chat giữ nguyên chữ: câu hỏi và câu trả lời là của người dùng và trợ lý, không phải chữ giao diện
   const inChat = n => { const e = n.nodeType === 1 ? n : n.parentElement; return !!(e && e.closest('#chatLog, #askLog')); };
+  // nhớ chữ Việt gốc của từng chỗ đã dịch, để đổi về tiếng Việt ngay mà không tải lại trang
+  const was = new WeakMap(), word = (n, t) => { const r = was.get(n); was.set(n, [r && r[1] === n.data ? r[0] : n.data, t]); n.data = t; };
+  const back = () => {
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT); let n = document.body;
+    do { const r = was.get(n); if (!r) continue; if (n.nodeType === 3) { if (n.data === r[1]) n.data = r[0]; } else for (const a in r) if (n.getAttribute(a) === r[a][1]) n.setAttribute(a, r[a][0]); } while ((n = w.nextNode()));
+  };
   const fix = root => {
     if (inChat(root)) return;
-    if (root.nodeType === 3) { const t = tr(root.data); if (t !== root.data) root.data = t; return; }
+    if (root.nodeType === 3) { const t = tr(root.data); if (t !== root.data) word(root, t); return; }
     if (root.nodeType !== 1 || /^(SCRIPT|STYLE)$/.test(root.tagName)) return;
-    ATTRS.forEach(a => { if (root.hasAttribute && root.hasAttribute(a)) { const v = root.getAttribute(a), t = tr(v); if (t !== v) root.setAttribute(a, t); } });
+    ATTRS.forEach(a => { if (root.hasAttribute && root.hasAttribute(a)) { const v = root.getAttribute(a), t = tr(v); if (t !== v) { const r = was.get(root) || {}; r[a] = [r[a] && r[a][1] === v ? r[a][0] : v, t]; was.set(root, r); root.setAttribute(a, t); } } });
     for (const c of root.childNodes) fix(c);
   };
-  const run = () => {
+  const all = () => {
     // data-en: ghi đè nguyên văn bản (nút/nhãn cần câu khác bảng chung)
-    document.querySelectorAll('[data-en]').forEach(el => { const n = [...el.childNodes].find(x => x.nodeType === 3 && x.data.trim()); if (n) n.data = el.dataset.en + (/\s$/.test(n.data) ? ' ' : ''); el.dataset.enDone = 1; });
+    document.querySelectorAll('body [data-en]').forEach(el => { const n = [...el.childNodes].find(x => x.nodeType === 3 && x.data.trim()); if (n) word(n, el.dataset.en + (/\s$/.test(n.data) ? ' ' : '')); });
     fix(document.body);
-    new MutationObserver(ms => ms.forEach(m => { m.addedNodes.forEach(n => { fix(n); }); if (m.type === 'characterData') fix(m.target); })).observe(document.body, { childList: true, subtree: true, characterData: true });
   };
+  const run = () => {
+    if (LANG === 'en') all();
+    new MutationObserver(ms => LANG === 'en' && ms.forEach(m => { m.addedNodes.forEach(n => { fix(n); }); if (m.type === 'characterData') fix(m.target); })).observe(document.body, { childList: true, subtree: true, characterData: true });
+  };
+  window.UiI18n = { set: l => l === 'en' ? all() : back() };
   document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', run) : run();
 })();

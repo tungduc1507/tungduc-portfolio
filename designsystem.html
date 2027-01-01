@@ -184,9 +184,9 @@ td.st{font-family:inherit!important;white-space:nowrap}td.st.ok{color:var(--ok)}
 }
 @media(max-width:350px){.row{flex-wrap:wrap}}
 </style>
-<script src="/js/content.js?v=1799400000"></script>
-<script src="/labs/ds-i18n.js?v=9"></script>
-<script src="/labs/lab-nav.js?v=1799900000"></script>
+<script src="/js/content.js?v=1800000000"></script>
+<script src="/labs/ds-i18n.js?v=10"></script>
+<script src="/labs/lab-nav.js?v=1800000000"></script>
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=2">
 <link rel="icon" type="image/png" sizes="180x180" href="/assets/favicon-180.png?v=2">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -296,6 +296,12 @@ const holdFrame = (f, id) => {
   f.addEventListener('load', patch);
 };
 const frame = (box, src) => { box.classList.add('frame'); const f = document.createElement('iframe'); f.src = src; f.title = 'Xem trước trực tiếp'; box.append(f); frames.push(f); f.onload = () => f.contentWindow.postMessage({ theme: document.documentElement.dataset.theme }, '*'); return f; };
+// đổi ngôn ngữ: khung nào tự đổi được thì đổi tại chỗ, giữ nguyên lựa chọn người xem đã bấm. Khung thành phần (parts.html) thì nạp bản tiếng kia ở dưới, hiện được rồi mới thay khung cũ nên không bị chớp trắng
+Lang.on(l => { frames.forEach((f, i) => {
+  if (!f.isConnected) return; const w = f.contentWindow; if (!/parts\.html/.test(f.src)) { if (w && w.Lang) w.Lang.set(l); return; }
+  const box = f.parentElement, n = f.cloneNode(); if (f.style.opacity) f.remove(); n.style.cssText = 'position:absolute;inset:0;opacity:0;pointer-events:none'; frames[i] = n; box.querySelector('iframe').after(n);
+  n.onload = () => { n.contentWindow.postMessage({ theme: document.documentElement.dataset.theme }, '*'); setTimeout(() => { if (frames[i] !== n) return; $$('iframe', box).forEach(x => x !== n && x.remove()); n.style.cssText = ''; }, 300); };
+}); pageTitle(D.find(x => x.id === cur) || D[0]); });
 async function snip(file, a, b, label) { const t = await (await fetch(file)).text(), i = t.indexOf(a); if (i < 0) return '/* không tìm thấy đoạn mã */'; let j = b ? t.indexOf(b, i + a.length) : -1; if (j < 0) j = Math.min(t.length, i + 2600); return `/* ${label} */\n` + t.slice(i, j).replace(/\s+$/, ''); }
 const all = async (file, label) => `/* ${label} */\n` + (await (await fetch(file)).text()).trim();
 const dsc = (x, a) => a.map(r => x.concat([r]));
@@ -562,13 +568,13 @@ function buildNav(filter = '') {
   mark();
 }
 const mark = () => { $$('#navs a').forEach(a => a.classList.toggle('on', a.dataset.id === cur)); const a = $('#navs a.on'), s = $('#side'); if (a && s) { const y = a.getBoundingClientRect().top - s.getBoundingClientRect().top; if (y < 60 || y > s.clientHeight - 100) s.scrollTop += y - s.clientHeight / 2; } };
-const PAGE_TITLE = document.title;
+const pageTitle = d => { document.title = d.id === D[0].id ? $('title').dataset[LANG] || 'Design System' : d.title + ' · Design System'; };
 let cur = 'gioi-thieu', view = 'preview', fw = 'html';
 const rule = '<div class="rule" aria-hidden="true"><i></i><i></i></div>';
 const nextCard = d => { const n = D[D.indexOf(d) + 1] || D[2]; return `<a class="next" href="#/${n.id}"><div><small>${n.group}</small><b>${n.title}</b></div><span aria-hidden="true">→</span></a>`; };
 const inside = () => groups.slice(1).map(g => { const it = D.filter(d => d.group === g); return `<a href="#/${it[0].id}"><b>${esc(g)}<i>${it.length}</i></b><span>${esc(it.map(d => d.title).join(', '))}.</span></a>`; }).join('');
 function render() {
-  const d = D.find(x => x.id === cur) || D[0]; cur = d.id; mark(); document.title = d.id === D[0].id ? PAGE_TITLE : d.title + ' · Design System';
+  const d = D.find(x => x.id === cur) || D[0]; cur = d.id; mark(); pageTitle(d);
   let h = `<a class="back" href="/#experiments">← Thử nghiệm AI</a><p class="eyebrow">${d.about ? 'Design System · Component Library' : d.group}</p><h1>${d.about ? 'Design System. Thành phần cho giao diện AI và hiệu ứng biểu cảm.' : d.title}</h1><p class="desc">${d.desc}</p>${d.about ? '<ul class="tags"><li>#AI</li><li>#DesignSystem</li></ul>' : ''}`;
   if (d.text !== undefined) {
     if (d.id === 'cai-dat') h += `<div class="stack"><section><div class="steps"><div class="step"><span class="n">1</span><div><h4>Sao chép hai tệp</h4><p>Mỗi thành phần gồm một tệp CSS và một tệp JavaScript. Mở tab Code của thành phần để lấy.</p>${codeBlock('prompt-input.css\nprompt-input.js', true)}</div></div><div class="step"><span class="n">2</span><div><h4>Nhúng vào trang</h4><p>Thêm vào thẻ head và trước thẻ đóng body.</p>${codeBlock('<link rel="stylesheet" href="prompt-input.css">\n<script src="prompt-input.js"><\/script>')}</div></div><div class="step"><span class="n">3</span><div><h4>Đặt phần tử vào trang</h4><p>Mã tự tìm phần tử theo class khi trang tải xong. Thành phần nào cần gọi hàm thì có ví dụ ở tab Usage.</p>${codeBlock('<form class="season-fx">\n  <textarea rows="1" placeholder="Hỏi về dự án hoặc kinh nghiệm của tôi..."></textarea>\n</form>')}</div></div></div></section></div>`;
@@ -578,7 +584,7 @@ function render() {
     h += `<div class="stack"><section><div class="row"><div class="pills" role="tablist" aria-label="Chế độ xem">${[['preview', 'Preview'], ['usage', 'Usage'], ['code', 'Code']].map(([k, l]) => `<button role="tab" data-v="${k}" class="${view === k ? 'on' : ''}">${l}</button>`).join('')}</div><div class="pills sm" role="radiogroup" aria-label="Framework">${[['html', 'HTML'], ['react', 'React']].map(([k, l]) => `<button role="radio" data-f="${k}" class="${fw === k ? 'on' : ''}">${l}</button>`).join('')}</div></div>
     ${view === 'preview' ? '<div class="prev" id="prev"></div>' : view === 'usage' ? `<div class="cw">${codeBlock(d.usage[fw])}</div>` : d.codeSrc ? '<div class="cw" id="cw"><div class="code"><pre>Đang đọc mã nguồn thật của site…</pre></div></div>' : `<div class="cw">${codeBlock(code)}</div>`}</section>
     ${rule}<section><h2 class="sec">Cài đặt</h2><p class="sub">Các bước cho ${fw === 'html' ? 'HTML thuần' : 'React'}.</p><div class="steps c3"><div class="step"><span class="n">1</span><div><h4>Sao chép mã nguồn</h4><p>Lấy CSS và JavaScript ở tab Code, lưu thành tệp trong dự án của bạn.</p></div></div><div class="step"><span class="n">2</span><div><h4>Nhúng vào trang</h4><p>${fw === 'html' ? 'Thêm thẻ link và script như trong trang Cài đặt.' : 'Nhập hàm vào component và gọi trong useEffect, như ví dụ ở tab Usage.'}</p></div></div><div class="step"><span class="n">3</span><div><h4>Dùng</h4><p>Xem ví dụ ở tab Usage, mọi tuỳ chọn nằm trong bảng bên dưới.</p></div></div></div></section>
-    ${rule}<section><h2 class="sec">Thuộc tính</h2><div class="tbl-wrap"><table><thead><tr>${(d.props.some(r => r.length > 4) ? PROPS_H.concat(['Trên site']) : PROPS_H).map(x => `<th>${x}</th>`).join('')}</tr></thead><tbody>${d.props.map(r => `<tr>${r.map((c, i) => i === 4 ? `<td class="st ${c === 'Có' ? 'ok' : 'no'}">${c === 'Có' ? '✓ ' : c === 'Một phần' ? '◐ ' : '○ '}${esc(c)}</td>` : `<td${i === 2 ? ` data-h="${window.dsT ? dsT(PROPS_H[2]) : PROPS_H[2]}"` : ''}>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section></div>`;
+    ${rule}<section><h2 class="sec">Thuộc tính</h2><div class="tbl-wrap"><table><thead><tr>${(d.props.some(r => r.length > 4) ? PROPS_H.concat(['Trên site']) : PROPS_H).map(x => `<th>${x}</th>`).join('')}</tr></thead><tbody>${d.props.map(r => `<tr>${r.map((c, i) => i === 4 ? `<td class="st ${c === 'Có' ? 'ok' : 'no'}">${c === 'Có' ? '✓ ' : c === 'Một phần' ? '◐ ' : '○ '}${esc(c)}</td>` : `<td${i === 2 ? ` data-h="${PROPS_H[2]}"` : ''}>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section></div>`;
   }
   $('#art').innerHTML = h + nextCard(d);
   if (d.preview && view === 'preview') d.preview($('#prev'));
@@ -599,5 +605,5 @@ $('#q').oninput = e => buildNav(e.target.value);
 addEventListener('keydown', e => { if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') { e.preventDefault(); $('#q').focus(); } if (e.key === 'Escape') { $('#dlg').classList.remove('open'); setSide(false); } });
 $('#dlg').onclick = e => { if (e.target.id === 'dlg' || e.target.dataset.x !== undefined) { $('#dlg').classList.remove('open'); if (e.target.dataset.ok !== undefined) toast('Đã xoá bản nháp'); } };
 </script>
-<script src="/js/site-footer.js?v=1799300000"></script>
+<script src="/js/site-footer.js?v=1800000000"></script>
 </body></html>

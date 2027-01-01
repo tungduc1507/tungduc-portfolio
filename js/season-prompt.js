@@ -12,8 +12,8 @@
 (function () {
   'use strict';
   const KEY = 'season', ORDER = ['spring', 'summer', 'autumn', 'winter', 'ocean'], FIRST = 'winter';
-  const VI = (document.documentElement.lang || 'en').slice(0, 2) === 'vi';
-  const NAME = VI ? { spring: 'Xuân', summer: 'Hạ', autumn: 'Thu', winter: 'Đông', ocean: 'Đại dương', pick: 'Đổi cảnh của ô chat' } : { spring: 'Spring', summer: 'Summer', autumn: 'Autumn', winter: 'Winter', ocean: 'Ocean', pick: 'Change the scene of the chat box' };
+  const vi = () => (window.LANG || document.documentElement.lang || 'en').slice(0, 2) === 'vi';
+  const NAME = () => vi() ? { spring: 'Xuân', summer: 'Hạ', autumn: 'Thu', winter: 'Đông', ocean: 'Đại dương', pick: 'Đổi cảnh của ô chat' } : { spring: 'Spring', summer: 'Summer', autumn: 'Autumn', winter: 'Winter', ocean: 'Ocean', pick: 'Change the scene of the chat box' };
   const ICON = {
     spring: '<path d="M8.71 7.47C5.2 4.4 8.2 1.9 12 1.1C15.8 1.9 18.8 4.4 15.29 7.47C17.13 3.18 20.43 5.26 22.37 8.63C22.78 12.49 21.33 16.12 17.33 13.73C21.97 14.15 21.01 17.94 18.41 20.82C14.86 22.4 10.97 22.15 12 17.6C13.03 22.15 9.14 22.4 5.59 20.82C2.99 17.94 2.03 14.15 6.67 13.73C2.67 16.12 1.22 12.49 1.63 8.63C3.57 5.26 6.87 3.18 8.71 7.47Z"/><path d="M12 12L12 8.7M12 12L15.14 10.98M12 12L13.94 14.67M12 12L10.06 14.67M12 12L8.86 10.98"/>',
     summer: '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10ZM2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>',
@@ -738,7 +738,7 @@
     let g = null, tat = false, hoi = false; const gan = () => { E.form.classList.add('co-3d'); g.on(); g.resize(); E.lai(); };
     return {
       top: 40, bottom: 16, get gl() { return !!g; },
-      near() { if (hoi || g) return; hoi = true; if (E.bien) { g = E.bien; gan(); return; } bien().then(m => { if (tat) return; g = E.bien = m.dung(E, E.form, reduce, VI); if (g) gan(); }).catch(() => { hoi = false; }); },
+      near() { if (hoi || g) return; hoi = true; if (E.bien) { g = E.bien; gan(); return; } bien().then(m => { if (tat) return; g = E.bien = m.dung(E, E.form, reduce, vi); if (g) gan(); }).catch(() => { hoi = false; }); },
       off() { tat = true; E.form.classList.remove('co-3d'); if (g) g.off(); },
       resize() { if (g) g.resize(); }, send() { if (g) g.send(); },
       inside(dt, now) {
@@ -785,9 +785,10 @@
     /* nút đổi mùa: nằm cạnh nút dấu cộng */
     let mark = () => { }; const tools = form.querySelector('.chat-tools'), plus = tools && tools.querySelector('.round-btn:not(.solid)');
     if (tools) {
-      const left = document.createElement('div'), pick = document.createElement('div'), btn = document.createElement('button'), menu = document.createElement('div'); left.className = 'chat-left'; pick.className = 'season-pick'; btn.type = 'button'; btn.className = 'season-btn'; btn.setAttribute('aria-haspopup', 'menu'); menu.className = 'season-menu' + (panel ? ' up' : ''); menu.setAttribute('role', 'menu'); menu.setAttribute('aria-label', NAME.pick); menu.inert = true;
-      menu.innerHTML = ORDER.map(s => `<button type="button" role="menuitemradio" data-s="${s}">${svg(ICON[s], 's15', MID[s])}<span>${NAME[s]}</span>${svg('<path d="M20 6 9 17l-5-5"/>', 's14 tick')}</button>`).join(''); const items = [...menu.children];
-      mark = s => { btn.innerHTML = svg(ICON[s], 's14', MID[s]) + `<span>${NAME[s]}</span>` + svg('<path d="m6 9 6 6 6-6"/>', 's12'); btn.setAttribute('aria-label', NAME.pick + ': ' + NAME[s]); items.forEach(b => b.setAttribute('aria-checked', b.dataset.s === s)); };
+      const left = document.createElement('div'), pick = document.createElement('div'), btn = document.createElement('button'), menu = document.createElement('div'); left.className = 'chat-left'; pick.className = 'season-pick'; btn.type = 'button'; btn.className = 'season-btn'; btn.setAttribute('aria-haspopup', 'menu'); menu.className = 'season-menu' + (panel ? ' up' : ''); menu.setAttribute('role', 'menu'); menu.inert = true;
+      menu.innerHTML = ORDER.map(s => `<button type="button" role="menuitemradio" data-s="${s}">${svg(ICON[s], 's15', MID[s])}<span></span>${svg('<path d="M20 6 9 17l-5-5"/>', 's14 tick')}</button>`).join(''); const items = [...menu.children];
+      mark = s => { btn.innerHTML = svg(ICON[s], 's14', MID[s]) + `<span>${NAME()[s]}</span>` + svg('<path d="m6 9 6 6 6-6"/>', 's12'); btn.setAttribute('aria-label', NAME().pick + ': ' + NAME()[s]); items.forEach(b => b.setAttribute('aria-checked', b.dataset.s === s)); };
+      const call = () => { const n = NAME(); menu.setAttribute('aria-label', n.pick); items.forEach(b => { b.querySelector('span').textContent = n[b.dataset.s]; }); mark(now); }; call(); window.Lang && Lang.on(call);
       const isOpen = () => menu.classList.contains('open'), open = (on, focus) => { if (on && !panel) { menu.style.maxHeight = ''; const r = btn.getBoundingClientRect(), h = menu.offsetHeight + 12, up = r.top, down = innerHeight - r.bottom, over = down < h && up > down; menu.classList.toggle('up', over); if ((over ? up : down) < h) menu.style.maxHeight = Math.max(120, (over ? up : down) - 14) + 'px'; }   // mở về phía còn chỗ; khung quá thấp thì danh sách tự cuộn
         menu.classList.toggle('open', on); menu.inert = !on; btn.setAttribute('aria-expanded', on); if (on && focus) items[ORDER.indexOf(now)].focus(); if (!on && focus) btn.focus(); }; open(false);
       btn.onclick = e => open(!isOpen(), !e.detail); items.forEach(b => { b.onclick = e => { choose(b.dataset.s, true); open(false, !e.detail); }; });

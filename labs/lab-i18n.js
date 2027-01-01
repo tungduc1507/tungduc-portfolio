@@ -5,7 +5,7 @@
    - Chỗ nào có translate="no" thì chữ bên trong được giữ nguyên (tên bài nhạc của người nghe).
    - Chuỗi có số liệu ghép trong JS thì dùng T("tiếng Việt", "English").
    - LabI18n.set('vi' | 'en') đổi ngôn ngữ ngay, không tải lại trang: chữ gốc của từng chỗ được nhớ lại lúc dịch để trả về đúng.
-     Trang nào dùng được cách này thì đặt window.LAB_LIVE = 1; chữ dựng bằng T() thì tự viết lại khi nghe sự kiện "lablang". */
+     Chữ dựng bằng T() thì trang tự viết lại: trong Lang.on(...) nếu có js/content.js, không thì khi nghe sự kiện "lablang". */
 (function () {
   var lang = 'en';
   try { var s = localStorage.getItem('lang'); if (s === 'en' || s === 'vi') lang = s; } catch (e) { }
@@ -41,7 +41,7 @@
   }
   window.LabI18n = {
     add: function (d) { for (var k in d) EN[k] = d[k]; apply(); },
-    set: function (l) { if (l === lang) return; lang = window.LANG = l; document.documentElement.lang = l; head(); if (l === 'en') apply(); else back(); }
+    set: function (l) { if (l === lang) return; lang = window.LANG = l; if (!window.Lang) document.documentElement.lang = l; head(); if (l === 'en') apply(); else back(); }
   };
 
   /* nút EN | VI nằm ở lab-nav.js */

@@ -6,8 +6,8 @@
 <title>Không tìm thấy trang · Trần Tùng Đức</title>
 <meta name="robots" content="noindex">
 <script>window.LAB_ACTIVE = 'none';</script>
-<script src="/js/content.js?v=1799400000"></script>
-<script src="/labs/lab-nav.js?v=1799900000"></script>
+<script src="/js/content.js?v=1800000000"></script>
+<script src="/labs/lab-nav.js?v=1800000000"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=TikTok+Sans:opsz,wght@12..36,300..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/project.css?v=1799300000">
@@ -30,13 +30,11 @@ main .say{margin-top:12px;max-width:520px;color:var(--mut)}
   <div class="pills"><a class="on" id="toWork" href="/#work">Xem các dự án</a><a id="toHome" href="/">Về trang chủ</a></div>
 </main>
 <script>
-if (window.LANG === 'en') {
-  const t = { h: 'This page can’t be found.', say: 'The address may have changed or lost a few characters. Have a look at the projects, or go back to the home page.', toWork: 'See the projects', toHome: 'Go to the home page' };
-  Object.keys(t).forEach(id => { document.getElementById(id).textContent = t[id]; });
-  document.title = 'Page not found · Tran Tung Duc';
-}
+const en = { h: 'This page can’t be found.', say: 'The address may have changed or lost a few characters. Have a look at the projects, or go back to the home page.', toWork: 'See the projects', toHome: 'Go to the home page', title: 'Page not found · Tran Tung Duc' };
+const vi = Object.fromEntries(Object.keys(en).map(id => [id, id === 'title' ? document.title : document.getElementById(id).textContent]));
+Lang.on(l => { const t = l === 'en' ? en : vi; Object.keys(t).forEach(id => { if (id === 'title') document.title = t[id]; else document.getElementById(id).textContent = t[id]; }); }, true);
 </script>
 <script src="/js/metal-btn.js?v=1797758374"></script>
-<script src="/js/site-footer.js?v=1799300000"></script>
+<script src="/js/site-footer.js?v=1800000000"></script>
 </body>
 </html>

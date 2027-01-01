@@ -1,8 +1,8 @@
 /* Project detail page. Every file under work/project/ is the same thin page; the address picks the case.
    New project or case: copy one of those files to work/project/<slug>.html or work/project/<slug>/<case>.html */
 (function () {
-  const S = window.SITE, C = window.CASES, lang = window.LANG;
-  const T = (vi, en) => (lang === 'en' ? en : vi);
+  const S = window.SITE, C = window.CASES;
+  const T = (vi, en) => (window.LANG === 'en' ? en : vi);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   /* address: /work/project/<slug>/<case>; older links used /work/project.html?p=<slug>&v=<case> */
   const query = new URLSearchParams(location.search), path = location.pathname.replace(/\.html$/, '').split('/').slice(3).filter(x => x && x !== 'index');
@@ -10,7 +10,7 @@
   const idx = S.projects.findIndex(p => p.slug === slug);
   const p = S.projects[idx]; let c = C[slug];
   let vs = null, vcur = null;
-  if (c && c.variants) { vs = c.variants; const vq = path[1] || query.get('v'); vcur = vs.find(x => x.id === vq) || vs[0]; c = Object.assign({}, c, vcur); }
+  if (c && c.variants) { vs = c.variants; const vq = path[1] || query.get('v'); vcur = vs.find(x => x.id === vq) || vs[0]; }
   if (!p || !c) { location.replace('/#work'); return; }
   const url = (s, v) => `/work/project/${s}${v ? '/' + v : ''}`;
   query.delete('p'); query.delete('v');
@@ -18,11 +18,14 @@
   if (location.pathname !== clean || location.search) history.replaceState(history.state, '', clean + (String(query) ? '?' + query : '') + location.hash);
   /* tiêu đề nằm sẵn trong từng tệp HTML; link kiểu cũ (?p=) dùng chung một tệp nên phải viết lại */
   const canon = document.querySelector('link[rel=canonical]');
-  if (canon && new URL(canon.href).pathname !== clean) { canon.href = 'https://tungduc.cv' + clean; document.title = `${p.short} · ${S.fullName}`; }
+  if (canon && new URL(canon.href).pathname !== clean) { canon.href = 'https://tungduc.cv' + clean; Lang.on(() => { document.title = `${p.short} · ${S.fullName}`; }, true); }
   const IMG = '/assets/projects/';
   const next = S.projects[(idx + 1) % S.projects.length];
 
   /* media đầu trang: video dự án, hoặc ảnh đầu tiên, hoặc ghi chú riêng tư cho dự án nội bộ */
+  /* cả trang dựng từ một khuôn: đổi ngôn ngữ thì Lang (js/content.js) dựng lại khuôn này rồi thay đúng những chữ khác nhau */
+  const page = () => {
+  c = vcur ? Object.assign({}, C[slug], vcur) : C[slug];
   let media;
   if (!p.locked && p.video) media = `<video autoplay muted loop playsinline preload="metadata" poster="${IMG}video/${p.video}.webp" src="${IMG}video/${p.video}${innerWidth < 760 || (navigator.connection && navigator.connection.saveData) ? '-m' : ''}.mp4" aria-label="${esc(p.sub)}"></video>`;
   else if (!p.locked && p.shots) media = `<img src="${IMG}${p.shots[0][0]}.jpg" alt="${esc(p.shots[0][2])}">`;
@@ -143,7 +146,7 @@
     return h + '</section>';
   };
 
-  document.getElementById('top').innerHTML = `
+  return `
     <a class="back" href="/#work">← ${T('Tất cả dự án', 'All work')}</a>
     ${vs ? `<div class="vsw" role="tablist" aria-label="${T('Chọn case study', 'Choose case study')}">${vs.map(x => `<a role="tab" aria-selected="${x === vcur}" class="${x === vcur ? 'on' : ''}" href="${url(slug, x.id)}"><small>0${vs.indexOf(x) + 1}</small>${esc(x.tab)}</a>`).join('')}</div>` : ''}
     <p class="eyebrow">${esc(p.short)}${c.focus ? ' · ' + esc(c.focus) : ''}</p>
@@ -160,9 +163,15 @@
     ${sections.map(sec).join('')}
     <a class="next" href="${url(next.slug)}"><div><div class="k">${T('Dự án tiếp theo', 'Next project')}</div><b>${esc(next.short)}</b></div><span class="ar">→</span></a>
     <div class="all-wrap"><a class="metal-btn" href="/#work"><span class="m-grad"></span><span class="m-glare"></span><span class="m-in"></span><span class="m-hi"></span><span class="m-t">${T('Tất cả dự án', 'All projects')}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></a></div>`;
+  };
+  Lang.html(document.getElementById('top'), page);
 
   document.querySelectorAll('.hero [data-er]').forEach(el => EMRReel.init(el));
-  document.querySelectorAll('[data-svg]').forEach(el => { fetch(el.dataset.svg + '?v=1799135000').then(r => r.text()).then(svg => { el.innerHTML = svg; }).catch(() => {}); });
+  /* sơ đồ có bản riêng cho từng tiếng (tên tệp đuôi -vi). Chạm vào nút EN | VI là tải sẵn bản kia, bấm xong có ngay */
+  const sheets = {}, sheet = u => sheets[u] || (sheets[u] = fetch(u + '?v=1799135000').then(r => r.ok ? r.text() : '').catch(() => '').then(s => { if (!s) delete sheets[u]; return s; }));
+  const lay = () => document.querySelectorAll('[data-svg]').forEach(el => { const u = el.dataset.svg; if (el._u === u) return; sheet(u).then(s => { if (s && el.dataset.svg === u && el._u !== u) { el._u = u; el.innerHTML = s; } }); }); lay(); Lang.on(lay);
+  const warm = e => { if (e.target.closest && e.target.closest('[data-lang]')) document.querySelectorAll('[data-svg*="emr-wf-"]').forEach(el => { const u = el.dataset.svg; sheet(/-vi\.svg$/.test(u) ? u.replace('-vi.svg', '.svg') : u.replace('.svg', '-vi.svg')); }); };
+  ['pointerover', 'pointerdown', 'focusin'].forEach(t => document.addEventListener(t, warm, { passive: true }));
   document.addEventListener('click', e => {
     const g = e.target.closest('.seg3 button'); if (!g) return;
     const sec_ = g.closest('.sec'), ctl = g.closest('.dctl'), k = g.parentNode.dataset.k;
@@ -179,7 +188,7 @@
     if (m.tagName === 'IMG' && !m.naturalWidth) { m.addEventListener('load', () => zoom(f), { once: true }); m.loading = 'eager'; return; }   // ảnh chưa tải xong thì đợi
     if (!zd) {
       zd = document.createElement('dialog'); zd.className = 'zoom';
-      zd.innerHTML = `<div class="zh"><p id="zcap"></p><button type="button" class="zx" aria-label="${T('Đóng', 'Close')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="zs" tabindex="0"><div class="zi"></div></div>`;
+      zd.innerHTML = `<div class="zh"><p id="zcap"></p><button type="button" class="zx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="zs" tabindex="0"><div class="zi"></div></div>`;
       zd.setAttribute('aria-labelledby', 'zcap'); document.querySelector('main').append(zd);
       zd.addEventListener('click', e => { if (e.target.closest('.zx') || !e.target.closest('.zh, .zi')) zd.close(); });
       zd.addEventListener('close', () => { if (zd.open) return; document.documentElement.style.overflow = ''; zd.querySelector('.zi').innerHTML = ''; });
@@ -190,7 +199,7 @@
     const i = zd.querySelector('.zi'); i.style.width = Math.round(W) + 'px'; i.innerHTML = (w.querySelector('.pinbox') || w).innerHTML;
     i.querySelectorAll('img').forEach(x => { x.loading = 'eager'; });
     zd.querySelector('#zcap').textContent = f.querySelector('figcaption').firstChild.textContent.trim();
-    document.documentElement.style.overflow = 'hidden'; zd.showModal(); zd.querySelector('.zs').scrollTo(0, 0); zd.querySelector('.zx').focus();
+    document.documentElement.style.overflow = 'hidden'; zd.querySelector('.zx').setAttribute('aria-label', T('Đóng', 'Close')); zd.showModal(); zd.querySelector('.zs').scrollTo(0, 0); zd.querySelector('.zx').focus();
   };
   document.addEventListener('click', e => { const b = e.target.closest('.zb, figure > .imgw'); if (b) zoom(b.closest('figure')); });
 

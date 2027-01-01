@@ -63,6 +63,7 @@
   function track(canvas) {
     const p = { x: -1e4, y: -1e4, vx: 0, vy: 0, inside: false };
     return dt => {
+      if (pointer.x === -9999) return p;      // chưa có con trỏ hay ngón tay nào thì khỏi đo lại trang
       const r = canvas.getBoundingClientRect(), x = pointer.x - r.left, y = pointer.y - r.top;
       const ins = x >= 0 && x <= r.width && y >= 0 && y <= r.height;
       if (ins && p.inside) { p.vx = lerp(p.vx, (x - p.x) / Math.max(dt, .001), .35); p.vy = lerp(p.vy, (y - p.y) / Math.max(dt, .001), .35); }

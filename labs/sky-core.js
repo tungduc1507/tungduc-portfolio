@@ -87,19 +87,31 @@
     [15, [58, 112, 182], [118, 166, 214], [206, 222, 230], [186, 198, 212], [255, 255, 255]], [90, [42, 96, 172], [96, 150, 208], [188, 214, 234], [192, 204, 218], [255, 255, 255]]];
   const pal = h => { for (let i = 1; i < PAL.length; i++) if (h <= PAL[i][0]) { const a = PAL[i - 1], b = PAL[i], t = clamp((h - a[0]) / (b[0] - a[0]), 0, 1); return [1, 2, 3, 4, 5].map(k => mix(a[k], b[k], t)); } return PAL[PAL.length - 1].slice(1); };
   const rng = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
-  /* nhiễu mềm, lặp lại theo chiều ngang để mây trôi không lộ mép */
-  const GR = (() => { const r = rng(11), a = new Float32Array(65536); for (let i = 0; i < 65536; i++) a[i] = r(); return a; })();
   const cvs = (w, h) => { const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; };
-  /* mây: một tấm nhiễu dùng chung, lặp lại kín cả hai chiều. Đổi lượng mây thì tính lại độ đặc, card đồ hoạ trải nó thành một lớp mây phẳng trên đầu nên nhìn hướng nào cũng liền */
-  const TN = 1024; let field, cloudAt = -1, puff;
-  const tile = (x, y, k) => { const p = 8 << k, q = 12 << k, i = Math.floor(x), j = Math.floor(y), u = x - i, v = y - j, a = u * u * (3 - 2 * u), b = v * v * (3 - 2 * v), h = (i, j) => GR[(((((j % q) + q) % q) + k * 53) & 255) << 8 | (((((i % p) + p) % p) + k * 91) & 255)]; return lerp(lerp(h(i, j), h(i + 1, j), a), lerp(h(i, j + 1), h(i + 1, j + 1), a), b); };
+  /* mây: một tấm nhiễu dùng chung, lặp lại kín cả hai chiều. Đổi lượng mây thì tính lại độ đặc, card đồ hoạ trải nó thành một lớp mây phẳng trên đầu nên nhìn hướng nào cũng liền.
+     Mỗi lần tính là cả triệu điểm nên làm trong luồng phụ: hàm dưới phải tự đủ, không dùng gì bên ngoài */
+  const TN = 1024, cloudMaker = () => {
+    const TN = 1024, lerp = (a, b, t) => a + (b - a) * t, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), soft = (a, b, v) => { v = clamp((v - a) / (b - a), 0, 1); return v * v * (3 - 2 * v); }, rng = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
+    const GR = (() => { const r = rng(11), a = new Float32Array(65536); for (let i = 0; i < 65536; i++) a[i] = r(); return a; })();   // nhiễu mềm, lặp lại theo chiều ngang để mây trôi không lộ mép
+    const tile = (x, y, k) => { const p = 8 << k, q = 12 << k, i = Math.floor(x), j = Math.floor(y), u = x - i, v = y - j, a = u * u * (3 - 2 * u), b = v * v * (3 - 2 * v), h = (i, j) => GR[(((((j % q) + q) % q) + k * 53) & 255) << 8 | (((((i % p) + p) % p) + k * 91) & 255)]; return lerp(lerp(h(i, j), h(i + 1, j), a), lerp(h(i, j + 1), h(i + 1, j + 1), a), b); };
+    const field = new Float32Array(TN * TN); for (let y = 0; y < TN; y++) for (let x = 0; x < TN; x++) { const u = x / 128 + .5 * tile(x / 128, y / TN * 12, 0), w = y / TN * 12; let v = 0, a = .5, s = 0; for (let k = 0; k < 5; k++) { v += a * tile(u * (1 << k), w * (1 << k), k); s += a; a *= .5; } field[y * TN + x] = v / s; }
+    return pct => { const puff = new Uint8Array(TN * TN * 2), cov = pct / 100, th = lerp(.64, .2, Math.pow(cov, .8)), top = lerp(.62, .97, cov);
+      for (let y = 0; y < TN; y++) for (let x = 0; x < TN; x++) { const i = y * TN + x, n = field[i], a = soft(th, th + .26, n) * top; puff[i * 2] = a * 255; puff[i * 2 + 1] = a > 0 ? a * .92 * soft(-.02, .09, n - field[((y + 9) & (TN - 1)) * TN + ((x + 7) & (TN - 1))]) * 255 : 0; } return puff; };
+  };
+  let puff = null, cloudAt = -1, asking = -1, fresh = false, cloudIn = 0, side = null, here = null;   // cloudAt: lượng mây của tấm đang có; asking: lượng mây đang nhờ tính; cloudIn: lúc mây hiện ra lần đầu
+  const take = (pct, p) => { puff = p; cloudAt = pct; fresh = true; if (!cloudIn) cloudIn = performance.now(); };
   function density(pct) {
-    if (!field) { field = new Float32Array(TN * TN); for (let y = 0; y < TN; y++) for (let x = 0; x < TN; x++) { const u = x / 128 + .5 * tile(x / 128, y / TN * 12, 0), w = y / TN * 12; let v = 0, a = .5, s = 0; for (let k = 0; k < 5; k++) { v += a * tile(u * (1 << k), w * (1 << k), k); s += a; a *= .5; } field[y * TN + x] = v / s; } }
-    if (cloudAt === pct) return false; cloudAt = pct; puff = puff || new Uint8Array(TN * TN * 2); const cov = pct / 100, th = lerp(.64, .2, Math.pow(cov, .8)), top = lerp(.62, .97, cov);
-    for (let y = 0; y < TN; y++) for (let x = 0; x < TN; x++) { const i = y * TN + x, n = field[i], a = soft(th, th + .26, n) * top; puff[i * 2] = a * 255; puff[i * 2 + 1] = a > 0 ? a * .92 * soft(-.02, .09, n - field[((y + 9) & (TN - 1)) * TN + ((x + 7) & (TN - 1))]) * 255 : 0; } return true;
+    if (cloudAt !== pct && asking < 0) {
+      if (side === null) try {
+        side = new Worker(URL.createObjectURL(new Blob([`const f=(${cloudMaker})();onmessage=e=>{const p=f(e.data);postMessage([e.data,p],[p.buffer])}`], { type: 'text/javascript' })));
+        side.onmessage = e => { asking = -1; take(...e.data); tell(); }; side.onerror = () => { side = false; asking = -1; tell(); };
+      } catch (e) { side = false; }
+      if (side) { asking = pct; side.postMessage(pct); } else take(pct, (here = here || cloudMaker())(pct));   // không mở được luồng phụ thì tính ngay tại đây
+    }
+    const f = fresh; fresh = false; return f;
   }
   /* dữ liệu thật, chỉ tải khi trời tối hoặc khi trang đã rảnh: ảnh dải Ngân Hà (ESO/S. Brunier, theo toạ độ Ngân Hà, ±32 độ) và 8.404 sao sáng (Yale Bright Star Catalogue, 6 byte một sao) */
-  let mw = null, cat = null, asked = false; const tell = () => g.dispatchEvent(new Event('skyready')), pic = src => new Promise(ok => { const i = new Image(); i.onload = () => Promise.race([i.decode().catch(() => { }), new Promise(r => setTimeout(r, 400))]).then(() => ok(i)); i.onerror = () => ok(null); i.src = KHO + src; });   // tab chạy nền không giải mã được ngay nên chỉ chờ tối đa 0,4 giây
+  let mw = null, cat = null, asked = false; const tell = () => g.dispatchEvent(new Event('skyready')), pic = src => new Promise(ok => { const i = new Image(); i.onload = () => Promise.race([i.decode().catch(() => { }), new Promise(r => setTimeout(r, 400))]).then(() => typeof createImageBitmap === 'function' ? createImageBitmap(i, { premultiplyAlpha: 'none' }).then(b => { i.raw = b; }, () => { }) : 0).then(() => ok(i)); i.onerror = () => ok(null); i.src = KHO + src; });   // tab chạy nền không giải mã được ngay nên chỉ chờ tối đa 0,4 giây
   const stars = src => fetch(KHO + src).then(r => r.ok ? r.arrayBuffer() : null).then(b => {
     if (!b) return null; const d = new DataView(b), n = b.byteLength / 6 | 0, a = new Float32Array(n * 5);
     for (let k = 0; k < n; k++) { const v = vec(d.getUint16(k * 6, true) / 65536 * 360, d.getInt16(k * 6 + 2, true) / 32767 * 90); a.set([v[0], v[1], v[2], d.getUint8(k * 6 + 4) / 28 - 2, d.getUint8(k * 6 + 5) / 100 - .4], k * 5); } return a;
@@ -178,8 +190,8 @@
   }
   const fitTo = (c, w, h) => { if (c.width !== w || c.height !== h) { c.width = w; c.height = h; } };
   const m3 = M => new Float32Array([0, 1, 2].flatMap(j => [M[0][j], M[1][j], M[2][j]])), v3 = c => c.map(v => v / 255);
-  const texture = (x, src, wrap, w, h, mip) => { const t = x.createTexture(); x.bindTexture(x.TEXTURE_2D, t); x.pixelStorei(x.UNPACK_ALIGNMENT, 1); if (w) x.texImage2D(x.TEXTURE_2D, 0, x.LUMINANCE_ALPHA, w, h, 0, x.LUMINANCE_ALPHA, x.UNSIGNED_BYTE, src); else x.texImage2D(x.TEXTURE_2D, 0, x.RGB, x.RGB, x.UNSIGNED_BYTE, src); x.texParameteri(x.TEXTURE_2D, x.TEXTURE_WRAP_S, wrap); x.texParameteri(x.TEXTURE_2D, x.TEXTURE_WRAP_T, w ? wrap : x.CLAMP_TO_EDGE); x.texParameteri(x.TEXTURE_2D, x.TEXTURE_MIN_FILTER, x.LINEAR); if (mip) { x.generateMipmap(x.TEXTURE_2D); x.texParameteri(x.TEXTURE_2D, x.TEXTURE_MIN_FILTER, x.LINEAR_MIPMAP_LINEAR); } return t; };
-  const power2 = (img, w, h) => { if (img.naturalWidth === w && img.naturalHeight === h) return img; const c = cvs(w, h); c.getContext('2d').drawImage(img, 0, 0, w, h); return c; };
+  const texture = (x, src, wrap, w, h, mip) => { const t = x.createTexture(); x.bindTexture(x.TEXTURE_2D, t); x.pixelStorei(x.UNPACK_ALIGNMENT, 1); if (w) x.texImage2D(x.TEXTURE_2D, 0, x.LUMINANCE_ALPHA, w, h, 0, x.LUMINANCE_ALPHA, x.UNSIGNED_BYTE, src); else { x.texImage2D(x.TEXTURE_2D, 0, x.RGB, x.RGB, x.UNSIGNED_BYTE, src.raw || src); if (src.raw) { src.raw.close(); src.raw = null; } }   /* raw: bản đã giải mã sẵn, đưa lên là xong, không bắt trang dừng lại giải mã */ x.texParameteri(x.TEXTURE_2D, x.TEXTURE_WRAP_S, wrap); x.texParameteri(x.TEXTURE_2D, x.TEXTURE_WRAP_T, w ? wrap : x.CLAMP_TO_EDGE); x.texParameteri(x.TEXTURE_2D, x.TEXTURE_MIN_FILTER, x.LINEAR); if (mip) { x.generateMipmap(x.TEXTURE_2D); x.texParameteri(x.TEXTURE_2D, x.TEXTURE_MIN_FILTER, x.LINEAR_MIPMAP_LINEAR); } return t; };
+  const power2 = (img, w, h) => { if (img.naturalWidth === w && img.naturalHeight === h) return img; if (img.raw) { img.raw.close(); img.raw = null; } const c = cvs(w, h); c.getContext('2d').drawImage(img, 0, 0, w, h); return c; };
   /* một lượt tô kín khung với chương trình p, set: gửi các số riêng của nó */
   function cover(G, F, { p, u }, o, set) {
     const { x } = G; x.useProgram(p); x.uniform3f(u.C, F.cx, F.H - F.cy, 1 / (2 * F.s)); x.uniform2f(u.T, F.sp, F.cp); x.uniform3f(u.Q, F.th, o.veil || 0, o.deep || 1); set(x, u); x.bindBuffer(x.ARRAY_BUFFER, G.q); const a = x.getAttribLocation(p, 'a'); x.enableVertexAttribArray(a); x.vertexAttribPointer(a, 2, x.FLOAT, false, 0, 0); x.drawArrays(x.TRIANGLES, 0, 3); x.disableVertexAttribArray(a);
@@ -209,7 +221,7 @@
     x.bindBuffer(x.ARRAY_BUFFER, G.q); const a = x.getAttribLocation(p, 'a'); x.enableVertexAttribArray(a); x.vertexAttribPointer(a, 2, x.FLOAT, false, 0, 0); x.drawArrays(x.TRIANGLES, 0, 3); x.disableVertexAttribArray(a); x.disable(x.SCISSOR_TEST); return [G.c, x0, y0, w, h, x0, y0, w, h];
   }
   function clouds(F, pct, t, body, lit) {
-    const G = gpu('cloud'); if (!G) return null; const { c, x } = G; fitTo(c, F.W, F.H); x.activeTexture(x.TEXTURE0); if (density(pct) || !G.puff) { if (G.puff) x.deleteTexture(G.puff); G.puff = texture(x, puff, x.REPEAT, TN, TN); } else x.bindTexture(x.TEXTURE_2D, G.puff);
+    const G = gpu('cloud'); if (!G) return null; const { c, x } = G; fitTo(c, F.W, F.H); x.activeTexture(x.TEXTURE0); const moi = density(pct); if (!puff) return null; if (moi || !G.puff) { if (G.puff) x.deleteTexture(G.puff); G.puff = texture(x, puff, x.REPEAT, TN, TN); } else x.bindTexture(x.TEXTURE_2D, G.puff);
     x.viewport(0, 0, F.W, F.H); x.clearColor(0, 0, 0, 0); x.clear(x.COLOR_BUFFER_BIT); x.disable(x.BLEND); cover(G, F, G.cloud, {}, (x, u) => { x.uniform4f(u.N, Math.sin(F.look), Math.cos(F.look), (t * 1.6) % TN, 0); x.uniform3fv(u.c0, v3(body)); x.uniform3fv(u.c1, v3(lit)); }); return c;
   }
   const INK = [[190, 208, 255], [255, 252, 246], [255, 226, 178], [255, 190, 150]];
@@ -243,7 +255,7 @@
       const u3 = mul(F.V, moon.v), turn = v => { const [a, b, f] = u3, q = (v[0] * a + v[1] * b) / (1 + f) ; return [v[0] - a * (q + v[2]), v[1] - b * (q + v[2]), v[0] * a + v[1] * b + v[2] * f]; }, ball = moonGL(F, x, y, r, moonAxes(o.date, o.lat, o.lng).map(v => turn(mul(F.V, v))), mix(tone(Math.max(0, moon.alt)), [206, 218, 255], .29 * L.frac * night * vis), vis, .012 * night * (1 - L.frac), clamp((-8 - sh) / 6, 0, 1));   // phần khuất cùng màu với quầng sáng quanh trăng. turn: quay hướng Mặt Trăng về giữa khung theo đường ngắn nhất, đúng như phép chiếu nổi làm với một mảnh trời nhỏ
       c.save(); c.translate(x, y); if (night > 0) { const R = r * 7, gl = c.createRadialGradient(0, 0, r * .8, 0, 0, R); gl.addColorStop(0, `rgba(206,218,255,${.3 * L.frac * night * vis})`); gl.addColorStop(1, 'rgba(206,218,255,0)'); c.fillStyle = gl; c.fillRect(-R, -R, R * 2, R * 2); if (!ball) { c.globalAlpha = night * vis * clamp((-8 - sh) / 6, 0, 1); c.beginPath(); c.arc(0, 0, r, 0, TAU); const p = clamp(low(moon.alt), 0, 1); c.fillStyle = rgb(mix(p < .5 ? mix(top, mid, p * 2) : mix(mid, bot, Math.pow(p * 2 - 1, 1.4)), [150, 165, 205], .06 * night * (1 - city))); c.fill(); } }   // phần khuất cùng màu trời, chỉ nhỉnh hơn chút
       if (ball) { c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.drawImage(...ball); c.restore(); } else { c.globalAlpha = vis; c.beginPath(); c.rotate(Math.atan2(toward[1] - y, toward[0] - x)); c.arc(0, 0, r, -PI / 2, PI / 2, false); c.ellipse(0, 0, Math.max(.01, Math.abs(k)) * r, r, 0, PI / 2, -PI / 2, k > 0); c.closePath(); c.fillStyle = '#f1f0ea'; c.fill(); c.clip(); [[.28, -.34, .3], [.02, -.1, .22], [.46, .1, .24], [.12, .34, .2], [-.36, -.3, .26], [-.42, .2, .2]].forEach(([a, b, d]) => { const m = c.createRadialGradient(a * r, b * r, 0, a * r, b * r, d * r * 1.25); m.addColorStop(0, 'rgba(120,126,146,.42)'); m.addColorStop(1, 'rgba(120,126,146,0)'); c.fillStyle = m; c.fillRect(-r, -r, r * 2, r * 2); }); c.restore(); } }
-    if (o.cloud > 0) { const m = clouds(F, Math.round(o.cloud), t, cb, cl); if (m) { c.globalAlpha = lerp(1, .12, soft(2.5, 8, z)); c.drawImage(m, 0, 0); c.globalAlpha = 1; } }   // phóng sâu thì mây nhạt đi, không thì một mảng mây che kín khung
+    if (o.cloud > 0) { const m = clouds(F, Math.round(o.cloud), t, cb, cl); if (m) { const hien = o.calm ? 1 : soft(0, 500, performance.now() - cloudIn); if (hien < 1) sent.busy = true; c.globalAlpha = hien * lerp(1, .12, soft(2.5, 8, z)); c.drawImage(m, 0, 0); c.globalAlpha = 1; } }   // phóng sâu thì mây nhạt đi, không thì một mảng mây che kín khung
     // mặt đất: cảnh thật thì tô theo nắng, trăng, đèn và độ đục của không khí lúc đó. Không tải được địa hình thì dùng dáng núi minh hoạ
     const lit2 = (k, a) => k.map(v => (v / 255) ** 2 * a), dayl = soft(-9, 8, sh), sink = soft(14, 1, sh), beam = soft(-2.5, 9, sh) * (1 - .82 * cov), lamp = clamp((21.6 - (o.sqm || 21.8)) / 3.9, 0, 1) * night, land = o.land === null && g.landSketch ? g.landSketch() : o.land;
     const img = land && land !== 'wait' && g.drawLand && g.drawLand(land, { F, W, H, t, calm: o.calm, sun: sun.v, moon: moon.v, light: {

@@ -240,6 +240,9 @@ html.theme-reveal::view-transition-new(root) {
 main { position: relative; isolation: isolate; }
 .hero-bg { pointer-events: none; position: absolute; inset: 0 0 auto 0; z-index: -10; height: 600px; overflow-x: clip; overflow-y: visible; }
 .hero-bg > div { position: absolute; inset: 0; pointer-events: none; }
+/* khuất màn hình thì nghỉ (js/main.js, restIO) */
+.hero-bg.rest { content-visibility: hidden; }
+.rest .hero-cloud, .rest .liquid svg, .rest .m-grad, .rest .send svg, .wx.off .live i, .wx.off [data-sz]::after { animation-play-state: paused !important; }
 .hero-bg canvas { position: absolute; inset: 0 auto auto 0; width: 100%; height: 100svh; }
 .hero-bg .layer { transition: opacity 1.2s var(--ease-in-out); }
 .hero-bg .layer.fade { -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent); mask-image: linear-gradient(to bottom, #000 55%, transparent); }
@@ -1053,7 +1056,7 @@ html:not(.dark) #heroBg:not([data-glr]) .wx-rays { background: radial-gradient(1
 
 /* wall: thẻ thành phần / màn hình dự án. Chỉ dùng biến theme của web nên tự đổi sáng-tối. Không box-shadow. */
 .wall:has(.wx) { aspect-ratio: auto; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; align-items: stretch; }
-.wall .wx { --up: #16a34a; --dn: #dc2626; grid-column: span var(--span, 2); min-height: var(--h, 380px); position: relative; border-radius: 28px; border: 1px solid var(--fg-6); background: color-mix(in srgb, var(--secondary) 55%, transparent); display: grid; place-items: center; padding: 22px; overflow: hidden; transition: border-color .3s, transform .45s var(--ease-out); }
+.wall .wx { --up: #16a34a; --dn: #dc2626; contain: layout paint; grid-column: span var(--span, 2); min-height: var(--h, 380px); position: relative; border-radius: 28px; border: 1px solid var(--fg-6); background: color-mix(in srgb, var(--secondary) 55%, transparent); display: grid; place-items: center; padding: 22px; overflow: hidden; transition: border-color .3s, transform .45s var(--ease-out); }
 .dark .wall .wx { --up: #22c55e; --dn: #ff6568; }
 @media (hover: hover) { .wall .wx:hover { border-color: var(--fg-15); } }
 .wx-body { width: 100%; height: 100%; display: grid; place-items: center; position: relative; }

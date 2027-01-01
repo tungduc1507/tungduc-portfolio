@@ -13,7 +13,8 @@
     const o = el._orb = { el, cv, ctx: cv.getContext('2d'), S: 0, ph: Math.random() * 6, amp: .55, spd: 1, vis: true };
     const size = () => { const r = el.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2); o.S = Math.max(8, Math.round(r.width * d)) || 0; cv.width = cv.height = o.S; };
     size(); new ResizeObserver(() => { size(); paint(o, 0); }).observe(el);
-    new IntersectionObserver(es => { o.vis = es[0].isIntersecting; }, { rootMargin: '40px' }).observe(el);
+    new IntersectionObserver(es => { o.vis = es[0].isIntersecting; if (o.vis) kick(); }, { rootMargin: '40px' }).observe(el);
+    const box = el.closest('.chat-panel'); if (box && !box._orb) { box._orb = true; new MutationObserver(kick).observe(box, { attributes: true, attributeFilter: ['class'] }); }   // khung chat mở ra thì chạy lại
     orbs.add(o); paint(o, 0); kick();
   }
 
@@ -72,7 +73,7 @@
       any = true;
     }
     if (any && acc >= 1 / 40) { for (const o of orbs) if (o.vis && !o.el.closest('.chat-panel:not(.open)')) paint(o, acc); acc = 0; }
-    if (orbs.size && !reduce) raf = requestAnimationFrame(tick); else last = 0;
+    if (any && !reduce) raf = requestAnimationFrame(tick); else last = 0;      // không quả nào đang hiện thì nghỉ hẳn
   }
   function kick() { if (!raf && !reduce) { last = 0; raf = requestAnimationFrame(tick); } }
 

@@ -806,5 +806,10 @@
     new MutationObserver(() => { if (E.dark() !== wasDark) { wasDark = E.dark(); size(); } }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
     if (panel || hop) new MutationObserver(() => { if (!idle()) { gan(); if (panel) size(); wake(); } }).observe(panel || hop, { attributes: true, attributeFilter: ['class'] });
   }
-  document.querySelectorAll('form.season-fx').forEach(init);
+  /* ô hỏi nằm cuối trang: chỉ dựng cảnh khi người xem sắp tới gần, hoặc khi trang đã tải xong và máy rảnh, để lúc mở trang được nhẹ */
+  document.querySelectorAll('form.season-fx').forEach(form => {
+    let made = false; const go = () => { if (made) return; made = true; near.disconnect(); init(form); }, near = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) go(); }, { rootMargin: '900px 0px' });
+    if (document.readyState === 'complete') return go();
+    near.observe(form); form.addEventListener('focusin', go, { once: true }); addEventListener('load', () => setTimeout(() => window.requestIdleCallback ? requestIdleCallback(go, { timeout: 2500 }) : go(), 900), { once: true });
+  });
 })();

@@ -133,29 +133,12 @@
     }
     return { A: PA, B: PB, N, M, bot, top, elev: Math.round(base), eye: eyeZ - base, moved: Math.round(moved), full: q.full, any: q.any };
   }
-  if (typeof document === 'undefined') { /* bản phác mờ gửi trước cho người xem thấy ngay, bản nét gửi sau */
-    const kept = new Map();   // dữ liệu của hai nơi gần nhất, để vẽ nét chỗ người xem phóng to
-    let hold = null, full; g.onmessage = e => { const m = e.data; let q = m;
-      if (m.patch) { const k = kept.get(m.id), t = performance.now(); if (!k) return g.postMessage({ id: m.id, patch: m.patch }); const r = build(Object.assign({}, k, { patch: m.patch, N: m.N, M: m.M, fast: false })); g.postMessage({ id: m.id, patch: Object.assign(m.patch, { A: r.A, B: r.B, N: r.N, M: r.M, ms: Math.round(performance.now() - t) }) }, [r.A.buffer, r.B.buffer]); return; }
-      const go = (o, fast) => { const t = performance.now(), r = build(Object.assign(q, o, { fast })); r.ms = Math.round(performance.now() - t); r.id = q.id; r.fast = fast; r.cover = q.cover; r.part = !fast && q.part; if (!fast) { kept.set(q.id, q); if (kept.size > 2) kept.delete(kept.keys().next().value); } g.postMessage(r, [r.A.buffer, r.B.buffer]); }; if (q.G) { hold = q; full = { N: q.N, M: q.M }; go({ N: 1024, M: 256 }, true); return; }
-      if (!hold || hold.id !== m.id) return; q = hold; q.part = !m.last; if (m.last) hold = null; q.W = m.cover; if (m.photo) { q.S = m.photo; q.pic = true; } q.cover = !!(m.cover && q.pic); go(full, false); }; return; }   // dữ liệu vệ tinh tới sau bản đồ: đợi tối đa hơn 2 giây, chậm hơn thì vẽ nét theo ảnh trước, có loại đất thì vẽ lại
-
-  /* ================= trên trang: tải dữ liệu ================= */
-  const HERE = document.currentScript.src, DEM = 'https://tiles.mapterhorn.com/', MAP = 'https://tiles.openfreemap.org/planet';
-  const cvs = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
-  const tile = (lat, lng, z) => { const n = 2 ** z; return [(lng + 180) / 360 * n, (1 - Math.asinh(Math.tan(lat / 57.29577951)) / Math.PI) / 2 * n]; };
-  const four = (lat, lng, z, size) => { const [fx, fy] = tile(lat, lng, z), x0 = Math.round(fx) - 1, y0 = Math.round(fy) - 1; return { x0, y0, n: size * 2, ox: (fx - x0) * size, oy: (fy - y0) * size, mpp: 40075016.686 * Math.cos(lat / 57.29577951) / 2 ** z / size }; };
-  const each = (t, f) => Promise.all([0, 1, 2, 3].map(i => f(t.x0 + (i & 1), t.y0 + (i >> 1), i & 1, i >> 1)));
-  const demUrl = (z, a, b) => `${DEM}${z}/${a}/${b}.webp`, eoxUrl = (z, a, b) => `https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/${z}/${b}/${a}.jpg`, mapUrl = (u, z, a, b) => u.replace('{z}', z).replace('{x}', a).replace('{y}', b);
-  async function heights(lat, lng, z) {
-    const t = four(lat, lng, z, 512), x = cvs(1024, 1024).getContext('2d', { willReadFrequently: true }); let ok = 0, lost = 0;
-    await each(t, async (a, b, i, j) => { const r = await layTep(demUrl(z, a, b)).catch(() => null); if (!r) lost++; if (!r || !r.ok) return; const m = await createImageBitmap(await r.blob(), { colorSpaceConversion: 'none', premultiplyAlpha: 'none' }).catch(() => null); if (m) { x.drawImage(m, i * 512, j * 512); ok++; } });
-    if (!ok || lost) return null;   /* rớt mạng nên thiếu ô thì bỏ cả tấm, không thì chỗ thiếu thành mặt biển */ const p = x.getImageData(0, 0, 1024, 1024).data, h = new Float32Array(1024 * 1024); for (let i = 0, o = 0; i < h.length; i++, o += 4) h[i] = p[o + 3] ? Math.max(-5, p[o] * 256 + p[o + 1] + p[o + 2] / 256 - 32768) : 0; return Object.assign(t, { h });
-  }
+  /* ================= việc nặng khi đọc dữ liệu: chạy trong luồng phụ thứ hai để trang không khựng. Trình duyệt cũ không vẽ được trong luồng phụ thì làm ngay trên trang ================= */
+  const cvs = (w, h) => { if (typeof document === 'undefined') return new OffscreenCanvas(w, h); const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
   /* đọc ô bản đồ dạng vector (Mapbox Vector Tile), chỉ lấy đất, nước, nhà */
   const WANT = { landcover: 1, landuse: 1, water: 1, building: 1 }, UTF = new TextDecoder();
   function decode(buf, each) {
-    const b = new Uint8Array(buf), dv = new DataView(buf); let P = 0; const vi = () => { let r = 0, s = 1, c; do { c = b[P++]; r += (c & 127) * s; s *= 128; } while (c > 127); return r; };
+    const b = new Uint8Array(buf), dv = new DataView(buf); let P = 0; const vi = () => { let r = 0, s = 1, c; if (b[P] < 128) return b[P++]; do { c = b[P++]; r += (c & 127) * s; s *= 128; } while (c > 127); return r; };
     const walk = (end, f) => { while (P < end) { const k = vi(), w = k & 7, n = w === 2 ? vi() : 0, a = P; f(k >> 3, w, n); P = w === 2 ? a + n : P === a ? (w === 0 ? (vi(), P) : a + (w === 5 ? 4 : 8)) : P; } };
     walk(b.length, (f, w, n) => { if (f !== 3) return; const s = P, end = P + n; let name = '', ext = 4096; const keys = [], vals = [], feats = [];
       walk(end, (f, w, n) => { if (f === 1) name = UTF.decode(b.subarray(P, P + n)); }); if (!WANT[name]) { P = end; return; } P = s;
@@ -164,23 +147,58 @@
         each(name, tags, ctx => { P = g0; let x = 0, y = 0; while (P < g1) { const c = vi(), id = c & 7, n = c >> 3; if (id === 7) { ctx.closePath(); continue; } for (let i = 0; i < n; i++) { const a = vi(), d = vi(); x += a % 2 ? -(a + 1) / 2 : a / 2; y += d % 2 ? -(d + 1) / 2 : d / 2; id === 1 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); } } }, ext); }); P = end; });
   }
   const KIND = { wood: 2, farmland: 1, grass: 3, wetland: 6, sand: 7, rock: 7, ice: 7, residential: 5, commercial: 5, industrial: 5, retail: 5, suburb: 5, quarter: 5, neighbourhood: 5, school: 5, university: 5, hospital: 5, railway: 5, bus_station: 5 }, RANK = { landuse: 0, landcover: 1, water: 2 };
+  const COVER = { 0x006400: 2, 0x00cf75: 2, 0xffbb22: 3, 0xffff4c: 3, 0xfae6a0: 3, 0xf096ff: 1, 0xfa0000: 5, 0xb4b4b4: 7, 0xf0f0f0: 7, 0x0064c8: 4, 0x0096a0: 6 };
+  const b0 = (B, i, j) => i >= 0 && j >= 0 && i < B.n && j < B.n && B.d[j * B.n + i];
+  const RAW = { colorSpaceConversion: 'none', premultiplyAlpha: 'none' };
+  async function lay(w, h, o, opt) { const x = cvs(w, h).getContext('2d', { willReadFrequently: true }); let ok = 0; for (const [i, j, f] of o) { const m = await createImageBitmap(f, ...(opt ? [opt] : [])).catch(() => null); if (m) { x.drawImage(m, i, j); m.close(); ok++; } } return [x.getImageData(0, 0, w, h).data, ok]; }
+  const VIEC = {
+    async cao({ o }) { const [p, ok] = await lay(1024, 1024, o, RAW); if (!ok) return null; const h = new Float32Array(1024 * 1024); for (let i = 0, o = 0; i < h.length; i++, o += 4) h[i] = p[o + 3] ? Math.max(-5, p[o] * 256 + p[o + 1] + p[o + 2] / 256 - 32768) : 0; return h; },
+    async phu({ o, size }) { const [p, ok] = await lay(size, size, o, RAW); if (!ok) return null; const d = new Uint8Array(size * size); for (let i = 0, o = 0; i < d.length; i++, o += 4) d[i] = p[o + 3] < 128 ? 0 : COVER[p[o] << 16 | p[o + 1] << 8 | p[o + 2]] || 0; return d; },
+    async anh({ o }) { const [p, ok] = await lay(512, 512, o); return ok === 4 ? p : null; },
+    async dat({ o, t, z, size, houses }) {
+      const c = cvs(size * 2, size * 2).getContext('2d', { willReadFrequently: true }), hs = houses, hc = houses && cvs(hs * 2, hs * 2).getContext('2d', { willReadFrequently: true }); let any = 0;
+      for (const [i, j, buf] of o) {
+        const jobs = [[], [], []];
+        const paint = (ctx, sz, geo, ext, css) => { ctx.save(); ctx.beginPath(); ctx.rect(i * sz, j * sz, sz, sz); ctx.clip(); ctx.translate(i * sz, j * sz); ctx.scale(sz / ext, sz / ext); ctx.fillStyle = css; ctx.fill(geo, 'evenodd'); ctx.restore(); };
+        decode(buf, (name, tag, geo, ext) => { const path = new Path2D(); geo(path); if (name === 'building') { if (!hc) return; any++; const h = Math.max(5, +tag.render_height || 5); /* 5 là bản đồ chưa ghi chiều cao */ paint(hc, hs, path, ext, `rgb(${Math.min(255, Math.round(h))},0,0)`); return; } const k = name === 'water' ? 4 : KIND[tag.class] || 0; if (k) jobs[RANK[name]].push([path, ext, `rgb(${k & 1 ? 255 : 0},${k & 2 ? 255 : 0},${k & 4 ? 255 : 0})`]); });
+        jobs.flat().forEach(([p, e, css]) => paint(c, size, p, e, css));
+      }
+      const p = c.getImageData(0, 0, size * 2, size * 2).data, d = new Uint8Array(size * size * 4); for (let i = 0, o = 0; i < d.length; i++, o += 4) d[i] = p[o + 3] < 128 ? 0 : (p[o] > 127 ? 1 : 0) | (p[o + 1] > 127 ? 2 : 0) | (p[o + 2] > 127 ? 4 : 0);
+      let B = null; if (any) { const p = hc.getImageData(0, 0, hs * 2, hs * 2).data, b = new Uint8Array(hs * hs * 4); for (let i = 0, o = 0; i < b.length; i++, o += 4) b[i] = p[o + 3] < 128 ? 0 : p[o]; B = { d: b, n: hs * 2, ox: t.ox * hs / size, oy: t.oy * hs / size, mpp: t.mpp * size / hs }; }
+      let full = 0; if (B) { const R = 400 / B.mpp; let a = 0; for (let k = 0; k < 4000; k++) { const u = Math.sqrt((k + .5) / 4000) * R, v = k * 2.39996, i = (B.ox + u * Math.cos(v)) | 0, j = (B.oy + u * Math.sin(v)) | 0; if (b0(B, i, j)) a++; } full = a / 4000; }   // phần đất có nhà trong vòng 400 m
+      return { C: { d, z, n: size * 2, ox: t.ox, oy: t.oy, mpp: t.mpp }, B, any, full };
+    }
+  };
+  if (typeof document === 'undefined') { /* bản phác mờ gửi trước cho người xem thấy ngay, bản nét gửi sau */
+    const kept = new Map();   // dữ liệu của hai nơi gần nhất, để vẽ nét chỗ người xem phóng to
+    let hold = null, full; g.onmessage = e => { const m = e.data; let q = m; if (m.viec) { VIEC[m.viec](m).then(ra => g.postMessage({ so: m.so, ra }, ra ? [ra.buffer || ra.C.d.buffer] : []), () => g.postMessage({ so: m.so, loi: true })); return; }
+      if (m.patch) { const k = kept.get(m.id), t = performance.now(); if (!k) return g.postMessage({ id: m.id, patch: m.patch }); const r = build(Object.assign({}, k, { patch: m.patch, N: m.N, M: m.M, fast: false })); g.postMessage({ id: m.id, patch: Object.assign(m.patch, { A: r.A, B: r.B, N: r.N, M: r.M, ms: Math.round(performance.now() - t) }) }, [r.A.buffer, r.B.buffer]); return; }
+      const go = (o, fast) => { const t = performance.now(), r = build(Object.assign(q, o, { fast })); r.ms = Math.round(performance.now() - t); r.id = q.id; r.fast = fast; r.cover = q.cover; r.part = !fast && q.part; if (!fast) { kept.set(q.id, q); if (kept.size > 2) kept.delete(kept.keys().next().value); } g.postMessage(r, [r.A.buffer, r.B.buffer]); }; if (q.G) { hold = q; full = { N: q.N, M: q.M }; go({ N: 1024, M: 256 }, true); return; }
+      if (!hold || hold.id !== m.id) return; q = hold; q.part = !m.last; if (m.last) hold = null; q.W = m.cover; if (m.photo) { q.S = m.photo; q.pic = true; } q.cover = !!(m.cover && q.pic); go(full, false); }; return; }   // dữ liệu vệ tinh tới sau bản đồ: đợi tối đa hơn 2 giây, chậm hơn thì vẽ nét theo ảnh trước, có loại đất thì vẽ lại
+
+  /* ================= trên trang: tải dữ liệu ================= */
+  const HERE = document.currentScript.src, DEM = 'https://tiles.mapterhorn.com/', MAP = 'https://tiles.openfreemap.org/planet';
+  const tile = (lat, lng, z) => { const n = 2 ** z; return [(lng + 180) / 360 * n, (1 - Math.asinh(Math.tan(lat / 57.29577951)) / Math.PI) / 2 * n]; };
+  const four = (lat, lng, z, size) => { const [fx, fy] = tile(lat, lng, z), x0 = Math.round(fx) - 1, y0 = Math.round(fy) - 1; return { x0, y0, n: size * 2, ox: (fx - x0) * size, oy: (fy - y0) * size, mpp: 40075016.686 * Math.cos(lat / 57.29577951) / 2 ** z / size }; };
+  const each = (t, f) => Promise.all([0, 1, 2, 3].map(i => f(t.x0 + (i & 1), t.y0 + (i >> 1), i & 1, i >> 1)));
+  const demUrl = (z, a, b) => `${DEM}${z}/${a}/${b}.webp`, eoxUrl = (z, a, b) => `https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/${z}/${b}/${a}.jpg`, mapUrl = (u, z, a, b) => u.replace('{z}', z).replace('{x}', a).replace('{y}', b);
+  async function heights(lat, lng, z) {
+    const t = four(lat, lng, z, 512), o = []; let lost = 0;
+    await each(t, async (a, b, i, j) => { const r = await layTep(demUrl(z, a, b)).catch(() => null); if (!r) lost++; if (!r || !r.ok) return; o.push([i * 512, j * 512, await r.blob()]); });
+    if (!o.length || lost) return null;   // rớt mạng nên thiếu ô thì bỏ cả tấm, không thì chỗ thiếu thành mặt biển
+    const h = await nho('cao', { o }); return h && Object.assign(t, { h });
+  }
   let plan = null; const url = () => plan || (plan = layTep(MAP, true).then(r => r.json()).then(j => j.tiles[0]).catch(() => (plan = null)));
   async function ground(lat, lng, z, size, houses) {
-    const u = await url(), t = four(lat, lng, z, size), c = cvs(size * 2, size * 2).getContext('2d', { willReadFrequently: true }), hs = houses, hc = houses && cvs(hs * 2, hs * 2).getContext('2d', { willReadFrequently: true }); let any = 0; const [ex, ey] = [t.ox / size, t.oy / size];
+    const u = await url(), t = four(lat, lng, z, size), [ex, ey] = [t.ox / size, t.oy / size], o = [];
     await each(t, async (a, b, i, j) => {
       if (houses && Math.hypot(Math.max(0, i - ex, ex - i - 1), Math.max(0, j - ey, ey - j - 1)) * size * t.mpp > 900) return;   // ô ở xa thì khỏi tải
-      if (!u) return; const r = await layTep(mapUrl(u, z, a, b)).catch(() => null); if (!r || !r.ok) return; const buf = await r.arrayBuffer().catch(() => null); if (!buf) return; const jobs = [[], [], []];
-      const paint = (ctx, sz, geo, ext, css) => { ctx.save(); ctx.beginPath(); ctx.rect(i * sz, j * sz, sz, sz); ctx.clip(); ctx.translate(i * sz, j * sz); ctx.scale(sz / ext, sz / ext); ctx.fillStyle = css; ctx.fill(geo, 'evenodd'); ctx.restore(); };
-      decode(buf, (name, tag, geo, ext) => { const path = new Path2D(); geo(path); if (name === 'building') { if (!hc) return; any++; const h = Math.max(5, +tag.render_height || 5); /* 5 là bản đồ chưa ghi chiều cao */ paint(hc, hs, path, ext, `rgb(${Math.min(255, Math.round(h))},0,0)`); return; } const k = name === 'water' ? 4 : KIND[tag.class] || 0; if (k) jobs[RANK[name]].push([path, ext, `rgb(${k & 1 ? 255 : 0},${k & 2 ? 255 : 0},${k & 4 ? 255 : 0})`]); });
-      jobs.flat().forEach(([p, e, css]) => paint(c, size, p, e, css));
+      if (!u) return; const r = await layTep(mapUrl(u, z, a, b)).catch(() => null); if (!r || !r.ok) return; const buf = await r.arrayBuffer().catch(() => null); if (buf) o.push([i, j, buf]);
     });
-    const p = c.getImageData(0, 0, size * 2, size * 2).data, d = new Uint8Array(size * size * 4); for (let i = 0, o = 0; i < d.length; i++, o += 4) d[i] = p[o + 3] < 128 ? 0 : (p[o] > 127 ? 1 : 0) | (p[o + 1] > 127 ? 2 : 0) | (p[o + 2] > 127 ? 4 : 0);
-    let B = null; if (any) { const p = hc.getImageData(0, 0, hs * 2, hs * 2).data, b = new Uint8Array(hs * hs * 4); for (let i = 0, o = 0; i < b.length; i++, o += 4) b[i] = p[o + 3] < 128 ? 0 : p[o]; B = { d: b, n: hs * 2, ox: t.ox * hs / size, oy: t.oy * hs / size, mpp: t.mpp * size / hs }; }
-    let full = 0; if (B) { const R = 400 / B.mpp; let a = 0; for (let k = 0; k < 4000; k++) { const u = Math.sqrt((k + .5) / 4000) * R, v = k * 2.39996, i = (B.ox + u * Math.cos(v)) | 0, j = (B.oy + u * Math.sin(v)) | 0; if (b0(B, i, j)) a++; } full = a / 4000; }   // phần đất có nhà trong vòng 400 m
-    return { C: { d, z, n: size * 2, ox: t.ox, oy: t.oy, mpp: t.mpp }, B, any, full };
+    return nho('dat', { o, t, z, size, houses });
   }
   /* loại đất từ vệ tinh, đúng khuôn 2 x 2 ô của ground(). Dữ liệu chia theo tấm 3 độ, vùng nằm giữa hai tấm thì ghép lại */
-  const COVER = { 0x006400: 2, 0x00cf75: 2, 0xffbb22: 3, 0xffff4c: 3, 0xfae6a0: 3, 0xf096ff: 1, 0xfa0000: 5, 0xb4b4b4: 7, 0xf0f0f0: 7, 0x0064c8: 4, 0x0096a0: 6 }, covers = new Map();
+  const covers = new Map();
   function coverUrls(z, x0, y0, size) {
     const n = 2 ** z, R = 20037508.3428, w = 2 * R / n, lat0 = y => Math.atan(Math.sinh(Math.PI * (1 - 2 * y / n))) * 57.29577951, lng0 = x => x / n * 360 - 180, three = v => Math.floor(v / 3) * 3, box = [x0 * w - R, R - (y0 + 2) * w, (x0 + 2) * w - R, R - y0 * w].map(v => v.toFixed(1)).join(), ids = [];
     for (let a = three(lat0(y0 + 2)); a < lat0(y0); a += 3) for (let b = three(lng0(x0)); b < lng0(x0 + 2); b += 3) ids.push(`N${String(a).padStart(2, '0')}E${String(b).padStart(3, '0')}`);
@@ -188,18 +206,17 @@
   }
   function cover(lat, lng, z, size) {
     const { x0, y0 } = four(lat, lng, z, 1), key = [z, x0, y0].join(); if (covers.has(key)) return covers.get(key);
-    const p = (async () => { const x = cvs(size, size).getContext('2d', { willReadFrequently: true }); let ok = 0;
-      await Promise.all(coverUrls(z, x0, y0, size).map(async u => { const r = await layTep(u).catch(() => null); if (!r || !r.ok) return; const m = await createImageBitmap(await r.blob(), { colorSpaceConversion: 'none', premultiplyAlpha: 'none' }).catch(() => null); if (m) { x.drawImage(m, 0, 0); ok++; } }));
-      if (!ok) return null; const p = x.getImageData(0, 0, size, size).data, d = new Uint8Array(size * size); for (let i = 0, o = 0; i < d.length; i++, o += 4) d[i] = p[o + 3] < 128 ? 0 : COVER[p[o] << 16 | p[o + 1] << 8 | p[o + 2]] || 0; return { d, n: size, z };
+    const p = (async () => { const o = [];
+      await Promise.all(coverUrls(z, x0, y0, size).map(async u => { const r = await layTep(u).catch(() => null); if (r && r.ok) o.push([0, 0, await r.blob()]); }));
+      if (!o.length) return null; const d = await nho('phu', { o, size }); return d && { d, n: size, z };
     })().catch(() => null); covers.set(key, p); if (covers.size > 16) covers.delete(covers.keys().next().value); p.then(r => { if (!r) covers.delete(key); }); return p;
   }
   /* ảnh vệ tinh thật, cùng khuôn 2 x 2 ô */
   async function photos(lat, lng, z) {
-    const { x0, y0 } = four(lat, lng, z, 1), key = ['s', z, x0, y0].join(); if (covers.has(key)) return covers.get(key); const p = (async () => { const x = cvs(512, 512).getContext('2d', { willReadFrequently: true }); let ok = 0;
-      await each({ x0, y0 }, async (a, b, i, j) => { const r = await layTep(eoxUrl(z, a, b)).catch(() => null); if (!r || !r.ok) return; const m = await createImageBitmap(await r.blob()).catch(() => null); if (m) { x.drawImage(m, i * 256, j * 256); ok++; } }); return ok === 4 ? { d: x.getImageData(0, 0, 512, 512).data, n: 512, z } : null; })().catch(() => null);
+    const { x0, y0 } = four(lat, lng, z, 1), key = ['s', z, x0, y0].join(); if (covers.has(key)) return covers.get(key); const p = (async () => { const o = [];
+      await each({ x0, y0 }, async (a, b, i, j) => { const r = await layTep(eoxUrl(z, a, b)).catch(() => null); if (r && r.ok) o.push([i * 256, j * 256, await r.blob()]); }); const d = o.length === 4 ? await nho('anh', { o }) : null; return d && { d, n: 512, z }; })().catch(() => null);
     covers.set(key, p); p.then(r => { if (!r) covers.delete(key); }); return p;
   }
-  const b0 = (B, i, j) => i >= 0 && j >= 0 && i < B.n && j < B.n && B.d[j * B.n + i];
   /* mọi ô bản đồ cần để dựng cảnh khi mất sóng: quanh nơi đó và cả khi người xem đứng lệch đi r km */
   g.landFiles = async (o, r = 2) => {
     const u = await url(), out = new Set([MAP]), dy = r / 110.6, dx = r / 111.3 / Math.cos(o.lat / 57.3); if (!u) throw new Error('net');
@@ -208,6 +225,15 @@
   };
   /* mở luồng phụ từ nội dung tệp chứ không từ địa chỉ: trình duyệt không cho bản đã lưu phục vụ địa chỉ của luồng phụ, mất sóng là không dựng được cảnh */
   let codeAt = HERE, code = null; const readCode = () => code || (code = fetch(HERE).then(r => { if (!r.ok) throw 0; return r.text(); }).then(s => { codeAt = URL.createObjectURL(new Blob([s], { type: 'text/javascript' })); }).catch(() => { code = null; }));
+  /* nhờ luồng phụ đọc dữ liệu: bản đồ một luồng, ảnh một luồng, không chờ nhau. Luồng phụ hỏng thì làm trên trang */
+  const tho = [null, null], cho = new Map(); let so = 0;
+  async function nho(viec, m) {
+    if (typeof OffscreenCanvas === 'undefined' || typeof Worker === 'undefined') return VIEC[viec](m); await readCode();
+    const ra = await new Promise(ok => { const k = viec === 'dat' ? 0 : 1, id = ++so; try {
+      if (!tho[k]) { const w = tho[k] = new Worker(codeAt); w.onmessage = e => { const f = cho.get(e.data.so); cho.delete(e.data.so); f && f[1](e.data); }; w.onerror = () => { tho[k] = null; for (const [n, f] of cho) if (f[0] === k) { cho.delete(n); f[1]({ loi: true }); } }; }
+      cho.set(id, [k, ok]); tho[k].postMessage({ ...m, viec, so: id }); } catch (e) { cho.delete(id); ok({ loi: true }); } });
+    return ra.loi ? VIEC[viec](m) : ra.ra;
+  }
   let worker = null, seq = 0, busy = false; const waits = {}, alive = new Map(), forget = l => keep.delete(l.key);   // alive: những cảnh mà luồng phụ còn giữ dữ liệu; busy: đang vẽ nét một vùng
   const scan = (m, early, soil) => new Promise((ok, no) => { const old = Object.keys(waits); if (old.length || busy) { worker.terminate(); worker = null; busy = false; alive.forEach(forget); alive.clear(); old.forEach(k => { waits[k][1](); delete waits[k]; }); }   /* đã đổi nơi khác thì bỏ việc cũ, khỏi xếp hàng chờ */
     if (!worker) { worker = new Worker(codeAt); worker.onmessage = e => { const r = e.data, w = waits[r.id]; if (r.patch) { const l = alive.get(r.id); busy = false; if (l && r.patch.A) { l.patch = r.patch; dispatchEvent(new Event('skyready')); } return; } if (!w) return; if (!r.fast) { r.key = w[4]; alive.set(r.id, r); if (alive.size > 2) { const [i, l] = alive.entries().next().value; alive.delete(i); forget(l); } } if (r.fast || r.part) { r.first = w[3]; w[3] = r; w[2] && w[2](r); return; } r.first = w[3]; w[0](r); delete waits[r.id]; }; worker.onerror = e => { Object.values(waits).forEach(w => w[1](e)); Object.keys(waits).forEach(k => delete waits[k]); worker = null; busy = false; alive.forEach(forget); alive.clear(); }; } m.id = ++seq; waits[m.id] = [ok, no, early, null, m.key]; worker.postMessage(m, [...m.G.map(l => l.h.buffer), ...m.C.map(l => l.d.buffer), ...(m.B ? [m.B.d.buffer] : [])]); const [W, S] = soil, all = Promise.all(soil), send = o => { if (worker && waits[m.id]) worker.postMessage(Object.assign({ id: m.id }, o)); }; Promise.race([all, new Promise(ok => setTimeout(ok, 2200, null))]).then(v => { if (v) return send({ cover: v[0], photo: v[1], last: true }); S.then(s => { if (s) send({ photo: s }); W.then(w => send({ cover: w, last: true })); }); }); });

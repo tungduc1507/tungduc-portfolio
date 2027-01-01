@@ -92,6 +92,9 @@
     if (!kho[u]) kho[u] = fetch(u).then(r => { if (!r.ok) throw new Error(k); return r.text(); });
     try { const s = await kho[u], n = 'k' + (++so); return s.replace(/( id="|url\(#)/g, '$1' + n); } catch (e) { kho[u] = null; throw e; }
   };
+  /* dựng phim là việc nặng: đợi người xem ngừng lướt rồi mới làm (chờ tối đa 3 giây), và nghỉ một nhịp giữa các bước để trang không khựng */
+  let moved = -1e9; addEventListener('scroll', () => { moved = performance.now(); }, { passive: true });
+  const pause = ms => new Promise(r => setTimeout(r, ms)), calm = async () => { const t = performance.now(); while (performance.now() - moved < 140 && performance.now() - t < 3000) await pause(60); };
   function init(el) {
     const st = el.firstElementChild, still = matchMedia('(prefers-reduced-motion: reduce)').matches; let A = null, seen = false, dead = false, asked = false, hold = false;
     const fit = () => { st.style.setProperty('--k', Math.min(el.clientWidth / 1022, el.clientHeight / 644) || .5); el.classList.toggle('sm', el.clientWidth < 440); }, ro = new ResizeObserver(fit); fit(); ro.observe(el);
@@ -99,9 +102,10 @@
     const load = async () => {
       if (asked) return; asked = true;
       try {
-        const [p, r] = await Promise.all([get('patients'), get('reel')]); if (dead) return;
-        el.querySelector('[data-in="patients"]').innerHTML = p; const d = document.createElement('div'); d.innerHTML = r;
-        d.querySelectorAll('[data-p]').forEach(s => el.querySelector(`[data-in="${s.dataset.p}"]`).append(s));
+        const [p, r] = await Promise.all([get('patients'), get('reel')]); if (dead) return; await calm();
+        const d = document.createElement('div'); d.innerHTML = r; await pause(0); if (dead) return; el.querySelector('[data-in="patients"]').innerHTML = p; await pause(20);
+        for (const s of d.querySelectorAll('[data-p]')) { if (dead) return; el.querySelector(`[data-in="${s.dataset.p}"]`).append(s); await pause(20); }
+        if (dead) return;
         A = timeline(el); el.er = t => A.forEach(a => { a.pause(); a.currentTime = t * 1000; });   // xem một khung hình: el.er(13.5)
         if (still) el.er(0); else go();
       } catch (e) { asked = false; el.classList.add('er-off'); }      // không tải được hình thì hiện tên dự án

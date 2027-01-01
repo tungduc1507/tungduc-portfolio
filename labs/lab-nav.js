@@ -121,7 +121,7 @@
   function needReel(cb) {
     if (window.EMRReel) return cb();
     if (!document.querySelector('link[href*="emr-wf.css"]')) { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/css/emr-wf.css?v=1799300000'; document.head.appendChild(l); }
-    var s = document.createElement('script'); s.src = '/js/emr-reel.js?v=1799300000'; s.onload = cb; document.head.appendChild(s);
+    var s = document.createElement('script'); s.src = '/js/emr-reel.js?v=1799900000'; s.onload = cb; document.head.appendChild(s);
   }
   function initMenus(pw, nav) {
     var links = {}; nav.querySelectorAll('a').forEach(function (a) { var id = a.getAttribute('href').split('#')[1]; if (id === 'work' || id === 'experiments') links[id] = a; });

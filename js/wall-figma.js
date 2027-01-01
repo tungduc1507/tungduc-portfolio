@@ -9,7 +9,7 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (r, s) => r.querySelector(s);
   const mkT = () => { const a = []; return { at: (f, ms) => a.push(setTimeout(f, ms)), every: (f, ms) => { const i = setInterval(f, ms); a.push(i); return i; }, stop() { a.forEach(x => { clearTimeout(x); clearInterval(x); }); a.length = 0; } }; };
-  const type = (el, s, T, sp = 38, done) => { el.textContent = ''; let i = 0; const id = T.every(() => { el.textContent = s.slice(0, ++i); if (i >= s.length) { clearInterval(id); done && done(); } }, sp); };
+  const type = (el, s, T, sp = 38, done) => { el.textContent = ''; let i = 0; const id = T.every(() => { if (phone.matches && performance.now() - moved < 150) return; el.textContent = s.slice(0, ++i); if (i >= s.length) { clearInterval(id); done && done(); } }, sp); };
   // đang cuộn thì các thẻ vẽ lại liên tục (biểu đồ, bảng giá) nghỉ tay, dừng cuộn là chạy tiếp
   let moved = 0; addEventListener('scroll', () => { moved = performance.now(); }, { passive: true });
   const busy = () => performance.now() - moved < 140;
@@ -26,7 +26,7 @@
 
   const CARDS = [
     /* 1. Màn hình app ATX, cuộn dọc */
-    { span: 2, h: 470, m: 475, keep: true, html: () => `<div class="wx-phone"><div class="wx-phone-in">${th('/assets/projects/atx-app-home.jpg', '/assets/projects/atx-app-home-light.png?v=1797323097', t('Trang chủ app ATX', 'ATX app home'))}</div></div>`,
+    { span: 2, h: 470, m: 475, keep: true, html: () => `<div class="wx-phone"><div class="wx-phone-in">${th('/assets/projects/atx-app-home.webp', '/assets/projects/atx-app-home-light.webp', t('Trang chủ app ATX', 'ATX app home'))}</div></div>`,
       run(r, T) { const im = $(r, 'img'), go = () => { const d = im.offsetHeight - im.parentNode.offsetHeight; if (d > 0 && !reduce) im.animate([{ transform: 'translateY(0)' }, { transform: `translateY(${-d}px)` }], { duration: 8000, delay: 400, iterations: Infinity, direction: 'alternate', easing: 'cubic-bezier(.45,0,.25,1)' }); }; im.complete ? go() : im.onload = go; } },
     /* 2. Phiếu lệnh ATX */
     { span: 2, h: 470, m: 412, loop: 7500, html: () => `<div class="wx-card wx-ord"><div class="wx-hd"><b>BTCUSDT <i>Perp</i></b><span class="wx-pill">${t('Ký quỹ chéo', 'Cross')}</span></div><div class="wx-seg"><span class="on up" data-s="l">${t('Mua / Long', 'Long')}</span><span data-s="s">${t('Bán / Short', 'Short')}</span></div><label class="wx-f"><em>${t('Giá', 'Price')}</em><b>67,420.5</b><small>USDT</small></label><label class="wx-f"><em>${t('Khối lượng', 'Size')}</em><b data-sz></b><small>BTC</small></label><div class="wx-lev"><em>${t('Đòn bẩy', 'Leverage')}</em><div class="wx-track"><i data-lv></i></div><b data-lvn>10x</b></div><button class="wx-cta" data-go>${t('Mở lệnh Long', 'Open Long')}</button><div class="wx-fill" data-fill><span class="wx-dot up"></span><div><b>${t('Lệnh đã khớp', 'Order filled')}</b><small>Long BTCUSDT · 0.25 @ 67,420.5</small></div></div></div>`,
@@ -73,7 +73,7 @@
     { span: 2, h: 400, m: 324, loop: 6000, html: () => `<div class="wx-card wx-bk"><div class="wx-hd"><b>${t('Đặt lịch lấy mẫu', 'Book a sample visit')}</b><span class="wx-pill">Medlatec</span></div><div class="wx-chips">${[t('Xét nghiệm máu', 'Blood test'), t('Tổng quát', 'Check-up'), t('Siêu âm', 'Ultrasound')].map(s => `<span data-sv>${s}</span>`).join('')}</div><div class="wx-slots">${['08:00', '08:30', '09:00', '09:30', '10:00', '10:30'].map(s => `<span data-sl>${s}</span>`).join('')}</div><div class="wx-ok" data-ok><span class="wx-chk on">${ic.ok}</span><div><b>${t('Đã đặt lịch', 'Booked')}</b><small>${t('T7, 09:30 · lấy mẫu tận nơi', 'Sat, 09:30 · at-home sampling')}</small></div></div></div>`,
       run(r, T) { const sv = r.querySelectorAll('[data-sv]'), sl = r.querySelectorAll('[data-sl]'); cursor(r, T, sv[0], 300, () => sv[0].classList.add('on')); cursor(r, T, sl[3], 1900, () => { sl[3].classList.add('on'); T.at(() => $(r, '[data-ok]').classList.add('show'), 350); }); } },
     /* 9. Màn hình web Finpath */
-    { span: 3, h: 400, m: 343, keep: true, html: () => `<div class="wx-browser"><div class="wx-bar2"><i></i><i></i><i></i><span>finpath.vn</span></div><div class="wx-bw">${th('/assets/projects/fp-web-chart.jpg', '/assets/projects/fp-web-light.jpg', t('Web Finpath: biểu đồ và danh sách theo dõi', 'Finpath web: chart and watchlist'))}</div></div>`,
+    { span: 3, h: 400, m: 343, keep: true, html: () => `<div class="wx-browser"><div class="wx-bar2"><i></i><i></i><i></i><span>finpath.vn</span></div><div class="wx-bw">${th('/assets/projects/fp-web-chart.webp', '/assets/projects/fp-web-light.webp', t('Web Finpath: biểu đồ và danh sách theo dõi', 'Finpath web: chart and watchlist'))}</div></div>`,
       run(r, T) { const im = $(r, 'img'); if (!reduce) im.animate([{ transform: 'scale(1) translate(0,0)' }, { transform: 'scale(1.35) translate(-9%,-8%)' }], { duration: 7000, delay: 300, iterations: Infinity, direction: 'alternate', easing: 'cubic-bezier(.45,0,.2,1)' }); } },
     /* 10. Design System: bảng token chạy trực tiếp, chọn màu là cả bộ component đổi theo */
     { span: 3, h: 400, m: 331, html: () => `<div class="wx-card wx-ds"><div class="wx-hd"><div><b>Design System</b><small>${t('Token và thành phần', 'Tokens & components')}</small></div><span class="wx-pill">v2.0</span></div>
@@ -128,6 +128,7 @@
     if (io) io.disconnect();
     io = new IntersectionObserver(es => es.forEach(e => {
       const el = e.target;
+      el.classList.toggle('off', !e.isIntersecting);
       if (!e.isIntersecting) { el._stop(); el._on = false; return; }
       if (el._on) return; el._on = true; el._enter();
       if (el._seen) return; el._seen = true; el.classList.add('in');
@@ -135,8 +136,8 @@
       else if (!reduce) el.animate([{ opacity: 0, transform: 'translateY(36px) scale(.96)', filter: 'blur(10px)' }, { opacity: 1, transform: 'translateY(-4px) scale(1.005)', filter: 'blur(0)', offset: .75 }, { opacity: 1, transform: 'none', filter: 'blur(0)' }], { duration: 900, delay: (el._i % 3) * 110, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' });
     }), { threshold: .04 });
     items.forEach(el => io.observe(el));
-    // gần tới phần này thì dựng sẵn nội dung các thẻ, lướt nhanh không gặp ô trống
-    if (near) near.disconnect(); near = new IntersectionObserver(es => { if (es[0].isIntersecting) { near.disconnect(); items.forEach(el => el._fill()); } }, { rootMargin: '900px 0px' }); near.observe(wall);
+    // gần tới phần này thì dựng sẵn nội dung các thẻ, lướt nhanh không gặp ô trống. Lúc mới mở trang thì chờ màn hình đầu hiện xong đã, không tranh đường truyền với nó
+    if (near) near.disconnect(); near = new IntersectionObserver(es => { if (es[0].isIntersecting) { near.disconnect(); const fill = () => items.forEach(el => el.isConnected && el._fill()); document.getElementById('loader') && !document.body.classList.contains('loaded') ? document.addEventListener('site:ready', () => setTimeout(fill, 300), { once: true }) : fill(); } }, { rootMargin: '900px 0px' }); near.observe(wall);
     if (!wall._thm) { wall._thm = new MutationObserver(() => items.forEach(el => { if (el._on && el.querySelector('[data-dk]')) el._play(); })); wall._thm.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] }); }
   }
 

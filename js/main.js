@@ -7,6 +7,8 @@
   const S = window.SITE;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  // hoạt ảnh chạy mãi (mây đầu trang, sóng và ánh kim trong nút, vòng xoay trong thẻ): khuất thì nghỉ, sắp hiện lại thì chạy tiếp. Không nghỉ thì lúc lướt máy vẫn phải tính cho cả những thứ không ai thấy
+  const restIO = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('rest', !e.isIntersecting)), { rootMargin: '300px 0px' });
   const root = document.documentElement;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -26,11 +28,11 @@
 
   /* ------------------------------------------------------------------ progressive blur edges */
   (function edges() {
-    const blurs = [.8, 2.5, 6, 11];
+    const blurs = matchMedia('(max-width: 767px)').matches ? [2, 9] : [.8, 2.5, 6, 11];      // mỗi lớp mờ phải tính lại ở mọi khung hình khi cuộn: điện thoại dùng hai lớp
     [['#edgeTop', 'to bottom'], ['#edgeBottom', 'to top']].forEach(([sel, dir]) => {
       const host = $(sel);
       host.innerHTML = blurs.map((b, i) => {
-        const end = 100 - i * 15, m = `linear-gradient(${dir}, #000 0%, #000 ${Math.max(0, end - 22)}%, transparent ${end}%)`;
+        const end = 100 - i * (blurs.length < 3 ? 36 : 15), m = `linear-gradient(${dir}, #000 0%, #000 ${Math.max(0, end - 22)}%, transparent ${end}%)`;
         return `<div style="backdrop-filter:blur(${b}px);-webkit-backdrop-filter:blur(${b}px);-webkit-mask-image:${m};mask-image:${m}"></div>`;
       }).join('');
     });
@@ -162,13 +164,13 @@
     requestAnimationFrame(place); document.fonts && document.fonts.ready.then(place);
 
     // section tracking
-    const onScroll = () => {
-      const secs = ['home', 'work', 'experiments', 'about', 'stack'].map(id => [id, document.getElementById(id === 'about' ? 'ask' : id)]); // mục Giới thiệu bắt đầu từ ô hỏi (#ask)
-      let cur = 'home'; const line = innerHeight * .42;
-      for (const [id, el] of secs) if (el && el.getBoundingClientRect().top <= line) cur = id;
-      setActive(cur);
-    };
-    addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    // trình duyệt tự báo khi mép trên một mục vượt qua vạch 42% màn hình, nên không phải đo lại trang mỗi lần cuộn
+    const secs = ['home', 'work', 'experiments', 'about', 'stack'].map(id => [id, document.getElementById(id === 'about' ? 'ask' : id)]), past42 = new Set(); // mục Giới thiệu bắt đầu từ ô hỏi (#ask)
+    const secIO = new IntersectionObserver(es => {
+      es.forEach(e => past42[e.isIntersecting ? 'add' : 'delete'](e.target));
+      let cur = 'home'; for (const [id, el] of secs) if (past42.has(el)) cur = id; setActive(cur);
+    }, { rootMargin: '1000000px 0px -58% 0px' });
+    secs.forEach(([, el]) => el && secIO.observe(el));
 
     // mega menus (preview card + list)
     const menus = { menuWork: $('#menuWork'), menuExp: $('#menuExp') };
@@ -179,7 +181,7 @@
           img: p.locked ? '' : `assets/projects/${p.cover}.jpg`, wf: p.wf, lockBd: p.locked ? p.bd : '', vid: p.video ? `assets/projects/video/${p.video}-m.mp4` : '' })) }),
       menuExp: () => ({ label: STR.mm.exp, foot: STR.mm.expFoot, more: STR.mm.expMore, href: '#experiments',
         items: S.experiments.map((e, i) => ({ icon: /moonlight/.test(e.href) ? 'moon' : ['cpu', 'sparkles'][i % 2], t: e.t, d: e.href === '#' ? STR.mm.soon : `${e.sub} · ${e.year}`, year: e.year, href: e.href === '#' ? '#experiments' : e.href, text: e.d, left: e.sub,
-          img: `assets/exp/${e.video}.jpg`, vid: e.video ? `assets/exp/${e.video}-m.mp4` : '' })) }),
+          img: `assets/exp/${e.video}.webp`, vid: e.video ? `assets/exp/${e.video}-m.mp4` : '' })) }),
     };
     const fill = id => {
       if (filled[id]) return; filled[id] = 1; const d = T[id](), m = menus[id];
@@ -209,7 +211,7 @@
     document.addEventListener('click', e => { if (isMob() && !e.target.closest('#navWrap')) setNav(false); });
     list.addEventListener('click', e => { if (isMob() && e.target.closest('.nav-item, .nav-sub a')) setNav(false); });
     $$('[data-menu]').forEach(b => b.addEventListener('click', e => { if (!isMob()) return; e.stopImmediatePropagation(); setSub(b.classList.contains('sub-open') ? '' : b.dataset.menu); }, true));
-    addEventListener('scroll', () => { if (isMob() && navWrap.classList.contains('open') && Math.abs(scrollY - navY) > 60) setNav(false); }, { passive: true });
+    addEventListener('scroll', () => { if (navWrap.classList.contains('open') && isMob() && Math.abs(scrollY - navY) > 60) setNav(false); }, { passive: true });
     const closeAll = () => { Object.values(menus).forEach(m => { m.classList.remove('open'); $$('video', m).forEach(v => v.pause()); }); menuReel && menuReel.play(false); $$('[data-menu]').forEach(b => { b.setAttribute('aria-expanded', 'false'); b.classList.remove('menu-open'); }); };
     $$('[data-menu]').forEach(b => b.addEventListener('click', e => {
       e.stopPropagation(); const m = menus[b.dataset.menu], was = m.classList.contains('open'); closeAll();
@@ -225,7 +227,7 @@
     const trackPill = (ms = 560) => { const t0 = performance.now(); (function f() { place(); if (performance.now() - t0 < ms) requestAnimationFrame(f); })(); };
     let past = false;
     const expand = on => { on = on || past; if (navEl.classList.contains('expanded') === on) return; navEl.classList.toggle('expanded', on); trackPill(); };
-    const onScrollNav = () => { const p = scrollY > innerHeight * .8 && innerWidth >= 900; if (p === past) return; past = p; expand(p); };
+    const wide = matchMedia('(min-width:900px)'), onScrollNav = () => { const p = wide.matches && scrollY > innerHeight * .8; if (p === past) return; past = p; expand(p); };
     addEventListener('scroll', onScrollNav, { passive: true }); addEventListener('resize', onScrollNav); onScrollNav();
     const openMenu = b => {
       const id = b.dataset.menu, m = menus[id]; if (m.classList.contains('open')) return; closeAll(); fill(id);
@@ -321,6 +323,7 @@
     items.forEach(li => { li.addEventListener('mouseenter', () => open(li)); ['focus', 'click'].forEach(e => li.firstElementChild.addEventListener(e, () => open(li))); });
 
     // background
+    $$('.hero-bg, #holdBtn, .metal-btn').forEach(el => restIO.observe(el));
     const clouds = $('.hero-clouds');
     [[8, 1.1, 70, -10], [22, .8, 90, -45], [4, .7, 110, -80], [30, 1, 80, -30], [14, .6, 120, -60]].forEach(([top, sc, dur, del]) => {
       const c = document.createElement('div'); c.className = 'hero-cloud'; c.style.cssText = `top:${top}%;--cloud-scale:${sc};animation-duration:${dur}s;animation-delay:${del}s`; c.innerHTML = '<span></span><span></span><span></span>'; clouds.append(c);
@@ -346,10 +349,11 @@
     addEventListener('pointermove', e => bg.style.setProperty('--tilt', ((e.clientX / innerWidth - .5) * -5).toFixed(2)), { passive: true });
     // WebGL contexts are scarce (browsers cap them across ALL open tabs), so: the aurora asks for one now, the sun rays
     // ask only when their scene is about to start, and both retry a few times if the browser says no.
-    const mountGL = (id, fn) => { let n = 0; const go = () => { const c = document.getElementById(id); if (!c || fn(c)) return; if (++n < 6) setTimeout(() => { const f = c.cloneNode(false); c.replaceWith(f); go(); }, 1500 * n); }; go(); };
+    // wait: điện thoại chỉ cần cực quang ở cảnh cuối, nên đợi tới gần cảnh đó mới dựng, khỏi nặng lúc mở trang
+    const mountGL = (id, fn, wait) => { let n = 0; const go = () => { const c = document.getElementById(id); if (!c || fn(c)) return; if (++n < 6) setTimeout(() => { const f = c.cloneNode(false); c.replaceWith(f); go(); }, 1500 * n); }; wait ? bg.addEventListener('scenechange', function on(e) { if (e.detail === 'rain' || e.detail === 'snow') return; bg.removeEventListener('scenechange', on); go(); }) : go(); };
     let raysAsked = false; const askRays = () => { if (raysAsked) return; raysAsked = true; mountGL('raysCanvas', FX.heroRays); };
     bg.addEventListener('scenechange', e => { if (e.detail === 'clouds' || e.detail === 'sun') askRays(); });
-    mountGL('dustCanvas', FX.heroAurora); FX.heroRain($('#rainCanvas')); FX.heroSnow($('#snowCanvas'));
+    mountGL('dustCanvas', FX.heroAurora, matchMedia('(max-width: 767px)').matches); FX.heroRain($('#rainCanvas')); FX.heroSnow($('#snowCanvas'));
   })();
 
   /* ------------------------------------------------------------------ logos carousel
@@ -365,26 +369,27 @@
     // x grows faster than d (sampled every half item), scale is linear in |d|, y bows downwards like a smile turned upside down
     const XS = [0, 73, 146, 232, 330, 445, 620, 826, 1000];
     const cr = (t, a) => { const i = Math.min(a.length - 2, Math.max(0, Math.floor(t))), f = t - i, p0 = a[Math.max(0, i - 1)], p1 = a[i], p2 = a[i + 1], p3 = a[Math.min(a.length - 1, i + 2)]; return p1 + .5 * f * (p2 - p0 + f * (2 * p0 - 5 * p1 + 4 * p2 - p3 + f * (3 * (p1 - p2) + p3 - p0))); };
-    let p = 0, v = 0, drag = false, lx = 0, u = 1;
+    let p = 0, v = 0, drag = false, lx = 0, u = 1, pu = 0;
     const render = () => {
-      u = car.clientWidth / 1198; const size = 209 * u; car.style.height = Math.round(310 * u) + 'px';
+      u = car.clientWidth / 1198; const size = 209 * u, sized = u === pu; pu = u; if (!sized) car.style.height = Math.round(310 * u) + 'px';
       els.forEach((el, i) => {
         let d = ((i - p) % n + n) % n; if (d > n / 2) d -= n;
         const a = Math.abs(d), s = .55 + .15 * Math.min(a, 4.2);
         const x = Math.sign(d) * cr(Math.min(8, a * 2), XS) * u, y = (36.5 - 1.37 * Math.pow(a, 3.7)) * u;
-        el.style.width = el.style.height = size.toFixed(2) + 'px'; el.style.margin = `${(-size / 2).toFixed(2)}px 0 0 ${(-size / 2).toFixed(2)}px`;
+        if (!sized) el.style.width = el.style.height = size.toFixed(2) + 'px', el.style.margin = `${(-size / 2).toFixed(2)}px 0 0 ${(-size / 2).toFixed(2)}px`;
         el.style.transform = `translateX(${x.toFixed(2)}px) translateY(${y.toFixed(2)}px) scale(${s.toFixed(4)})`;
         el.style.zIndex = Math.round(s * 100); el.style.visibility = a > 3.35 ? 'hidden' : 'visible';
       });
     };
-    let last = performance.now(), vis = true, hov = false;
+    let last = performance.now(), vis = true, hov = false, raf = 0;
     car.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hov = true; }); car.addEventListener('pointerleave', () => hov = false);
-    new IntersectionObserver(e => vis = e[0].isIntersecting).observe(car);
-    (function tick(t) {
+    new IntersectionObserver(e => { vis = e[0].isIntersecting; if (vis && !raf) { last = performance.now(); raf = requestAnimationFrame(tick); } }).observe(car);
+    function tick(t) {
       const dt = Math.min(.05, (t - last) / 1000); last = t;
       if (vis) { if (hov && !drag) v = 0; else if (!drag) { p += v * dt; v += ((reduce ? 0 : .35) - v) * Math.min(1, dt * 1.8); } render(); }
-      requestAnimationFrame(tick);
-    })(last);
+      raf = vis ? requestAnimationFrame(tick) : 0;
+    }
+    tick(last);
     car.addEventListener('pointerdown', e => { drag = true; lx = e.clientX; v = 0; car.setPointerCapture(e.pointerId); });
     car.addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - lx; lx = e.clientX; const k = 130 * u; p -= dx / k; v = -dx / k * 60; });
     ['pointerup', 'pointercancel'].forEach(ev => car.addEventListener(ev, () => drag = false));
@@ -461,8 +466,11 @@
     if (p.wf) return EMRReel.html();      // dự án không công khai giao diện: phim ngắn dựng từ wireframe vẽ lại
     if (p.locked || !p.video) return mock(p);
     const f = IMG + 'video/' + p.video;
-    return `<img class="inline-poster" src="${f}.jpg" alt="${esc(p.short)}" decoding="async" draggable="false"><video class="inline-video" muted loop playsinline preload="none" poster="${f}.jpg" data-src="${f}${small ? '-m.mp4' : MP4}" aria-hidden="true" tabindex="-1"></video>`;
+    return `<img class="inline-poster" loading="lazy" src="${f}.webp" alt="${esc(p.short)}" decoding="async" draggable="false"><video class="inline-video" muted loop playsinline preload="none" data-src="${f}${small ? '-m.mp4' : MP4}" aria-hidden="true" tabindex="-1"></video>`;
   }
+  /* mở một video là việc nặng nhất khi lướt (máy phải dựng bộ giải mã), nên đợi trang đứng lại một nhịp rồi mới mở; trong lúc đó vẫn thấy ảnh bìa */
+  let moved = -1e9; addEventListener('scroll', () => { moved = performance.now(); }, { passive: true });
+  const calm = f => { const left = 140 - (performance.now() - moved); left > 0 ? setTimeout(calm, left + 10, f) : f(); };
   const reelIOs = new WeakMap();
   function stopReels(root) {
     const list = reelIOs.get(root);
@@ -477,12 +485,14 @@
       let seen = false, hold = false;
       const go = () => {
         if (!seen || hold || reduce) return v.pause();
-        if (!v.src) { v.src = v.dataset.src; v.load(); } const pr = v.play(); pr && pr.catch(() => { });
+        if (!v.src) return calm(() => { if (!seen || hold || v.src || !v.isConnected) return; v.src = v.dataset.src; v.load(); go(); });
+        const pr = v.play(); pr && pr.catch(() => { });
       };
       const io = new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; go(); }, { threshold: .3 }); io.observe(v);
       obs.push({ el: v, play(on) { hold = !on; go(); }, disconnect() { io.disconnect(); } });
     });
     $$('[data-er]', root).forEach(el => obs.push(Object.assign(EMRReel.init(el), { el })));
+    $$('.p-prompt', root).forEach(el => { restIO.observe(el); obs.push({ el, play() { }, disconnect() { restIO.unobserve(el); } }); });
     reelIOs.set(root, obs);
   }
 
@@ -598,6 +608,7 @@
   // sticky toolbar in grid/deck mode
   const tbWrap = $('#toolbarWrap'); let tbSpacer = null;
   function stickToolbar() {
+    if (state.layout === 'showcase' && !tbWrap.classList.contains('fixed')) return;
     const work = $('#work'), head = tbWrap.closest('.work-head');
     const wr = work.getBoundingClientRect(), hr = (tbSpacer || tbWrap).getBoundingClientRect();
     const want = innerWidth >= 640 && state.layout !== 'showcase' && hr.top < 24 && wr.bottom > 200;   // điện thoại: không dính, vì trùng chỗ nút menu
@@ -622,7 +633,7 @@
   (function experiments() {
     const orb = '<div class="exp-media"><div class="ex-orb"><canvas data-orb></canvas></div></div>';   // thẻ chưa có video thì hiện quả cầu chấm
     // ba clip này rộng hết màn hình: điện thoại cũng dùng bản 1280, bản 720 bị vỡ nét
-    const clip = e => e.video ? `<div class="exp-media"><video class="inline-video" muted loop playsinline preload="none" poster="assets/exp/${e.video}.jpg" data-src="assets/exp/${e.video}${SAVE ? '-m.mp4' : '.mp4'}" aria-label="${esc(e.t)}"></video></div>` : orb;
+    const clip = e => e.video ? `<div class="exp-media"><img class="inline-poster" loading="lazy" src="assets/exp/${e.video}.webp" alt="" decoding="async" draggable="false"><video class="inline-video" muted loop playsinline preload="none" data-src="assets/exp/${e.video}${SAVE ? '-m.mp4' : '.mp4'}" aria-label="${esc(e.t)}"></video></div>` : orb;
     $('#expGrid').innerHTML = S.experiments.map(e => `<li>${clip(e)}<div class="exp-info"><h3>${esc(e.t)}</h3><p>${esc(e.d)}</p><a class="btn-soft" href="${e.href}" target="_blank" rel="noopener noreferrer">Xem thử<span class="sr-only"> (mở ${esc(e.t)} trong tab mới)</span></a></div></li>`).join('');
     const o = $('[data-orb]'); o && FX.sphere(o, { n: 300, dot: 1.4, speed: .35, tilt: .2, alpha: .9 });
     initReels($('#expGrid'));

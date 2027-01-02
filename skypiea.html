@@ -241,8 +241,8 @@ const GROUPS = [
   ['Du lịch nổi tiếng', 'Popular destinations', [['Hà Nội', 'Hanoi', 21.03, 105.85, 18.24, ''], ['Sa Pa', 'Sa Pa', 22.34, 103.84, 20.93, 'Lào Cai', { r: 1500 }], ['Mã Pí Lèng', 'Ma Pi Leng', 23.2406, 105.4121, 21.92, 'Tuyên Quang'], ['Hạ Long', 'Ha Long', 20.95, 107.08, 19.11, 'Quảng Ninh', { r: 1500 }], ['Tràng An', 'Trang An', 20.2527, 105.9181, 20.17, 'Ninh Bình'], ['Phong Nha', 'Phong Nha', 17.6121, 106.306, 21.52, 'Quảng Trị'], ['Huế', 'Hue', 16.46, 107.59, 19.05, ''], ['Đà Nẵng', 'Da Nang', 16.061, 108.2245, 18.5, ''], ['Hội An', 'Hoi An', 15.8778, 108.3289, 19.42, 'Đà Nẵng'], ['Đà Lạt', 'Da Lat', 11.94, 108.44, 18.77, 'Lâm Đồng', { r: 1500 }], ['TP. Hồ Chí Minh', 'Ho Chi Minh City', 10.78, 106.7, 17.68, ''], ['Phú Quốc', 'Phu Quoc', 10.217, 103.958, 20.33, 'An Giang']]]
 ].map(([vi, en, l], g) => ({ vi, en, l: l.map(([n, en, lat, lng, sqm, pv, x = {}]) => ({ n, en, lat, lng, sqm, pv, m: x.m, area: x.r, isle: x.isle, wild: x.wild, star: !g })) }));
 const $ = id => document.getElementById(id), cv = $('sky').getContext('2d'), dc = $('day').getContext('2d');
-const now = new Date(), vn = new Date(now.getTime() + (TZ * 60 + now.getTimezoneOffset()) * 60e3);
-const ST = { at: GROUPS[2].l[0], date: vn.toISOString().slice(0, 10), cloud: 20, own: false, fc: null, air: null, hours: {}, look: null, land: 'wait' };   // at: nơi đang chọn; own: người xem tự kéo mây; fc: mây theo dự báo; air: {aqi, pm, aod}; hours: mây và AQI từng giờ; look: hướng nhìn do người xem tự xoay; land: khung cảnh thật quanh nơi đó
+const vnDay = () => new Date(Date.now() + TZ * 3600e3).toISOString().slice(0, 10);   // hôm nay theo giờ Việt Nam, không phụ thuộc múi giờ của máy
+const ST = { at: GROUPS[2].l[0], date: vnDay(), cloud: 20, own: false, fc: null, air: null, hours: {}, look: null, land: 'wait' };   // at: nơi đang chọn; own: người xem tự kéo mây; fc: mây theo dự báo; air: {aqi, pm, aod}; hours: mây và AQI từng giờ; look: hướng nhìn do người xem tự xoay; land: khung cảnh thật quanh nơi đó
 let ev, playing = false, minute = 18 * 60;
 const localDate = () => { const [y, m, d] = ST.date.split('-').map(Number); return [y, m - 1, d]; };
 const rng = a => a[0] == null || a[1] == null ? '—' : hm(a[0]) + ' – ' + hm(a[1]);
@@ -541,7 +541,7 @@ const pad = n => String(n).padStart(2, '0'), iso = d => `${d.getFullYear()}-${pa
 let cal = { y: +ST.date.slice(0, 4), m: +ST.date.slice(5, 7) - 1 };
 const showDate = () => { const [y, m, d] = ST.date.split('-'); const b = $('dateTxt'); b.textContent = T(`${+d} tháng ${+m}, ${y}`, `${MON[+m - 1].slice(0, 3)} ${+d}, ${y}`); if (b.scrollWidth > b.clientWidth) b.textContent = T(`${+d}/${+m}/${y}`, b.textContent); };   // ô hẹp thì ghi ngày gọn, không để cắt chữ
 function calDraw() {
-  const first = new Date(cal.y, cal.m, 1), off = (first.getDay() + 6) % 7, today = iso(new Date(vn.getUTCFullYear(), vn.getUTCMonth(), vn.getUTCDate()));
+  const first = new Date(cal.y, cal.m, 1), off = (first.getDay() + 6) % 7, today = vnDay();
   const cells = Array.from({ length: 42 }, (_, i) => new Date(cal.y, cal.m, 1 - off + i));
   $('datePop').innerHTML = `<div class="cal-h"><b>${T('Tháng ' + (cal.m + 1) + ', ' + cal.y, MON[cal.m] + ' ' + cal.y)}</b><div><button class="ib" type="button" data-n="-1" aria-label="Tháng trước"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button><button class="ib" type="button" data-n="1" aria-label="Tháng sau"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button></div></div>
     <div class="cal-w" aria-hidden="true">${T(['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'], ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su']).map(x => `<span>${x}</span>`).join('')}</div>
@@ -554,7 +554,7 @@ $('dateBtn').onclick = () => { cal = { y: +ST.date.slice(0, 4), m: +ST.date.slic
 $('datePop').addEventListener('click', e => {
   const n = e.target.closest('[data-n]'), d = e.target.closest('[data-d]'), t = e.target.closest('[data-today]');
   if (n) { const x = new Date(cal.y, cal.m + +n.dataset.n, 1); cal = { y: x.getFullYear(), m: x.getMonth() }; calDraw(); $('datePop').querySelector(`[data-n="${n.dataset.n}"]`).focus(); }
-  else if (d) setDate(d.dataset.d); else if (t) setDate(vn.toISOString().slice(0, 10));
+  else if (d) setDate(d.dataset.d); else if (t) setDate(vnDay());
 });
 $('datePop').addEventListener('keydown', e => { const g = [...$('datePop').querySelectorAll('.cal-g button')], i = g.indexOf(document.activeElement); if (i < 0) return; const mv = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 7, ArrowUp: -7 }[e.key]; if (mv != null && g[i + mv]) { e.preventDefault(); g[i + mv].focus(); } });
 /* thanh trượt mây */
